@@ -1,0 +1,54 @@
+
+
+# ===== the round-7 fixer's probe (appended to a scratch copy only; not a kit file) ====================================
+F7_PROBE_CASES = {
+    # name: (the records: (folder, cap, override or None), ...); the expected (caps_by_pod_id, main RUNNING, main EXITED)
+    "one record, a text that is not a time, no override": (
+        (("here", "not a time", None),), ({"pod-twice": "not a time"}, {"raised": "ValueError"}, 0)),
+    "one record, no zone, no override": (
+        (("here", "2026-11-27T21:00:00", None),), ({"pod-twice": "2026-11-27T21:00:00"}, {"raised": "TypeError"}, 0)),
+    "one record, no zone, an override WITHOUT a zone": (
+        (("here", "2026-11-27T21:00:00", "2026-11-27T22:00:00"),),
+        ({"pod-twice": "2026-11-27T22:00:00"}, {"raised": "TypeError"}, 0)),
+    "one record WITH a zone, an override without a zone": (
+        (("here", "2026-11-27T21:00:00+00:00", "2026-11-27T22:00:00"),),
+        ({"raised": "TypeError"}, {"raised": "TypeError"}, {"raised": "TypeError"})),
+    "one record, not a time, an override with a zone": (
+        (("here", "not a time", "2026-11-27T22:00:00Z"),),
+        ({"raised": "ValueError"}, {"raised": "ValueError"}, {"raised": "ValueError"})),
+    "two records without a zone, an override without a zone beside the second": (
+        (("here", "2026-11-27T21:00:00", None), ("last", "2026-11-27T20:00:00", "2026-11-27T23:00:00")),
+        ({"pod-twice": "2026-11-27T23:00:00"}, {"raised": "TypeError"}, 0)),
+    "two records without a zone, an override with a zone beside the second": (
+        (("here", "2026-11-27T21:00:00", None), ("last", "2026-11-27T20:00:00", "2026-11-27T23:00:00.000+00:00")),
+        ({"raised": "TypeError"}, {"raised": "TypeError"}, {"raised": "TypeError"})),
+    "two records, one with a zone and one without, the second with an override without a zone": (
+        (("here", "2026-11-27T21:00:00+00:00", None), ("last", "2026-11-27T20:00:00", "2026-11-27T23:00:00")),
+        ({"raised": "TypeError"}, {"raised": "TypeError"}, {"raised": "TypeError"})),
+    "two records, the second a text that is not a time": (
+        (("here", "2026-11-27T21:00:00+00:00", None), ("last", "not a time", None)),
+        ({"raised": "ValueError"}, {"raised": "ValueError"}, {"raised": "ValueError"})),
+}
+
+
+@pytest.mark.parametrize("case", sorted(F7_PROBE_CASES))
+@pytest.mark.parametrize("status", ["RUNNING", "EXITED"])
+def test_f7_probe_what_the_docstring_and_the_readme_bracket_say_outside_the_kit_tests(wo, monkeypatch, capsys, status, case):
+    """Measures the sentences of caps_by_pod_id()'s docstring and of the README bracket that no kit test holds."""
+    w = wo
+    host, budget, fake, asked = _budget_world(w, monkeypatch, [v2_pod("pod-twice", "recorded-twice", status, cost=2.0)],
+                                              balance=1000.5)
+    _fixed_clock(monkeypatch, budget)
+    roots = {"here": w.root, "last": w.root.parent / "stage1-olmo"}
+    records, (want_caps, want_running, want_exited) = F7_PROBE_CASES[case]
+    for folder, cap, override in records:
+        write_json(roots[folder] / "hosts" / "h1" / "pod.json", {"id": "pod-twice", "name": "recorded-twice",
+                                                                 "cap_stop_utc": cap})
+        if override is not None:
+            write_json(roots[folder] / "hosts" / "h1" / "cap-override.json", {"stop_at_utc": override})
+    caps = _or_raised(budget.caps_by_pod_id, (TypeError, ValueError))
+    monkeypatch.setattr(sys, "argv", ["budget.py", "check", "1", "1.85"])
+    done = _or_raised(budget.main, (TypeError, ValueError))
+    capsys.readouterr()
+    print("F7PROBE", status, case, "caps_by_pod_id:", caps, "main:", done)
+    assert caps == want_caps and done == (want_running if status == "RUNNING" else want_exited)

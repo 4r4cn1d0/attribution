@@ -1,0 +1,80 @@
+{
+ "BASELINE": {
+  "exit": 0,
+  "tail": "414 passed in 81.86s (0:01:21)"
+ },
+ "R93-m-vt4-earlier-attempt-never-archived": {
+  "exit": 1,
+  "failed": [
+   "test_r91_f4_an_earlier_attempts_records_are_renamed_only_after_a_listing_without_the_pod"
+  ],
+  "errors": 0,
+  "where": [
+   "runkit/stage1-78b/tests/test_gated_78b.py:2647: in test_r91_f4_an_earlier_attempts_records_are_renamed_only_after_a_listing_without_the_pod"
+  ],
+  "E": [
+   "E   AssertionError: assert ([{'committed_...lmo2-7b-0-1'}] == []",
+   "E",
+   "E     Left contains one more item: {'committed_usd': 3.7, 'costPerHr': 1.85, 'hours_left_upper': 2.0, 'name': 'intent:family-probe-s78-olmo2-7b-0/olmo2-7b-0-1'}"
+  ]
+ },
+ "R93-m-vt5-a-second-create-is-not-refused": {
+  "exit": 1,
+  "failed": [
+   "test_r91_f4_a_host_that_has_a_pod_record_is_refused_before_any_call"
+  ],
+  "errors": 0,
+  "where": [
+   "runkit/stage1-78b/tests/test_gated_78b.py:2668: in test_r91_f4_a_host_that_has_a_pod_record_is_refused_before_any_call"
+  ],
+  "E": [
+   "E   AssertionError: assert 'a pod with t...rphans.jsonl)' == 'a pod was al...ating another'",
+   "E",
+   "E     - a pod was already created for this host; reconcile before creating another"
+  ]
+ },
+ "R93-m-vt6-intent-cap-above-fifteen-hours-counts-fifteen": {
+  "exit": 1,
+  "failed": [
+   "test_r91_f4_a_create_intent_counts_until_its_cap_also_above_fifteen_hours"
+  ],
+  "errors": 0,
+  "where": [
+   "runkit/stage1-78b/tests/test_gated_78b.py:2685: in test_r91_f4_a_create_intent_counts_until_its_cap_also_above_fifteen_hours"
+  ],
+  "E": [
+   "E   AssertionError: assert [{'committed_...b-0/long-21'}] == [{'committed_...b-0/long-21'}]",
+   "E",
+   "E     At index 0 diff: {'name': 'intent:family-probe-s78-olmo2-7b-0/long-20', 'costPerHr': 1.85, 'hours_left_upper': 15.0, 'committed_usd': 27.75} != {'name': 'intent:family-probe-s78-olmo2-7b-0/long-"
+  ]
+ },
+ "R93-m-vt7-check-ignores-its-price-argument": {
+  "exit": 1,
+  "failed": [
+   "test_r91_f4_the_check_counts_the_new_pod_at_the_price_it_is_given[3.7-43.0-0]"
+  ],
+  "errors": 0,
+  "where": [
+   "runkit/stage1-78b/tests/test_gated_78b.py:2703: in test_r91_f4_the_check_counts_the_new_pod_at_the_price_it_is_given"
+  ],
+  "E": [
+   "E   assert 18.5 == 37.0",
+   "E    +  where 37.0 = round((10 * 3.7), 2)"
+  ]
+ },
+ "R93-m-vt9-this-kits-folder-only-by-the-glob": {
+  "exit": 1,
+  "failed": [
+   "test_r91_f4_a_kit_folder_whose_name_matches_no_pattern_still_reads_its_own_hosts"
+  ],
+  "errors": 0,
+  "where": [
+   "runkit/stage1-78b/tests/test_gated_78b.py:2739: in test_r91_f4_a_kit_folder_whose_name_matches_no_pattern_still_reads_its_own_hosts"
+  ],
+  "E": [
+   "E   AssertionError: assert {'stage1-olmo'} == {'stage1-78b', 'stage1-olmo'}",
+   "E",
+   "E     Extra items in the right set:"
+  ]
+ }
+}

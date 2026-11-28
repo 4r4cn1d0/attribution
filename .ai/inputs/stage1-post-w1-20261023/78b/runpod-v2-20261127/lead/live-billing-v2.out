@@ -1,0 +1,8 @@
+REST base: https://api.runpod.io/v2
+GET /v2/billing/balance -> 200 ['balanceAmount', 'billingMode']
+  balanceAmount: 9.367155366 float  billingMode: 'PREPAID'
+GET /v2/account/limits -> 200 ['serverlessWorkers', 'spendRate']
+  spendRate: {'current': 0.021, 'limit': 80} keys: ['current', 'limit']
+  serverlessWorkers: {'limit': 10} keys: ['limit']
+budget.projection() (GraphQL balance + the v2 listing): {"balance": 9.37, "spend_per_hr": 0.021, "running": []}
+projection keys: ['balance', 'committed_upper_usd', 'free_after_commitments_usd', 'reserve_usd', 'running', 'spend_per_hr', 'utc']

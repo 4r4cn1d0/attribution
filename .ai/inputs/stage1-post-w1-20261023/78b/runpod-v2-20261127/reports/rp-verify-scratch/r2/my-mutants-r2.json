@@ -1,0 +1,138 @@
+{
+ "kind": "rp-verify round 2",
+ "mutants": [
+  {
+   "id": "X03-no-price-rule-not-for-running",
+   "file": "budget.py",
+   "describes": "a RUNNING pod without a price counts at $0",
+   "find": "        price = counted_price(p.get(\"costPerHr\"))       # never $0: a pod without a price counts at MAX_PRICE\n",
+   "replace": "        price = counted_price(p.get(\"costPerHr\")) if p.get(\"desiredStatus\") != \"RUNNING\" else (p.get(\"costPerHr\") or 0.0)\n"
+  },
+  {
+   "id": "X04-no-price-rule-not-for-a-capped-pod",
+   "file": "budget.py",
+   "describes": "a pod WITH a recorded cap and without a price counts at $0",
+   "find": "        price = counted_price(p.get(\"costPerHr\"))       # never $0: a pod without a price counts at MAX_PRICE\n",
+   "replace": "        price = counted_price(p.get(\"costPerHr\")) if p.get(\"id\") not in caps else (p.get(\"costPerHr\") or 0.0)\n"
+  },
+  {
+   "id": "Y03-only-incomplete-read-is-no-reply",
+   "file": "host.py",
+   "describes": "of http.client's errors only IncompleteRead counts as no reply",
+   "find": "    except (urllib.error.URLError, http.client.HTTPException, OSError, ValueError) as exc:\n",
+   "replace": "    except (urllib.error.URLError, http.client.IncompleteRead, OSError, ValueError) as exc:\n"
+  },
+  {
+   "id": "Y07-pod-past-its-cap-counts-zero-hours",
+   "file": "budget.py",
+   "describes": "a counted pod whose recorded cap has passed counts for zero hours",
+   "find": "    return hours if hours > 0 else CAP_FALLBACK_H\n",
+   "replace": "    return hours if hours > 0 else 0.0\n"
+  },
+  {
+   "id": "Z01-cap-override-ignored",
+   "file": "budget.py",
+   "describes": "a pod's cap-override.json (an extended cap) is ignored: the pod counts until its first cap only",
+   "find": "            if override.exists():\n",
+   "replace": "            if False and override.exists():\n"
+  },
+  {
+   "id": "Z02-earlier-override-replaces-the-cap",
+   "file": "budget.py",
+   "describes": "an override EARLIER than the recorded cap replaces it (the rule is the later of the two)",
+   "find": "                if later and dt.datetime.fromisoformat(later.replace(\"Z\", \"+00:00\")) > dt.datetime.fromisoformat(cap):\n",
+   "replace": "                if later and dt.datetime.fromisoformat(later.replace(\"Z\", \"+00:00\")) != dt.datetime.fromisoformat(cap):\n"
+  },
+  {
+   "id": "Z03-caps-of-this-kit-only",
+   "file": "budget.py",
+   "describes": "the recorded caps are read from this kit's hosts folder only, not from every kit beside it",
+   "find": "    for kit in kit_folders():\n        for p in (kit / \"hosts\").glob(\"*/pod.json\"):\n",
+   "replace": "    for kit in [HERE.resolve()]:\n        for p in (kit / \"hosts\").glob(\"*/pod.json\"):\n"
+  },
+  {
+   "id": "Z04-intents-of-this-kit-only",
+   "file": "budget.py",
+   "describes": "create intents are counted from this kit's hosts folder only, not from every kit beside it",
+   "find": "    for kit in kit_folders():\n        for intent in (kit / \"hosts\").glob(\"*/create-intent.json\"):\n",
+   "replace": "    for kit in [HERE.resolve()]:\n        for intent in (kit / \"hosts\").glob(\"*/create-intent.json\"):\n"
+  },
+  {
+   "id": "Z05-no-intent-counted-beside-a-listed-pod",
+   "file": "budget.py",
+   "describes": "the pending intents are left out whenever a listed pod is counted",
+   "find": "    running += pending_intents(now)\n",
+   "replace": "    running += pending_intents(now) if not running else []\n"
+  },
+  {
+   "id": "Z06-cap-above-the-fallback-counts-fifteen-hours",
+   "file": "budget.py",
+   "describes": "a recorded cap more than 15 h ahead counts for 15 h only",
+   "find": "    return hours if hours > 0 else CAP_FALLBACK_H\n",
+   "replace": "    return min(hours, CAP_FALLBACK_H) if hours > 0 else CAP_FALLBACK_H\n"
+  },
+  {
+   "id": "Z07-no-status-and-no-price-counts-zero",
+   "file": "budget.py",
+   "describes": "a pod whose status is not text (null, absent) and that has no price counts at $0",
+   "find": "        price = counted_price(p.get(\"costPerHr\"))       # never $0: a pod without a price counts at MAX_PRICE\n",
+   "replace": "        price = counted_price(p.get(\"costPerHr\")) if isinstance(p.get(\"desiredStatus\"), str) else (p.get(\"costPerHr\") or 0.0)\n"
+  },
+  {
+   "id": "H09-only-the-first-orphan-is-stopped",
+   "file": "host.py",
+   "describes": "of several untracked pods with this host's name only the first is stopped",
+   "find": "        for pod in pods:\n            handle.write(json.dumps({\"utc\": now(), \"id\": pod.get(\"id\"), \"name\": pod.get(\"name\"), \"why\": why,\n",
+   "replace": "        for pod in pods[:1]:\n            handle.write(json.dumps({\"utc\": now(), \"id\": pod.get(\"id\"), \"name\": pod.get(\"name\"), \"why\": why,\n"
+  },
+  {
+   "id": "H27-intent-written-after-the-create-call",
+   "file": "host.py",
+   "describes": "create-intent.json is written after the create call, not before it",
+   "find": "    save(root / \"create-intent.json\", {\"utc\": now(), \"cap_stop_utc\": settings[\"cap_stop_utc\"], \"cap_hours\": cap_hours,\n                                        \"request_without_env\": {k: v for k, v in request.items() if k != \"env\"},\n                                        \"env_names\": sorted(env)})\n    status, pod = api(\"POST\", \"/pods\", request)     # rp-migrate: ignore (a path under REST, the v2 base)\n",
+   "replace": "    status, pod = api(\"POST\", \"/pods\", request)     # rp-migrate: ignore (a path under REST, the v2 base)\n    save(root / \"create-intent.json\", {\"utc\": now(), \"cap_stop_utc\": settings[\"cap_stop_utc\"], \"cap_hours\": cap_hours,\n                                        \"request_without_env\": {k: v for k, v in request.items() if k != \"env\"},\n                                        \"env_names\": sorted(env)})\n"
+  },
+  {
+   "id": "H31-last-page-dropped",
+   "file": "host.py",
+   "describes": "the pods of the listing's last page are left out",
+   "find": "        records += [record_of(p) for p in pods]\n        if not page[\"hasNextPage\"]:\n            return 200, records\n",
+   "replace": "        if not page[\"hasNextPage\"]:\n            return 200, records\n        records += [record_of(p) for p in pods]\n"
+  },
+  {
+   "id": "H45-a-200-reply-that-is-not-json-is-a-traceback",
+   "file": "host.py",
+   "describes": "a reply whose body is not JSON is not 'no reply' (ValueError is not caught)",
+   "find": "    except (urllib.error.URLError, http.client.HTTPException, OSError, ValueError) as exc:\n",
+   "replace": "    except (urllib.error.URLError, http.client.HTTPException, OSError) as exc:\n"
+  },
+  {
+   "id": "H55-confirmation-ends-at-the-first-failed-read",
+   "file": "host.py",
+   "describes": "the stop confirmation stops reading at the first read that fails",
+   "find": "        if seen == \"EXITED\":\n            break\n        SLEEP(10)\n",
+   "replace": "        if seen == \"EXITED\" or code != 200:\n            break\n        SLEEP(10)\n"
+  },
+  {
+   "id": "H58-disk-and-volume-sizes-swapped",
+   "file": "host.py",
+   "describes": "the create body's container disk and volume sizes are swapped",
+   "find": "            \"disk\": sizes[\"container_disk_gb\"],\n            \"mounts\": {\"persistent\": {\"size\": sizes[\"volume_gb\"], \"path\": \"/workspace\"}},\n",
+   "replace": "            \"disk\": sizes[\"volume_gb\"],\n            \"mounts\": {\"persistent\": {\"size\": sizes[\"container_disk_gb\"], \"path\": \"/workspace\"}},\n"
+  },
+  {
+   "id": "H63-a-409-ends-the-stop-tries",
+   "file": "host.py",
+   "describes": "a stop action refused with 409 counts as accepted (no further try)",
+   "find": "        if status in (200, 201, 204):\n            break\n",
+   "replace": "        if status in (200, 201, 204, 409):\n            break\n"
+  },
+  {
+   "id": "A07-incomplete-listing-prints-no-running-pod",
+   "file": "account.py",
+   "describes": "for a listing that is not complete the summary prints \"running\": [] (not null)",
+   "find": "for r in running] if listed else None}, indent=1))\n",
+   "replace": "for r in running] if listed else []}, indent=1))\n"
+  }
+ ]
+}

@@ -1,0 +1,3917 @@
+{
+  "root": "/private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-verify3-regress-scratch/C/experiments/durability",
+  "scope": "rest",
+  "counts": {
+    "v1": 81,
+    "graphql": 42,
+    "cli": 18,
+    "v1-field": 91,
+    "indirect": 2
+  },
+  "files_needing_migration": [
+    "launcher.py",
+    "pod_timer/pod_timer.py",
+    "runpod_provider.py",
+    "shutdown_timer.py",
+    "tests/fake_runpod.py",
+    "tests/test_dur_launcher.py",
+    "tests/test_dur_pod_timer.py",
+    "tests/test_dur_runpod.py",
+    "tests/test_dur_watchdog.py",
+    "watchdog/watchdog.py",
+    "watchdog/watchdog.yml"
+  ],
+  "kept_on_purpose": [],
+  "marked_false_positive": [],
+  "prose_only": [
+    "README.md",
+    "pod_timer/pod_timer.py",
+    "runpod_provider.py",
+    "tests/fake_runpod.py",
+    "tests/test_dur_pod_timer.py",
+    "tests/test_dur_vault.py",
+    "watchdog/README.md",
+    "watchdog/watchdog.py",
+    "watchdog/watchdog.yml"
+  ],
+  "already_v2": [],
+  "job_api_leave_alone": [],
+  "hits": [
+    {
+      "prose": true,
+      "file": "README.md",
+      "line": 325,
+      "generation": "v1",
+      "resource": "base",
+      "match": "rest.runpod.io/v1",
+      "text": "https://rest.runpod.io/v1/pods`, `GET https://rest.runpod.io/v1/networkvolumes` and one fixed",
+      "marker": null,
+      "notes": [
+        "REST v1 base URL. \u2192 https://api.runpod.io/v2",
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)",
+        "v1 /networkvolumes \u2192 /v2/network-volumes (hyphenated)"
+      ],
+      "matches": [
+        "rest.runpod.io/v1",
+        "/pods",
+        "/networkvolumes"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "README.md",
+      "line": 326,
+      "generation": "graphql",
+      "resource": "user",
+      "match": "myself",
+      "text": "GraphQL query (`myself { clientBalance currentSpendPerHr spendLimit }`) to",
+      "marker": null,
+      "notes": [
+        "Account fields (email, clientBalance, currentSpendPerHr) have no REST v2 equivalent \u2014 keep this GraphQL call. If you only use `myself` to reach `pods`/`endpoints`, use GET /v2/pods and GET /v2/serverless instead."
+      ],
+      "matches": [
+        "myself"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "README.md",
+      "line": 327,
+      "generation": "graphql",
+      "resource": "endpoint",
+      "match": "api.runpod.io/graphql",
+      "text": "`https://api.runpod.io/graphql`. It has no call that creates, starts, stops, updates or deletes",
+      "marker": null,
+      "notes": [
+        "GraphQL endpoint. \u2192 REST v2 https://api.runpod.io/v2"
+      ],
+      "matches": [
+        "api.runpod.io/graphql"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "README.md",
+      "line": 333,
+      "generation": "cli",
+      "resource": "runpodctl",
+      "match": "runpodctl u",
+      "text": "| Balance | `clientBalance`. The [GraphQL reference](https://graphql-spec.runpod.io/) lists it as a `Float` with no description; [`runpodctl user`](https://docs.runpod.io/runpodctl/reference/runpodctl",
+      "marker": null,
+      "notes": [
+        "runpodctl already speaks the current API \u2014 nothing to migrate, but check pinned versions."
+      ],
+      "matches": [
+        "runpodctl u"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "README.md",
+      "line": 334,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "| Rates | The worker pod's `costPerHr`, \"the cost in Runpod credits per hour of running a Pod\" ([REST: pods](https://docs.runpod.io/api-reference/pods/GET/pods)). The API reports no storage rate, so s",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "README.md",
+      "line": 334,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "costPerHr",
+      "text": "| Rates | The worker pod's `costPerHr`, \"the cost in Runpod credits per hour of running a Pod\" ([REST: pods](https://docs.runpod.io/api-reference/pods/GET/pods)). The API reports no storage rate, so s",
+      "marker": null,
+      "notes": [
+        "\u2192 `cost`"
+      ],
+      "matches": [
+        "costPerHr"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "README.md",
+      "line": 336,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "| Persistence | Confirmed only for a path under `volumeMountPath` of the RUNNING local pod that has a network volume attached, which the account's volume list also shows. \"Network volume ... retained ",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "README.md",
+      "line": 336,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "volumeMountPath",
+      "text": "| Persistence | Confirmed only for a path under `volumeMountPath` of the RUNNING local pod that has a network volume attached, which the account's volume list also shows. \"Network volume ... retained ",
+      "marker": null,
+      "notes": [
+        "\u2192 `mounts.persistent.path` (or `mounts.network[0].path`)"
+      ],
+      "matches": [
+        "volumeMountPath"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "README.md",
+      "line": 357,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "\"storage_prices\": {\"network_volume_per_gb_month\": 0.07, \"pod_volume_running_per_gb_month\": 0.10, \"pod_volume_stopped_per_gb_month\": 0.20, \"container_disk_per_gb_month\": 0.10, \"hours_per_month\": 720, \"",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "README.md",
+      "line": 403,
+      "generation": "cli",
+      "resource": "runpodctl",
+      "match": "runpodctl p",
+      "text": "asks RunPod to stop the pod (`runpodctl pod stop`, `runpodctl stop pod`, then the REST call): a",
+      "marker": null,
+      "notes": [
+        "runpodctl already speaks the current API \u2014 nothing to migrate, but check pinned versions."
+      ],
+      "matches": [
+        "runpodctl p"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "README.md",
+      "line": 440,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "pod stop <id>`, `runpodctl stop pod <id>` (the older spelling), `POST /v1/pods/<id>/stop`, and the",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)",
+        "\u2192 POST /v2/pods/{id}/action with {\"action\": \"start|stop|restart\"}. v1 `reset` has no direct v2 action."
+      ],
+      "matches": [
+        "/pods",
+        "/pods/<id>/stop"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "README.md",
+      "line": 440,
+      "generation": "cli",
+      "resource": "runpodctl",
+      "match": "runpodctl s",
+      "text": "pod stop <id>`, `runpodctl stop pod <id>` (the older spelling), `POST /v1/pods/<id>/stop`, and the",
+      "marker": null,
+      "notes": [
+        "runpodctl already speaks the current API \u2014 nothing to migrate, but check pinned versions."
+      ],
+      "matches": [
+        "runpodctl s"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "README.md",
+      "line": 441,
+      "generation": "graphql",
+      "resource": "pod",
+      "match": "podStop",
+      "text": "GraphQL `podStop` mutation, the last two with the pod-scoped key. It never terminates, deletes,",
+      "marker": null,
+      "notes": [
+        "\u2192 POST /v2/pods/{id}/action  {\"action\":\"stop\"}"
+      ],
+      "matches": [
+        "podStop"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "README.md",
+      "line": 477,
+      "generation": "cli",
+      "resource": "runpodctl",
+      "match": "runpodctl p",
+      "text": "Pod-scoped API key\" and shows `runpodctl pod stop $RUNPOD_POD_ID`, with nothing on what that key",
+      "marker": null,
+      "notes": [
+        "runpodctl already speaks the current API \u2014 nothing to migrate, but check pinned versions."
+      ],
+      "matches": [
+        "runpodctl p"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "README.md",
+      "line": 503,
+      "generation": "cli",
+      "resource": "runpodctl",
+      "match": "runpodctl o",
+      "text": "([runpodctl overview](https://docs.runpod.io/runpodctl/overview)); `RUNPOD_API_KEY` is listed as",
+      "marker": null,
+      "notes": [
+        "runpodctl already speaks the current API \u2014 nothing to migrate, but check pinned versions."
+      ],
+      "matches": [
+        "runpodctl o"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "README.md",
+      "line": 505,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "([environment variables](https://docs.runpod.io/pods/templates/environment-variables)).",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "README.md",
+      "line": 506,
+      "generation": "cli",
+      "resource": "runpodctl",
+      "match": "runpodctl p",
+      "text": "- \"Stop a Pod\": `runpodctl pod stop $RUNPOD_POD_ID`, with \"Schedule a stop (e.g., after 2",
+      "marker": null,
+      "notes": [
+        "runpodctl already speaks the current API \u2014 nothing to migrate, but check pinned versions."
+      ],
+      "matches": [
+        "runpodctl p"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "README.md",
+      "line": 507,
+      "generation": "cli",
+      "resource": "runpodctl",
+      "match": "runpodctl p",
+      "text": "hours): `sleep 2h; runpodctl pod stop $RUNPOD_POD_ID &`\", and the REST call `POST",
+      "marker": null,
+      "notes": [
+        "runpodctl already speaks the current API \u2014 nothing to migrate, but check pinned versions."
+      ],
+      "matches": [
+        "runpodctl p"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "README.md",
+      "line": 508,
+      "generation": "v1",
+      "resource": "base",
+      "match": "rest.runpod.io/v1",
+      "text": "https://rest.runpod.io/v1/pods/$RUNPOD_POD_ID/stop` ([manage pods](https://docs.runpod.io/pods/manage-pods);",
+      "marker": null,
+      "notes": [
+        "REST v1 base URL. \u2192 https://api.runpod.io/v2",
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)",
+        "\u2192 POST /v2/pods/{id}/action with {\"action\": \"start|stop|restart\"}. v1 `reset` has no direct v2 action."
+      ],
+      "matches": [
+        "rest.runpod.io/v1",
+        "/pods",
+        "/pods/$RUNPOD_POD_ID/stop"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "README.md",
+      "line": 509,
+      "generation": "cli",
+      "resource": "runpodctl",
+      "match": "runpodctl p",
+      "text": "[runpodctl pod](https://docs.runpod.io/runpodctl/reference/runpodctl-pod)). The GraphQL",
+      "marker": null,
+      "notes": [
+        "runpodctl already speaks the current API \u2014 nothing to migrate, but check pinned versions."
+      ],
+      "matches": [
+        "runpodctl p"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "README.md",
+      "line": 510,
+      "generation": "graphql",
+      "resource": "pod",
+      "match": "podStop",
+      "text": "mutation is `podStop(input: {podId: ...})`, answering `desiredStatus: EXITED`",
+      "marker": null,
+      "notes": [
+        "\u2192 POST /v2/pods/{id}/action  {\"action\":\"stop\"}"
+      ],
+      "matches": [
+        "podStop"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "README.md",
+      "line": 510,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "mutation is `podStop(input: {podId: ...})`, answering `desiredStatus: EXITED`",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "README.md",
+      "line": 514,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "([manage pods](https://docs.runpod.io/pods/manage-pods), [pricing](https://docs.runpod.io/pods/pricing)).",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "README.md",
+      "line": 516,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "Pod\"; a container disk is \"lost on stop/restart\" ([storage types](https://docs.runpod.io/pods/storage/types)).",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "README.md",
+      "line": 521,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "([manage templates](https://docs.runpod.io/pods/templates/manage-templates),",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "README.md",
+      "line": 522,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "[custom template](https://docs.runpod.io/pods/templates/create-custom-template)). The API fields",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "README.md",
+      "line": 523,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "are `dockerStartCmd` and `dockerEntrypoint` ([create a pod](https://docs.runpod.io/api-reference/pods/POST/pods)).",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "README.md",
+      "line": 523,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "dockerStartCmd",
+      "text": "are `dockerStartCmd` and `dockerEntrypoint` ([create a pod](https://docs.runpod.io/api-reference/pods/POST/pods)).",
+      "marker": null,
+      "notes": [
+        "\u2192 `args` (a single string). v2 has no separate entrypoint override."
+      ],
+      "matches": [
+        "dockerStartCmd"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "README.md",
+      "line": 526,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "([environment variables](https://docs.runpod.io/pods/templates/environment-variables)).",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "README.md",
+      "line": 579,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "Workflows-capable push as adding the pod to `watchdog/pods.json`, which is needed in any case",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "README.md",
+      "line": 628,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "names a worker and pod of the allow-list (`watchdog/pods.json`); it is inside its",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "README.md",
+      "line": 638,
+      "generation": "v1",
+      "resource": "base",
+      "match": "rest.runpod.io/v1",
+      "text": "`stop_at_utc` it sends `POST https://rest.runpod.io/v1/pods/{id}/stop`, confirms with a `GET`",
+      "marker": null,
+      "notes": [
+        "REST v1 base URL. \u2192 https://api.runpod.io/v2",
+        "\u2192 POST /v2/pods/{id}/action with {\"action\": \"start|stop|restart\"}. v1 `reset` has no direct v2 action."
+      ],
+      "matches": [
+        "rest.runpod.io/v1",
+        "/pods/{id}/stop"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "README.md",
+      "line": 699,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "`watchdog/watchdog.py` or `watchdog/pods.json`. It cannot change the workflow: that needs the",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "README.md",
+      "line": 729,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "1. Put `watchdog/watchdog.py`, `watchdog/pods.json` (a byte-for-byte copy of",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "README.md",
+      "line": 738,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "`watchdog/pods.json` to `{\"workers\": {\"worker-1\": \"<pod id>\"}}`, run `sha256sum",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "README.md",
+      "line": 739,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "watchdog/watchdog.py watchdog/pods.json` (`shasum -a 256` on macOS), replace the hash on the",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "README.md",
+      "line": 780,
+      "generation": "cli",
+      "resource": "runpodctl",
+      "match": "runpodctl p",
+      "text": "stop time unless the operator stops it. (RunPod documents `runpodctl pod stop $RUNPOD_POD_ID`",
+      "marker": null,
+      "notes": [
+        "runpodctl already speaks the current API \u2014 nothing to migrate, but check pinned versions."
+      ],
+      "matches": [
+        "runpodctl p"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "README.md",
+      "line": 781,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "from inside a pod, [manage pods](https://docs.runpod.io/pods/manage-pods); that dies with the",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "README.md",
+      "line": 948,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "minRAMPerGPU",
+      "text": "\"extra\": {\"minRAMPerGPU\": 32, \"minVCPUPerGPU\": 8, \"allowedCudaVersions\": [\"12.8\"]},",
+      "marker": null,
+      "notes": [
+        "Removed in v2 \u2014 no equivalent. Drop it or stay on v1/GraphQL for this call.",
+        "Moved, not removed \u2192 `gpu.allowedCudaVersions` / `gpu.minCudaVersion` on pod and endpoint create. Nested under `gpu` so they are unrepresentable on a CPU workload; left at the top level they 422. A non-empty allowedCudaVersions and minCudaVersion are mutually exclusive (400)."
+      ],
+      "matches": [
+        "minRAMPerGPU",
+        "allowedCudaVersions"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "launcher.py",
+      "line": 63,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "imageName",
+      "text": "_NOT_EXTRA = {\"name\", \"imageName\", \"gpuTypeIds\", \"gpuCount\", \"computeType\", \"cloudType\", \"interruptible\", \"networkVolumeId\",",
+      "marker": null,
+      "notes": [
+        "\u2192 `image`",
+        "\u2192 `mounts.network[0].volumeId` + an explicit `path` (v2 has no default mount path)",
+        "\u2192 `gpu.id` (pods, single type) or `gpu.pools` (serverless, pool IDs). v2 takes no fallback list \u2014 see breaking-changes.md.",
+        "\u2192 `gpu.count`",
+        "\u2192 `cloud`",
+        "Removed in v2 \u2014 no equivalent. Drop it or stay on v1/GraphQL for this call."
+      ],
+      "matches": [
+        "imageName",
+        "networkVolumeId",
+        "gpuTypeIds",
+        "gpuCount",
+        "cloudType",
+        "interruptible"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "launcher.py",
+      "line": 64,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "containerDiskInGb",
+      "text": "\"volumeMountPath\", \"containerDiskInGb\", \"ports\", \"env\", \"dockerStartCmd\", \"dockerEntrypoint\", \"dataCenterIds\",",
+      "marker": null,
+      "notes": [
+        "\u2192 `disk`",
+        "\u2192 `mounts.persistent.path` (or `mounts.network[0].path`)",
+        "\u2192 `args` (a single string). v2 has no separate entrypoint override."
+      ],
+      "matches": [
+        "containerDiskInGb",
+        "volumeMountPath",
+        "dockerStartCmd"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "launcher.py",
+      "line": 65,
+      "generation": "v1-field",
+      "resource": "serverless",
+      "match": "templateId",
+      "text": "\"locked\", \"templateId\"}",
+      "marker": null,
+      "notes": [
+        "Still accepted on v2 create and update, but resolved once at request time with no link retained \u2014 later template edits no longer reach the resource. If this code edits templates to roll out changes, that rollout silently stops working; inline the container fields instead. See breaking-changes.md Class 2."
+      ],
+      "matches": [
+        "templateId"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "launcher.py",
+      "line": 227,
+      "generation": "v1",
+      "resource": "base",
+      "match": "rest.runpod.io/v1",
+      "text": "def __init__(self, *, record, key_env: str = RUNPOD_ADMIN_KEY_ENV, rest_url: str = \"https://rest.runpod.io/v1\",",
+      "marker": null,
+      "notes": [
+        "REST v1 base URL. \u2192 https://api.runpod.io/v2"
+      ],
+      "matches": [
+        "rest.runpod.io/v1"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "launcher.py",
+      "line": 228,
+      "generation": "graphql",
+      "resource": "endpoint",
+      "match": "api.runpod.io/graphql",
+      "text": "graphql_url: str = \"https://api.runpod.io/graphql\", **http) -> None:",
+      "marker": null,
+      "notes": [
+        "GraphQL endpoint. \u2192 REST v2 https://api.runpod.io/v2"
+      ],
+      "matches": [
+        "api.runpod.io/graphql"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "launcher.py",
+      "line": 248,
+      "generation": "graphql",
+      "resource": "catalog",
+      "match": "gpuTypes",
+      "text": "body=json.dumps({\"query\": \"query { gpuTypes { id securePrice communityPrice } }\"}).encode())",
+      "marker": null,
+      "notes": [
+        "\u2192 GET /v2/catalog/gpus?include=AVAILABILITY&product=POD (product is REQUIRED with include; 400 without it. Use product=SERVERLESS when picking a GPU for an endpoint.)"
+      ],
+      "matches": [
+        "gpuTypes"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "launcher.py",
+      "line": 250,
+      "generation": "graphql",
+      "resource": "catalog",
+      "match": "gpuTypes",
+      "text": "types = data.get(\"data\", {}).get(\"gpuTypes\") if isinstance(data, dict) and isinstance(data.get(\"data\"), dict) else None",
+      "marker": null,
+      "notes": [
+        "\u2192 GET /v2/catalog/gpus?include=AVAILABILITY&product=POD (product is REQUIRED with include; 400 without it. Use product=SERVERLESS when picking a GPU for an endpoint.)"
+      ],
+      "matches": [
+        "gpuTypes"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "launcher.py",
+      "line": 253,
+      "generation": "graphql",
+      "resource": "catalog",
+      "match": "gpuTypes",
+      "text": "self.record(\"runpod\", request=\"query gpuTypes\", status=reply.status, answer={\"gpu_type\": gpu_type, \"price\": price})",
+      "marker": null,
+      "notes": [
+        "\u2192 GET /v2/catalog/gpus?include=AVAILABILITY&product=POD (product is REQUIRED with include; 400 without it. Use product=SERVERLESS when picking a GPU for an endpoint.)"
+      ],
+      "matches": [
+        "gpuTypes"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "launcher.py",
+      "line": 259,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "answer = self._call(\"GET\", \"/pods\")",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "launcher.py",
+      "line": 265,
+      "generation": "v1",
+      "resource": "volume",
+      "match": "/networkvolumes",
+      "text": "answer = self._call(\"GET\", \"/networkvolumes\")",
+      "marker": null,
+      "notes": [
+        "v1 /networkvolumes \u2192 /v2/network-volumes (hyphenated)"
+      ],
+      "matches": [
+        "/networkvolumes"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "launcher.py",
+      "line": 271,
+      "generation": "v1",
+      "resource": "volume",
+      "match": "/networkvolumes",
+      "text": "return self._call(\"POST\", \"/networkvolumes\", {\"name\": name, \"size\": size_gb, \"dataCenterId\": data_center},",
+      "marker": null,
+      "notes": [
+        "v1 /networkvolumes \u2192 /v2/network-volumes (hyphenated)"
+      ],
+      "matches": [
+        "/networkvolumes"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "launcher.py",
+      "line": 271,
+      "generation": "v1-field",
+      "resource": "volume",
+      "match": "dataCenterId",
+      "text": "return self._call(\"POST\", \"/networkvolumes\", {\"name\": name, \"size\": size_gb, \"dataCenterId\": data_center},",
+      "marker": null,
+      "notes": [
+        "On network volumes: \u2192 `dataCenter`. On pods it stays `dataCenterId`."
+      ],
+      "matches": [
+        "dataCenterId"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "launcher.py",
+      "line": 275,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "return self._call(\"POST\", \"/pods\", body, ok=(200, 201))",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "launcher.py",
+      "line": 278,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods/{pod}/stop",
+      "text": "self._call(\"POST\", f\"/pods/{pod}/stop\", ok=(200,))",
+      "marker": null,
+      "notes": [
+        "\u2192 POST /v2/pods/{id}/action with {\"action\": \"start|stop|restart\"}. v1 `reset` has no direct v2 action."
+      ],
+      "matches": [
+        "/pods/{pod}/stop"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "launcher.py",
+      "line": 310,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "imageName",
+      "text": "body = {\"name\": spec[\"name\"], \"imageName\": spec[\"image\"], \"gpuTypeIds\": [spec[\"gpu_type\"]], \"gpuCount\": 1,",
+      "marker": null,
+      "notes": [
+        "\u2192 `image`",
+        "\u2192 `gpu.id` (pods, single type) or `gpu.pools` (serverless, pool IDs). v2 takes no fallback list \u2014 see breaking-changes.md.",
+        "\u2192 `gpu.count`"
+      ],
+      "matches": [
+        "imageName",
+        "gpuTypeIds",
+        "gpuCount"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "launcher.py",
+      "line": 311,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "cloudType",
+      "text": "\"computeType\": \"GPU\", \"cloudType\": spec.get(\"cloud\", \"SECURE\"), \"interruptible\": False,",
+      "marker": null,
+      "notes": [
+        "\u2192 `cloud`",
+        "Removed in v2 \u2014 no equivalent. Drop it or stay on v1/GraphQL for this call."
+      ],
+      "matches": [
+        "cloudType",
+        "interruptible"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "launcher.py",
+      "line": 312,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "containerDiskInGb",
+      "text": "\"volumeMountPath\": mount, \"containerDiskInGb\": int(spec.get(\"container_disk_gb\", 50)),",
+      "marker": null,
+      "notes": [
+        "\u2192 `disk`",
+        "\u2192 `mounts.persistent.path` (or `mounts.network[0].path`)"
+      ],
+      "matches": [
+        "containerDiskInGb",
+        "volumeMountPath"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "launcher.py",
+      "line": 314,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "dockerStartCmd",
+      "text": "\"env\": env, \"dockerStartCmd\": made[\"docker_start_cmd\"], **dict(spec.get(\"extra\") or {})}",
+      "marker": null,
+      "notes": [
+        "\u2192 `args` (a single string). v2 has no separate entrypoint override."
+      ],
+      "matches": [
+        "dockerStartCmd"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "launcher.py",
+      "line": 333,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "and p.get(\"desiredStatus\") != \"TERMINATED\"]",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "launcher.py",
+      "line": 335,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "raise LaunchRefused(f\"a pod named {spec['name']} already exists ({same[0].get('desiredStatus')}): \"",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "launcher.py",
+      "line": 344,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "networkVolumeId",
+      "text": "body = {**planned[\"body\"], \"networkVolumeId\": volume[\"id\"]}",
+      "marker": null,
+      "notes": [
+        "\u2192 `mounts.network[0].volumeId` + an explicit `path` (v2 has no default mount path)"
+      ],
+      "matches": [
+        "networkVolumeId"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "launcher.py",
+      "line": 348,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "costPerHr",
+      "text": "cost = pod.get(\"costPerHr\")",
+      "marker": null,
+      "notes": [
+        "\u2192 `cost`"
+      ],
+      "matches": [
+        "costPerHr"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "launcher.py",
+      "line": 370,
+      "generation": "v1-field",
+      "resource": "volume",
+      "match": "dataCenterId",
+      "text": "if named[0].get(\"dataCenterId\") != wanted[\"data_center\"] or not isinstance(named[0].get(\"id\"), str):",
+      "marker": null,
+      "notes": [
+        "On network volumes: \u2192 `dataCenter`. On pods it stays `dataCenterId`."
+      ],
+      "matches": [
+        "dataCenterId"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "pod_timer/pod_timer.py",
+      "line": 34,
+      "generation": "cli",
+      "resource": "runpodctl",
+      "match": "runpodctl p",
+      "text": "``runpodctl pod stop <id>``, ``runpodctl stop pod <id>`` (the older spelling), ``POST",
+      "marker": null,
+      "notes": [
+        "runpodctl already speaks the current API \u2014 nothing to migrate, but check pinned versions."
+      ],
+      "matches": [
+        "runpodctl p"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "pod_timer/pod_timer.py",
+      "line": 35,
+      "generation": "graphql",
+      "resource": "pod",
+      "match": "podStop",
+      "text": "/v1/pods/<id>/stop`` and the GraphQL ``podStop`` mutation, the last two with the pod-scoped key",
+      "marker": null,
+      "notes": [
+        "\u2192 POST /v2/pods/{id}/action  {\"action\":\"stop\"}"
+      ],
+      "matches": [
+        "podStop"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "pod_timer/pod_timer.py",
+      "line": 35,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "/v1/pods/<id>/stop`` and the GraphQL ``podStop`` mutation, the last two with the pod-scoped key",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)",
+        "\u2192 POST /v2/pods/{id}/action with {\"action\": \"start|stop|restart\"}. v1 `reset` has no direct v2 action."
+      ],
+      "matches": [
+        "/pods",
+        "/pods/<id>/stop"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "pod_timer/pod_timer.py",
+      "line": 37,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "confirmation from inside; where the API lets this key read the pod, ``desiredStatus`` is read as",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "pod_timer/pod_timer.py",
+      "line": 78,
+      "generation": "graphql",
+      "resource": "pod",
+      "match": "podStop",
+      "text": "STOP_QUERY = 'mutation { podStop(input: {podId: \"%s\"}) { id desiredStatus } }'",
+      "marker": null,
+      "notes": [
+        "\u2192 POST /v2/pods/{id}/action  {\"action\":\"stop\"}"
+      ],
+      "matches": [
+        "podStop"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "pod_timer/pod_timer.py",
+      "line": 78,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "STOP_QUERY = 'mutation { podStop(input: {podId: \"%s\"}) { id desiredStatus } }'",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "pod_timer/pod_timer.py",
+      "line": 178,
+      "generation": "v1",
+      "resource": "base",
+      "match": "rest.runpod.io/v1",
+      "text": "self.rest = env.get(\"POD_TIMER_REST_URL\", \"https://rest.runpod.io/v1\").rstrip(\"/\")",
+      "marker": null,
+      "notes": [
+        "REST v1 base URL. \u2192 https://api.runpod.io/v2"
+      ],
+      "matches": [
+        "rest.runpod.io/v1"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "pod_timer/pod_timer.py",
+      "line": 179,
+      "generation": "graphql",
+      "resource": "endpoint",
+      "match": "api.runpod.io/graphql",
+      "text": "self.graphql = env.get(\"POD_TIMER_GRAPHQL_URL\", \"https://api.runpod.io/graphql\").rstrip(\"/\")",
+      "marker": null,
+      "notes": [
+        "GraphQL endpoint. \u2192 REST v2 https://api.runpod.io/v2"
+      ],
+      "matches": [
+        "api.runpod.io/graphql"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "pod_timer/pod_timer.py",
+      "line": 350,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "\"\"\"``desiredStatus`` as the API reports it to this pod's key, or \"unknown\".\"\"\"",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "pod_timer/pod_timer.py",
+      "line": 351,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "status, payload = self._http(\"GET\", \"%s/pods/%s\" % (self.rest, urllib.parse.quote(self.pod, safe=\"\")))",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "pod_timer/pod_timer.py",
+      "line": 353,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "value = json.loads(payload).get(\"desiredStatus\") if status == 200 else None",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "pod_timer/pod_timer.py",
+      "line": 370,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "status, _ = self._http(\"POST\", \"%s/pods/%s/stop\" % (self.rest, pod), b\"\")",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)",
+        "\u2192 POST /v2/pods/{id}/action with {\"action\": \"start|stop|restart\"}. v1 `reset` has no direct v2 action."
+      ],
+      "matches": [
+        "/pods",
+        "/pods/%s/stop"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "pod_timer/pod_timer.py",
+      "line": 380,
+      "generation": "graphql",
+      "resource": "pod",
+      "match": "podStop",
+      "text": "and isinstance(answer[\"data\"].get(\"podStop\"), dict)",
+      "marker": null,
+      "notes": [
+        "\u2192 POST /v2/pods/{id}/action  {\"action\":\"stop\"}"
+      ],
+      "matches": [
+        "podStop"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "pod_timer/pod_timer.py",
+      "line": 384,
+      "generation": "graphql",
+      "resource": "pod",
+      "match": "podStop",
+      "text": "yield \"graphql podStop\", graphql",
+      "marker": null,
+      "notes": [
+        "\u2192 POST /v2/pods/{id}/action  {\"action\":\"stop\"}"
+      ],
+      "matches": [
+        "podStop"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "runpod_provider.py",
+      "line": 5,
+      "generation": "v1",
+      "resource": "base",
+      "match": "rest.runpod.io/v1",
+      "text": "``GET`` requests to the REST API (``https://rest.runpod.io/v1``: ``/pods``, ``/networkvolumes``) and",
+      "marker": null,
+      "notes": [
+        "REST v1 base URL. \u2192 https://api.runpod.io/v2",
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)",
+        "v1 /networkvolumes \u2192 /v2/network-volumes (hyphenated)"
+      ],
+      "matches": [
+        "rest.runpod.io/v1",
+        "/pods",
+        "/networkvolumes"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "runpod_provider.py",
+      "line": 6,
+      "generation": "graphql",
+      "resource": "endpoint",
+      "match": "api.runpod.io/graphql",
+      "text": "one fixed GraphQL *query* (``https://api.runpod.io/graphql``: ``myself { clientBalance",
+      "marker": null,
+      "notes": [
+        "GraphQL endpoint. \u2192 REST v2 https://api.runpod.io/v2",
+        "Account fields (email, clientBalance, currentSpendPerHr) have no REST v2 equivalent \u2014 keep this GraphQL call. If you only use `myself` to reach `pods`/`endpoints`, use GET /v2/pods and GET /v2/serverless instead."
+      ],
+      "matches": [
+        "api.runpod.io/graphql",
+        "myself"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "runpod_provider.py",
+      "line": 15,
+      "generation": "cli",
+      "resource": "runpodctl",
+      "match": "runpodctl u",
+      "text": "- **Balance.** ``User.clientBalance`` is a ``Float`` in the GraphQL reference; ``runpodctl user``",
+      "marker": null,
+      "notes": [
+        "runpodctl already speaks the current API \u2014 nothing to migrate, but check pinned versions."
+      ],
+      "matches": [
+        "runpodctl u"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "runpod_provider.py",
+      "line": 21,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "costPerHr",
+      "text": "- **Rates.** A pod's ``costPerHr`` is \"the cost in Runpod credits per hour of running a Pod\". The",
+      "marker": null,
+      "notes": [
+        "\u2192 `cost`"
+      ],
+      "matches": [
+        "costPerHr"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "runpod_provider.py",
+      "line": 24,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "costPerHr",
+      "text": "them and when). Whether ``costPerHr`` already includes a running pod's disks is not documented;",
+      "marker": null,
+      "notes": [
+        "\u2192 `cost`"
+      ],
+      "matches": [
+        "costPerHr"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "runpod_provider.py",
+      "line": 31,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "volumeMountPath",
+      "text": "therefore confirms only a path under the mount (``volumeMountPath``) of a RUNNING pod that has a",
+      "marker": null,
+      "notes": [
+        "\u2192 `mounts.persistent.path` (or `mounts.network[0].path`)"
+      ],
+      "matches": [
+        "volumeMountPath"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "runpod_provider.py",
+      "line": 71,
+      "generation": "graphql",
+      "resource": "user",
+      "match": "myself",
+      "text": "MYSELF_QUERY = \"query { myself { clientBalance currentSpendPerHr spendLimit } }\"",
+      "marker": null,
+      "notes": [
+        "Account fields (email, clientBalance, currentSpendPerHr) have no REST v2 equivalent \u2014 keep this GraphQL call. If you only use `myself` to reach `pods`/`endpoints`, use GET /v2/pods and GET /v2/serverless instead."
+      ],
+      "matches": [
+        "myself"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "runpod_provider.py",
+      "line": 131,
+      "generation": "v1",
+      "resource": "base",
+      "match": "rest.runpod.io/v1",
+      "text": "def __init__(self, config: RunPodConfig, *, key_env: str = RUNPOD_KEY_ENV, rest_url: str = \"https://rest.runpod.io/v1\",",
+      "marker": null,
+      "notes": [
+        "REST v1 base URL. \u2192 https://api.runpod.io/v2"
+      ],
+      "matches": [
+        "rest.runpod.io/v1"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "runpod_provider.py",
+      "line": 132,
+      "generation": "graphql",
+      "resource": "endpoint",
+      "match": "api.runpod.io/graphql",
+      "text": "graphql_url: str = \"https://api.runpod.io/graphql\", clock: Clock = utc_clock,",
+      "marker": null,
+      "notes": [
+        "GraphQL endpoint. \u2192 REST v2 https://api.runpod.io/v2"
+      ],
+      "matches": [
+        "api.runpod.io/graphql"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "runpod_provider.py",
+      "line": 169,
+      "generation": "graphql",
+      "resource": "user",
+      "match": "myself",
+      "text": "myself = data.get(\"data\", {}).get(\"myself\") if isinstance(data, dict) and isinstance(data.get(\"data\"), dict) else None",
+      "marker": null,
+      "notes": [
+        "Account fields (email, clientBalance, currentSpendPerHr) have no REST v2 equivalent \u2014 keep this GraphQL call. If you only use `myself` to reach `pods`/`endpoints`, use GET /v2/pods and GET /v2/serverless instead."
+      ],
+      "matches": [
+        "myself"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "runpod_provider.py",
+      "line": 170,
+      "generation": "graphql",
+      "resource": "user",
+      "match": "myself",
+      "text": "if not isinstance(data, dict) or data.get(\"errors\") or not isinstance(myself, dict):",
+      "marker": null,
+      "notes": [
+        "Account fields (email, clientBalance, currentSpendPerHr) have no REST v2 equivalent \u2014 keep this GraphQL call. If you only use `myself` to reach `pods`/`endpoints`, use GET /v2/pods and GET /v2/serverless instead."
+      ],
+      "matches": [
+        "myself"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "runpod_provider.py",
+      "line": 172,
+      "generation": "graphql",
+      "resource": "user",
+      "match": "myself",
+      "text": "return myself",
+      "marker": null,
+      "notes": [
+        "Account fields (email, clientBalance, currentSpendPerHr) have no REST v2 equivalent \u2014 keep this GraphQL call. If you only use `myself` to reach `pods`/`endpoints`, use GET /v2/pods and GET /v2/serverless instead."
+      ],
+      "matches": [
+        "myself"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "runpod_provider.py",
+      "line": 177,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "for pod in self._get(\"/pods?includeNetworkVolume=true\"):",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "runpod_provider.py",
+      "line": 178,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "containerDiskInGb",
+      "text": "wrong = [name for name in (\"costPerHr\", \"adjustedCostPerHr\", \"containerDiskInGb\", \"volumeInGb\")",
+      "marker": null,
+      "notes": [
+        "\u2192 `disk`",
+        "\u2192 `mounts.persistent.size`",
+        "\u2192 `cost`"
+      ],
+      "matches": [
+        "containerDiskInGb",
+        "volumeInGb",
+        "costPerHr"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "runpod_provider.py",
+      "line": 182,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "if pod.get(\"desiredStatus\") not in POD_STATES:",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "runpod_provider.py",
+      "line": 183,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "wrong.append(\"desiredStatus\")",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "runpod_provider.py",
+      "line": 196,
+      "generation": "v1",
+      "resource": "volume",
+      "match": "/networkvolumes",
+      "text": "volumes = self._get(\"/networkvolumes\")",
+      "marker": null,
+      "notes": [
+        "v1 /networkvolumes \u2192 /v2/network-volumes (hyphenated)"
+      ],
+      "matches": [
+        "/networkvolumes"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "runpod_provider.py",
+      "line": 237,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "if pod[\"desiredStatus\"] == \"RUNNING\":",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "runpod_provider.py",
+      "line": 238,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "containerDiskInGb",
+      "text": "monthly += pod[\"containerDiskInGb\"] * prices.container_disk_per_gb_month",
+      "marker": null,
+      "notes": [
+        "\u2192 `disk`"
+      ],
+      "matches": [
+        "containerDiskInGb"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "runpod_provider.py",
+      "line": 239,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "volumeInGb",
+      "text": "monthly += pod[\"volumeInGb\"] * prices.pod_volume_running_per_gb_month",
+      "marker": null,
+      "notes": [
+        "\u2192 `mounts.persistent.size`"
+      ],
+      "matches": [
+        "volumeInGb"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "runpod_provider.py",
+      "line": 240,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "elif pod[\"desiredStatus\"] == \"EXITED\":",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "runpod_provider.py",
+      "line": 241,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "volumeInGb",
+      "text": "monthly += pod[\"volumeInGb\"] * prices.pod_volume_stopped_per_gb_month",
+      "marker": null,
+      "notes": [
+        "\u2192 `mounts.persistent.size`"
+      ],
+      "matches": [
+        "volumeInGb"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "runpod_provider.py",
+      "line": 254,
+      "generation": "graphql",
+      "resource": "user",
+      "match": "myself",
+      "text": "\"runpod graphql myself.clientBalance; its meaning and currency are not confirmed\",",
+      "marker": null,
+      "notes": [
+        "Account fields (email, clientBalance, currentSpendPerHr) have no REST v2 equivalent \u2014 keep this GraphQL call. If you only use `myself` to reach `pods`/`endpoints`, use GET /v2/pods and GET /v2/serverless instead."
+      ],
+      "matches": [
+        "myself"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "runpod_provider.py",
+      "line": 257,
+      "generation": "graphql",
+      "resource": "user",
+      "match": "myself",
+      "text": "f\"runpod graphql myself.clientBalance; confirmed as the prepaid credit balance by \"",
+      "marker": null,
+      "notes": [
+        "Account fields (email, clientBalance, currentSpendPerHr) have no REST v2 equivalent \u2014 keep this GraphQL call. If you only use `myself` to reach `pods`/`endpoints`, use GET /v2/pods and GET /v2/serverless instead."
+      ],
+      "matches": [
+        "myself"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "runpod_provider.py",
+      "line": 270,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "if len(mine) != 1 or mine[0][\"desiredStatus\"] != \"RUNNING\":",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "runpod_provider.py",
+      "line": 273,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "costPerHr",
+      "text": "if pod[\"costPerHr\"] <= 0:",
+      "marker": null,
+      "notes": [
+        "\u2192 `cost`"
+      ],
+      "matches": [
+        "costPerHr"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "runpod_provider.py",
+      "line": 278,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "costPerHr",
+      "text": "return RateCard(gpu_per_hour=float(pod[\"costPerHr\"]), storage_per_hour=storage,",
+      "marker": null,
+      "notes": [
+        "\u2192 `cost`"
+      ],
+      "matches": [
+        "costPerHr"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "runpod_provider.py",
+      "line": 281,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "costPerHr",
+      "text": "source=f\"runpod rest pods.costPerHr; storage prices from {prices.source}\")",
+      "marker": null,
+      "notes": [
+        "\u2192 `cost`"
+      ],
+      "matches": [
+        "costPerHr"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "runpod_provider.py",
+      "line": 285,
+      "generation": "graphql",
+      "resource": "user",
+      "match": "myself",
+      "text": "pods, volumes, myself = self._pods(), self._volumes(), self._myself()",
+      "marker": null,
+      "notes": [
+        "Account fields (email, clientBalance, currentSpendPerHr) have no REST v2 equivalent \u2014 keep this GraphQL call. If you only use `myself` to reach `pods`/`endpoints`, use GET /v2/pods and GET /v2/serverless instead."
+      ],
+      "matches": [
+        "myself"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "runpod_provider.py",
+      "line": 291,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "if pod[\"desiredStatus\"] == \"TERMINATED\":",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "runpod_provider.py",
+      "line": 293,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "rate = self._disk_rate(pod, prices) + (pod[\"costPerHr\"] if pod[\"desiredStatus\"] == \"RUNNING\" else 0.0)",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)",
+        "\u2192 `cost`"
+      ],
+      "matches": [
+        "desiredStatus",
+        "costPerHr"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "runpod_provider.py",
+      "line": 294,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "liabilities.append(Liability(f\"pod {pod['id']} ({pod['desiredStatus']})\", rate, \"active\", 0.0, worker))",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "runpod_provider.py",
+      "line": 299,
+      "generation": "graphql",
+      "resource": "user",
+      "match": "myself",
+      "text": "spend = myself.get(\"currentSpendPerHr\")",
+      "marker": null,
+      "notes": [
+        "Account fields (email, clientBalance, currentSpendPerHr) have no REST v2 equivalent \u2014 keep this GraphQL call. If you only use `myself` to reach `pods`/`endpoints`, use GET /v2/pods and GET /v2/serverless instead."
+      ],
+      "matches": [
+        "myself"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "runpod_provider.py",
+      "line": 316,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "volumeMountPath",
+      "text": "volume, mount = pod.get(\"networkVolume\"), pod.get(\"volumeMountPath\")",
+      "marker": null,
+      "notes": [
+        "\u2192 `mounts.persistent.path` (or `mounts.network[0].path`)"
+      ],
+      "matches": [
+        "volumeMountPath"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "runpod_provider.py",
+      "line": 317,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "if pod[\"desiredStatus\"] != \"RUNNING\" or volume is None:",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "runpod_provider.py",
+      "line": 329,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "volumeMountPath",
+      "text": "\"source\": \"runpod rest: pods.networkVolume, pods.volumeMountPath, networkvolumes\"}",
+      "marker": null,
+      "notes": [
+        "\u2192 `mounts.persistent.path` (or `mounts.network[0].path`)"
+      ],
+      "matches": [
+        "volumeMountPath"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "shutdown_timer.py",
+      "line": 186,
+      "generation": "cli",
+      "resource": "runpodctl",
+      "match": "runpodctl n",
+      "text": "raise ProviderError(\"the stop timer has no way to ask for a stop (no pod id, or neither runpodctl nor a key)\")",
+      "marker": null,
+      "notes": [
+        "runpodctl already speaks the current API \u2014 nothing to migrate, but check pinned versions."
+      ],
+      "matches": [
+        "runpodctl n"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "shutdown_timer.py",
+      "line": 342,
+      "generation": "cli",
+      "resource": "runpodctl",
+      "match": "runpodctl p",
+      "text": "'while true; do runpodctl pod stop \"$RUNPOD_POD_ID\" || runpodctl stop pod \"$RUNPOD_POD_ID\" '",
+      "marker": null,
+      "notes": [
+        "runpodctl already speaks the current API \u2014 nothing to migrate, but check pinned versions."
+      ],
+      "matches": [
+        "runpodctl p"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "shutdown_timer.py",
+      "line": 344,
+      "generation": "v1",
+      "resource": "base",
+      "match": "rest.runpod.io/v1",
+      "text": "'\"${{POD_TIMER_REST_URL:-https://rest.runpod.io/v1}}/pods/$RUNPOD_POD_ID/stop\"; sleep 30; done')",
+      "marker": null,
+      "notes": [
+        "REST v1 base URL. \u2192 https://api.runpod.io/v2",
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)",
+        "\u2192 POST /v2/pods/{id}/action with {\"action\": \"start|stop|restart\"}. v1 `reset` has no direct v2 action."
+      ],
+      "matches": [
+        "rest.runpod.io/v1",
+        "/pods",
+        "/pods/$RUNPOD_POD_ID/stop"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "tests/fake_runpod.py",
+      "line": 3,
+      "generation": "graphql",
+      "resource": "pod",
+      "match": "podStop",
+      "text": "``podStop`` mutation), and the GraphQL account query,",
+      "marker": null,
+      "notes": [
+        "\u2192 POST /v2/pods/{id}/action  {\"action\":\"stop\"}"
+      ],
+      "matches": [
+        "podStop"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/fake_runpod.py",
+      "line": 21,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "return {\"id\": pod_id, \"name\": f\"pod-{pod_id}\", \"desiredStatus\": status, \"costPerHr\": cost,",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)",
+        "\u2192 `cost`"
+      ],
+      "matches": [
+        "desiredStatus",
+        "costPerHr"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/fake_runpod.py",
+      "line": 22,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "containerDiskInGb",
+      "text": "\"adjustedCostPerHr\": cost, \"containerDiskInGb\": container_gb, \"volumeInGb\": volume_gb,",
+      "marker": null,
+      "notes": [
+        "\u2192 `disk`",
+        "\u2192 `mounts.persistent.size`"
+      ],
+      "matches": [
+        "containerDiskInGb",
+        "volumeInGb"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/fake_runpod.py",
+      "line": 23,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "volumeMountPath",
+      "text": "\"volumeMountPath\": mount, \"networkVolume\": volume, **more}",
+      "marker": null,
+      "notes": [
+        "\u2192 `mounts.persistent.path` (or `mounts.network[0].path`)"
+      ],
+      "matches": [
+        "volumeMountPath"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/fake_runpod.py",
+      "line": 27,
+      "generation": "v1-field",
+      "resource": "volume",
+      "match": "dataCenterId",
+      "text": "return {\"id\": volume_id, \"name\": f\"volume-{volume_id}\", \"size\": size, \"dataCenterId\": \"EU-FIXTURE-1\"}",
+      "marker": null,
+      "notes": [
+        "On network volumes: \u2192 `dataCenter`. On pods it stays `dataCenterId`."
+      ],
+      "matches": [
+        "dataCenterId"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/fake_runpod.py",
+      "line": 34,
+      "generation": "graphql",
+      "resource": "user",
+      "match": "myself",
+      "text": "self.myself: object = {\"clientBalance\": 100.0, \"currentSpendPerHr\": 0.0, \"spendLimit\": 80}",
+      "marker": null,
+      "notes": [
+        "Account fields (email, clientBalance, currentSpendPerHr) have no REST v2 equivalent \u2014 keep this GraphQL call. If you only use `myself` to reach `pods`/`endpoints`, use GET /v2/pods and GET /v2/serverless instead."
+      ],
+      "matches": [
+        "myself"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/fake_runpod.py",
+      "line": 80,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "if path.startswith(\"/v1/pods/\"):",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/fake_runpod.py",
+      "line": 81,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "name, _, action = path[len(\"/v1/pods/\"):].partition(\"/\")",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/fake_runpod.py",
+      "line": 96,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "found[0][\"desiredStatus\"] = \"EXITED\"",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/fake_runpod.py",
+      "line": 99,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "if method == \"GET\" and path == \"/v1/pods\":",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/fake_runpod.py",
+      "line": 101,
+      "generation": "v1",
+      "resource": "volume",
+      "match": "/networkvolumes",
+      "text": "if method == \"POST\" and path == \"/v1/networkvolumes\":",
+      "marker": null,
+      "notes": [
+        "v1 /networkvolumes \u2192 /v2/network-volumes (hyphenated)"
+      ],
+      "matches": [
+        "/networkvolumes"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/fake_runpod.py",
+      "line": 105,
+      "generation": "v1-field",
+      "resource": "volume",
+      "match": "dataCenterId",
+      "text": "\"dataCenterId\": wanted[\"dataCenterId\"]}",
+      "marker": null,
+      "notes": [
+        "On network volumes: \u2192 `dataCenter`. On pods it stays `dataCenterId`."
+      ],
+      "matches": [
+        "dataCenterId"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/fake_runpod.py",
+      "line": 108,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "if method == \"POST\" and path == \"/v1/pods\":",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/fake_runpod.py",
+      "line": 114,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "made = {\"id\": f\"pod-new-{fake._ids}\", \"name\": wanted[\"name\"], \"desiredStatus\": \"RUNNING\",",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/fake_runpod.py",
+      "line": 115,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "imageName",
+      "text": "\"costPerHr\": cost, \"adjustedCostPerHr\": cost, \"image\": wanted[\"imageName\"],",
+      "marker": null,
+      "notes": [
+        "\u2192 `image`",
+        "\u2192 `cost`"
+      ],
+      "matches": [
+        "imageName",
+        "costPerHr"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/fake_runpod.py",
+      "line": 116,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "containerDiskInGb",
+      "text": "\"env\": wanted[\"env\"], \"containerDiskInGb\": wanted[\"containerDiskInGb\"], \"volumeInGb\": 0,",
+      "marker": null,
+      "notes": [
+        "\u2192 `disk`",
+        "\u2192 `mounts.persistent.size`"
+      ],
+      "matches": [
+        "containerDiskInGb",
+        "volumeInGb"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/fake_runpod.py",
+      "line": 117,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "volumeMountPath",
+      "text": "\"volumeMountPath\": wanted[\"volumeMountPath\"],",
+      "marker": null,
+      "notes": [
+        "\u2192 `mounts.persistent.path` (or `mounts.network[0].path`)"
+      ],
+      "matches": [
+        "volumeMountPath"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/fake_runpod.py",
+      "line": 118,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "networkVolumeId",
+      "text": "\"networkVolume\": next((v for v in fake.volumes if v[\"id\"] == wanted.get(\"networkVolumeId\")), None)}",
+      "marker": null,
+      "notes": [
+        "\u2192 `mounts.network[0].volumeId` + an explicit `path` (v2 has no default mount path)"
+      ],
+      "matches": [
+        "networkVolumeId"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/fake_runpod.py",
+      "line": 121,
+      "generation": "graphql",
+      "resource": "catalog",
+      "match": "gpuTypes",
+      "text": "if method == \"POST\" and path == \"/graphql\" and \"gpuTypes\" in body:",
+      "marker": null,
+      "notes": [
+        "\u2192 GET /v2/catalog/gpus?include=AVAILABILITY&product=POD (product is REQUIRED with include; 400 without it. Use product=SERVERLESS when picking a GPU for an endpoint.)"
+      ],
+      "matches": [
+        "gpuTypes"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/fake_runpod.py",
+      "line": 122,
+      "generation": "graphql",
+      "resource": "catalog",
+      "match": "gpuTypes",
+      "text": "return self._send(200, {\"data\": {\"gpuTypes\": fake.gpu_types}})",
+      "marker": null,
+      "notes": [
+        "\u2192 GET /v2/catalog/gpus?include=AVAILABILITY&product=POD (product is REQUIRED with include; 400 without it. Use product=SERVERLESS when picking a GPU for an endpoint.)"
+      ],
+      "matches": [
+        "gpuTypes"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/fake_runpod.py",
+      "line": 123,
+      "generation": "v1",
+      "resource": "volume",
+      "match": "/networkvolumes",
+      "text": "if method == \"GET\" and path == \"/v1/networkvolumes\":",
+      "marker": null,
+      "notes": [
+        "v1 /networkvolumes \u2192 /v2/network-volumes (hyphenated)"
+      ],
+      "matches": [
+        "/networkvolumes"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/fake_runpod.py",
+      "line": 125,
+      "generation": "graphql",
+      "resource": "pod",
+      "match": "podStop",
+      "text": "if method == \"POST\" and path == \"/graphql\" and \"podStop\" in body:      # the stop mutation",
+      "marker": null,
+      "notes": [
+        "\u2192 POST /v2/pods/{id}/action  {\"action\":\"stop\"}"
+      ],
+      "matches": [
+        "podStop"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/fake_runpod.py",
+      "line": 131,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "named[0][\"desiredStatus\"] = \"EXITED\"",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/fake_runpod.py",
+      "line": 132,
+      "generation": "graphql",
+      "resource": "pod",
+      "match": "podStop",
+      "text": "return self._send(200, {\"data\": {\"podStop\": {\"id\": named[0][\"id\"],",
+      "marker": null,
+      "notes": [
+        "\u2192 POST /v2/pods/{id}/action  {\"action\":\"stop\"}"
+      ],
+      "matches": [
+        "podStop"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/fake_runpod.py",
+      "line": 133,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "\"desiredStatus\": named[0][\"desiredStatus\"]}}})",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/fake_runpod.py",
+      "line": 135,
+      "generation": "graphql",
+      "resource": "user",
+      "match": "myself",
+      "text": "answer = {\"data\": {\"myself\": fake.myself}}",
+      "marker": null,
+      "notes": [
+        "Account fields (email, clientBalance, currentSpendPerHr) have no REST v2 equivalent \u2014 keep this GraphQL call. If you only use `myself` to reach `pods`/`endpoints`, use GET /v2/pods and GET /v2/serverless instead."
+      ],
+      "matches": [
+        "myself"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_launcher.py",
+      "line": 97,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "minRAMPerGPU",
+      "text": "\"extra\": {\"minRAMPerGPU\": 32, \"minVCPUPerGPU\": 8, \"allowedCudaVersions\": [\"12.8\"]}}",
+      "marker": null,
+      "notes": [
+        "Removed in v2 \u2014 no equivalent. Drop it or stay on v1/GraphQL for this call.",
+        "Moved, not removed \u2192 `gpu.allowedCudaVersions` / `gpu.minCudaVersion` on pod and endpoint create. Nested under `gpu` so they are unrepresentable on a CPU workload; left at the top level they 422. A non-empty allowedCudaVersions and minCudaVersion are mutually exclusive (400)."
+      ],
+      "matches": [
+        "minRAMPerGPU",
+        "allowedCudaVersions"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_launcher.py",
+      "line": 104,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "(body,) = [json.loads(b) for m, p, b in self.runpod.log if (m, p) == (\"POST\", \"/v1/pods\")]",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_launcher.py",
+      "line": 119,
+      "generation": "graphql",
+      "resource": "pod",
+      "match": "podTerminate",
+      "text": "assert not any(\"/terminate\" in path or \"podTerminate\" in body for _, path, body in built.runpod.log)",
+      "marker": null,
+      "notes": [
+        "\u2192 DELETE /v2/pods/{id}"
+      ],
+      "matches": [
+        "podTerminate"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_launcher.py",
+      "line": 131,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "assert desk.requests() == [(\"POST\", \"/graphql\"), (\"GET\", \"/v1/pods\"), (\"GET\", \"/v1/networkvolumes\"),",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)",
+        "v1 /networkvolumes \u2192 /v2/network-volumes (hyphenated)"
+      ],
+      "matches": [
+        "/pods",
+        "/networkvolumes"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_launcher.py",
+      "line": 132,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "(\"POST\", \"/v1/networkvolumes\"), (\"POST\", \"/v1/pods\")]",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)",
+        "v1 /networkvolumes \u2192 /v2/network-volumes (hyphenated)"
+      ],
+      "matches": [
+        "/pods",
+        "/networkvolumes"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_launcher.py",
+      "line": 134,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "imageName",
+      "text": "assert {key: body[key] for key in (\"name\", \"imageName\", \"gpuTypeIds\", \"gpuCount\", \"computeType\", \"cloudType\",",
+      "marker": null,
+      "notes": [
+        "\u2192 `image`",
+        "\u2192 `gpu.id` (pods, single type) or `gpu.pools` (serverless, pool IDs). v2 takes no fallback list \u2014 see breaking-changes.md.",
+        "\u2192 `gpu.count`",
+        "\u2192 `cloud`"
+      ],
+      "matches": [
+        "imageName",
+        "gpuTypeIds",
+        "gpuCount",
+        "cloudType"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_launcher.py",
+      "line": 135,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "containerDiskInGb",
+      "text": "\"interruptible\", \"networkVolumeId\", \"volumeMountPath\", \"containerDiskInGb\", \"ports\",",
+      "marker": null,
+      "notes": [
+        "\u2192 `disk`",
+        "\u2192 `mounts.persistent.path` (or `mounts.network[0].path`)",
+        "\u2192 `mounts.network[0].volumeId` + an explicit `path` (v2 has no default mount path)",
+        "Removed in v2 \u2014 no equivalent. Drop it or stay on v1/GraphQL for this call."
+      ],
+      "matches": [
+        "containerDiskInGb",
+        "volumeMountPath",
+        "networkVolumeId",
+        "interruptible"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_launcher.py",
+      "line": 136,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "minRAMPerGPU",
+      "text": "\"dataCenterIds\", \"minRAMPerGPU\", \"minVCPUPerGPU\", \"allowedCudaVersions\")} == {",
+      "marker": null,
+      "notes": [
+        "Removed in v2 \u2014 no equivalent. Drop it or stay on v1/GraphQL for this call.",
+        "Moved, not removed \u2192 `gpu.allowedCudaVersions` / `gpu.minCudaVersion` on pod and endpoint create. Nested under `gpu` so they are unrepresentable on a CPU workload; left at the top level they 422. A non-empty allowedCudaVersions and minCudaVersion are mutually exclusive (400)."
+      ],
+      "matches": [
+        "minRAMPerGPU",
+        "allowedCudaVersions"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_launcher.py",
+      "line": 137,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "imageName",
+      "text": "\"name\": \"attribution-dev05\", \"imageName\": \"runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404\",",
+      "marker": null,
+      "notes": [
+        "\u2192 `image`"
+      ],
+      "matches": [
+        "imageName"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_launcher.py",
+      "line": 138,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "gpuTypeIds",
+      "text": "\"gpuTypeIds\": [\"NVIDIA A100-SXM4-80GB\"], \"gpuCount\": 1, \"computeType\": \"GPU\", \"cloudType\": \"SECURE\",",
+      "marker": null,
+      "notes": [
+        "\u2192 `gpu.id` (pods, single type) or `gpu.pools` (serverless, pool IDs). v2 takes no fallback list \u2014 see breaking-changes.md.",
+        "\u2192 `gpu.count`",
+        "\u2192 `cloud`"
+      ],
+      "matches": [
+        "gpuTypeIds",
+        "gpuCount",
+        "cloudType"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_launcher.py",
+      "line": 139,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "containerDiskInGb",
+      "text": "\"interruptible\": False, \"networkVolumeId\": \"vol-new-1\", \"volumeMountPath\": \"/workspace\", \"containerDiskInGb\": 60,",
+      "marker": null,
+      "notes": [
+        "\u2192 `disk`",
+        "\u2192 `mounts.persistent.path` (or `mounts.network[0].path`)",
+        "\u2192 `mounts.network[0].volumeId` + an explicit `path` (v2 has no default mount path)",
+        "Removed in v2 \u2014 no equivalent. Drop it or stay on v1/GraphQL for this call."
+      ],
+      "matches": [
+        "containerDiskInGb",
+        "volumeMountPath",
+        "networkVolumeId",
+        "interruptible"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_launcher.py",
+      "line": 140,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "minRAMPerGPU",
+      "text": "\"ports\": [\"22/tcp\"], \"dataCenterIds\": [\"US-MD-1\"], \"minRAMPerGPU\": 32, \"minVCPUPerGPU\": 8,",
+      "marker": null,
+      "notes": [
+        "Removed in v2 \u2014 no equivalent. Drop it or stay on v1/GraphQL for this call."
+      ],
+      "matches": [
+        "minRAMPerGPU"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_launcher.py",
+      "line": 141,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "allowedCudaVersions",
+      "text": "\"allowedCudaVersions\": [\"12.8\"]}",
+      "marker": null,
+      "notes": [
+        "Moved, not removed \u2192 `gpu.allowedCudaVersions` / `gpu.minCudaVersion` on pod and endpoint create. Nested under `gpu` so they are unrepresentable on a CPU workload; left at the top level they 422. A non-empty allowedCudaVersions and minCudaVersion are mutually exclusive (400)."
+      ],
+      "matches": [
+        "allowedCudaVersions"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_launcher.py",
+      "line": 148,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "dockerStartCmd",
+      "text": "command = body[\"dockerStartCmd\"]",
+      "marker": null,
+      "notes": [
+        "\u2192 `args` (a single string). v2 has no separate entrypoint override."
+      ],
+      "matches": [
+        "dockerStartCmd"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_launcher.py",
+      "line": 157,
+      "generation": "v1",
+      "resource": "volume",
+      "match": "/networkvolumes",
+      "text": "(volume,) = [json.loads(b) for m, p, b in desk.runpod.log if (m, p) == (\"POST\", \"/v1/networkvolumes\")]",
+      "marker": null,
+      "notes": [
+        "v1 /networkvolumes \u2192 /v2/network-volumes (hyphenated)"
+      ],
+      "matches": [
+        "/networkvolumes"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_launcher.py",
+      "line": 158,
+      "generation": "v1-field",
+      "resource": "volume",
+      "match": "dataCenterId",
+      "text": "assert volume == {\"name\": \"attribution-dev05\", \"size\": 50, \"dataCenterId\": \"US-MD-1\"}",
+      "marker": null,
+      "notes": [
+        "On network volumes: \u2192 `dataCenter`. On pods it stays `dataCenterId`."
+      ],
+      "matches": [
+        "dataCenterId"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_launcher.py",
+      "line": 169,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "assert len([r for r in desk.requests(\"POST\") if r[1] in (\"/v1/pods\", \"/v1/networkvolumes\")]) == 2",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)",
+        "v1 /networkvolumes \u2192 /v2/network-volumes (hyphenated)"
+      ],
+      "matches": [
+        "/pods",
+        "/networkvolumes"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_launcher.py",
+      "line": 171,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "desk.runpod.pods[0][\"desiredStatus\"] = \"TERMINATED\"",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_launcher.py",
+      "line": 175,
+      "generation": "v1",
+      "resource": "volume",
+      "match": "/networkvolumes",
+      "text": "assert len([r for r in desk.requests(\"POST\") if r[1] == \"/v1/networkvolumes\"]) == 1",
+      "marker": null,
+      "notes": [
+        "v1 /networkvolumes \u2192 /v2/network-volumes (hyphenated)"
+      ],
+      "matches": [
+        "/networkvolumes"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_launcher.py",
+      "line": 178,
+      "generation": "v1-field",
+      "resource": "volume",
+      "match": "dataCenterId",
+      "text": "desk.runpod.volumes.append(network_volume(\"vol-twin\") | {\"name\": \"attribution-dev05\", \"dataCenterId\": \"US-MD-1\"})",
+      "marker": null,
+      "notes": [
+        "On network volumes: \u2192 `dataCenter`. On pods it stays `dataCenterId`."
+      ],
+      "matches": [
+        "dataCenterId"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_launcher.py",
+      "line": 186,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "assert len([r for r in desk.requests(\"POST\") if r[1] == \"/v1/pods\"]) == 2",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_launcher.py",
+      "line": 198,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "assert desk.requests(\"POST\")[-2:] == [(\"POST\", \"/v1/pods\"), (\"POST\", \"/v1/pods/pod-new-2/stop\")]",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)",
+        "\u2192 POST /v2/pods/{id}/action with {\"action\": \"start|stop|restart\"}. v1 `reset` has no direct v2 action."
+      ],
+      "matches": [
+        "/pods",
+        "/pods/pod-new-2/stop"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_launcher.py",
+      "line": 199,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "assert desk.runpod.pods[0][\"desiredStatus\"] == \"EXITED\" and len(desk.runpod.pods) == 1",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_launcher.py",
+      "line": 272,
+      "generation": "graphql",
+      "resource": "catalog",
+      "match": "gpuTypes",
+      "text": "assert requests == [\"query gpuTypes\", \"GET /pods\", \"create release\", \"upload bundle\", \"GET /networkvolumes\",",
+      "marker": null,
+      "notes": [
+        "\u2192 GET /v2/catalog/gpus?include=AVAILABILITY&product=POD (product is REQUIRED with include; 400 without it. Use product=SERVERLESS when picking a GPU for an endpoint.)"
+      ],
+      "matches": [
+        "gpuTypes"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_launcher.py",
+      "line": 272,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "assert requests == [\"query gpuTypes\", \"GET /pods\", \"create release\", \"upload bundle\", \"GET /networkvolumes\",",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)",
+        "v1 /networkvolumes \u2192 /v2/network-volumes (hyphenated)"
+      ],
+      "matches": [
+        "/pods",
+        "/networkvolumes"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_launcher.py",
+      "line": 273,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "\"POST /networkvolumes\", \"POST /pods\"]",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)",
+        "v1 /networkvolumes \u2192 /v2/network-volumes (hyphenated)"
+      ],
+      "matches": [
+        "/pods",
+        "/networkvolumes"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_launcher.py",
+      "line": 274,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "created = next(row for row in rows if row.get(\"request\") == \"POST /pods\")",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "tests/test_dur_pod_timer.py",
+      "line": 75,
+      "generation": "cli",
+      "resource": "runpodctl",
+      "match": "runpodctl t",
+      "text": "# Hermetic stop routes (GI IV, 9 Oct 2026): the timer finds runpodctl through shutil.which on the PATH. The fake pod",
+      "marker": null,
+      "notes": [
+        "runpodctl already speaks the current API \u2014 nothing to migrate, but check pinned versions."
+      ],
+      "matches": [
+        "runpodctl t"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "tests/test_dur_pod_timer.py",
+      "line": 76,
+      "generation": "cli",
+      "resource": "runpodctl",
+      "match": "runpodctl u",
+      "text": "# has no runpodctl unless a test sets has_runpodctl, whatever the host machine has installed (runpodctl appeared on",
+      "marker": null,
+      "notes": [
+        "runpodctl already speaks the current API \u2014 nothing to migrate, but check pinned versions."
+      ],
+      "matches": [
+        "runpodctl u"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_pod_timer.py",
+      "line": 120,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "self.runpod.pods[0][\"desiredStatus\"] = \"EXITED\"",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_pod_timer.py",
+      "line": 149,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "return self.runpod.pods[0][\"desiredStatus\"]",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_pod_timer.py",
+      "line": 152,
+      "generation": "graphql",
+      "resource": "pod",
+      "match": "podStop",
+      "text": "return self.calls + [(m, p) for m, p, body in self.runpod.log if m == \"POST\" and (p.endswith(\"/stop\") or \"podStop\" in body)]",
+      "marker": null,
+      "notes": [
+        "\u2192 POST /v2/pods/{id}/action  {\"action\":\"stop\"}"
+      ],
+      "matches": [
+        "podStop"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_pod_timer.py",
+      "line": 161,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "assert all(\"terminate\" not in body.lower() and \"/pods/pod-2\" not in path for _, path, body in built.runpod.log)",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_pod_timer.py",
+      "line": 182,
+      "generation": "cli",
+      "resource": "runpodctl",
+      "match": "runpodctl p",
+      "text": "assert (attempt[\"method\"], attempt[\"accepted\"], attempt[\"status_after\"]) == (\"runpodctl pod stop\", True, \"EXITED\")",
+      "marker": null,
+      "notes": [
+        "runpodctl already speaks the current API \u2014 nothing to migrate, but check pinned versions."
+      ],
+      "matches": [
+        "runpodctl p"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_pod_timer.py",
+      "line": 229,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "box.runpod.pods[0][\"desiredStatus\"] = \"RUNNING\"",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_pod_timer.py",
+      "line": 337,
+      "generation": "cli",
+      "resource": "runpodctl",
+      "match": "runpodctl p",
+      "text": "assert methods == [(\"runpodctl pod stop\", False), (\"runpodctl stop pod\", False), (\"rest stop\", False),",
+      "marker": null,
+      "notes": [
+        "runpodctl already speaks the current API \u2014 nothing to migrate, but check pinned versions."
+      ],
+      "matches": [
+        "runpodctl p"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_pod_timer.py",
+      "line": 338,
+      "generation": "graphql",
+      "resource": "pod",
+      "match": "podStop",
+      "text": "(\"graphql podStop\", False)]",
+      "marker": null,
+      "notes": [
+        "\u2192 POST /v2/pods/{id}/action  {\"action\":\"stop\"}"
+      ],
+      "matches": [
+        "podStop"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_pod_timer.py",
+      "line": 351,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "assert set(posts) == {(\"POST\", \"/v1/pods/pod-1/stop\"), (\"POST\", \"/graphql\")}",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)",
+        "\u2192 POST /v2/pods/{id}/action with {\"action\": \"start|stop|restart\"}. v1 `reset` has no direct v2 action."
+      ],
+      "matches": [
+        "/pods",
+        "/pods/pod-1/stop"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_pod_timer.py",
+      "line": 404,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "box.runpod.pods[0][\"desiredStatus\"] = \"RUNNING\"",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "tests/test_dur_pod_timer.py",
+      "line": 420,
+      "generation": "graphql",
+      "resource": "pod",
+      "match": "podTerminate",
+      "text": "for word in (\"terminate\", \"delete\", \"remove\", \"reset\", \"restart\", \"DELETE\", \"PATCH\", \"PUT\", \"podTerminate\", \"rmtree\"):",
+      "marker": null,
+      "notes": [
+        "\u2192 DELETE /v2/pods/{id}"
+      ],
+      "matches": [
+        "podTerminate"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "tests/test_dur_pod_timer.py",
+      "line": 424,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "assert {path for _, path, _ in box.runpod.log} <= {\"/v1/pods/pod-1\", \"/v1/pods/pod-1/stop\", \"/graphql\"}",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)",
+        "\u2192 POST /v2/pods/{id}/action with {\"action\": \"start|stop|restart\"}. v1 `reset` has no direct v2 action."
+      ],
+      "matches": [
+        "/pods",
+        "/pods/pod-1/stop"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "tests/test_dur_pod_timer.py",
+      "line": 425,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "assert len(box.runpod.pods) == 2 and box.runpod.pods[1][\"desiredStatus\"] == \"RUNNING\"",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "tests/test_dur_pod_timer.py",
+      "line": 445,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "assert box.timer()._http(\"GET\", \"http://example.invalid/v1/pods/pod-1\") == (None, b\"\")",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "tests/test_dur_pod_timer.py",
+      "line": 691,
+      "generation": "cli",
+      "resource": "runpodctl",
+      "match": "runpodctl p",
+      "text": "assert fallback.startswith('while true; do runpodctl pod stop \"$RUNPOD_POD_ID\" || runpodctl stop pod \"$RUNPOD_POD_ID\" '",
+      "marker": null,
+      "notes": [
+        "runpodctl already speaks the current API \u2014 nothing to migrate, but check pinned versions."
+      ],
+      "matches": [
+        "runpodctl p"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "tests/test_dur_pod_timer.py",
+      "line": 692,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "'|| curl ') and fallback.endswith('/pods/$RUNPOD_POD_ID/stop\"; sleep 30; done')",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)",
+        "\u2192 POST /v2/pods/{id}/action with {\"action\": \"start|stop|restart\"}. v1 `reset` has no direct v2 action."
+      ],
+      "matches": [
+        "/pods",
+        "/pods/$RUNPOD_POD_ID/stop"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "tests/test_dur_pod_timer.py",
+      "line": 693,
+      "generation": "v1",
+      "resource": "base",
+      "match": "rest.runpod.io/v1",
+      "text": "assert \"-X POST\" in fallback and \"$RUNPOD_API_KEY\" in fallback and \"https://rest.runpod.io/v1\" in fallback",
+      "marker": null,
+      "notes": [
+        "REST v1 base URL. \u2192 https://api.runpod.io/v2"
+      ],
+      "matches": [
+        "rest.runpod.io/v1"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_pod_timer.py",
+      "line": 806,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "assert {(m, p.split(\"?\")[0]) for m, p, _ in box.runpod.log} == {(\"GET\", \"/v1/pods\"), (\"GET\", \"/v1/networkvolumes\"),",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)",
+        "v1 /networkvolumes \u2192 /v2/network-volumes (hyphenated)"
+      ],
+      "matches": [
+        "/pods",
+        "/networkvolumes"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_pod_timer.py",
+      "line": 808,
+      "generation": "graphql",
+      "resource": "pod",
+      "match": "podStop",
+      "text": "assert all(\"podStop\" not in body for _, _, body in box.runpod.log)",
+      "marker": null,
+      "notes": [
+        "\u2192 POST /v2/pods/{id}/action  {\"action\":\"stop\"}"
+      ],
+      "matches": [
+        "podStop"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_pod_timer.py",
+      "line": 919,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "volumeMountPath",
+      "text": "\"nothing is on a network volume\": (lambda s: s.box.runpod.pods[0].update(volumeMountPath=\"/elsewhere\"), \"not confirmed\"),",
+      "marker": null,
+      "notes": [
+        "\u2192 `mounts.persistent.path` (or `mounts.network[0].path`)"
+      ],
+      "matches": [
+        "volumeMountPath"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_pod_timer.py",
+      "line": 968,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "box.runpod.pods[0][\"desiredStatus\"] = \"RUNNING\"",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_runpod.py",
+      "line": 66,
+      "generation": "graphql",
+      "resource": "user",
+      "match": "myself",
+      "text": "runpod.myself = {\"clientBalance\": value, \"currentSpendPerHr\": 0.0}",
+      "marker": null,
+      "notes": [
+        "Account fields (email, clientBalance, currentSpendPerHr) have no REST v2 equivalent \u2014 keep this GraphQL call. If you only use `myself` to reach `pods`/`endpoints`, use GET /v2/pods and GET /v2/serverless instead."
+      ],
+      "matches": [
+        "myself"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_runpod.py",
+      "line": 69,
+      "generation": "graphql",
+      "resource": "user",
+      "match": "myself",
+      "text": "runpod.myself, runpod.graphql_errors = {\"clientBalance\": 100.0}, [{\"message\": \"ENGINEERING FIXTURE\"}]",
+      "marker": null,
+      "notes": [
+        "Account fields (email, clientBalance, currentSpendPerHr) have no REST v2 equivalent \u2014 keep this GraphQL call. If you only use `myself` to reach `pods`/`endpoints`, use GET /v2/pods and GET /v2/serverless instead."
+      ],
+      "matches": [
+        "myself"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_runpod.py",
+      "line": 75,
+      "generation": "graphql",
+      "resource": "user",
+      "match": "myself",
+      "text": "runpod.myself = {\"clientBalance\": 100.0, \"currentSpendPerHr\": 2.0, \"spendLimit\": 80}",
+      "marker": null,
+      "notes": [
+        "Account fields (email, clientBalance, currentSpendPerHr) have no REST v2 equivalent \u2014 keep this GraphQL call. If you only use `myself` to reach `pods`/`endpoints`, use GET /v2/pods and GET /v2/serverless instead."
+      ],
+      "matches": [
+        "myself"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_runpod.py",
+      "line": 92,
+      "generation": "graphql",
+      "resource": "user",
+      "match": "myself",
+      "text": "runpod.myself = {\"clientBalance\": 100.0, \"currentSpendPerHr\": 5.0}",
+      "marker": null,
+      "notes": [
+        "Account fields (email, clientBalance, currentSpendPerHr) have no REST v2 equivalent \u2014 keep this GraphQL call. If you only use `myself` to reach `pods`/`endpoints`, use GET /v2/pods and GET /v2/serverless instead."
+      ],
+      "matches": [
+        "myself"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_runpod.py",
+      "line": 108,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "containerDiskInGb",
+      "text": "{\"costPerHr\": None}, {\"costPerHr\": \"1.6\"}, {\"desiredStatus\": \"PAUSED\"}, {\"containerDiskInGb\": -1},",
+      "marker": null,
+      "notes": [
+        "\u2192 `disk`",
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)",
+        "\u2192 `cost`"
+      ],
+      "matches": [
+        "containerDiskInGb",
+        "desiredStatus",
+        "costPerHr"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_runpod.py",
+      "line": 109,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "volumeInGb",
+      "text": "{\"volumeInGb\": None}, {\"networkVolume\": {\"id\": \"vol-1\"}}, {\"networkVolume\": \"vol-1\"}, {\"id\": \"\"}])",
+      "marker": null,
+      "notes": [
+        "\u2192 `mounts.persistent.size`"
+      ],
+      "matches": [
+        "volumeInGb"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_runpod.py",
+      "line": 121,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "runpod.pods = {\"pods\": []}",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_runpod.py",
+      "line": 130,
+      "generation": "graphql",
+      "resource": "user",
+      "match": "myself",
+      "text": "runpod.volumes, runpod.myself = [VOLUME], {\"clientBalance\": 100.0}",
+      "marker": null,
+      "notes": [
+        "Account fields (email, clientBalance, currentSpendPerHr) have no REST v2 equivalent \u2014 keep this GraphQL call. If you only use `myself` to reach `pods`/`endpoints`, use GET /v2/pods and GET /v2/serverless instead."
+      ],
+      "matches": [
+        "myself"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_runpod.py",
+      "line": 168,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "assert methods == {(\"GET\", \"/v1/pods\"), (\"GET\", \"/v1/networkvolumes\"), (\"POST\", \"/graphql\")}",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)",
+        "v1 /networkvolumes \u2192 /v2/network-volumes (hyphenated)"
+      ],
+      "matches": [
+        "/pods",
+        "/networkvolumes"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_runpod.py",
+      "line": 218,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "costPerHr",
+      "text": "runpod.pods = [{**pod(\"pod-1\", volume=VOLUME, mount=str(source)), \"costPerHr\": None}]",
+      "marker": null,
+      "notes": [
+        "\u2192 `cost`"
+      ],
+      "matches": [
+        "costPerHr"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_runpod.py",
+      "line": 233,
+      "generation": "graphql",
+      "resource": "user",
+      "match": "myself",
+      "text": "runpod.myself = {\"clientBalance\": 73.21, \"currentSpendPerHr\": 1.5, \"spendLimit\": 80}",
+      "marker": null,
+      "notes": [
+        "Account fields (email, clientBalance, currentSpendPerHr) have no REST v2 equivalent \u2014 keep this GraphQL call. If you only use `myself` to reach `pods`/`endpoints`, use GET /v2/pods and GET /v2/serverless instead."
+      ],
+      "matches": [
+        "myself"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "tests/test_dur_vault.py",
+      "line": 276,
+      "generation": "v1-field",
+      "resource": "serverless",
+      "match": "locations",
+      "text": "with pytest.raises(PathAmbiguity):                # two recorded locations cannot share one local folder",
+      "marker": null,
+      "notes": [
+        "GraphQL `locations` string \u2192 `dataCenterIds` array"
+      ],
+      "matches": [
+        "locations"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_watchdog.py",
+      "line": 165,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "return next(p[\"desiredStatus\"] for p in runpod.pods if p[\"id\"] == pod_id)",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_watchdog.py",
+      "line": 227,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "assert stops(world.runpod) == [\"/v1/pods/pod-1/stop\"] and status_of(world.runpod, \"pod-1\") == \"EXITED\"",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)",
+        "\u2192 POST /v2/pods/{id}/action with {\"action\": \"start|stop|restart\"}. v1 `reset` has no direct v2 action."
+      ],
+      "matches": [
+        "/pods",
+        "/pods/pod-1/stop"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_watchdog.py",
+      "line": 263,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "assert stops(world.runpod) == [\"/v1/pods/pod-1/stop\"]                      # one stop request in three scans",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)",
+        "\u2192 POST /v2/pods/{id}/action with {\"action\": \"start|stop|restart\"}. v1 `reset` has no direct v2 action."
+      ],
+      "matches": [
+        "/pods",
+        "/pods/pod-1/stop"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_watchdog.py",
+      "line": 266,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "assert paths == {(\"GET\", \"/v1/pods/pod-1\"), (\"POST\", \"/v1/pods/pod-1/stop\")}  # it reads and stops one pod; nothing else",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)",
+        "\u2192 POST /v2/pods/{id}/action with {\"action\": \"start|stop|restart\"}. v1 `reset` has no direct v2 action."
+      ],
+      "matches": [
+        "/pods",
+        "/pods/pod-1/stop"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_watchdog.py",
+      "line": 270,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "world.runpod.pods[0][\"desiredStatus\"] = \"RUNNING\"",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_watchdog.py",
+      "line": 283,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "assert stops(world.runpod) == [\"/v1/pods/pod-1/stop\"] and status_of(world.runpod, \"pod-1\") == \"EXITED\"   # ... but asked",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)",
+        "\u2192 POST /v2/pods/{id}/action with {\"action\": \"start|stop|restart\"}. v1 `reset` has no direct v2 action."
+      ],
+      "matches": [
+        "/pods",
+        "/pods/pod-1/stop"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_watchdog.py",
+      "line": 312,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "world.runpod.pods[0][\"desiredStatus\"] = \"EXITED\"            # the worker's operator stopped it earlier",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_watchdog.py",
+      "line": 316,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "world.runpod.pods[0][\"desiredStatus\"] = \"RUNNING\"           # started again by its operator, with a new lease",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_watchdog.py",
+      "line": 372,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "assert stops(world.runpod) == [\"/v1/pods/pod-1/stop\"]",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)",
+        "\u2192 POST /v2/pods/{id}/action with {\"action\": \"start|stop|restart\"}. v1 `reset` has no direct v2 action."
+      ],
+      "matches": [
+        "/pods",
+        "/pods/pod-1/stop"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_watchdog.py",
+      "line": 515,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "world.runpod.pods[0][\"desiredStatus\"] = \"EXITED\"",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_watchdog.py",
+      "line": 518,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "world.runpod.pods[0][\"desiredStatus\"] = \"RUNNING\"",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_watchdog.py",
+      "line": 680,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "worker_calls = {(m, p.split(\"?\")[0]) for m, p, _ in world.runpod.log} - {(\"GET\", \"/v1/pods/pod-1\"), (\"POST\", \"/v1/pods/pod-1/stop\")}",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)",
+        "\u2192 POST /v2/pods/{id}/action with {\"action\": \"start|stop|restart\"}. v1 `reset` has no direct v2 action."
+      ],
+      "matches": [
+        "/pods",
+        "/pods/pod-1/stop"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_watchdog.py",
+      "line": 681,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "assert worker_calls == {(\"GET\", \"/v1/pods\"), (\"GET\", \"/v1/networkvolumes\"), (\"POST\", \"/graphql\")}",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)",
+        "v1 /networkvolumes \u2192 /v2/network-volumes (hyphenated)"
+      ],
+      "matches": [
+        "/pods",
+        "/networkvolumes"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_watchdog.py",
+      "line": 695,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "assert world.actions.scheduled() == 0 and stops(world.runpod) == [\"/v1/pods/pod-1/stop\"]",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)",
+        "\u2192 POST /v2/pods/{id}/action with {\"action\": \"start|stop|restart\"}. v1 `reset` has no direct v2 action."
+      ],
+      "matches": [
+        "/pods",
+        "/pods/pod-1/stop"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_watchdog.py",
+      "line": 716,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "\"the pod is not running\": (lambda d: d.world.runpod.pods[0].update(desiredStatus=\"EXITED\"), \"not\"),",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_watchdog.py",
+      "line": 861,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "assert world.runpod.log == [] and world.actions.events(\"scan-done\")[-1][\"pods\"] == 0",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_watchdog.py",
+      "line": 929,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "shipped = {\"watchdog/watchdog.py\": DEPLOYED / \"watchdog.py\", \"watchdog/pods.json\": DEPLOYED / \"pods.example.json\"}",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_dur_watchdog.py",
+      "line": 933,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "assert 'env.get(\"WATCHDOG_PODS\", \"watchdog/pods.json\")' in script",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "watchdog/README.md",
+      "line": 16,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "| `pods.example.json` | `watchdog/pods.json`, with the worker and its pod id filled in |",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "watchdog/README.md",
+      "line": 23,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "`watchdog/watchdog.py` and `watchdog/pods.json` and fails the job, before the RunPod key is",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "watchdog/README.md",
+      "line": 26,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "script: edit the file, run `sha256sum watchdog/watchdog.py watchdog/pods.json` (`shasum -a 256`",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "watchdog/watchdog.py",
+      "line": 20,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods/{id}/stop",
+      "text": "(never terminated or deleted) through ``POST /pods/{id}/stop``, the result is confirmed with a",
+      "marker": null,
+      "notes": [
+        "\u2192 POST /v2/pods/{id}/action with {\"action\": \"start|stop|restart\"}. v1 `reset` has no direct v2 action."
+      ],
+      "matches": [
+        "/pods/{id}/stop"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "watchdog/watchdog.py",
+      "line": 35,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "allow-list (``watchdog/pods.json``) and a valid governing arm both name. Secrets come from the",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "watchdog/watchdog.py",
+      "line": 293,
+      "generation": "v1",
+      "resource": "base",
+      "match": "rest.runpod.io/v1",
+      "text": "self._runpod = Http(env.get(\"WATCHDOG_RUNPOD_URL\", \"https://rest.runpod.io/v1\"), key, sleep) if key else None",
+      "marker": null,
+      "notes": [
+        "REST v1 base URL. \u2192 https://api.runpod.io/v2"
+      ],
+      "matches": [
+        "rest.runpod.io/v1"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "watchdog/watchdog.py",
+      "line": 295,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "self.pods = load_pods(env.get(\"WATCHDOG_PODS\", \"watchdog/pods.json\"))",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "watchdog/watchdog.py",
+      "line": 319,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "\"\"\"The pod's ``desiredStatus``; None when RunPod says there is no such pod.\"\"\"",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "watchdog/watchdog.py",
+      "line": 326,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "if not isinstance(data, dict) or data.get(\"id\") != pod or not isinstance(data.get(\"desiredStatus\"), str):",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "watchdog/watchdog.py",
+      "line": 328,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "return data[\"desiredStatus\"]",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "watchdog/watchdog.yml",
+      "line": 6,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "# push commits that change watchdog/watchdog.py and watchdog/pods.json, but not this file: that",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "watchdog/watchdog.yml",
+      "line": 43,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "# To change a file: sha256sum watchdog/watchdog.py watchdog/pods.json, and replace the pins.",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "watchdog/watchdog.yml",
+      "line": 48,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "pin 484e59d0b8b9e55243feefa54e8a96721632e8e6f172e0c747cbca0376663b17 watchdog/pods.json",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+files in the kit: 64
+== 1. the balance in its three forms, the spend rate, the billing mode's value (case-insensitive)
+RULES-78B.md:62:7.25 / 9.75 / 12.5 h (7.0 h for two 33-step Llama arms). Guards: $13.86 / 18.03 / 21.73 / 25.43; $14.33 / 19.41 / 24.04 /
+RULES-78B.md:127:| `safe_lora` (1 point) | 7.25 h / $19.41 | 7.25 h / $19.41 | regenerate + hash (1B 600 s x 2.3) + transform, x 1.5; + evalonly (M) and the O-e
+measured-basis-78b.json:1104:      "seconds": 29.374
+measured-basis-78b.json:1120:      "seconds": 39.411
+measured-basis-78b.json:1961:     "sample": 2599.37,
+measured-basis-78b.json:2136:      "ms_per_step": 119.363,
+measured-basis-78b.json:3387:      "ms_per_step": 39.412,
+measured-basis-78b.json:5219:      "seconds": 49.371
+measured-basis-78b.json:5287:    "sum_stage_s": 5219.362,
+tests/test_rules_78b.py:57:                   "caps": {1: 4.5, 2: 7.25, 3: 9.75, 4: 12.5}, "guards": {1: 14.33, 2: 19.41, 3: 24.04, 4: 29.13},
+== 2. the spend-limit pattern
+(lines: 0)
+== 2b. every spendLimit line
+account.py:43:s1, me = call("POST", "https://api.runpod.io/graphql", {"query": "query { myself { clientBalance currentSpendPerHr spendLimit } }"})
+tests/test_gated_78b.py:1401:                                                                  "spendLimit": 55}}}).encode())
+tests/test_gated_78b.py:1409:                      {"query": "query { myself { clientBalance currentSpendPerHr spendLimit } }"})]
+tests/test_gated_78b.py:1416:    assert saved["myself"] == {"clientBalance": 12.5, "currentSpendPerHr": 1.79, "spendLimit": 55}
+tests/test_gated_78b.py:1632:                                                                  "spendLimit": 55}}}).encode())
+tests/test_gated_78b.py:1671:    assert saved["myself"] == {"clientBalance": 12.5, "currentSpendPerHr": 1.79, "spendLimit": 55}   # the balance is shown
+tests/mutation_spec_gated_78b.json:2559:   "describes": "VR-9 (VA01): account.py asks GraphQL for the balance without spendLimit",
+tests/mutation_spec_gated_78b.json:2561:   "find": "clientBalance currentSpendPerHr spendLimit",
+== 2c. field names of the two routes
+budget.py:19:balance route too: GET /v2/billing/balance (balanceAmount) and GET /v2/account/limits (spendRate.current) answered 200
+README.md:167:answered 200 with the fields `balanceAmount` and `billingMode`, and `GET /v2/account/limits` answered 200 with
+README.md:168:`spendRate.current` and `spendRate.limit` (R-94: no kit file holds a figure of the account). These two routes are
+tests/test_gated_78b.py:3147:                 "`balanceAmount`", "`billingMode`", "`spendRate.current`", "`spendRate.limit`",
+tests/test_gated_78b.py:3157:        assert not re.search(r"(balanceAmount|billingMode|spendRate)\W{0,3}(current|limit)?\W{0,6}[\d{\"]", body), name
+== 3. names and paths of the 24 Nov create (case-insensitive)
+judge_pod_stage1/bundle.py:7:create. Gate B's files stay byte-identical (R1: the side paper's screen pins them), so the stage-1 wrapper
+== 3b. worktree, .claude
+stage1_rules.py:245:# worktree, 6 Nov 2026), round 4b's five (m-verify D4: the regenerated pins text, PINS-78B.json, the two classifier
+tests/test_scorer_block_78b.py:28:REPO = KIT.parents[1]                                   # the worktree: the scorer layer's committed files (read only)
+tests/test_gated_78b.py:3136:    have to hold the figures), and that no kit file names the folder, the worktree, the kit or the host that made
+== 3c. other words for a pointer
+host.py:61:                        stopped pod (so ssh.direct is read only while RUNNING). The account's last create (24 Nov
+host.py:392:    pod (28 Nov) and in the 201 reply and the RUNNING reads of the account's last create (24 Nov 2026, over REST v2);
+budget.py:115:            earlier = out.get(rec["id"])                # R-93 (VM-8): the same pod id in another kit folder
+README.md:188:| `publicIp`, `portMappings` | the `ip` and `{"22": public}` of the `runtime.ports[]` item with `private` 22 and `type` tcp; without one, and only while the status is `RUNNING`, `ssh.direct`'s `host` and `port`; else
+README.md:200:account's last create (24 Nov 2026, over REST v2) answered `RUNNING` in its 201 reply, and its SSH port came about
+README.md:208:of the account's last create (24 Nov 2026, over REST v2); 2.19 is the catalog's secure price of this GPU. The v2
+tests/test_gated_78b.py:983:    runtime.ports[] is read in EVERY status, so a stopped pod that still lists its port (the account's last create
+tests/test_gated_78b.py:2041:    # other family's working copy or in another kit), never from a folder that is no kit.
+tests/test_gated_78b.py:2300:    in the 201 reply and the RUNNING reads of the account's last create (24 Nov 2026, over REST v2); the v2 file says
+tests/test_gated_78b.py:3129:    kit file that names the create of that date names it with the one phrase "the account's last create (24 Nov
+tests/test_gated_78b.py:3137:    that create in other words (a name in a test would be such a pointer). The merge grep holds those two."""
+tests/test_gated_78b.py:3172:    phrase = "the account's last create (24 Nov 2026, over REST v2)"
+tests/test_gated_78b.py:3174:    removed = " ".join(("another kit", "of this project"))    # fix round 6 (VY-5): the words point 7 removed
+tests/mutation_spec_gated_78b.json:2705:   "find": "            earlier = out.get(rec[\"id\"])                # R-93 (VM-8): the same pod id in another kit folder\n            if earlier is None or dt.datetime.fromisoformat(cap) >
+tests/mutation_spec_gated_78b.json:2706:   "replace": "            earlier = out.get(rec[\"id\"])                # R-93 (VM-8): the same pod id in another kit folder\n            try:\n                later_cap = earlier is None o
+== 3d. the date in other forms
+== 4. every 24 Nov
+host.py:61:                        stopped pod (so ssh.direc
+host.py:392:    pod (28 Nov) and in the 201 reply and the RU
+README.md:188:| `publicIp`, `portMappings` | the `ip` and `{
+README.md:200:account's last create (24 Nov 2026, over REST 
+README.md:208:of the account's last create (24 Nov 2026, ove
+tests/test_gated_78b.py:984:    (24 Nov 2026, over REST v2) 
+tests/test_gated_78b.py:2300:    in the 201 reply and the RU
+tests/test_gated_78b.py:3129:    kit file that names the cre
+tests/test_gated_78b.py:3172:    phrase = "the account's las
+== 4b. 24 Nov lines that lack the whole phrase on the line or over the line break
+  README.md: 24 Nov x3, the phrase x3
+  host.py: 24 Nov x2, the phrase x2
+  tests/test_gated_78b.py: 24 Nov x4, the phrase x4
+24 Nov in all: 9 | files where a 24 Nov lies outside the phrase: 0
+== 5. pointers to a report or scratch folder

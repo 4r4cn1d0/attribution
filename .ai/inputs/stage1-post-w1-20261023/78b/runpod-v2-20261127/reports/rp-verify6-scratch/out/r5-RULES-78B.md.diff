@@ -1,0 +1,13 @@
+--- /private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-fix5-scratch/before/RULES-78B.md	2026-11-28 17:06:02
++++ /private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-fix6-scratch/before/RULES-78B.md	2026-11-28 18:57:25
+@@ -172,7 +172,9 @@
+   R-93: an integer too large for a float, such as `10**400`, is not a price either: `finite()` refuses it).
+ - `launch_allowed(free_after_commitments_usd: float, cap_h: float, price: float = PLANNING_PRICE_USD) -> bool`: the
+   guard, decided in cents: free − cap × price ≥ $6 + the hold ($0). Refuses (raises) a balance, cap or price that is
+-  not a finite number (A-V4), an integer too large for a float included (R-93).
++  not a finite number (A-V4), an integer too large for a float included (R-93), and a finite number too large for
++  the cent arithmetic (R-94: 1e26 or more as the balance or as cap × price). It raises `Refused` only, never
++  `decimal.InvalidOperation`.
+ - `guard_usd(cap_h: float) -> float` = $6 + hold + cap × $1.85. `cents(usd) -> float`, half-up.
+ - `job_record(family: str, kind: str, steps: int | None = None, arm: str | None = None, seed: int | None = None,
+   padded_tokens_per_step: float | None = None, n_points: int = 1) -> dict`: one plan job (`upper_s`,

@@ -1,0 +1,28 @@
+--- /private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/lead/round3-snapshot/runkit/stage1-78b/tests/test_rules_78b.py	2026-11-28 15:07:53
++++ /private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-verify3-reverify-scratch/C/runkit/stage1-78b/tests/test_rules_78b.py	2026-11-28 17:10:54
+@@ -782,6 +782,25 @@
+     assert R.price_allowed(1.79) and R.price_allowed(10.0) and not R.price_allowed(10.01)
+     assert not R.price_allowed(None) and not R.price_allowed(float("nan")) and not R.price_allowed("1.79")
+     assert not R.price_allowed(0) and not R.price_allowed(0.0) and not R.price_allowed(-0.01) and R.price_allowed(0.01)
++    # R-93 (VM-1, VR-10): an integer too large for a float is not a price; the rule answers False and never raises
++    # (host.price_allowed and budget.counted_price handle it the same way). ``answer`` turns an OverflowError that
++    # comes through into a value, so a broken rule fails on these asserts.
++    def answer(call, *args):
++        try:
++            return call(*args)
++        except OverflowError as exc:
++            return type(exc).__name__
++    assert answer(R.price_allowed, 10 ** 400) is False and answer(R.price_allowed, -10 ** 400) is False
++    assert answer(R.price_allowed, 10 ** 308) is False and answer(R.free_space_ok, 10 ** 400) is False
++    for huge in (10 ** 400, -10 ** 400):
++        for call in (lambda: R.finite(huge), lambda: R.launch_allowed(huge, 1), lambda: R.launch_allowed(44.85, huge),
++                     lambda: R.launch_allowed(44.85, 21.0, price=huge)):
++            try:
++                refused = answer(call)
++            except R.Refused as exc:
++                refused = "Refused: " + str(exc)
++            assert refused == "Refused: a required field is an integer too large for a float", huge
++    assert R.finite(10 ** 308) == 1e308 and R.finite(7) == 7.0 and type(R.finite(7)) is float
+ 
+ 
+ def test_10b_guard_refuses_a_bad_balance_or_cap():

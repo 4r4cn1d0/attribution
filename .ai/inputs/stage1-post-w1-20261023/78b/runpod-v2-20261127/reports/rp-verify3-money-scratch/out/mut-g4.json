@@ -1,0 +1,58 @@
+{
+ "mode": "gated",
+ "tests": [
+  "runkit/stage1-78b/tests/test_gated_78b.py",
+  "runkit/stage1-78b/tests/test_pp10_guard.py",
+  "runkit/stage1-78b/tests/test_pp10_process_wide.py"
+ ],
+ "utc_start": "2026-11-28T10:29:08+00:00",
+ "results": [
+  {
+   "id": "VH28",
+   "describes": "a listing that failed or is not complete exits 3 (the guard's own refusal code, which the guard-off decision goes past)",
+   "file": "host.py",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_r91_a_reply_that_is_not_2xx_refuses_the_read_the_listing_and_the_create[400]"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 109 passed in 24.76s"
+   },
+   "verdict": "killed"
+  },
+  {
+   "id": "VH29",
+   "describes": "a page that says hasNextPage true without a cursor ends the listing as if it were whole",
+   "file": "host.py",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_r91_a_listing_that_is_not_complete_refuses_and_never_gives_a_shorter_list[a next page with an empty cursor]"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 123 passed in 28.24s"
+   },
+   "verdict": "killed"
+  },
+  {
+   "id": "VH30",
+   "describes": "the orphan exit of a create says how many stops were ASKED, not confirmed: every stop whose action was accepted counts",
+   "file": "host.py",
+   "result": {
+    "exit": 0,
+    "failed": [],
+    "errors": 0,
+    "tail": "372 passed in 64.37s (0:01:04)"
+   },
+   "verdict": "survived"
+  }
+ ],
+ "baseline": {
+  "exit": 0,
+  "failed": [],
+  "errors": 0,
+  "tail": "372 passed in 91.07s (0:01:31)"
+ },
+ "utc_end": "2026-11-28T10:32:48+00:00"
+}

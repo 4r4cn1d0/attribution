@@ -1,0 +1,88 @@
+{
+ "mode": "gated",
+ "tests": [
+  "runkit/stage1-78b/tests/test_gated_78b.py",
+  "runkit/stage1-78b/tests/test_pp10_guard.py",
+  "runkit/stage1-78b/tests/test_pp10_process_wide.py"
+ ],
+ "utc_start": "2026-11-28T10:13:47+00:00",
+ "results": [
+  {
+   "id": "VB3",
+   "describes": "a refused check writes no budget-checks.jsonl line",
+   "file": "budget.py",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_the_guard_counts_the_new_pod_at_its_full_cap"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 70 passed in 22.54s"
+   },
+   "verdict": "killed"
+  },
+  {
+   "id": "VB5",
+   "describes": "a counted pod priced above $10/h counts at $10/h only",
+   "file": "budget.py",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_r91_f1_a_counted_pod_without_a_price_counts_at_the_ten_dollar_limit_never_at_zero[above the limit (not a pod of a kit)]"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 171 passed in 46.54s"
+   },
+   "verdict": "killed"
+  },
+  {
+   "id": "VB6",
+   "describes": "a counted pod priced under $1.85/h... a pod with a price counts at the planning price when that is lower",
+   "file": "budget.py",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_r91_the_budget_counts_every_pod_whose_status_is_not_exited_or_terminated[PROVISIONING-True]"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 134 passed in 38.95s"
+   },
+   "verdict": "killed"
+  },
+  {
+   "id": "VB7",
+   "describes": "a listed pod that also has a create intent (no pod.json yet) is counted once: the intent is dropped when any pod is listed under a counted status",
+   "file": "budget.py",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_r91_f2_a_create_intent_without_a_pod_record_is_in_the_committed_spend_until_its_cap"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 219 passed in 58.59s"
+   },
+   "verdict": "killed"
+  },
+  {
+   "id": "VA1",
+   "describes": "account.py exits 0 on a listing that is not complete",
+   "file": "account.py",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_r91_account_lists_the_pods_the_same_way_and_prints_the_same_summary_fields"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 153 passed in 39.14s"
+   },
+   "verdict": "killed"
+  }
+ ],
+ "baseline": {
+  "exit": 0,
+  "failed": [],
+  "errors": 0,
+  "tail": "372 passed in 78.09s (0:01:18)"
+ },
+ "utc_end": "2026-11-28T10:18:54+00:00"
+}

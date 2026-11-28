@@ -1,0 +1,526 @@
+{
+  "root": "/private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-verify3-regress-scratch/C/scripts/gate_b_mac_judges/pod",
+  "scope": "rest",
+  "counts": {
+    "v1-field": 25,
+    "v1": 5
+  },
+  "files_needing_migration": [
+    "granite_summary.py",
+    "judge_pod.py",
+    "podhost.py"
+  ],
+  "kept_on_purpose": [],
+  "marked_false_positive": [],
+  "prose_only": [
+    "README.md",
+    "judge_pod.py",
+    "podhost.py"
+  ],
+  "already_v2": [],
+  "job_api_leave_alone": [],
+  "hits": [
+    {
+      "prose": true,
+      "file": "README.md",
+      "line": 121,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "interruptible",
+      "text": "`runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404`, `NVIDIA A100-SXM4-80GB`, SECURE cloud, not interruptible, the",
+      "marker": null,
+      "notes": [
+        "Removed in v2 \u2014 no equivalent. Drop it or stay on v1/GraphQL for this call."
+      ],
+      "matches": [
+        "interruptible"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "README.md",
+      "line": 125,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "costPerHr",
+      "text": "hours). `pod.json` is saved by then, so every kit's `budget.py` counts the new pod at its real `costPerHr`",
+      "marker": null,
+      "notes": [
+        "\u2192 `cost`"
+      ],
+      "matches": [
+        "costPerHr"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "README.md",
+      "line": 198,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "- Then the pod is stopped (never deleted) and the stop is confirmed (`desiredStatus` EXITED). If the stop is not",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "granite_summary.py",
+      "line": 465,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "machine (",
+      "text": "raise Refusal(f\"the prepared set {name} is not on this machine ({folder})\")",
+      "marker": null,
+      "notes": [
+        "The v1/GraphQL `machine` object is gone in v2. Only `dataCenterId` survives."
+      ],
+      "matches": [
+        "machine ("
+      ]
+    },
+    {
+      "prose": true,
+      "file": "judge_pod.py",
+      "line": 32,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "costPerHr",
+      "text": "every kit's budget.py now counts the new pod at its real costPerHr until its cap. Refused guard: exit 3 (before the",
+      "marker": null,
+      "notes": [
+        "\u2192 `cost`"
+      ],
+      "matches": [
+        "costPerHr"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "judge_pod.py",
+      "line": 807,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "costPerHr",
+      "text": "log(\"created\", pod_id=pod.get(\"id\"), name=pod.get(\"name\"), cost_per_hr=pod.get(\"costPerHr\"),",
+      "marker": null,
+      "notes": [
+        "\u2192 `cost`"
+      ],
+      "matches": [
+        "costPerHr"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "judge_pod.py",
+      "line": 809,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "costPerHr",
+      "text": "# pod.json is saved: every kit's budget.py now counts this pod at its real costPerHr until its cap",
+      "marker": null,
+      "notes": [
+        "\u2192 `cost`"
+      ],
+      "matches": [
+        "costPerHr"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "judge_pod.py",
+      "line": 811,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "costPerHr",
+      "text": "log(\"budget-guard-after-create\", allowed=allowed, hours=0.0, cost_per_hr=pod.get(\"costPerHr\"), guard=summary)",
+      "marker": null,
+      "notes": [
+        "\u2192 `cost`"
+      ],
+      "matches": [
+        "costPerHr"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "podhost.py",
+      "line": 12,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "interruptible",
+      "text": "SECURE cloud, not interruptible, port 22 with a public IP, the kit's SSH key (its path only; never read here);",
+      "marker": null,
+      "notes": [
+        "Removed in v2 \u2014 no equivalent. Drop it or stay on v1/GraphQL for this call."
+      ],
+      "matches": [
+        "interruptible"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "podhost.py",
+      "line": 17,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "costPerHr",
+      "text": "limit (PRICE_GUARD = inf), replaced on 9 Oct 2026 15:29 UTC by a $10/h limit (PRICE_GUARD = 10.0). A created pod whose costPerHr is not a finite number (missing, a string, a bool, NaN or",
+      "marker": null,
+      "notes": [
+        "\u2192 `cost`"
+      ],
+      "matches": [
+        "costPerHr"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "podhost.py",
+      "line": 29,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods/{id}/stop",
+      "text": "- the same stop: POST /pods/{id}/stop retried, then GET /pods/{id} until desiredStatus is EXITED (never delete);",
+      "marker": null,
+      "notes": [
+        "\u2192 POST /v2/pods/{id}/action with {\"action\": \"start|stop|restart\"}. v1 `reset` has no direct v2 action."
+      ],
+      "matches": [
+        "/pods/{id}/stop"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "podhost.py",
+      "line": 29,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "- the same stop: POST /pods/{id}/stop retried, then GET /pods/{id} until desiredStatus is EXITED (never delete);",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "podhost.py",
+      "line": 77,
+      "generation": "v1",
+      "resource": "base",
+      "match": "rest.runpod.io/v1",
+      "text": "REST = \"https://rest.runpod.io/v1\"",
+      "marker": null,
+      "notes": [
+        "REST v1 base URL. \u2192 https://api.runpod.io/v2"
+      ],
+      "matches": [
+        "rest.runpod.io/v1"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "podhost.py",
+      "line": 90,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "SAFE = (\"id\", \"name\", \"desiredStatus\", \"costPerHr\", \"machineId\", \"lastStartedAt\", \"lastStatusChange\", \"publicIp\",",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)",
+        "\u2192 `cost`",
+        "Removed in v2. Host identity is no longer exposed; `dataCenterId` is the placement field that remains.",
+        "\u2192 `runtime.ports[]` (`{private, public, type, ip}`), populated only while RUNNING."
+      ],
+      "matches": [
+        "desiredStatus",
+        "costPerHr",
+        "machineId",
+        "publicIp"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "podhost.py",
+      "line": 91,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "containerDiskInGb",
+      "text": "\"portMappings\", \"gpu\", \"volumeInGb\", \"containerDiskInGb\")",
+      "marker": null,
+      "notes": [
+        "\u2192 `disk`",
+        "\u2192 `mounts.persistent.size`",
+        "\u2192 `runtime.ports[]` (`{private, public, type, ip}`), populated only while RUNNING."
+      ],
+      "matches": [
+        "containerDiskInGb",
+        "volumeInGb",
+        "portMappings"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "podhost.py",
+      "line": 176,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "\"\"\"Stop one pod by id: retry the stop, then read the pod until its desiredStatus is EXITED (never delete).\"\"\"",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "podhost.py",
+      "line": 180,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods/{pod_id}/stop",
+      "text": "status, _ = api(\"POST\", f\"/pods/{pod_id}/stop\")",
+      "marker": null,
+      "notes": [
+        "\u2192 POST /v2/pods/{id}/action with {\"action\": \"start|stop|restart\"}. v1 `reset` has no direct v2 action."
+      ],
+      "matches": [
+        "/pods/{pod_id}/stop"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "podhost.py",
+      "line": 187,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "seen = pod.get(\"desiredStatus\") if code == 200 and isinstance(pod, dict) else seen",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "podhost.py",
+      "line": 191,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "return {\"utc\": now(), \"status\": status, \"attempts\": attempts, \"desiredStatus\": seen, \"confirmed\": seen == \"EXITED\"}",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "podhost.py",
+      "line": 220,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "status, pods = api(\"GET\", \"/pods\")",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "podhost.py",
+      "line": 227,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "(desiredStatus EXITED), raises StopUnconfirmed with the listed pods' ids and names before the name suffix moves,",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "podhost.py",
+      "line": 261,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "found = [p for p in self.named_pods() if p.get(\"desiredStatus\") != \"EXITED\"]",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "podhost.py",
+      "line": 338,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "imageName",
+      "text": "request = {\"name\": self.name(), \"imageName\": IMAGE, \"gpuTypeIds\": [GPU], \"gpuCount\": 1, \"cloudType\": \"SECURE\",",
+      "marker": null,
+      "notes": [
+        "\u2192 `image`",
+        "\u2192 `gpu.id` (pods, single type) or `gpu.pools` (serverless, pool IDs). v2 takes no fallback list \u2014 see breaking-changes.md.",
+        "\u2192 `gpu.count`",
+        "\u2192 `cloud`"
+      ],
+      "matches": [
+        "imageName",
+        "gpuTypeIds",
+        "gpuCount",
+        "cloudType"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "podhost.py",
+      "line": 339,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "containerDiskInGb",
+      "text": "\"interruptible\": False, \"containerDiskInGb\": CONTAINER_DISK_GB, \"volumeInGb\": VOLUME_GB,",
+      "marker": null,
+      "notes": [
+        "\u2192 `disk`",
+        "\u2192 `mounts.persistent.size`",
+        "Removed in v2 \u2014 no equivalent. Drop it or stay on v1/GraphQL for this call."
+      ],
+      "matches": [
+        "containerDiskInGb",
+        "volumeInGb",
+        "interruptible"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "podhost.py",
+      "line": 340,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "volumeMountPath",
+      "text": "\"volumeMountPath\": \"/workspace\", \"ports\": [\"22/tcp\"], \"supportPublicIp\": True, \"env\": env,",
+      "marker": null,
+      "notes": [
+        "\u2192 `mounts.persistent.path` (or `mounts.network[0].path`)",
+        "Removed in v2 \u2014 no equivalent. Drop it or stay on v1/GraphQL for this call."
+      ],
+      "matches": [
+        "volumeMountPath",
+        "supportPublicIp"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "podhost.py",
+      "line": 341,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "dockerStartCmd",
+      "text": "\"dockerStartCmd\": settings[\"docker_start_cmd\"]}",
+      "marker": null,
+      "notes": [
+        "\u2192 `args` (a single string). v2 has no separate entrypoint override."
+      ],
+      "matches": [
+        "dockerStartCmd"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "podhost.py",
+      "line": 347,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "status, pod = api(\"POST\", \"/pods\", request)",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "podhost.py",
+      "line": 363,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "costPerHr",
+      "text": "price = pod.get(\"costPerHr\")",
+      "marker": null,
+      "notes": [
+        "\u2192 `cost`"
+      ],
+      "matches": [
+        "costPerHr"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "podhost.py",
+      "line": 366,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "costPerHr",
+      "text": "save(self.records / \"price-guard-stop.json\", {\"utc\": now(), \"costPerHr\": str(price), \"stop\": result})",
+      "marker": null,
+      "notes": [
+        "\u2192 `cost`"
+      ],
+      "matches": [
+        "costPerHr"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "podhost.py",
+      "line": 389,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "publicIp",
+      "text": "ip, ports = latest.get(\"publicIp\"), latest.get(\"portMappings\") or {}",
+      "marker": null,
+      "notes": [
+        "\u2192 `runtime.ports[]` (`{private, public, type, ip}`), populated only while RUNNING."
+      ],
+      "matches": [
+        "publicIp"
+      ]
+    }
+  ]
+}

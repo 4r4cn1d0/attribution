@@ -1,0 +1,59 @@
+--- /private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-fix6-scratch/before/budget.py	2026-11-28 18:57:25
++++ /private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-verify6-scratch/C/runkit/stage1-78b/budget.py	2026-11-28 20:13:46
+@@ -1,5 +1,7 @@
+-"""Budget guard for the Gate B kit (administrative; reads the account, changes nothing; from
+-runkit/family-probe/budget.py, its rule unchanged ([D9] B-7): the caps it reads also come from the Gate B kits).
++"""Budget guard for the 7-8B kit (administrative; reads the account, changes nothing). It is the stage-1 kit's
++budget.py, which came from runkit/family-probe/budget.py ([D9] B-7), with the rule changes named below (R-91: which
++pods count and at what price; R-93: a pod id recorded in two kit folders). The caps it reads come from this kit and
++from every kit folder beside it (KITS_GLOB).
+ 
+ The user's rule (5 Oct 2026): do the most possible with the current balance, and lose nothing if the funding runs out.
+ So a pod may be created only if, after counting every running pod of this account at its full remaining stop-timer
+@@ -27,7 +29,7 @@
+     python3.11 budget.py check HOURS PRICE     exit 0 if a new pod of HOURS at PRICE $/h is allowed, else 3
+ 
+ Review fix 12: a create-intent.json without a pod.json, in any kit, is a pod whose create may be in flight; it counts
+-at PLANNING_PRICE (gateb_rules.PLANNING_PRICE_USD, [D20]) until its cap. launch.py and host.py extend-cap hold lock() (one shared lock file beside the kits) from
++at PLANNING_PRICE (stage1_rules.PLANNING_PRICE_USD, [D20]) until its cap. launch.py and host.py extend-cap hold lock() (one shared lock file beside the kits) from
+ the check through the create or the extension, so two launches can never both pass on the same free balance.
+ """
+ import contextlib, datetime as dt, fcntl, json, math, os, pathlib, sys, urllib.error, urllib.request
+@@ -70,7 +72,8 @@
+ 
+ 
+ def kit_folders() -> list[pathlib.Path]:
+-    """This kit and every family-probe working copy beside it (tmp/family-probe-*)."""
++    """This kit's folder and every folder beside it that one of KITS_GLOB's patterns matches: family-probe-* (this
++    kit's own working copies are among them), gate-b-olmo* and stage1-olmo*."""
+     folders = {HERE.resolve()}
+     folders.update(p.resolve() for pattern in KITS_GLOB for p in HERE.parent.glob(pattern) if p.is_dir())
+     return sorted(folders)
+@@ -79,9 +82,11 @@
+ def caps_by_pod_id() -> dict:
+     """pod id -> the later of its recorded cap and its host's cap-override.json, over every kit. A pod id that is
+     recorded in more than one kit folder (a copied hosts folder) keeps the LATEST of those caps, whichever folder
+-    sorts last (R-93, VM-8). The caps are compared as times, and if one of them cannot be read as a time with a zone
+-    the comparison raises (TypeError or ValueError): budget.py then ends non-zero (not the guard's own exit 3), which
+-    every caller takes as a refusal, for a stopped pod too (R-94, VX-4: the safe side, kept on purpose)."""
++    sorts last (R-93, VM-8). The caps are compared as times. If exactly one of the two has no zone, or one is not a
++    time, the comparison raises (TypeError or ValueError): budget.py then ends non-zero (not the guard's own exit 3),
++    which every caller takes as a refusal, for a stopped pod too (R-94, VX-4: the safe side, kept on purpose). Two
++    caps that both have no zone compare as written, with no error here (fix round 6, VY-4): the guard then refuses
++    only for a counted pod (hours_left() raises TypeError for a cap without a zone), not for a stopped one."""
+     out = {}
+     for kit in kit_folders():
+         for p in (kit / "hosts").glob("*/pod.json"):
+@@ -119,8 +124,10 @@
+ 
+ 
+ def hours_left(cap: str | None, now: dt.datetime) -> float:
+-    """Upper bound of a RUNNING pod's remaining hours: until its recorded cap, or CAP_FALLBACK_H when no cap is
+-    recorded OR the recorded cap has passed (a pod still running after its cap means its stop timer failed)."""
++    """Upper bound of a counted pod's remaining hours (since R-91 every pod that counts_as_running(): RUNNING,
++    PROVISIONING, STARTING, ERROR, an unknown or a missing status): until its recorded cap, or CAP_FALLBACK_H when no
++    cap is recorded OR the recorded cap has passed (a pod still up after its cap means its stop timer failed). A cap
++    without a zone raises TypeError (the clock has one): the guard then ends non-zero, a refusal."""
+     if not cap:
+         return CAP_FALLBACK_H
+     hours = (dt.datetime.fromisoformat(cap) - now).total_seconds() / 3600

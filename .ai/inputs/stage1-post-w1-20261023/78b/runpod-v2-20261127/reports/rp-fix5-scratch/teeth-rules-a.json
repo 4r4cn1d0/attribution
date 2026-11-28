@@ -1,0 +1,51 @@
+{
+ "BASELINE": {
+  "exit": 0,
+  "tail": "72 passed in 2.05s"
+ },
+ "R94-m-rules-launch-invalid-operation-not-caught": {
+  "exit": 1,
+  "failed": [
+   "test_10_zero_hold_guard"
+  ],
+  "errors": 0,
+  "where": [
+   "runkit/stage1-78b/tests/test_rules_78b.py:818: in test_10_zero_hold_guard"
+  ],
+  "E": [
+   "E   AssertionError: 1e+26",
+   "E   assert 'InvalidOperation' == 'Refused: a b...nt arithmetic'",
+   "E"
+  ]
+ },
+ "T2-m-launch-no-finite": {
+  "exit": 1,
+  "failed": [
+   "test_10_zero_hold_guard"
+  ],
+  "errors": 0,
+  "where": [
+   "runkit/stage1-78b/tests/test_rules_78b.py:802: in test_10_zero_hold_guard"
+  ],
+  "E": [
+   "E   AssertionError: 100000000000000000...0000000000000000000",
+   "E   assert 'Refused: a b...nt arithmetic' == 'Refused: a r...e for a float'",
+   "E"
+  ]
+ },
+ "T2-m-hold-floor": {
+  "exit": 1,
+  "failed": [
+   "test_10_zero_hold_guard"
+  ],
+  "errors": 0,
+  "where": [
+   "runkit/stage1-78b/tests/test_rules_78b.py:775: in test_10_zero_hold_guard"
+  ],
+  "E": [
+   "E   assert not True",
+   "E    +  where True = <function launch_allowed at 0x10ad43380>(13.85, 4.25)",
+   "E    +    where <function launch_allowed at 0x10ad43380> = R.launch_allowed"
+  ]
+ }
+}

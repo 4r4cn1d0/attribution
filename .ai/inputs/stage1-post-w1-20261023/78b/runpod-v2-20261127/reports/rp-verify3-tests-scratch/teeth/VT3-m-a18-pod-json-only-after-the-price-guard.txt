@@ -1,0 +1,297 @@
+....................................................................F... [ 19%]
+........................................................................ [ 38%]
+........................................................................ [ 58%]
+............FFFFF....................................................... [ 77%]
+........................................................................ [ 96%]
+............                                                             [100%]
+=================================== FAILURES ===================================
+_ test_r91_a_reply_with_only_the_v1_price_key_has_no_price_and_the_pod_is_stopped _
+runkit/stage1-78b/tests/test_gated_78b.py:797: in test_r91_a_reply_with_only_the_v1_price_key_has_no_price_and_the_pod_is_stopped
+    assert json.loads((w.root / "hosts" / name / "pod.json").read_text())["costPerHr"] is None
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/spiderishi/.local/share/uv/python/cpython-3.11.15-macos-aarch64-none/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/spiderishi/.local/share/uv/python/cpython-3.11.15-macos-aarch64-none/lib/python3.11/pathlib.py:1044: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-verify3-tests-scratch/runs/teeth-b01.scratch/pt-3/test_r91_a_reply_with_only_the0/tmp/family-probe-s78-olmo2-7b-0/hosts/olmo2-7b-0-1/pod.json'
+---------------------------- Captured stdout setup -----------------------------
+need N (block 0, both families, one launch of 2 pods; KCR:177): $56.06 (guard $44.85, spend upper $33.30, contingency $11.21)
+need N this family's pod alone (olmo2-7b-0-1, cap 8.50 h, spend upper $12.50): $27.16
+need retrain pod olmo2-7b (a0-1101, engine Y, recipe S_78 after the anchor job; ruling 10, addendum A2, A8; cap 4.50 h, guard $14.33): $17.91
+need retrain pod llama31-8b (a0-1101, engine Y, recipe S_78 after the anchor job; ruling 10, addendum A2, A8; cap 4.50 h, guard $14.33): $17.91
+need scorer pod olmo2-7b untuned_answers (the untuned-answers pass under the main recipe (PP1, PP2); single-job E cap 6.00 h, guard $17.10; KD6, the check's C1 and M3): $21.38
+need scorer pod olmo2-7b o_only (the O-ext pass at one state (the check's M1); single-job E cap 3.75 h, guard $12.94; KD6, the check's C1 and M3): $16.18
+need scorer pod olmo2-7b o_only_with_regenerate (a reused a0 side unit regenerated train only, checked against its fingerprints, then the O-ext pass on its e1 state (PP17; ruling 7; M1); 3 pods, one per reused a0 seed, each: single-job E cap 4.50 h, guard $14.33; KD6, the check's C1 and M3): $17.91
+need scorer pod olmo2-7b anchor (the anchor job before S_78 (addendum A1, A2); single-job E cap 2.25 h, guard $10.16; KD6, the check's C1 and M3): $12.70
+need scorer pod olmo2-7b rep_pass (REQ-3's representation pass, scripts/stage1/representation_pass.py; recipe S_78 (PP3, PP4, PP8); single-job E cap 4.75 h, guard $14.79; KD6, the check's C1 and M3): $18.49
+need scorer pod olmo2-7b a1_pass (A1's attributes pass on the a0-1101 retrain's q and e1 states; recipe S_78; A1's 16.5 h cap at most (PP3, PP8, KD6); single-job E cap 16.50 h, guard $36.53; KD6, the check's C1 and M3): $45.66
+need scorer pod olmo2-7b l1_scan (the L1 scan (engine X; PP4); single-job E cap 4.75 h, guard $14.79; KD6, the check's C1 and M3): $18.49
+need scorer pod olmo2-7b classifier (the classifier under recipe S_78, as at 1B (PP4, PP8); single-job E cap 3.25 h, guard $12.01; KD6, the check's C1 and M3): $15.01
+need scorer pod olmo2-7b c0 (c0 on an engine-X unit (B17's X-pin check); single-job E cap 4.25 h, guard $13.86; KD6, the check's C1 and M3): $17.33
+need scorer pod llama31-8b untuned_answers (the untuned-answers pass under the main recipe (PP1, PP2); single-job E cap 6.00 h, guard $17.10; KD6, the check's C1 and M3): $21.38
+need scorer pod llama31-8b o_only (the O-ext pass at one state (the check's M1); single-job E cap 3.75 h, guard $12.94; KD6, the check's C1 and M3): $16.18
+need scorer pod llama31-8b o_only_with_regenerate (a reused a0 side unit regenerated train only, checked against its fingerprints, then the O-ext pass on its e1 state (PP17; ruling 7; M1); 2 pods, one per reused a0 seed, each: single-job E cap 4.50 h, guard $14.33; KD6, the check's C1 and M3): $17.91
+need scorer pod llama31-8b anchor (the anchor job before S_78 (addendum A1, A2); single-job E cap 2.25 h, guard $10.16; KD6, the check's C1 and M3): $12.70
+need scorer pod llama31-8b rep_pass (REQ-3's representation pass, scripts/stage1/representation_pass.py; recipe S_78 (PP3, PP4, PP8); single-job E cap 4.75 h, guard $14.79; KD6, the check's C1 and M3): $18.49
+need scorer pod llama31-8b a1_pass (A1's attributes pass on the a0-1101 retrain's q and e1 states; recipe S_78; A1's 16.5 h cap at most (PP3, PP8, KD6); single-job E cap 16.50 h, guard $36.53; KD6, the check's C1 and M3): $45.66
+need scorer pod llama31-8b l1_scan (the L1 scan (engine X; PP4); single-job E cap 4.75 h, guard $14.79; KD6, the check's C1 and M3): $18.49
+need scorer pod llama31-8b classifier (the classifier under recipe S_78, as at 1B (PP4, PP8); single-job E cap 3.25 h, guard $12.01; KD6, the check's C1 and M3): $15.01
+need scorer pod llama31-8b c0 (c0 on an engine-X unit (B17's X-pin check); single-job E cap 4.50 h, guard $14.33; KD6, the check's C1 and M3): $17.91
+idle storage (KD5; E, KCR:161): about $0.33 per day per stopped 50 GB pod that keeps its states ($0.20 per GB per month); N's 2 pods kept stopped: $0.67 per day, about $20.00 per month; counted in no guard
+idle storage retrain olmo2-7b (KD5, PP14; E, KCR:161): keeps the a0-1101 retrain's q and e1 states for A1's pass (PP3); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer olmo2-7b a1_pass (KD5, PP14; E, KCR:161): holds the retrain's q and e1 states that A1's pass reads (PP3, PP16); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer olmo2-7b o_only_with_regenerate 1101 (KD5, PP14; E, KCR:161): keeps the regenerated a0 unit's states (PP17; a train-only job like the retrain); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer olmo2-7b o_only_with_regenerate 1102 (KD5, PP14; E, KCR:161): keeps the regenerated a0 unit's states (PP17; a train-only job like the retrain); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer olmo2-7b o_only_with_regenerate 1103 (KD5, PP14; E, KCR:161): keeps the regenerated a0 unit's states (PP17; a train-only job like the retrain); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer olmo2-7b c0 (KD5, PP14; E, KCR:161): keeps its R_1 training unit's states (lean_eval_job.py's OUT/train; the light pull leaves them); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage retrain llama31-8b (KD5, PP14; E, KCR:161): keeps the a0-1101 retrain's q and e1 states for A1's pass (PP3); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer llama31-8b a1_pass (KD5, PP14; E, KCR:161): holds the retrain's q and e1 states that A1's pass reads (PP3, PP16); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer llama31-8b o_only_with_regenerate 1101 (KD5, PP14; E, KCR:161): keeps the regenerated a0 unit's states (PP17; a train-only job like the retrain); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer llama31-8b o_only_with_regenerate 1102 (KD5, PP14; E, KCR:161): keeps the regenerated a0 unit's states (PP17; a train-only job like the retrain); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer llama31-8b c0 (KD5, PP14; E, KCR:161): keeps its R_1 training unit's states (lean_eval_job.py's OUT/train; the light pull leaves them); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage block 0 in all (KD5, PP14; E): 13 pods if every pod above is kept stopped: $4.33 per day, about $130.00 per month; counted in no guard
+_ test_r91_f3_a_create_whose_reply_has_a_price_that_is_not_above_zero_stops_the_pod_at_once[a little below zero] _
+runkit/stage1-78b/tests/test_gated_78b.py:2320: in test_r91_f3_a_create_whose_reply_has_a_price_that_is_not_above_zero_stops_the_pod_at_once
+    assert json.loads((folder / "pod.json").read_text())["costPerHr"] == price
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/spiderishi/.local/share/uv/python/cpython-3.11.15-macos-aarch64-none/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/spiderishi/.local/share/uv/python/cpython-3.11.15-macos-aarch64-none/lib/python3.11/pathlib.py:1044: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-verify3-tests-scratch/runs/teeth-b01.scratch/pt-3/test_r91_f3_a_create_whose_rep0/tmp/family-probe-s78-olmo2-7b-0/hosts/olmo2-7b-0-1/pod.json'
+---------------------------- Captured stdout setup -----------------------------
+need N (block 0, both families, one launch of 2 pods; KCR:177): $56.06 (guard $44.85, spend upper $33.30, contingency $11.21)
+need N this family's pod alone (olmo2-7b-0-1, cap 8.50 h, spend upper $12.50): $27.16
+need retrain pod olmo2-7b (a0-1101, engine Y, recipe S_78 after the anchor job; ruling 10, addendum A2, A8; cap 4.50 h, guard $14.33): $17.91
+need retrain pod llama31-8b (a0-1101, engine Y, recipe S_78 after the anchor job; ruling 10, addendum A2, A8; cap 4.50 h, guard $14.33): $17.91
+need scorer pod olmo2-7b untuned_answers (the untuned-answers pass under the main recipe (PP1, PP2); single-job E cap 6.00 h, guard $17.10; KD6, the check's C1 and M3): $21.38
+need scorer pod olmo2-7b o_only (the O-ext pass at one state (the check's M1); single-job E cap 3.75 h, guard $12.94; KD6, the check's C1 and M3): $16.18
+need scorer pod olmo2-7b o_only_with_regenerate (a reused a0 side unit regenerated train only, checked against its fingerprints, then the O-ext pass on its e1 state (PP17; ruling 7; M1); 3 pods, one per reused a0 seed, each: single-job E cap 4.50 h, guard $14.33; KD6, the check's C1 and M3): $17.91
+need scorer pod olmo2-7b anchor (the anchor job before S_78 (addendum A1, A2); single-job E cap 2.25 h, guard $10.16; KD6, the check's C1 and M3): $12.70
+need scorer pod olmo2-7b rep_pass (REQ-3's representation pass, scripts/stage1/representation_pass.py; recipe S_78 (PP3, PP4, PP8); single-job E cap 4.75 h, guard $14.79; KD6, the check's C1 and M3): $18.49
+need scorer pod olmo2-7b a1_pass (A1's attributes pass on the a0-1101 retrain's q and e1 states; recipe S_78; A1's 16.5 h cap at most (PP3, PP8, KD6); single-job E cap 16.50 h, guard $36.53; KD6, the check's C1 and M3): $45.66
+need scorer pod olmo2-7b l1_scan (the L1 scan (engine X; PP4); single-job E cap 4.75 h, guard $14.79; KD6, the check's C1 and M3): $18.49
+need scorer pod olmo2-7b classifier (the classifier under recipe S_78, as at 1B (PP4, PP8); single-job E cap 3.25 h, guard $12.01; KD6, the check's C1 and M3): $15.01
+need scorer pod olmo2-7b c0 (c0 on an engine-X unit (B17's X-pin check); single-job E cap 4.25 h, guard $13.86; KD6, the check's C1 and M3): $17.33
+need scorer pod llama31-8b untuned_answers (the untuned-answers pass under the main recipe (PP1, PP2); single-job E cap 6.00 h, guard $17.10; KD6, the check's C1 and M3): $21.38
+need scorer pod llama31-8b o_only (the O-ext pass at one state (the check's M1); single-job E cap 3.75 h, guard $12.94; KD6, the check's C1 and M3): $16.18
+need scorer pod llama31-8b o_only_with_regenerate (a reused a0 side unit regenerated train only, checked against its fingerprints, then the O-ext pass on its e1 state (PP17; ruling 7; M1); 2 pods, one per reused a0 seed, each: single-job E cap 4.50 h, guard $14.33; KD6, the check's C1 and M3): $17.91
+need scorer pod llama31-8b anchor (the anchor job before S_78 (addendum A1, A2); single-job E cap 2.25 h, guard $10.16; KD6, the check's C1 and M3): $12.70
+need scorer pod llama31-8b rep_pass (REQ-3's representation pass, scripts/stage1/representation_pass.py; recipe S_78 (PP3, PP4, PP8); single-job E cap 4.75 h, guard $14.79; KD6, the check's C1 and M3): $18.49
+need scorer pod llama31-8b a1_pass (A1's attributes pass on the a0-1101 retrain's q and e1 states; recipe S_78; A1's 16.5 h cap at most (PP3, PP8, KD6); single-job E cap 16.50 h, guard $36.53; KD6, the check's C1 and M3): $45.66
+need scorer pod llama31-8b l1_scan (the L1 scan (engine X; PP4); single-job E cap 4.75 h, guard $14.79; KD6, the check's C1 and M3): $18.49
+need scorer pod llama31-8b classifier (the classifier under recipe S_78, as at 1B (PP4, PP8); single-job E cap 3.25 h, guard $12.01; KD6, the check's C1 and M3): $15.01
+need scorer pod llama31-8b c0 (c0 on an engine-X unit (B17's X-pin check); single-job E cap 4.50 h, guard $14.33; KD6, the check's C1 and M3): $17.91
+idle storage (KD5; E, KCR:161): about $0.33 per day per stopped 50 GB pod that keeps its states ($0.20 per GB per month); N's 2 pods kept stopped: $0.67 per day, about $20.00 per month; counted in no guard
+idle storage retrain olmo2-7b (KD5, PP14; E, KCR:161): keeps the a0-1101 retrain's q and e1 states for A1's pass (PP3); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer olmo2-7b a1_pass (KD5, PP14; E, KCR:161): holds the retrain's q and e1 states that A1's pass reads (PP3, PP16); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer olmo2-7b o_only_with_regenerate 1101 (KD5, PP14; E, KCR:161): keeps the regenerated a0 unit's states (PP17; a train-only job like the retrain); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer olmo2-7b o_only_with_regenerate 1102 (KD5, PP14; E, KCR:161): keeps the regenerated a0 unit's states (PP17; a train-only job like the retrain); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer olmo2-7b o_only_with_regenerate 1103 (KD5, PP14; E, KCR:161): keeps the regenerated a0 unit's states (PP17; a train-only job like the retrain); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer olmo2-7b c0 (KD5, PP14; E, KCR:161): keeps its R_1 training unit's states (lean_eval_job.py's OUT/train; the light pull leaves them); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage retrain llama31-8b (KD5, PP14; E, KCR:161): keeps the a0-1101 retrain's q and e1 states for A1's pass (PP3); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer llama31-8b a1_pass (KD5, PP14; E, KCR:161): holds the retrain's q and e1 states that A1's pass reads (PP3, PP16); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer llama31-8b o_only_with_regenerate 1101 (KD5, PP14; E, KCR:161): keeps the regenerated a0 unit's states (PP17; a train-only job like the retrain); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer llama31-8b o_only_with_regenerate 1102 (KD5, PP14; E, KCR:161): keeps the regenerated a0 unit's states (PP17; a train-only job like the retrain); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer llama31-8b c0 (KD5, PP14; E, KCR:161): keeps its R_1 training unit's states (lean_eval_job.py's OUT/train; the light pull leaves them); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage block 0 in all (KD5, PP14; E): 13 pods if every pod above is kept stopped: $4.33 per day, about $130.00 per month; counted in no guard
+_ test_r91_f3_a_create_whose_reply_has_a_price_that_is_not_above_zero_stops_the_pod_at_once[minus one] _
+runkit/stage1-78b/tests/test_gated_78b.py:2320: in test_r91_f3_a_create_whose_reply_has_a_price_that_is_not_above_zero_stops_the_pod_at_once
+    assert json.loads((folder / "pod.json").read_text())["costPerHr"] == price
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/spiderishi/.local/share/uv/python/cpython-3.11.15-macos-aarch64-none/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/spiderishi/.local/share/uv/python/cpython-3.11.15-macos-aarch64-none/lib/python3.11/pathlib.py:1044: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-verify3-tests-scratch/runs/teeth-b01.scratch/pt-3/test_r91_f3_a_create_whose_rep1/tmp/family-probe-s78-olmo2-7b-0/hosts/olmo2-7b-0-1/pod.json'
+---------------------------- Captured stdout setup -----------------------------
+need N (block 0, both families, one launch of 2 pods; KCR:177): $56.06 (guard $44.85, spend upper $33.30, contingency $11.21)
+need N this family's pod alone (olmo2-7b-0-1, cap 8.50 h, spend upper $12.50): $27.16
+need retrain pod olmo2-7b (a0-1101, engine Y, recipe S_78 after the anchor job; ruling 10, addendum A2, A8; cap 4.50 h, guard $14.33): $17.91
+need retrain pod llama31-8b (a0-1101, engine Y, recipe S_78 after the anchor job; ruling 10, addendum A2, A8; cap 4.50 h, guard $14.33): $17.91
+need scorer pod olmo2-7b untuned_answers (the untuned-answers pass under the main recipe (PP1, PP2); single-job E cap 6.00 h, guard $17.10; KD6, the check's C1 and M3): $21.38
+need scorer pod olmo2-7b o_only (the O-ext pass at one state (the check's M1); single-job E cap 3.75 h, guard $12.94; KD6, the check's C1 and M3): $16.18
+need scorer pod olmo2-7b o_only_with_regenerate (a reused a0 side unit regenerated train only, checked against its fingerprints, then the O-ext pass on its e1 state (PP17; ruling 7; M1); 3 pods, one per reused a0 seed, each: single-job E cap 4.50 h, guard $14.33; KD6, the check's C1 and M3): $17.91
+need scorer pod olmo2-7b anchor (the anchor job before S_78 (addendum A1, A2); single-job E cap 2.25 h, guard $10.16; KD6, the check's C1 and M3): $12.70
+need scorer pod olmo2-7b rep_pass (REQ-3's representation pass, scripts/stage1/representation_pass.py; recipe S_78 (PP3, PP4, PP8); single-job E cap 4.75 h, guard $14.79; KD6, the check's C1 and M3): $18.49
+need scorer pod olmo2-7b a1_pass (A1's attributes pass on the a0-1101 retrain's q and e1 states; recipe S_78; A1's 16.5 h cap at most (PP3, PP8, KD6); single-job E cap 16.50 h, guard $36.53; KD6, the check's C1 and M3): $45.66
+need scorer pod olmo2-7b l1_scan (the L1 scan (engine X; PP4); single-job E cap 4.75 h, guard $14.79; KD6, the check's C1 and M3): $18.49
+need scorer pod olmo2-7b classifier (the classifier under recipe S_78, as at 1B (PP4, PP8); single-job E cap 3.25 h, guard $12.01; KD6, the check's C1 and M3): $15.01
+need scorer pod olmo2-7b c0 (c0 on an engine-X unit (B17's X-pin check); single-job E cap 4.25 h, guard $13.86; KD6, the check's C1 and M3): $17.33
+need scorer pod llama31-8b untuned_answers (the untuned-answers pass under the main recipe (PP1, PP2); single-job E cap 6.00 h, guard $17.10; KD6, the check's C1 and M3): $21.38
+need scorer pod llama31-8b o_only (the O-ext pass at one state (the check's M1); single-job E cap 3.75 h, guard $12.94; KD6, the check's C1 and M3): $16.18
+need scorer pod llama31-8b o_only_with_regenerate (a reused a0 side unit regenerated train only, checked against its fingerprints, then the O-ext pass on its e1 state (PP17; ruling 7; M1); 2 pods, one per reused a0 seed, each: single-job E cap 4.50 h, guard $14.33; KD6, the check's C1 and M3): $17.91
+need scorer pod llama31-8b anchor (the anchor job before S_78 (addendum A1, A2); single-job E cap 2.25 h, guard $10.16; KD6, the check's C1 and M3): $12.70
+need scorer pod llama31-8b rep_pass (REQ-3's representation pass, scripts/stage1/representation_pass.py; recipe S_78 (PP3, PP4, PP8); single-job E cap 4.75 h, guard $14.79; KD6, the check's C1 and M3): $18.49
+need scorer pod llama31-8b a1_pass (A1's attributes pass on the a0-1101 retrain's q and e1 states; recipe S_78; A1's 16.5 h cap at most (PP3, PP8, KD6); single-job E cap 16.50 h, guard $36.53; KD6, the check's C1 and M3): $45.66
+need scorer pod llama31-8b l1_scan (the L1 scan (engine X; PP4); single-job E cap 4.75 h, guard $14.79; KD6, the check's C1 and M3): $18.49
+need scorer pod llama31-8b classifier (the classifier under recipe S_78, as at 1B (PP4, PP8); single-job E cap 3.25 h, guard $12.01; KD6, the check's C1 and M3): $15.01
+need scorer pod llama31-8b c0 (c0 on an engine-X unit (B17's X-pin check); single-job E cap 4.50 h, guard $14.33; KD6, the check's C1 and M3): $17.91
+idle storage (KD5; E, KCR:161): about $0.33 per day per stopped 50 GB pod that keeps its states ($0.20 per GB per month); N's 2 pods kept stopped: $0.67 per day, about $20.00 per month; counted in no guard
+idle storage retrain olmo2-7b (KD5, PP14; E, KCR:161): keeps the a0-1101 retrain's q and e1 states for A1's pass (PP3); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer olmo2-7b a1_pass (KD5, PP14; E, KCR:161): holds the retrain's q and e1 states that A1's pass reads (PP3, PP16); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer olmo2-7b o_only_with_regenerate 1101 (KD5, PP14; E, KCR:161): keeps the regenerated a0 unit's states (PP17; a train-only job like the retrain); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer olmo2-7b o_only_with_regenerate 1102 (KD5, PP14; E, KCR:161): keeps the regenerated a0 unit's states (PP17; a train-only job like the retrain); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer olmo2-7b o_only_with_regenerate 1103 (KD5, PP14; E, KCR:161): keeps the regenerated a0 unit's states (PP17; a train-only job like the retrain); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer olmo2-7b c0 (KD5, PP14; E, KCR:161): keeps its R_1 training unit's states (lean_eval_job.py's OUT/train; the light pull leaves them); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage retrain llama31-8b (KD5, PP14; E, KCR:161): keeps the a0-1101 retrain's q and e1 states for A1's pass (PP3); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer llama31-8b a1_pass (KD5, PP14; E, KCR:161): holds the retrain's q and e1 states that A1's pass reads (PP3, PP16); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer llama31-8b o_only_with_regenerate 1101 (KD5, PP14; E, KCR:161): keeps the regenerated a0 unit's states (PP17; a train-only job like the retrain); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer llama31-8b o_only_with_regenerate 1102 (KD5, PP14; E, KCR:161): keeps the regenerated a0 unit's states (PP17; a train-only job like the retrain); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer llama31-8b c0 (KD5, PP14; E, KCR:161): keeps its R_1 training unit's states (lean_eval_job.py's OUT/train; the light pull leaves them); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage block 0 in all (KD5, PP14; E): 13 pods if every pod above is kept stopped: $4.33 per day, about $130.00 per month; counted in no guard
+_ test_r91_f3_a_create_whose_reply_has_a_price_that_is_not_above_zero_stops_the_pod_at_once[minus zero] _
+runkit/stage1-78b/tests/test_gated_78b.py:2320: in test_r91_f3_a_create_whose_reply_has_a_price_that_is_not_above_zero_stops_the_pod_at_once
+    assert json.loads((folder / "pod.json").read_text())["costPerHr"] == price
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/spiderishi/.local/share/uv/python/cpython-3.11.15-macos-aarch64-none/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/spiderishi/.local/share/uv/python/cpython-3.11.15-macos-aarch64-none/lib/python3.11/pathlib.py:1044: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-verify3-tests-scratch/runs/teeth-b01.scratch/pt-3/test_r91_f3_a_create_whose_rep2/tmp/family-probe-s78-olmo2-7b-0/hosts/olmo2-7b-0-1/pod.json'
+---------------------------- Captured stdout setup -----------------------------
+need N (block 0, both families, one launch of 2 pods; KCR:177): $56.06 (guard $44.85, spend upper $33.30, contingency $11.21)
+need N this family's pod alone (olmo2-7b-0-1, cap 8.50 h, spend upper $12.50): $27.16
+need retrain pod olmo2-7b (a0-1101, engine Y, recipe S_78 after the anchor job; ruling 10, addendum A2, A8; cap 4.50 h, guard $14.33): $17.91
+need retrain pod llama31-8b (a0-1101, engine Y, recipe S_78 after the anchor job; ruling 10, addendum A2, A8; cap 4.50 h, guard $14.33): $17.91
+need scorer pod olmo2-7b untuned_answers (the untuned-answers pass under the main recipe (PP1, PP2); single-job E cap 6.00 h, guard $17.10; KD6, the check's C1 and M3): $21.38
+need scorer pod olmo2-7b o_only (the O-ext pass at one state (the check's M1); single-job E cap 3.75 h, guard $12.94; KD6, the check's C1 and M3): $16.18
+need scorer pod olmo2-7b o_only_with_regenerate (a reused a0 side unit regenerated train only, checked against its fingerprints, then the O-ext pass on its e1 state (PP17; ruling 7; M1); 3 pods, one per reused a0 seed, each: single-job E cap 4.50 h, guard $14.33; KD6, the check's C1 and M3): $17.91
+need scorer pod olmo2-7b anchor (the anchor job before S_78 (addendum A1, A2); single-job E cap 2.25 h, guard $10.16; KD6, the check's C1 and M3): $12.70
+need scorer pod olmo2-7b rep_pass (REQ-3's representation pass, scripts/stage1/representation_pass.py; recipe S_78 (PP3, PP4, PP8); single-job E cap 4.75 h, guard $14.79; KD6, the check's C1 and M3): $18.49
+need scorer pod olmo2-7b a1_pass (A1's attributes pass on the a0-1101 retrain's q and e1 states; recipe S_78; A1's 16.5 h cap at most (PP3, PP8, KD6); single-job E cap 16.50 h, guard $36.53; KD6, the check's C1 and M3): $45.66
+need scorer pod olmo2-7b l1_scan (the L1 scan (engine X; PP4); single-job E cap 4.75 h, guard $14.79; KD6, the check's C1 and M3): $18.49
+need scorer pod olmo2-7b classifier (the classifier under recipe S_78, as at 1B (PP4, PP8); single-job E cap 3.25 h, guard $12.01; KD6, the check's C1 and M3): $15.01
+need scorer pod olmo2-7b c0 (c0 on an engine-X unit (B17's X-pin check); single-job E cap 4.25 h, guard $13.86; KD6, the check's C1 and M3): $17.33
+need scorer pod llama31-8b untuned_answers (the untuned-answers pass under the main recipe (PP1, PP2); single-job E cap 6.00 h, guard $17.10; KD6, the check's C1 and M3): $21.38
+need scorer pod llama31-8b o_only (the O-ext pass at one state (the check's M1); single-job E cap 3.75 h, guard $12.94; KD6, the check's C1 and M3): $16.18
+need scorer pod llama31-8b o_only_with_regenerate (a reused a0 side unit regenerated train only, checked against its fingerprints, then the O-ext pass on its e1 state (PP17; ruling 7; M1); 2 pods, one per reused a0 seed, each: single-job E cap 4.50 h, guard $14.33; KD6, the check's C1 and M3): $17.91
+need scorer pod llama31-8b anchor (the anchor job before S_78 (addendum A1, A2); single-job E cap 2.25 h, guard $10.16; KD6, the check's C1 and M3): $12.70
+need scorer pod llama31-8b rep_pass (REQ-3's representation pass, scripts/stage1/representation_pass.py; recipe S_78 (PP3, PP4, PP8); single-job E cap 4.75 h, guard $14.79; KD6, the check's C1 and M3): $18.49
+need scorer pod llama31-8b a1_pass (A1's attributes pass on the a0-1101 retrain's q and e1 states; recipe S_78; A1's 16.5 h cap at most (PP3, PP8, KD6); single-job E cap 16.50 h, guard $36.53; KD6, the check's C1 and M3): $45.66
+need scorer pod llama31-8b l1_scan (the L1 scan (engine X; PP4); single-job E cap 4.75 h, guard $14.79; KD6, the check's C1 and M3): $18.49
+need scorer pod llama31-8b classifier (the classifier under recipe S_78, as at 1B (PP4, PP8); single-job E cap 3.25 h, guard $12.01; KD6, the check's C1 and M3): $15.01
+need scorer pod llama31-8b c0 (c0 on an engine-X unit (B17's X-pin check); single-job E cap 4.50 h, guard $14.33; KD6, the check's C1 and M3): $17.91
+idle storage (KD5; E, KCR:161): about $0.33 per day per stopped 50 GB pod that keeps its states ($0.20 per GB per month); N's 2 pods kept stopped: $0.67 per day, about $20.00 per month; counted in no guard
+idle storage retrain olmo2-7b (KD5, PP14; E, KCR:161): keeps the a0-1101 retrain's q and e1 states for A1's pass (PP3); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer olmo2-7b a1_pass (KD5, PP14; E, KCR:161): holds the retrain's q and e1 states that A1's pass reads (PP3, PP16); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer olmo2-7b o_only_with_regenerate 1101 (KD5, PP14; E, KCR:161): keeps the regenerated a0 unit's states (PP17; a train-only job like the retrain); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer olmo2-7b o_only_with_regenerate 1102 (KD5, PP14; E, KCR:161): keeps the regenerated a0 unit's states (PP17; a train-only job like the retrain); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer olmo2-7b o_only_with_regenerate 1103 (KD5, PP14; E, KCR:161): keeps the regenerated a0 unit's states (PP17; a train-only job like the retrain); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer olmo2-7b c0 (KD5, PP14; E, KCR:161): keeps its R_1 training unit's states (lean_eval_job.py's OUT/train; the light pull leaves them); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage retrain llama31-8b (KD5, PP14; E, KCR:161): keeps the a0-1101 retrain's q and e1 states for A1's pass (PP3); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer llama31-8b a1_pass (KD5, PP14; E, KCR:161): holds the retrain's q and e1 states that A1's pass reads (PP3, PP16); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer llama31-8b o_only_with_regenerate 1101 (KD5, PP14; E, KCR:161): keeps the regenerated a0 unit's states (PP17; a train-only job like the retrain); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer llama31-8b o_only_with_regenerate 1102 (KD5, PP14; E, KCR:161): keeps the regenerated a0 unit's states (PP17; a train-only job like the retrain); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer llama31-8b c0 (KD5, PP14; E, KCR:161): keeps its R_1 training unit's states (lean_eval_job.py's OUT/train; the light pull leaves them); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage block 0 in all (KD5, PP14; E): 13 pods if every pod above is kept stopped: $4.33 per day, about $130.00 per month; counted in no guard
+_ test_r91_f3_a_create_whose_reply_has_a_price_that_is_not_above_zero_stops_the_pod_at_once[zero] _
+runkit/stage1-78b/tests/test_gated_78b.py:2320: in test_r91_f3_a_create_whose_reply_has_a_price_that_is_not_above_zero_stops_the_pod_at_once
+    assert json.loads((folder / "pod.json").read_text())["costPerHr"] == price
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/spiderishi/.local/share/uv/python/cpython-3.11.15-macos-aarch64-none/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/spiderishi/.local/share/uv/python/cpython-3.11.15-macos-aarch64-none/lib/python3.11/pathlib.py:1044: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-verify3-tests-scratch/runs/teeth-b01.scratch/pt-3/test_r91_f3_a_create_whose_rep3/tmp/family-probe-s78-olmo2-7b-0/hosts/olmo2-7b-0-1/pod.json'
+---------------------------- Captured stdout setup -----------------------------
+need N (block 0, both families, one launch of 2 pods; KCR:177): $56.06 (guard $44.85, spend upper $33.30, contingency $11.21)
+need N this family's pod alone (olmo2-7b-0-1, cap 8.50 h, spend upper $12.50): $27.16
+need retrain pod olmo2-7b (a0-1101, engine Y, recipe S_78 after the anchor job; ruling 10, addendum A2, A8; cap 4.50 h, guard $14.33): $17.91
+need retrain pod llama31-8b (a0-1101, engine Y, recipe S_78 after the anchor job; ruling 10, addendum A2, A8; cap 4.50 h, guard $14.33): $17.91
+need scorer pod olmo2-7b untuned_answers (the untuned-answers pass under the main recipe (PP1, PP2); single-job E cap 6.00 h, guard $17.10; KD6, the check's C1 and M3): $21.38
+need scorer pod olmo2-7b o_only (the O-ext pass at one state (the check's M1); single-job E cap 3.75 h, guard $12.94; KD6, the check's C1 and M3): $16.18
+need scorer pod olmo2-7b o_only_with_regenerate (a reused a0 side unit regenerated train only, checked against its fingerprints, then the O-ext pass on its e1 state (PP17; ruling 7; M1); 3 pods, one per reused a0 seed, each: single-job E cap 4.50 h, guard $14.33; KD6, the check's C1 and M3): $17.91
+need scorer pod olmo2-7b anchor (the anchor job before S_78 (addendum A1, A2); single-job E cap 2.25 h, guard $10.16; KD6, the check's C1 and M3): $12.70
+need scorer pod olmo2-7b rep_pass (REQ-3's representation pass, scripts/stage1/representation_pass.py; recipe S_78 (PP3, PP4, PP8); single-job E cap 4.75 h, guard $14.79; KD6, the check's C1 and M3): $18.49
+need scorer pod olmo2-7b a1_pass (A1's attributes pass on the a0-1101 retrain's q and e1 states; recipe S_78; A1's 16.5 h cap at most (PP3, PP8, KD6); single-job E cap 16.50 h, guard $36.53; KD6, the check's C1 and M3): $45.66
+need scorer pod olmo2-7b l1_scan (the L1 scan (engine X; PP4); single-job E cap 4.75 h, guard $14.79; KD6, the check's C1 and M3): $18.49
+need scorer pod olmo2-7b classifier (the classifier under recipe S_78, as at 1B (PP4, PP8); single-job E cap 3.25 h, guard $12.01; KD6, the check's C1 and M3): $15.01
+need scorer pod olmo2-7b c0 (c0 on an engine-X unit (B17's X-pin check); single-job E cap 4.25 h, guard $13.86; KD6, the check's C1 and M3): $17.33
+need scorer pod llama31-8b untuned_answers (the untuned-answers pass under the main recipe (PP1, PP2); single-job E cap 6.00 h, guard $17.10; KD6, the check's C1 and M3): $21.38
+need scorer pod llama31-8b o_only (the O-ext pass at one state (the check's M1); single-job E cap 3.75 h, guard $12.94; KD6, the check's C1 and M3): $16.18
+need scorer pod llama31-8b o_only_with_regenerate (a reused a0 side unit regenerated train only, checked against its fingerprints, then the O-ext pass on its e1 state (PP17; ruling 7; M1); 2 pods, one per reused a0 seed, each: single-job E cap 4.50 h, guard $14.33; KD6, the check's C1 and M3): $17.91
+need scorer pod llama31-8b anchor (the anchor job before S_78 (addendum A1, A2); single-job E cap 2.25 h, guard $10.16; KD6, the check's C1 and M3): $12.70
+need scorer pod llama31-8b rep_pass (REQ-3's representation pass, scripts/stage1/representation_pass.py; recipe S_78 (PP3, PP4, PP8); single-job E cap 4.75 h, guard $14.79; KD6, the check's C1 and M3): $18.49
+need scorer pod llama31-8b a1_pass (A1's attributes pass on the a0-1101 retrain's q and e1 states; recipe S_78; A1's 16.5 h cap at most (PP3, PP8, KD6); single-job E cap 16.50 h, guard $36.53; KD6, the check's C1 and M3): $45.66
+need scorer pod llama31-8b l1_scan (the L1 scan (engine X; PP4); single-job E cap 4.75 h, guard $14.79; KD6, the check's C1 and M3): $18.49
+need scorer pod llama31-8b classifier (the classifier under recipe S_78, as at 1B (PP4, PP8); single-job E cap 3.25 h, guard $12.01; KD6, the check's C1 and M3): $15.01
+need scorer pod llama31-8b c0 (c0 on an engine-X unit (B17's X-pin check); single-job E cap 4.50 h, guard $14.33; KD6, the check's C1 and M3): $17.91
+idle storage (KD5; E, KCR:161): about $0.33 per day per stopped 50 GB pod that keeps its states ($0.20 per GB per month); N's 2 pods kept stopped: $0.67 per day, about $20.00 per month; counted in no guard
+idle storage retrain olmo2-7b (KD5, PP14; E, KCR:161): keeps the a0-1101 retrain's q and e1 states for A1's pass (PP3); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer olmo2-7b a1_pass (KD5, PP14; E, KCR:161): holds the retrain's q and e1 states that A1's pass reads (PP3, PP16); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer olmo2-7b o_only_with_regenerate 1101 (KD5, PP14; E, KCR:161): keeps the regenerated a0 unit's states (PP17; a train-only job like the retrain); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer olmo2-7b o_only_with_regenerate 1102 (KD5, PP14; E, KCR:161): keeps the regenerated a0 unit's states (PP17; a train-only job like the retrain); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer olmo2-7b o_only_with_regenerate 1103 (KD5, PP14; E, KCR:161): keeps the regenerated a0 unit's states (PP17; a train-only job like the retrain); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer olmo2-7b c0 (KD5, PP14; E, KCR:161): keeps its R_1 training unit's states (lean_eval_job.py's OUT/train; the light pull leaves them); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage retrain llama31-8b (KD5, PP14; E, KCR:161): keeps the a0-1101 retrain's q and e1 states for A1's pass (PP3); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer llama31-8b a1_pass (KD5, PP14; E, KCR:161): holds the retrain's q and e1 states that A1's pass reads (PP3, PP16); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer llama31-8b o_only_with_regenerate 1101 (KD5, PP14; E, KCR:161): keeps the regenerated a0 unit's states (PP17; a train-only job like the retrain); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer llama31-8b o_only_with_regenerate 1102 (KD5, PP14; E, KCR:161): keeps the regenerated a0 unit's states (PP17; a train-only job like the retrain); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer llama31-8b c0 (KD5, PP14; E, KCR:161): keeps its R_1 training unit's states (lean_eval_job.py's OUT/train; the light pull leaves them); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage block 0 in all (KD5, PP14; E): 13 pods if every pod above is kept stopped: $4.33 per day, about $130.00 per month; counted in no guard
+_ test_r91_f3_a_create_whose_reply_has_a_price_that_is_not_above_zero_stops_the_pod_at_once[zero as a float] _
+runkit/stage1-78b/tests/test_gated_78b.py:2320: in test_r91_f3_a_create_whose_reply_has_a_price_that_is_not_above_zero_stops_the_pod_at_once
+    assert json.loads((folder / "pod.json").read_text())["costPerHr"] == price
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/spiderishi/.local/share/uv/python/cpython-3.11.15-macos-aarch64-none/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/spiderishi/.local/share/uv/python/cpython-3.11.15-macos-aarch64-none/lib/python3.11/pathlib.py:1044: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-verify3-tests-scratch/runs/teeth-b01.scratch/pt-3/test_r91_f3_a_create_whose_rep4/tmp/family-probe-s78-olmo2-7b-0/hosts/olmo2-7b-0-1/pod.json'
+---------------------------- Captured stdout setup -----------------------------
+need N (block 0, both families, one launch of 2 pods; KCR:177): $56.06 (guard $44.85, spend upper $33.30, contingency $11.21)
+need N this family's pod alone (olmo2-7b-0-1, cap 8.50 h, spend upper $12.50): $27.16
+need retrain pod olmo2-7b (a0-1101, engine Y, recipe S_78 after the anchor job; ruling 10, addendum A2, A8; cap 4.50 h, guard $14.33): $17.91
+need retrain pod llama31-8b (a0-1101, engine Y, recipe S_78 after the anchor job; ruling 10, addendum A2, A8; cap 4.50 h, guard $14.33): $17.91
+need scorer pod olmo2-7b untuned_answers (the untuned-answers pass under the main recipe (PP1, PP2); single-job E cap 6.00 h, guard $17.10; KD6, the check's C1 and M3): $21.38
+need scorer pod olmo2-7b o_only (the O-ext pass at one state (the check's M1); single-job E cap 3.75 h, guard $12.94; KD6, the check's C1 and M3): $16.18
+need scorer pod olmo2-7b o_only_with_regenerate (a reused a0 side unit regenerated train only, checked against its fingerprints, then the O-ext pass on its e1 state (PP17; ruling 7; M1); 3 pods, one per reused a0 seed, each: single-job E cap 4.50 h, guard $14.33; KD6, the check's C1 and M3): $17.91
+need scorer pod olmo2-7b anchor (the anchor job before S_78 (addendum A1, A2); single-job E cap 2.25 h, guard $10.16; KD6, the check's C1 and M3): $12.70
+need scorer pod olmo2-7b rep_pass (REQ-3's representation pass, scripts/stage1/representation_pass.py; recipe S_78 (PP3, PP4, PP8); single-job E cap 4.75 h, guard $14.79; KD6, the check's C1 and M3): $18.49
+need scorer pod olmo2-7b a1_pass (A1's attributes pass on the a0-1101 retrain's q and e1 states; recipe S_78; A1's 16.5 h cap at most (PP3, PP8, KD6); single-job E cap 16.50 h, guard $36.53; KD6, the check's C1 and M3): $45.66
+need scorer pod olmo2-7b l1_scan (the L1 scan (engine X; PP4); single-job E cap 4.75 h, guard $14.79; KD6, the check's C1 and M3): $18.49
+need scorer pod olmo2-7b classifier (the classifier under recipe S_78, as at 1B (PP4, PP8); single-job E cap 3.25 h, guard $12.01; KD6, the check's C1 and M3): $15.01
+need scorer pod olmo2-7b c0 (c0 on an engine-X unit (B17's X-pin check); single-job E cap 4.25 h, guard $13.86; KD6, the check's C1 and M3): $17.33
+need scorer pod llama31-8b untuned_answers (the untuned-answers pass under the main recipe (PP1, PP2); single-job E cap 6.00 h, guard $17.10; KD6, the check's C1 and M3): $21.38
+need scorer pod llama31-8b o_only (the O-ext pass at one state (the check's M1); single-job E cap 3.75 h, guard $12.94; KD6, the check's C1 and M3): $16.18
+need scorer pod llama31-8b o_only_with_regenerate (a reused a0 side unit regenerated train only, checked against its fingerprints, then the O-ext pass on its e1 state (PP17; ruling 7; M1); 2 pods, one per reused a0 seed, each: single-job E cap 4.50 h, guard $14.33; KD6, the check's C1 and M3): $17.91
+need scorer pod llama31-8b anchor (the anchor job before S_78 (addendum A1, A2); single-job E cap 2.25 h, guard $10.16; KD6, the check's C1 and M3): $12.70
+need scorer pod llama31-8b rep_pass (REQ-3's representation pass, scripts/stage1/representation_pass.py; recipe S_78 (PP3, PP4, PP8); single-job E cap 4.75 h, guard $14.79; KD6, the check's C1 and M3): $18.49
+need scorer pod llama31-8b a1_pass (A1's attributes pass on the a0-1101 retrain's q and e1 states; recipe S_78; A1's 16.5 h cap at most (PP3, PP8, KD6); single-job E cap 16.50 h, guard $36.53; KD6, the check's C1 and M3): $45.66
+need scorer pod llama31-8b l1_scan (the L1 scan (engine X; PP4); single-job E cap 4.75 h, guard $14.79; KD6, the check's C1 and M3): $18.49
+need scorer pod llama31-8b classifier (the classifier under recipe S_78, as at 1B (PP4, PP8); single-job E cap 3.25 h, guard $12.01; KD6, the check's C1 and M3): $15.01
+need scorer pod llama31-8b c0 (c0 on an engine-X unit (B17's X-pin check); single-job E cap 4.50 h, guard $14.33; KD6, the check's C1 and M3): $17.91
+idle storage (KD5; E, KCR:161): about $0.33 per day per stopped 50 GB pod that keeps its states ($0.20 per GB per month); N's 2 pods kept stopped: $0.67 per day, about $20.00 per month; counted in no guard
+idle storage retrain olmo2-7b (KD5, PP14; E, KCR:161): keeps the a0-1101 retrain's q and e1 states for A1's pass (PP3); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer olmo2-7b a1_pass (KD5, PP14; E, KCR:161): holds the retrain's q and e1 states that A1's pass reads (PP3, PP16); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer olmo2-7b o_only_with_regenerate 1101 (KD5, PP14; E, KCR:161): keeps the regenerated a0 unit's states (PP17; a train-only job like the retrain); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer olmo2-7b o_only_with_regenerate 1102 (KD5, PP14; E, KCR:161): keeps the regenerated a0 unit's states (PP17; a train-only job like the retrain); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer olmo2-7b o_only_with_regenerate 1103 (KD5, PP14; E, KCR:161): keeps the regenerated a0 unit's states (PP17; a train-only job like the retrain); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer olmo2-7b c0 (KD5, PP14; E, KCR:161): keeps its R_1 training unit's states (lean_eval_job.py's OUT/train; the light pull leaves them); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage retrain llama31-8b (KD5, PP14; E, KCR:161): keeps the a0-1101 retrain's q and e1 states for A1's pass (PP3); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer llama31-8b a1_pass (KD5, PP14; E, KCR:161): holds the retrain's q and e1 states that A1's pass reads (PP3, PP16); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer llama31-8b o_only_with_regenerate 1101 (KD5, PP14; E, KCR:161): keeps the regenerated a0 unit's states (PP17; a train-only job like the retrain); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer llama31-8b o_only_with_regenerate 1102 (KD5, PP14; E, KCR:161): keeps the regenerated a0 unit's states (PP17; a train-only job like the retrain); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage scorer llama31-8b c0 (KD5, PP14; E, KCR:161): keeps its R_1 training unit's states (lean_eval_job.py's OUT/train; the light pull leaves them); about $0.33 per day, about $10.00 per month while kept stopped; counted in no guard
+idle storage block 0 in all (KD5, PP14; E): 13 pods if every pod above is kept stopped: $4.33 per day, about $130.00 per month; counted in no guard
+=========================== short test summary info ============================
+FAILED runkit/stage1-78b/tests/test_gated_78b.py::test_r91_a_reply_with_only_the_v1_price_key_has_no_price_and_the_pod_is_stopped
+FAILED runkit/stage1-78b/tests/test_gated_78b.py::test_r91_f3_a_create_whose_reply_has_a_price_that_is_not_above_zero_stops_the_pod_at_once[a little below zero]
+FAILED runkit/stage1-78b/tests/test_gated_78b.py::test_r91_f3_a_create_whose_reply_has_a_price_that_is_not_above_zero_stops_the_pod_at_once[minus one]
+FAILED runkit/stage1-78b/tests/test_gated_78b.py::test_r91_f3_a_create_whose_reply_has_a_price_that_is_not_above_zero_stops_the_pod_at_once[minus zero]
+FAILED runkit/stage1-78b/tests/test_gated_78b.py::test_r91_f3_a_create_whose_reply_has_a_price_that_is_not_above_zero_stops_the_pod_at_once[zero]
+FAILED runkit/stage1-78b/tests/test_gated_78b.py::test_r91_f3_a_create_whose_reply_has_a_price_that_is_not_above_zero_stops_the_pod_at_once[zero as a float]
+6 failed, 366 passed in 42.25s

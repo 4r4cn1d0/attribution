@@ -1,0 +1,88 @@
+{
+ "mode": "gated",
+ "tests": [
+  "runkit/stage1-78b/tests/test_gated_78b.py",
+  "runkit/stage1-78b/tests/test_pp10_guard.py",
+  "runkit/stage1-78b/tests/test_pp10_process_wide.py"
+ ],
+ "utc_start": "2026-11-28T10:13:47+00:00",
+ "results": [
+  {
+   "id": "VH24",
+   "describes": "the price guard does not stop a pod whose price is above the limit when the reply's status is not RUNNING",
+   "file": "host.py",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_create_refuses_a_missing_non_finite_or_over_ten_dollar_price_and_names_the_78b_pod[olmo2-7b-10.01-False]"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 40 passed in 12.73s"
+   },
+   "verdict": "killed"
+  },
+  {
+   "id": "VH25",
+   "describes": "the orphan check leaves a pod of the host's name alone when its status is ERROR",
+   "file": "host.py",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_r91_f3_an_orphan_exit_says_for_how_many_pods_the_stop_was_confirmed"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 222 passed in 64.88s (0:01:04)"
+   },
+   "verdict": "killed"
+  },
+  {
+   "id": "VH26",
+   "describes": "the orphan check leaves a pod of the host's name alone when its status is PROVISIONING",
+   "file": "host.py",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_r91_f1_a_reply_cut_short_is_no_reply_so_the_stops_tries_go_on_and_a_create_looks_for_its_pod"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 201 passed in 57.04s"
+   },
+   "verdict": "killed"
+  },
+  {
+   "id": "VH27",
+   "describes": "the name suffix does not move when no stop was confirmed",
+   "file": "host.py",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_r91_f3_an_orphan_exit_says_for_how_many_pods_the_stop_was_confirmed"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 222 passed in 59.35s"
+   },
+   "verdict": "killed"
+  },
+  {
+   "id": "VB2",
+   "describes": "the guard refuses when the balance left is exactly the reserve",
+   "file": "budget.py",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_the_guard_counts_the_new_pod_at_its_full_cap"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 70 passed in 19.22s"
+   },
+   "verdict": "killed"
+  }
+ ],
+ "baseline": {
+  "exit": 0,
+  "failed": [],
+  "errors": 0,
+  "tail": "372 passed in 78.08s (0:01:18)"
+ },
+ "utc_end": "2026-11-28T10:18:58+00:00"
+}

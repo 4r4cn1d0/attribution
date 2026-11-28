@@ -715,8 +715,14 @@ def steps_of(dose: str) -> int:
 
 # ===== the M-cap rule =====
 def finite(value) -> float:
-    """A finite number, else Refused (Gate B's 'none never fits': a missing or bad field refuses)."""
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+    """A finite number, else Refused (Gate B's 'none never fits': a missing or bad field refuses). An integer too
+    large for a float (math.isfinite raises OverflowError for it) is Refused too (R-93: VM-1, VR-10), as in
+    host.price_allowed and budget.counted_price."""
+    try:
+        bad = isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value)
+    except OverflowError:                # R-93: an integer too large for a float is not a finite number
+        raise Refused("a required field is an integer too large for a float") from None
+    if bad:
         raise Refused(f"a required field is missing or not finite: {value!r}")
     return float(value)
 
@@ -960,17 +966,26 @@ def arm_pod(family: str, steps_list: list[int], kinds: list[str] | None = None, 
 def launch_allowed(free_after_commitments_usd: float, cap_h: float, price: float = PLANNING_PRICE_USD) -> bool:
     """The guard (KCR §4, test 10 with KD4's zero hold): free balance after every running commitment, minus the new
     pod at its cap x the planning price, must leave the reserve plus the hold. Decided in cents. A balance, cap or
-    price that is not a finite number raises Refused (A-V4), never a decimal or type error."""
-    free = Decimal(repr(cents(finite(free_after_commitments_usd))))
-    need = Decimal(repr(cents(finite(cap_h) * finite(price))))
+    price that is not a finite number raises Refused (A-V4), never a decimal or type error. R-94 (VX-8): a finite
+    number too large for the cent arithmetic raises Refused too (a balance, or a cap x price, of 1e26 or more, or a
+    cap x price that is infinite as a float): Decimal's quantize raises InvalidOperation for it, which is caught
+    here. cents() is unchanged."""
+    from decimal import InvalidOperation     # R-94: imported here, so that the ruling changes this function only
+    try:
+        free = Decimal(repr(cents(finite(free_after_commitments_usd))))
+        need = Decimal(repr(cents(finite(cap_h) * finite(price))))
+    except InvalidOperation:                 # R-94 (VX-8): a finite number too large for the guard's cents
+        raise Refused("a balance, cap or price is too large for the guard's cent arithmetic") from None
     floor = Decimal(repr(cents(RESERVE_USD + GATE_B_HOLD_USD)))
     return free - need >= floor
 
 
 def price_allowed(price) -> bool:
-    """The create-time limit: a finite price at or below $10/h."""
+    """The create-time limit: a finite price above 0 and at or below $10/h. R-92 (28 Nov 2026): 0 or a negative number
+    is not a price, as in host.price_allowed and budget.counted_price (one rule for what a price is). R-93: nor is
+    an integer too large for a float (finite() refuses it), so this function never raises."""
     try:
-        return finite(price) <= MAX_PRICE_USD
+        return 0 < finite(price) <= MAX_PRICE_USD
     except Refused:
         return False
 

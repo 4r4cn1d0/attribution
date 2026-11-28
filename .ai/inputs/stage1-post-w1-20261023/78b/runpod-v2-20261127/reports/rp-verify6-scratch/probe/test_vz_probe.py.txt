@@ -1,0 +1,54 @@
+
+
+# ===== the round-6 re-verifier's probe (appended to a scratch copy only; not a kit file) ==============================
+def test_vz_probe_h1_the_line_of_a_stop_that_read_no_status_is_on_disk_before_the_next_pods_stop_starts(wo, monkeypatch):
+    """A stop that gets no usable reply at all: the stop action answers 503 five times and every read answers 503, so
+    the stop's result has desiredStatus None (255 s of sleeps). Its line is in orphans.jsonl when the next pod's stop
+    action arrives."""
+    w = wo
+    host = importlib.import_module("host")
+    name = host_of(w)
+    pod_name = host.name_of(name)
+    path = w.root / "hosts" / name / "orphans.jsonl"
+    down = (503, {"title": "Service Unavailable", "status": 503, "detail": "down " + ENV_CANARY})
+    fake = FakeRunpod([v2_pod("pod-unseen", pod_name, "RUNNING"), v2_pod("pod-ok", pod_name, "RUNNING")],
+                      answers={"action": [down] * 5, "read": [down] * 12}).install(monkeypatch, host)
+    on_disk = []
+    fake.at_action = lambda pod_id: on_disk.append((pod_id, path.read_text() if path.exists() else None))
+    with pytest.raises(SystemExit, match=r"NOT every stop is confirmed: stop confirmed for 1 of 2 \(orphans\.jsonl\)$"):
+        host.reconcile(name)
+    assert [pod_id for pod_id, _ in on_disk] == ["pod-unseen"] * 5 + ["pod-ok"]
+    assert fake.slept == [5, 10, 20, 40, 60] + [10] * 12
+    at_next = on_disk[-1][1]
+    assert at_next is not None and at_next.endswith("\n") and at_next.count("\n") == 1, repr(at_next)
+    line = json.loads(at_next)
+    assert (line["id"], line["stop"]["status"], line["stop"]["attempts"], line["stop"]["desiredStatus"],
+            line["stop"]["confirmed"]) == ("pod-unseen", 503, 5, None, False)
+    final = path.read_text()
+    assert final.startswith(at_next) and final.count("\n") == 2 and ENV_CANARY not in final
+
+
+@pytest.mark.parametrize("status", ["RUNNING", "EXITED"])
+@pytest.mark.parametrize("records", ["one folder", "two folders"])
+def test_vz_probe_override_a_cap_without_a_zone_beside_an_override_with_one(wo, monkeypatch, capsys, status, records):
+    """What the docstring's "two caps that both have no zone compare ... not for a stopped one" leaves out: when a
+    host folder also holds a cap-override.json (extend-cap writes its stop with a zone), the comparison of the
+    recorded cap with the override raises TypeError in caps_by_pod_id(), for a stopped pod too, in one folder or two.
+    This probe RECORDS what the code does (it prints the outcome); it asserts only that outcome's form."""
+    w = wo
+    host, budget, fake, asked = _budget_world(w, monkeypatch, [v2_pod("pod-twice", "recorded-twice", status, cost=2.0)],
+                                              balance=1000.5)
+    _fixed_clock(monkeypatch, budget)
+    here, last = w.root, w.root.parent / "stage1-olmo"
+    write_json(here / "hosts" / "h1" / "pod.json", {"id": "pod-twice", "name": "recorded-twice",
+                                                    "cap_stop_utc": "2026-11-27T21:00:00"})
+    write_json(here / "hosts" / "h1" / "cap-override.json", {"stop_at_utc": "2026-11-27T22:00:00Z"})
+    if records == "two folders":
+        write_json(last / "hosts" / "h1" / "pod.json", {"id": "pod-twice", "name": "recorded-twice",
+                                                        "cap_stop_utc": "2026-11-27T20:00:00"})
+    caps = _or_raised(budget.caps_by_pod_id, (TypeError, ValueError))
+    monkeypatch.setattr(sys, "argv", ["budget.py", "check", "1", "1.85"])
+    done = _or_raised(budget.main, (TypeError, ValueError))
+    capsys.readouterr()
+    print("VZPROBE", status, records, "caps_by_pod_id:", caps, "main:", done)
+    assert caps == {"raised": "TypeError"} and done == {"raised": "TypeError"}

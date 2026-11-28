@@ -1,0 +1,150 @@
+{
+ "utc_start": "2026-11-27T16:48:34Z",
+ "source": "/private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-verify-scratch/ws-copy",
+ "tests": "gated",
+ "results": [
+  {
+   "id": "V01-record-status-falls-back-to-v1-key",
+   "file": "host.py",
+   "describes": "a pod without status takes v1's desiredStatus (EXITED there: left out of the budget, a stop confirmed)",
+   "result": {
+    "exit": 0,
+    "failed": [],
+    "errors": 0,
+    "tail": "273 passed in 10.84s",
+    "seconds": 11.6,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+   },
+   "verdict": "survived"
+  },
+  {
+   "id": "V02-record-cost-falls-back-to-v1-key",
+   "file": "host.py",
+   "describes": "a pod without cost takes v1's costPerHr (the price guard reads a v1 price)",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_r91_a_reply_with_only_the_v1_price_key_has_no_price_and_the_pod_is_stopped"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 58 passed in 3.68s",
+    "seconds": 4.0,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+   },
+   "verdict": "killed"
+  },
+  {
+   "id": "V03-stop-read-any-2xx",
+   "file": "host.py",
+   "describes": "the stop confirmation reads a pod under any 2xx status, not only 200",
+   "result": {
+    "exit": 0,
+    "failed": [],
+    "errors": 0,
+    "tail": "273 passed in 11.14s",
+    "seconds": 11.9,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+   },
+   "verdict": "survived"
+  },
+  {
+   "id": "V04-stop-read-status-unchecked",
+   "file": "host.py",
+   "describes": "the stop confirmation reads any object, whatever the status code",
+   "result": {
+    "exit": 0,
+    "failed": [],
+    "errors": 0,
+    "tail": "273 passed in 10.83s",
+    "seconds": 11.6,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+   },
+   "verdict": "survived"
+  },
+  {
+   "id": "V05-stop-confirms-case-folded",
+   "file": "host.py",
+   "describes": "a status that is EXITED only after case folding confirms the stop",
+   "result": {
+    "exit": 0,
+    "failed": [],
+    "errors": 0,
+    "tail": "273 passed in 11.24s",
+    "seconds": 12.0,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+   },
+   "verdict": "survived"
+  },
+  {
+   "id": "V06-create-reply-without-id-is-created",
+   "file": "host.py",
+   "describes": "a 201 reply whose object has no id is taken as a created pod",
+   "result": {
+    "exit": 0,
+    "failed": [],
+    "errors": 0,
+    "tail": "273 passed in 10.88s",
+    "seconds": 11.6,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+   },
+   "verdict": "survived"
+  },
+  {
+   "id": "V07-list-repeated-cursor-accepted",
+   "file": "host.py",
+   "describes": "a cursor the listing already used is followed again",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_r91_a_listing_that_is_not_complete_refuses_and_never_gives_a_shorter_list[the same cursor again]"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 114 passed in 6.74s",
+    "seconds": 7.3,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+   },
+   "verdict": "killed"
+  },
+  {
+   "id": "V08-list-empty-page-ends-listing",
+   "file": "host.py",
+   "describes": "an empty page with hasNextPage true ends the listing with the pods read so far",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_r91_a_listing_that_is_not_complete_refuses_and_never_gives_a_shorter_list[a next page with an empty cursor]"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 107 passed in 6.75s",
+    "seconds": 7.2,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+   },
+   "verdict": "killed"
+  },
+  {
+   "id": "V09-budget-not-running-at-zero-hours",
+   "file": "budget.py",
+   "describes": "a counted pod that is not RUNNING is counted for zero hours",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_r91_the_budget_counts_every_pod_whose_status_is_not_exited_or_terminated[PROVISIONING-True]"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 118 passed in 7.28s",
+    "seconds": 7.8,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+   },
+   "verdict": "killed"
+  }
+ ],
+ "baseline": {
+  "exit": 0,
+  "failed": [],
+  "errors": 0,
+  "tail": "273 passed in 10.95s",
+  "seconds": 11.7,
+  "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+ },
+ "utc_end": "2026-11-27T16:50:10Z"
+}

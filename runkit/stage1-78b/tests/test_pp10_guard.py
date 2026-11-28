@@ -128,7 +128,8 @@ def test_the_guard_is_on_by_default_and_names_the_rule():
 
 def test_the_kits_modules_spawn_nothing_at_import(w, monkeypatch):
     """Importing every kit MODULE under the guard starts no process and opens no connection (an import-time spawn
-    would fail this test). account.py is a script (byte-identical to the stage-1 kit's): it calls the RunPod API at
+    would fail this test). account.py is a script (since R-91 it reads the pods over REST v2 and is no longer the
+    stage-1 kit's bytes): it calls the RunPod API at
     module level, so importing it under the guard with a FAKE key must stop in the guard's urllib refusal. status.py
     is a script too (it reads plan.json at import), so the World's plan is written first."""
     w.init()

@@ -1,0 +1,215 @@
+{
+ "kind": "rp-verify round 1: the verifier's own mutants of the R-91 code after fix round 1",
+ "mutants": [
+  {
+   "id": "V01-record-status-falls-back-to-v1-key",
+   "file": "host.py",
+   "describes": "a pod without status takes v1's desiredStatus",
+   "find": "\"desiredStatus\": pod.get(\"status\"),\n",
+   "replace": "\"desiredStatus\": pod.get(\"status\") or pod.get(\"desiredStatus\"),\n"
+  },
+  {
+   "id": "V03-stop-read-any-2xx",
+   "file": "host.py",
+   "describes": "the stop confirmation reads a pod under any 2xx status",
+   "find": "seen = record_of(pod)[\"desiredStatus\"] if code == 200 and isinstance(pod, dict) else seen\n",
+   "replace": "seen = record_of(pod)[\"desiredStatus\"] if 200 <= code < 300 and isinstance(pod, dict) else seen\n"
+  },
+  {
+   "id": "V04-stop-read-status-unchecked",
+   "file": "host.py",
+   "describes": "the stop confirmation reads any object, whatever the status code",
+   "find": "seen = record_of(pod)[\"desiredStatus\"] if code == 200 and isinstance(pod, dict) else seen\n",
+   "replace": "seen = record_of(pod)[\"desiredStatus\"] if isinstance(pod, dict) else seen\n"
+  },
+  {
+   "id": "V05-stop-confirms-case-folded",
+   "file": "host.py",
+   "describes": "a status that is EXITED only after case folding confirms the stop",
+   "find": "\"desiredStatus\": seen, \"confirmed\": seen == \"EXITED\"}\n",
+   "replace": "\"desiredStatus\": seen, \"confirmed\": str(seen).upper() == \"EXITED\"}\n"
+  },
+  {
+   "id": "V06-create-reply-without-id-is-created",
+   "file": "host.py",
+   "describes": "a 201 reply whose object has no id is taken as a created pod",
+   "find": "if status not in (200, 201) or not isinstance(pod, dict) or not created[\"id\"]:\n",
+   "replace": "if status not in (200, 201) or not isinstance(pod, dict):\n"
+  },
+  {
+   "id": "V11-get-any-2xx",
+   "file": "host.py",
+   "describes": "host.py get accepts a pod under any 2xx status",
+   "find": "    if status != 200 or not isinstance(pod, dict) or isinstance(pod, Failure):\n",
+   "replace": "    if not 200 <= status < 300 or not isinstance(pod, dict) or isinstance(pod, Failure):\n"
+  },
+  {
+   "id": "V13-intent-saves-the-public-key",
+   "file": "host.py",
+   "describes": "create-intent.json holds one value of the request's env (PUBLIC_KEY)",
+   "find": "\"request_without_env\": {k: v for k, v in request.items() if k != \"env\"},",
+   "replace": "\"request_without_env\": {k: v for k, v in request.items() if k != \"env\"}, \"public_key\": env[\"PUBLIC_KEY\"],"
+  },
+  {
+   "id": "V17-budget-status-stripped",
+   "file": "budget.py",
+   "describes": "a status with spaces around EXITED is not counted",
+   "find": "    return not (isinstance(status, str) and status in NOT_RUNNING)\n",
+   "replace": "    return not (isinstance(status, str) and status.strip() in NOT_RUNNING)\n"
+  },
+  {
+   "id": "V18-budget-skips-a-pod-without-id",
+   "file": "budget.py",
+   "describes": "a listed pod without an id is left out of the committed spend",
+   "find": "        if not counts_as_running(p.get(\"desiredStatus\")):\n",
+   "replace": "        if not counts_as_running(p.get(\"desiredStatus\")) or not p.get(\"id\"):\n"
+  },
+  {
+   "id": "X01-price-capped-at-the-limit",
+   "file": "budget.py",
+   "describes": "a counted pod priced above $10/h is counted at $10/h (the committed spend is too low)",
+   "find": "            return price\n",
+   "replace": "            return min(price, MAX_PRICE)\n"
+  },
+  {
+   "id": "X02-no-price-rule-for-running-only",
+   "file": "budget.py",
+   "describes": "only a RUNNING pod without a price counts at $10/h; a PROVISIONING, STARTING or ERROR pod without one counts at $0",
+   "find": "        price = counted_price(p.get(\"costPerHr\"))       # never $0: a pod without a price counts at MAX_PRICE\n",
+   "replace": "        price = counted_price(p.get(\"costPerHr\")) if p.get(\"desiredStatus\") == \"RUNNING\" else (p.get(\"costPerHr\") or 0.0)\n"
+  },
+  {
+   "id": "X03-no-price-rule-not-for-running",
+   "file": "budget.py",
+   "describes": "a RUNNING pod without a price counts at $0",
+   "find": "        price = counted_price(p.get(\"costPerHr\"))       # never $0: a pod without a price counts at MAX_PRICE\n",
+   "replace": "        price = counted_price(p.get(\"costPerHr\")) if p.get(\"desiredStatus\") != \"RUNNING\" else (p.get(\"costPerHr\") or 0.0)\n"
+  },
+  {
+   "id": "X04-no-price-rule-not-for-a-capped-pod",
+   "file": "budget.py",
+   "describes": "a pod WITH a recorded cap (a kit's own pod) and without a price counts at $0",
+   "find": "        price = counted_price(p.get(\"costPerHr\"))       # never $0: a pod without a price counts at MAX_PRICE\n",
+   "replace": "        price = counted_price(p.get(\"costPerHr\")) if p.get(\"id\") not in caps else (p.get(\"costPerHr\") or 0.0)\n"
+  },
+  {
+   "id": "X05-no-price-rule-only-for-a-capped-pod",
+   "file": "budget.py",
+   "describes": "a pod without a recorded cap and without a price counts at $0",
+   "find": "        price = counted_price(p.get(\"costPerHr\"))       # never $0: a pod without a price counts at MAX_PRICE\n",
+   "replace": "        price = counted_price(p.get(\"costPerHr\")) if p.get(\"id\") in caps else (p.get(\"costPerHr\") or 0.0)\n"
+  },
+  {
+   "id": "X06-no-price-counts-one-hour",
+   "file": "budget.py",
+   "describes": "a pod without a price is committed for one hour, not for its cap",
+   "find": "                        \"committed_usd\": round(hours * price, 2)})\n",
+   "replace": "                        \"committed_usd\": round((hours if p.get(\"costPerHr\") else 1.0) * price, 2)})\n"
+  },
+  {
+   "id": "X07-null-status-not-counted",
+   "file": "budget.py",
+   "describes": "a pod whose status is null or absent is not counted",
+   "find": "    return not (isinstance(status, str) and status in NOT_RUNNING)\n",
+   "replace": "    return status is not None and not (isinstance(status, str) and status in NOT_RUNNING)\n"
+  },
+  {
+   "id": "X08-text-price-is-parsed",
+   "file": "budget.py",
+   "describes": "a price given as text is read as a number (v2's cost is a number; text is no price)",
+   "find": "    try:\n        if isinstance(price, (int, float)) and not isinstance(price, bool) and math.isfinite(price) and price > 0:\n",
+   "replace": "    try:\n        price = float(price) if isinstance(price, str) and price.replace(\".\", \"\", 1).isdigit() else price\n        if isinstance(price, (int, float)) and not isinstance(price, bool) and math.isfinite(price) and price > 0:\n"
+  },
+  {
+   "id": "X09-account-exit-zero-when-incomplete-under-200",
+   "file": "account.py",
+   "describes": "a listing that is not complete under status 200 exits 0",
+   "find": "if not listed:\n    raise SystemExit(",
+   "replace": "if not listed and s2 != 200:\n    raise SystemExit("
+  },
+  {
+   "id": "X10-account-failed-code-is-incomplete",
+   "file": "account.py",
+   "describes": "a failed listing's status code is saved as the text incomplete",
+   "find": "pods_status = s2 if listed or s2 != 200 else \"incomplete\"\n",
+   "replace": "pods_status = s2 if listed else \"incomplete\"\n"
+  },
+  {
+   "id": "X11-account-file-not-written-when-incomplete",
+   "file": "account.py",
+   "describes": "account-latest.json is written only for a whole listing (a stale file stays)",
+   "find": "(HERE / \"account-latest.json\").write_text(json.dumps(record, indent=1) + \"\\n\")\n",
+   "replace": "listed and (HERE / \"account-latest.json\").write_text(json.dumps(record, indent=1) + \"\\n\")\n"
+  },
+  {
+   "id": "X12-list-past-the-page-limit-is-a-shorter-list",
+   "file": "host.py",
+   "describes": "past LIST_PAGES_MAX pages the listing returns the pods read so far",
+   "find": "        used.add(cursor)\n    return 200, None\n",
+   "replace": "        used.add(cursor)\n    return 200, records\n"
+  },
+  {
+   "id": "X13-list-cursor-not-quoted",
+   "file": "host.py",
+   "describes": "the cursor goes into the query as it is (a cursor with & or + changes the query)",
+   "find": "(\"\" if cursor is None else \"&cursor=\" + urllib.parse.quote(cursor, safe=\"\"))\n",
+   "replace": "(\"\" if cursor is None else \"&cursor=\" + cursor)\n"
+  },
+  {
+   "id": "X14-cut-reply-is-status-200",
+   "file": "host.py",
+   "describes": "a reply cut short is reported as status 200 (a stop action counts as accepted)",
+   "find": "        return 0, Failure(error=type(exc).__name__)\n",
+   "replace": "        return (200 if isinstance(exc, http.client.HTTPException) else 0), Failure(error=type(exc).__name__)\n"
+  },
+  {
+   "id": "X15-stop-no-reply-is-accepted",
+   "file": "host.py",
+   "describes": "a stop action without any reply (status 0) is taken as accepted: no further try",
+   "find": "        if status in (200, 201, 204):\n            break\n        SLEEP(min(60, 5 * 2 ** attempt))\n",
+   "replace": "        if status in (0, 200, 201, 204):\n            break\n        SLEEP(min(60, 5 * 2 ** attempt))\n"
+  },
+  {
+   "id": "X16-error-field-values-kept",
+   "file": "host.py",
+   "describes": "a failed call keeps the TEXT of the v2 error fields (an error text can repeat env)",
+   "find": "    return [name for name in ERROR_FIELDS if isinstance(body, dict) and name in body]\n",
+   "replace": "    return [f\"{name}={body[name]}\" for name in ERROR_FIELDS if isinstance(body, dict) and name in body]\n"
+  },
+  {
+   "id": "X17-list-skips-items-that-are-not-objects",
+   "file": "host.py",
+   "describes": "a page with an item that is not an object is read without it",
+   "find": "        if (status != 200 or not isinstance(pods, list) or not all(isinstance(p, dict) for p in pods)\n",
+   "replace": "        pods = [p for p in pods if isinstance(p, dict)] if isinstance(pods, list) else pods\n        if (status != 200 or not isinstance(pods, list)\n"
+  },
+  {
+   "id": "X18-ssh-port-of-any-protocol",
+   "file": "host.py",
+   "describes": "a runtime port 22 that is not tcp gives the SSH address",
+   "find": "                and isinstance(item.get(\"type\"), str) and item[\"type\"].lower() == \"tcp\"\n",
+   "replace": ""
+  },
+  {
+   "id": "X19-create-result-saves-a-reply-that-is-no-pod",
+   "file": "host.py",
+   "describes": "create-result.json saves a reply under a status that is not 200 or 201 as it came (its env too)",
+   "find": "                                        (pod if isinstance(pod, Failure) else Failure(error=\"not a created pod\"))})\n",
+   "replace": "                                        pod})\n"
+  },
+  {
+   "id": "X20-list-page-size-on-the-cursor-pages-is-1000",
+   "file": "host.py",
+   "describes": "a page after the first asks for 1000 pods (a cursor is valid only with its own parameters)",
+   "find": "        query = f\"?includeClusterPods=true&limit={LIST_PAGE_SIZE}\" + \\\n",
+   "replace": "        query = f\"?includeClusterPods=true&limit={LIST_PAGE_SIZE if cursor is None else 1000}\" + \\\n"
+  },
+  {
+   "id": "X21-stop-confirmed-by-the-action-reply",
+   "file": "host.py",
+   "describes": "a stop action accepted with 200 confirms the stop when no read gives a status",
+   "find": "    seen = None\n    # rp-migrate: ignore start (the kit's record keys, not API fields)\n    for _ in range(CONFIRM_TRIES):\n",
+   "replace": "    seen = \"EXITED\" if status == 200 else None\n    # rp-migrate: ignore start (the kit's record keys, not API fields)\n    for _ in range(CONFIRM_TRIES):\n"
+  }
+ ]
+}

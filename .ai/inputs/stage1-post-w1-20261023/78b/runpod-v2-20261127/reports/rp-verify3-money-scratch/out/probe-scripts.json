@@ -1,0 +1,1297 @@
+{
+ "probe": "probe_scripts",
+ "cases": 258,
+ "failed": 0,
+ "rows": [
+  {
+   "case": "check at balance 204.58: exit 0",
+   "ok": true,
+   "detail": "exit 0, out {\"balance\": 204.58, \"committed_upper_usd\": 182.85, \"new_pod_upper_usd\": 15.73, \"reserve_usd\": 6.0, \"allowed\": true}, err "
+  },
+  {
+   "case": "check at balance 204.58: no env value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "check at balance 204.57: exit 3",
+   "ok": true,
+   "detail": "exit 3, out {\"balance\": 204.57, \"committed_upper_usd\": 182.85, \"new_pod_upper_usd\": 15.73, \"reserve_usd\": 6.0, \"allowed\": false}, err "
+  },
+  {
+   "case": "check at balance 204.57: no env value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "check at balance 254.58: exit 0",
+   "ok": true,
+   "detail": "exit 0, out {\"balance\": 254.58, \"committed_upper_usd\": 182.85, \"new_pod_upper_usd\": 15.73, \"reserve_usd\": 6.0, \"allowed\": true}, err "
+  },
+  {
+   "case": "check at balance 254.58: no env value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "check at balance 154.58: exit 3",
+   "ok": true,
+   "detail": "exit 3, out {\"balance\": 154.58, \"committed_upper_usd\": 182.85, \"new_pod_upper_usd\": 15.73, \"reserve_usd\": 6.0, \"allowed\": false}, err "
+  },
+  {
+   "case": "check at balance 154.58: no env value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "check 2 h x $1.50 at balance 9.0 (free - need = the $6 reserve): exit 0",
+   "ok": true,
+   "detail": "exit 0, out {\"balance\": 9.0, \"committed_upper_usd\": 0, \"new_pod_upper_usd\": 3.0, \"reserve_usd\": 6.0, \"allowed\": true}"
+  },
+  {
+   "case": "check 2 h x $1.50 at balance 8.99 (free - need != the $6 reserve): exit 3",
+   "ok": true,
+   "detail": "exit 3, out {\"balance\": 8.99, \"committed_upper_usd\": 0, \"new_pod_upper_usd\": 3.0, \"reserve_usd\": 6.0, \"allowed\": false}"
+  },
+  {
+   "case": "check 2 h x $1.50 at balance 9.01 (free - need != the $6 reserve): exit 0",
+   "ok": true,
+   "detail": "exit 0, out {\"balance\": 9.01, \"committed_upper_usd\": 0, \"new_pod_upper_usd\": 3.0, \"reserve_usd\": 6.0, \"allowed\": true}"
+  },
+  {
+   "case": "budget.py check, page 1: 500: exit is not 0 and not 3; no log line; nothing 'allowed'",
+   "ok": true,
+   "detail": "exit 1; out ''; err 'cannot list pods (500)'"
+  },
+  {
+   "case": "budget.py check, page 1: 500: no env value printed or saved",
+   "ok": true,
+   "detail": "cannot list pods (500)\n"
+  },
+  {
+   "case": "budget.py (projection), page 1: 500: exit is not 0; no projection printed",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "account.py, page 1: 500: exit not 0; the file and the summary say the pods are NOT known",
+   "ok": true,
+   "detail": "exit 1; saved {'utc': '2026-11-28T10:38:54+00:00', 'graphql_status': 200, 'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods_status': 500, 'pods': None}; printed {'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods': None, 'running': None}; err \"cannot list pods (500): the account's pods are NOT known (this is not 'no pods')\""
+  },
+  {
+   "case": "account.py, page 1: 500: no env value printed or saved",
+   "ok": true,
+   "detail": " {\n  \"clientBalance\": 100000.0,\n  \"currentSpendPerHr\": 0.021,\n  \"spendLimit\": 80\n },\n \"pods\": null,\n \"running\": null\n}\ncannot list pods (500): the account's pods are NOT known (this is not 'no pods')\n"
+  },
+  {
+   "case": "host.py create, page 1: 500: exit not 0, no create call, no intent",
+   "ok": true,
+   "detail": "exit 1; kinds ['list']; err 'cannot list pods (500)'"
+  },
+  {
+   "case": "budget.py check, page 1: 401: exit is not 0 and not 3; no log line; nothing 'allowed'",
+   "ok": true,
+   "detail": "exit 1; out ''; err 'cannot list pods (401)'"
+  },
+  {
+   "case": "budget.py check, page 1: 401: no env value printed or saved",
+   "ok": true,
+   "detail": "cannot list pods (401)\n"
+  },
+  {
+   "case": "budget.py (projection), page 1: 401: exit is not 0; no projection printed",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "account.py, page 1: 401: exit not 0; the file and the summary say the pods are NOT known",
+   "ok": true,
+   "detail": "exit 1; saved {'utc': '2026-11-28T10:38:54+00:00', 'graphql_status': 200, 'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods_status': 401, 'pods': None}; printed {'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods': None, 'running': None}; err \"cannot list pods (401): the account's pods are NOT known (this is not 'no pods')\""
+  },
+  {
+   "case": "account.py, page 1: 401: no env value printed or saved",
+   "ok": true,
+   "detail": " {\n  \"clientBalance\": 100000.0,\n  \"currentSpendPerHr\": 0.021,\n  \"spendLimit\": 80\n },\n \"pods\": null,\n \"running\": null\n}\ncannot list pods (401): the account's pods are NOT known (this is not 'no pods')\n"
+  },
+  {
+   "case": "host.py create, page 1: 401: exit not 0, no create call, no intent",
+   "ok": true,
+   "detail": "exit 1; kinds ['list']; err 'cannot list pods (401)'"
+  },
+  {
+   "case": "budget.py check, page 1: 403: exit is not 0 and not 3; no log line; nothing 'allowed'",
+   "ok": true,
+   "detail": "exit 1; out ''; err 'cannot list pods (403)'"
+  },
+  {
+   "case": "budget.py check, page 1: 403: no env value printed or saved",
+   "ok": true,
+   "detail": "cannot list pods (403)\n"
+  },
+  {
+   "case": "budget.py (projection), page 1: 403: exit is not 0; no projection printed",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "account.py, page 1: 403: exit not 0; the file and the summary say the pods are NOT known",
+   "ok": true,
+   "detail": "exit 1; saved {'utc': '2026-11-28T10:38:55+00:00', 'graphql_status': 200, 'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods_status': 403, 'pods': None}; printed {'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods': None, 'running': None}; err \"cannot list pods (403): the account's pods are NOT known (this is not 'no pods')\""
+  },
+  {
+   "case": "account.py, page 1: 403: no env value printed or saved",
+   "ok": true,
+   "detail": " {\n  \"clientBalance\": 100000.0,\n  \"currentSpendPerHr\": 0.021,\n  \"spendLimit\": 80\n },\n \"pods\": null,\n \"running\": null\n}\ncannot list pods (403): the account's pods are NOT known (this is not 'no pods')\n"
+  },
+  {
+   "case": "host.py create, page 1: 403: exit not 0, no create call, no intent",
+   "ok": true,
+   "detail": "exit 1; kinds ['list']; err 'cannot list pods (403)'"
+  },
+  {
+   "case": "budget.py check, page 1: 413: exit is not 0 and not 3; no log line; nothing 'allowed'",
+   "ok": true,
+   "detail": "exit 1; out ''; err 'cannot list pods (413)'"
+  },
+  {
+   "case": "budget.py check, page 1: 413: no env value printed or saved",
+   "ok": true,
+   "detail": "cannot list pods (413)\n"
+  },
+  {
+   "case": "budget.py (projection), page 1: 413: exit is not 0; no projection printed",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "account.py, page 1: 413: exit not 0; the file and the summary say the pods are NOT known",
+   "ok": true,
+   "detail": "exit 1; saved {'utc': '2026-11-28T10:38:55+00:00', 'graphql_status': 200, 'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods_status': 413, 'pods': None}; printed {'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods': None, 'running': None}; err \"cannot list pods (413): the account's pods are NOT known (this is not 'no pods')\""
+  },
+  {
+   "case": "account.py, page 1: 413: no env value printed or saved",
+   "ok": true,
+   "detail": " {\n  \"clientBalance\": 100000.0,\n  \"currentSpendPerHr\": 0.021,\n  \"spendLimit\": 80\n },\n \"pods\": null,\n \"running\": null\n}\ncannot list pods (413): the account's pods are NOT known (this is not 'no pods')\n"
+  },
+  {
+   "case": "host.py create, page 1: 413: exit not 0, no create call, no intent",
+   "ok": true,
+   "detail": "exit 1; kinds ['list']; err 'cannot list pods (413)'"
+  },
+  {
+   "case": "budget.py check, page 1: 422: exit is not 0 and not 3; no log line; nothing 'allowed'",
+   "ok": true,
+   "detail": "exit 1; out ''; err 'cannot list pods (422)'"
+  },
+  {
+   "case": "budget.py check, page 1: 422: no env value printed or saved",
+   "ok": true,
+   "detail": "cannot list pods (422)\n"
+  },
+  {
+   "case": "budget.py (projection), page 1: 422: exit is not 0; no projection printed",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "account.py, page 1: 422: exit not 0; the file and the summary say the pods are NOT known",
+   "ok": true,
+   "detail": "exit 1; saved {'utc': '2026-11-28T10:38:56+00:00', 'graphql_status': 200, 'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods_status': 422, 'pods': None}; printed {'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods': None, 'running': None}; err \"cannot list pods (422): the account's pods are NOT known (this is not 'no pods')\""
+  },
+  {
+   "case": "account.py, page 1: 422: no env value printed or saved",
+   "ok": true,
+   "detail": " {\n  \"clientBalance\": 100000.0,\n  \"currentSpendPerHr\": 0.021,\n  \"spendLimit\": 80\n },\n \"pods\": null,\n \"running\": null\n}\ncannot list pods (422): the account's pods are NOT known (this is not 'no pods')\n"
+  },
+  {
+   "case": "host.py create, page 1: 422: exit not 0, no create call, no intent",
+   "ok": true,
+   "detail": "exit 1; kinds ['list']; err 'cannot list pods (422)'"
+  },
+  {
+   "case": "budget.py check, page 1: 429: exit is not 0 and not 3; no log line; nothing 'allowed'",
+   "ok": true,
+   "detail": "exit 1; out ''; err 'cannot list pods (429)'"
+  },
+  {
+   "case": "budget.py check, page 1: 429: no env value printed or saved",
+   "ok": true,
+   "detail": "cannot list pods (429)\n"
+  },
+  {
+   "case": "budget.py (projection), page 1: 429: exit is not 0; no projection printed",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "account.py, page 1: 429: exit not 0; the file and the summary say the pods are NOT known",
+   "ok": true,
+   "detail": "exit 1; saved {'utc': '2026-11-28T10:38:57+00:00', 'graphql_status': 200, 'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods_status': 429, 'pods': None}; printed {'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods': None, 'running': None}; err \"cannot list pods (429): the account's pods are NOT known (this is not 'no pods')\""
+  },
+  {
+   "case": "account.py, page 1: 429: no env value printed or saved",
+   "ok": true,
+   "detail": " {\n  \"clientBalance\": 100000.0,\n  \"currentSpendPerHr\": 0.021,\n  \"spendLimit\": 80\n },\n \"pods\": null,\n \"running\": null\n}\ncannot list pods (429): the account's pods are NOT known (this is not 'no pods')\n"
+  },
+  {
+   "case": "host.py create, page 1: 429: exit not 0, no create call, no intent",
+   "ok": true,
+   "detail": "exit 1; kinds ['list']; err 'cannot list pods (429)'"
+  },
+  {
+   "case": "budget.py check, page 1: 503 with a gateway's page: exit is not 0 and not 3; no log line; nothing 'allowed'",
+   "ok": true,
+   "detail": "exit 1; out ''; err 'cannot list pods (503)'"
+  },
+  {
+   "case": "budget.py check, page 1: 503 with a gateway's page: no env value printed or saved",
+   "ok": true,
+   "detail": "cannot list pods (503)\n"
+  },
+  {
+   "case": "budget.py (projection), page 1: 503 with a gateway's page: exit is not 0; no projection printed",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "account.py, page 1: 503 with a gateway's page: exit not 0; the file and the summary say the pods are NOT known",
+   "ok": true,
+   "detail": "exit 1; saved {'utc': '2026-11-28T10:38:57+00:00', 'graphql_status': 200, 'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods_status': 503, 'pods': None}; printed {'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods': None, 'running': None}; err \"cannot list pods (503): the account's pods are NOT known (this is not 'no pods')\""
+  },
+  {
+   "case": "account.py, page 1: 503 with a gateway's page: no env value printed or saved",
+   "ok": true,
+   "detail": " {\n  \"clientBalance\": 100000.0,\n  \"currentSpendPerHr\": 0.021,\n  \"spendLimit\": 80\n },\n \"pods\": null,\n \"running\": null\n}\ncannot list pods (503): the account's pods are NOT known (this is not 'no pods')\n"
+  },
+  {
+   "case": "host.py create, page 1: 503 with a gateway's page: exit not 0, no create call, no intent",
+   "ok": true,
+   "detail": "exit 1; kinds ['list']; err 'cannot list pods (503)'"
+  },
+  {
+   "case": "budget.py check, page 1: no reply: exit is not 0 and not 3; no log line; nothing 'allowed'",
+   "ok": true,
+   "detail": "exit 1; out ''; err 'cannot list pods (0)'"
+  },
+  {
+   "case": "budget.py check, page 1: no reply: no env value printed or saved",
+   "ok": true,
+   "detail": "cannot list pods (0)\n"
+  },
+  {
+   "case": "budget.py (projection), page 1: no reply: exit is not 0; no projection printed",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "account.py, page 1: no reply: exit not 0; the file and the summary say the pods are NOT known",
+   "ok": true,
+   "detail": "exit 1; saved {'utc': '2026-11-28T10:38:58+00:00', 'graphql_status': 200, 'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods_status': 0, 'pods': None}; printed {'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods': None, 'running': None}; err \"cannot list pods (0): the account's pods are NOT known (this is not 'no pods')\""
+  },
+  {
+   "case": "account.py, page 1: no reply: no env value printed or saved",
+   "ok": true,
+   "detail": "\": {\n  \"clientBalance\": 100000.0,\n  \"currentSpendPerHr\": 0.021,\n  \"spendLimit\": 80\n },\n \"pods\": null,\n \"running\": null\n}\ncannot list pods (0): the account's pods are NOT known (this is not 'no pods')\n"
+  },
+  {
+   "case": "host.py create, page 1: no reply: exit not 0, no create call, no intent",
+   "ok": true,
+   "detail": "exit 1; kinds ['list']; err 'cannot list pods (0)'"
+  },
+  {
+   "case": "budget.py check, page 1: a timeout: exit is not 0 and not 3; no log line; nothing 'allowed'",
+   "ok": true,
+   "detail": "exit 1; out ''; err 'cannot list pods (0)'"
+  },
+  {
+   "case": "budget.py check, page 1: a timeout: no env value printed or saved",
+   "ok": true,
+   "detail": "cannot list pods (0)\n"
+  },
+  {
+   "case": "budget.py (projection), page 1: a timeout: exit is not 0; no projection printed",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "account.py, page 1: a timeout: exit not 0; the file and the summary say the pods are NOT known",
+   "ok": true,
+   "detail": "exit 1; saved {'utc': '2026-11-28T10:38:58+00:00', 'graphql_status': 200, 'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods_status': 0, 'pods': None}; printed {'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods': None, 'running': None}; err \"cannot list pods (0): the account's pods are NOT known (this is not 'no pods')\""
+  },
+  {
+   "case": "account.py, page 1: a timeout: no env value printed or saved",
+   "ok": true,
+   "detail": "\": {\n  \"clientBalance\": 100000.0,\n  \"currentSpendPerHr\": 0.021,\n  \"spendLimit\": 80\n },\n \"pods\": null,\n \"running\": null\n}\ncannot list pods (0): the account's pods are NOT known (this is not 'no pods')\n"
+  },
+  {
+   "case": "host.py create, page 1: a timeout: exit not 0, no create call, no intent",
+   "ok": true,
+   "detail": "exit 1; kinds ['list']; err 'cannot list pods (0)'"
+  },
+  {
+   "case": "budget.py check, page 1: a reply cut short: exit is not 0 and not 3; no log line; nothing 'allowed'",
+   "ok": true,
+   "detail": "exit 1; out ''; err 'cannot list pods (0)'"
+  },
+  {
+   "case": "budget.py check, page 1: a reply cut short: no env value printed or saved",
+   "ok": true,
+   "detail": "cannot list pods (0)\n"
+  },
+  {
+   "case": "budget.py (projection), page 1: a reply cut short: exit is not 0; no projection printed",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "account.py, page 1: a reply cut short: exit not 0; the file and the summary say the pods are NOT known",
+   "ok": true,
+   "detail": "exit 1; saved {'utc': '2026-11-28T10:38:59+00:00', 'graphql_status': 200, 'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods_status': 0, 'pods': None}; printed {'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods': None, 'running': None}; err \"cannot list pods (0): the account's pods are NOT known (this is not 'no pods')\""
+  },
+  {
+   "case": "account.py, page 1: a reply cut short: no env value printed or saved",
+   "ok": true,
+   "detail": "\": {\n  \"clientBalance\": 100000.0,\n  \"currentSpendPerHr\": 0.021,\n  \"spendLimit\": 80\n },\n \"pods\": null,\n \"running\": null\n}\ncannot list pods (0): the account's pods are NOT known (this is not 'no pods')\n"
+  },
+  {
+   "case": "host.py create, page 1: a reply cut short: exit not 0, no create call, no intent",
+   "ok": true,
+   "detail": "exit 1; kinds ['list']; err 'cannot list pods (0)'"
+  },
+  {
+   "case": "budget.py check, page 2 of 2: 500: exit is not 0 and not 3; no log line; nothing 'allowed'",
+   "ok": true,
+   "detail": "exit 1; out ''; err 'cannot list pods (500)'"
+  },
+  {
+   "case": "budget.py check, page 2 of 2: 500: no env value printed or saved",
+   "ok": true,
+   "detail": "cannot list pods (500)\n"
+  },
+  {
+   "case": "budget.py (projection), page 2 of 2: 500: exit is not 0; no projection printed",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "account.py, page 2 of 2: 500: exit not 0; the file and the summary say the pods are NOT known",
+   "ok": true,
+   "detail": "exit 1; saved {'utc': '2026-11-28T10:39:00+00:00', 'graphql_status': 200, 'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods_status': 500, 'pods': None}; printed {'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods': None, 'running': None}; err \"cannot list pods (500): the account's pods are NOT known (this is not 'no pods')\""
+  },
+  {
+   "case": "account.py, page 2 of 2: 500: no env value printed or saved",
+   "ok": true,
+   "detail": " {\n  \"clientBalance\": 100000.0,\n  \"currentSpendPerHr\": 0.021,\n  \"spendLimit\": 80\n },\n \"pods\": null,\n \"running\": null\n}\ncannot list pods (500): the account's pods are NOT known (this is not 'no pods')\n"
+  },
+  {
+   "case": "host.py create, page 2 of 2: 500: exit not 0, no create call, no intent",
+   "ok": true,
+   "detail": "exit 1; kinds ['list', 'list']; err 'cannot list pods (500)'"
+  },
+  {
+   "case": "budget.py check, page 2 of 2: no reply: exit is not 0 and not 3; no log line; nothing 'allowed'",
+   "ok": true,
+   "detail": "exit 1; out ''; err 'cannot list pods (0)'"
+  },
+  {
+   "case": "budget.py check, page 2 of 2: no reply: no env value printed or saved",
+   "ok": true,
+   "detail": "cannot list pods (0)\n"
+  },
+  {
+   "case": "budget.py (projection), page 2 of 2: no reply: exit is not 0; no projection printed",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "account.py, page 2 of 2: no reply: exit not 0; the file and the summary say the pods are NOT known",
+   "ok": true,
+   "detail": "exit 1; saved {'utc': '2026-11-28T10:39:00+00:00', 'graphql_status': 200, 'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods_status': 0, 'pods': None}; printed {'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods': None, 'running': None}; err \"cannot list pods (0): the account's pods are NOT known (this is not 'no pods')\""
+  },
+  {
+   "case": "account.py, page 2 of 2: no reply: no env value printed or saved",
+   "ok": true,
+   "detail": "\": {\n  \"clientBalance\": 100000.0,\n  \"currentSpendPerHr\": 0.021,\n  \"spendLimit\": 80\n },\n \"pods\": null,\n \"running\": null\n}\ncannot list pods (0): the account's pods are NOT known (this is not 'no pods')\n"
+  },
+  {
+   "case": "host.py create, page 2 of 2: no reply: exit not 0, no create call, no intent",
+   "ok": true,
+   "detail": "exit 1; kinds ['list', 'list']; err 'cannot list pods (0)'"
+  },
+  {
+   "case": "budget.py check, page 3 of 3: no reply: exit is not 0 and not 3; no log line; nothing 'allowed'",
+   "ok": true,
+   "detail": "exit 1; out ''; err 'cannot list pods (0)'"
+  },
+  {
+   "case": "budget.py check, page 3 of 3: no reply: no env value printed or saved",
+   "ok": true,
+   "detail": "cannot list pods (0)\n"
+  },
+  {
+   "case": "budget.py (projection), page 3 of 3: no reply: exit is not 0; no projection printed",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "account.py, page 3 of 3: no reply: exit not 0; the file and the summary say the pods are NOT known",
+   "ok": true,
+   "detail": "exit 1; saved {'utc': '2026-11-28T10:39:01+00:00', 'graphql_status': 200, 'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods_status': 0, 'pods': None}; printed {'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods': None, 'running': None}; err \"cannot list pods (0): the account's pods are NOT known (this is not 'no pods')\""
+  },
+  {
+   "case": "account.py, page 3 of 3: no reply: no env value printed or saved",
+   "ok": true,
+   "detail": "\": {\n  \"clientBalance\": 100000.0,\n  \"currentSpendPerHr\": 0.021,\n  \"spendLimit\": 80\n },\n \"pods\": null,\n \"running\": null\n}\ncannot list pods (0): the account's pods are NOT known (this is not 'no pods')\n"
+  },
+  {
+   "case": "host.py create, page 3 of 3: no reply: exit not 0, no create call, no intent",
+   "ok": true,
+   "detail": "exit 1; kinds ['list', 'list', 'list']; err 'cannot list pods (0)'"
+  },
+  {
+   "case": "budget.py check, page 3 of 3: 429: exit is not 0 and not 3; no log line; nothing 'allowed'",
+   "ok": true,
+   "detail": "exit 1; out ''; err 'cannot list pods (429)'"
+  },
+  {
+   "case": "budget.py check, page 3 of 3: 429: no env value printed or saved",
+   "ok": true,
+   "detail": "cannot list pods (429)\n"
+  },
+  {
+   "case": "budget.py (projection), page 3 of 3: 429: exit is not 0; no projection printed",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "account.py, page 3 of 3: 429: exit not 0; the file and the summary say the pods are NOT known",
+   "ok": true,
+   "detail": "exit 1; saved {'utc': '2026-11-28T10:39:01+00:00', 'graphql_status': 200, 'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods_status': 429, 'pods': None}; printed {'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods': None, 'running': None}; err \"cannot list pods (429): the account's pods are NOT known (this is not 'no pods')\""
+  },
+  {
+   "case": "account.py, page 3 of 3: 429: no env value printed or saved",
+   "ok": true,
+   "detail": " {\n  \"clientBalance\": 100000.0,\n  \"currentSpendPerHr\": 0.021,\n  \"spendLimit\": 80\n },\n \"pods\": null,\n \"running\": null\n}\ncannot list pods (429): the account's pods are NOT known (this is not 'no pods')\n"
+  },
+  {
+   "case": "host.py create, page 3 of 3: 429: exit not 0, no create call, no intent",
+   "ok": true,
+   "detail": "exit 1; kinds ['list', 'list', 'list']; err 'cannot list pods (429)'"
+  },
+  {
+   "case": "budget.py check, 200 with a bare list (v1's form): exit is not 0 and not 3; no log line; nothing 'allowed'",
+   "ok": true,
+   "detail": "exit 1; out ''; err 'cannot list pods (200)'"
+  },
+  {
+   "case": "budget.py check, 200 with a bare list (v1's form): no env value printed or saved",
+   "ok": true,
+   "detail": "cannot list pods (200)\n"
+  },
+  {
+   "case": "budget.py (projection), 200 with a bare list (v1's form): exit is not 0; no projection printed",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "account.py, 200 with a bare list (v1's form): exit not 0; the file and the summary say the pods are NOT known",
+   "ok": true,
+   "detail": "exit 1; saved {'utc': '2026-11-28T10:39:02+00:00', 'graphql_status': 200, 'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods_status': 'incomplete', 'pods': None}; printed {'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods': None, 'running': None}; err \"cannot list pods (incomplete): the account's pods are NOT known (this is not 'no pods')\""
+  },
+  {
+   "case": "account.py, 200 with a bare list (v1's form): no env value printed or saved",
+   "ok": true,
+   "detail": "lientBalance\": 100000.0,\n  \"currentSpendPerHr\": 0.021,\n  \"spendLimit\": 80\n },\n \"pods\": null,\n \"running\": null\n}\ncannot list pods (incomplete): the account's pods are NOT known (this is not 'no pods')\n"
+  },
+  {
+   "case": "host.py create, 200 with a bare list (v1's form): exit not 0, no create call, no intent",
+   "ok": true,
+   "detail": "exit 1; kinds ['list']; err 'cannot list pods (200)'"
+  },
+  {
+   "case": "budget.py check, 200 without pagination: exit is not 0 and not 3; no log line; nothing 'allowed'",
+   "ok": true,
+   "detail": "exit 1; out ''; err 'cannot list pods (200)'"
+  },
+  {
+   "case": "budget.py check, 200 without pagination: no env value printed or saved",
+   "ok": true,
+   "detail": "cannot list pods (200)\n"
+  },
+  {
+   "case": "budget.py (projection), 200 without pagination: exit is not 0; no projection printed",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "account.py, 200 without pagination: exit not 0; the file and the summary say the pods are NOT known",
+   "ok": true,
+   "detail": "exit 1; saved {'utc': '2026-11-28T10:39:03+00:00', 'graphql_status': 200, 'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods_status': 'incomplete', 'pods': None}; printed {'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods': None, 'running': None}; err \"cannot list pods (incomplete): the account's pods are NOT known (this is not 'no pods')\""
+  },
+  {
+   "case": "account.py, 200 without pagination: no env value printed or saved",
+   "ok": true,
+   "detail": "lientBalance\": 100000.0,\n  \"currentSpendPerHr\": 0.021,\n  \"spendLimit\": 80\n },\n \"pods\": null,\n \"running\": null\n}\ncannot list pods (incomplete): the account's pods are NOT known (this is not 'no pods')\n"
+  },
+  {
+   "case": "host.py create, 200 without pagination: exit not 0, no create call, no intent",
+   "ok": true,
+   "detail": "exit 1; kinds ['list']; err 'cannot list pods (200)'"
+  },
+  {
+   "case": "budget.py check, 200 with pagination null: exit is not 0 and not 3; no log line; nothing 'allowed'",
+   "ok": true,
+   "detail": "exit 1; out ''; err 'cannot list pods (200)'"
+  },
+  {
+   "case": "budget.py check, 200 with pagination null: no env value printed or saved",
+   "ok": true,
+   "detail": "cannot list pods (200)\n"
+  },
+  {
+   "case": "budget.py (projection), 200 with pagination null: exit is not 0; no projection printed",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "account.py, 200 with pagination null: exit not 0; the file and the summary say the pods are NOT known",
+   "ok": true,
+   "detail": "exit 1; saved {'utc': '2026-11-28T10:39:03+00:00', 'graphql_status': 200, 'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods_status': 'incomplete', 'pods': None}; printed {'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods': None, 'running': None}; err \"cannot list pods (incomplete): the account's pods are NOT known (this is not 'no pods')\""
+  },
+  {
+   "case": "account.py, 200 with pagination null: no env value printed or saved",
+   "ok": true,
+   "detail": "lientBalance\": 100000.0,\n  \"currentSpendPerHr\": 0.021,\n  \"spendLimit\": 80\n },\n \"pods\": null,\n \"running\": null\n}\ncannot list pods (incomplete): the account's pods are NOT known (this is not 'no pods')\n"
+  },
+  {
+   "case": "host.py create, 200 with pagination null: exit not 0, no create call, no intent",
+   "ok": true,
+   "detail": "exit 1; kinds ['list']; err 'cannot list pods (200)'"
+  },
+  {
+   "case": "budget.py check, 200 with pagination a list: exit is not 0 and not 3; no log line; nothing 'allowed'",
+   "ok": true,
+   "detail": "exit 1; out ''; err 'cannot list pods (200)'"
+  },
+  {
+   "case": "budget.py check, 200 with pagination a list: no env value printed or saved",
+   "ok": true,
+   "detail": "cannot list pods (200)\n"
+  },
+  {
+   "case": "budget.py (projection), 200 with pagination a list: exit is not 0; no projection printed",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "account.py, 200 with pagination a list: exit not 0; the file and the summary say the pods are NOT known",
+   "ok": true,
+   "detail": "exit 1; saved {'utc': '2026-11-28T10:39:04+00:00', 'graphql_status': 200, 'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods_status': 'incomplete', 'pods': None}; printed {'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods': None, 'running': None}; err \"cannot list pods (incomplete): the account's pods are NOT known (this is not 'no pods')\""
+  },
+  {
+   "case": "account.py, 200 with pagination a list: no env value printed or saved",
+   "ok": true,
+   "detail": "lientBalance\": 100000.0,\n  \"currentSpendPerHr\": 0.021,\n  \"spendLimit\": 80\n },\n \"pods\": null,\n \"running\": null\n}\ncannot list pods (incomplete): the account's pods are NOT known (this is not 'no pods')\n"
+  },
+  {
+   "case": "host.py create, 200 with pagination a list: exit not 0, no create call, no intent",
+   "ok": true,
+   "detail": "exit 1; kinds ['list']; err 'cannot list pods (200)'"
+  },
+  {
+   "case": "budget.py check, hasNextPage is the text 'false': exit is not 0 and not 3; no log line; nothing 'allowed'",
+   "ok": true,
+   "detail": "exit 1; out ''; err 'cannot list pods (200)'"
+  },
+  {
+   "case": "budget.py check, hasNextPage is the text 'false': no env value printed or saved",
+   "ok": true,
+   "detail": "cannot list pods (200)\n"
+  },
+  {
+   "case": "budget.py (projection), hasNextPage is the text 'false': exit is not 0; no projection printed",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "account.py, hasNextPage is the text 'false': exit not 0; the file and the summary say the pods are NOT known",
+   "ok": true,
+   "detail": "exit 1; saved {'utc': '2026-11-28T10:39:04+00:00', 'graphql_status': 200, 'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods_status': 'incomplete', 'pods': None}; printed {'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods': None, 'running': None}; err \"cannot list pods (incomplete): the account's pods are NOT known (this is not 'no pods')\""
+  },
+  {
+   "case": "account.py, hasNextPage is the text 'false': no env value printed or saved",
+   "ok": true,
+   "detail": "lientBalance\": 100000.0,\n  \"currentSpendPerHr\": 0.021,\n  \"spendLimit\": 80\n },\n \"pods\": null,\n \"running\": null\n}\ncannot list pods (incomplete): the account's pods are NOT known (this is not 'no pods')\n"
+  },
+  {
+   "case": "host.py create, hasNextPage is the text 'false': exit not 0, no create call, no intent",
+   "ok": true,
+   "detail": "exit 1; kinds ['list']; err 'cannot list pods (200)'"
+  },
+  {
+   "case": "budget.py check, hasNextPage null: exit is not 0 and not 3; no log line; nothing 'allowed'",
+   "ok": true,
+   "detail": "exit 1; out ''; err 'cannot list pods (200)'"
+  },
+  {
+   "case": "budget.py check, hasNextPage null: no env value printed or saved",
+   "ok": true,
+   "detail": "cannot list pods (200)\n"
+  },
+  {
+   "case": "budget.py (projection), hasNextPage null: exit is not 0; no projection printed",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "account.py, hasNextPage null: exit not 0; the file and the summary say the pods are NOT known",
+   "ok": true,
+   "detail": "exit 1; saved {'utc': '2026-11-28T10:39:05+00:00', 'graphql_status': 200, 'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods_status': 'incomplete', 'pods': None}; printed {'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods': None, 'running': None}; err \"cannot list pods (incomplete): the account's pods are NOT known (this is not 'no pods')\""
+  },
+  {
+   "case": "account.py, hasNextPage null: no env value printed or saved",
+   "ok": true,
+   "detail": "lientBalance\": 100000.0,\n  \"currentSpendPerHr\": 0.021,\n  \"spendLimit\": 80\n },\n \"pods\": null,\n \"running\": null\n}\ncannot list pods (incomplete): the account's pods are NOT known (this is not 'no pods')\n"
+  },
+  {
+   "case": "host.py create, hasNextPage null: exit not 0, no create call, no intent",
+   "ok": true,
+   "detail": "exit 1; kinds ['list']; err 'cannot list pods (200)'"
+  },
+  {
+   "case": "budget.py check, hasNextPage 0: exit is not 0 and not 3; no log line; nothing 'allowed'",
+   "ok": true,
+   "detail": "exit 1; out ''; err 'cannot list pods (200)'"
+  },
+  {
+   "case": "budget.py check, hasNextPage 0: no env value printed or saved",
+   "ok": true,
+   "detail": "cannot list pods (200)\n"
+  },
+  {
+   "case": "budget.py (projection), hasNextPage 0: exit is not 0; no projection printed",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "account.py, hasNextPage 0: exit not 0; the file and the summary say the pods are NOT known",
+   "ok": true,
+   "detail": "exit 1; saved {'utc': '2026-11-28T10:39:06+00:00', 'graphql_status': 200, 'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods_status': 'incomplete', 'pods': None}; printed {'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods': None, 'running': None}; err \"cannot list pods (incomplete): the account's pods are NOT known (this is not 'no pods')\""
+  },
+  {
+   "case": "account.py, hasNextPage 0: no env value printed or saved",
+   "ok": true,
+   "detail": "lientBalance\": 100000.0,\n  \"currentSpendPerHr\": 0.021,\n  \"spendLimit\": 80\n },\n \"pods\": null,\n \"running\": null\n}\ncannot list pods (incomplete): the account's pods are NOT known (this is not 'no pods')\n"
+  },
+  {
+   "case": "host.py create, hasNextPage 0: exit not 0, no create call, no intent",
+   "ok": true,
+   "detail": "exit 1; kinds ['list']; err 'cannot list pods (200)'"
+  },
+  {
+   "case": "budget.py check, hasNextPage absent: exit is not 0 and not 3; no log line; nothing 'allowed'",
+   "ok": true,
+   "detail": "exit 1; out ''; err 'cannot list pods (200)'"
+  },
+  {
+   "case": "budget.py check, hasNextPage absent: no env value printed or saved",
+   "ok": true,
+   "detail": "cannot list pods (200)\n"
+  },
+  {
+   "case": "budget.py (projection), hasNextPage absent: exit is not 0; no projection printed",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "account.py, hasNextPage absent: exit not 0; the file and the summary say the pods are NOT known",
+   "ok": true,
+   "detail": "exit 1; saved {'utc': '2026-11-28T10:39:06+00:00', 'graphql_status': 200, 'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods_status': 'incomplete', 'pods': None}; printed {'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods': None, 'running': None}; err \"cannot list pods (incomplete): the account's pods are NOT known (this is not 'no pods')\""
+  },
+  {
+   "case": "account.py, hasNextPage absent: no env value printed or saved",
+   "ok": true,
+   "detail": "lientBalance\": 100000.0,\n  \"currentSpendPerHr\": 0.021,\n  \"spendLimit\": 80\n },\n \"pods\": null,\n \"running\": null\n}\ncannot list pods (incomplete): the account's pods are NOT known (this is not 'no pods')\n"
+  },
+  {
+   "case": "host.py create, hasNextPage absent: exit not 0, no create call, no intent",
+   "ok": true,
+   "detail": "exit 1; kinds ['list']; err 'cannot list pods (200)'"
+  },
+  {
+   "case": "budget.py check, hasNextPage true, cursor null: exit is not 0 and not 3; no log line; nothing 'allowed'",
+   "ok": true,
+   "detail": "exit 1; out ''; err 'cannot list pods (200)'"
+  },
+  {
+   "case": "budget.py check, hasNextPage true, cursor null: no env value printed or saved",
+   "ok": true,
+   "detail": "cannot list pods (200)\n"
+  },
+  {
+   "case": "budget.py (projection), hasNextPage true, cursor null: exit is not 0; no projection printed",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "account.py, hasNextPage true, cursor null: exit not 0; the file and the summary say the pods are NOT known",
+   "ok": true,
+   "detail": "exit 1; saved {'utc': '2026-11-28T10:39:07+00:00', 'graphql_status': 200, 'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods_status': 'incomplete', 'pods': None}; printed {'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods': None, 'running': None}; err \"cannot list pods (incomplete): the account's pods are NOT known (this is not 'no pods')\""
+  },
+  {
+   "case": "account.py, hasNextPage true, cursor null: no env value printed or saved",
+   "ok": true,
+   "detail": "lientBalance\": 100000.0,\n  \"currentSpendPerHr\": 0.021,\n  \"spendLimit\": 80\n },\n \"pods\": null,\n \"running\": null\n}\ncannot list pods (incomplete): the account's pods are NOT known (this is not 'no pods')\n"
+  },
+  {
+   "case": "host.py create, hasNextPage true, cursor null: exit not 0, no create call, no intent",
+   "ok": true,
+   "detail": "exit 1; kinds ['list']; err 'cannot list pods (200)'"
+  },
+  {
+   "case": "budget.py check, hasNextPage true, cursor empty: exit is not 0 and not 3; no log line; nothing 'allowed'",
+   "ok": true,
+   "detail": "exit 1; out ''; err 'cannot list pods (200)'"
+  },
+  {
+   "case": "budget.py check, hasNextPage true, cursor empty: no env value printed or saved",
+   "ok": true,
+   "detail": "cannot list pods (200)\n"
+  },
+  {
+   "case": "budget.py (projection), hasNextPage true, cursor empty: exit is not 0; no projection printed",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "account.py, hasNextPage true, cursor empty: exit not 0; the file and the summary say the pods are NOT known",
+   "ok": true,
+   "detail": "exit 1; saved {'utc': '2026-11-28T10:39:08+00:00', 'graphql_status': 200, 'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods_status': 'incomplete', 'pods': None}; printed {'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods': None, 'running': None}; err \"cannot list pods (incomplete): the account's pods are NOT known (this is not 'no pods')\""
+  },
+  {
+   "case": "account.py, hasNextPage true, cursor empty: no env value printed or saved",
+   "ok": true,
+   "detail": "lientBalance\": 100000.0,\n  \"currentSpendPerHr\": 0.021,\n  \"spendLimit\": 80\n },\n \"pods\": null,\n \"running\": null\n}\ncannot list pods (incomplete): the account's pods are NOT known (this is not 'no pods')\n"
+  },
+  {
+   "case": "host.py create, hasNextPage true, cursor empty: exit not 0, no create call, no intent",
+   "ok": true,
+   "detail": "exit 1; kinds ['list']; err 'cannot list pods (200)'"
+  },
+  {
+   "case": "budget.py check, hasNextPage true, cursor a number: exit is not 0 and not 3; no log line; nothing 'allowed'",
+   "ok": true,
+   "detail": "exit 1; out ''; err 'cannot list pods (200)'"
+  },
+  {
+   "case": "budget.py check, hasNextPage true, cursor a number: no env value printed or saved",
+   "ok": true,
+   "detail": "cannot list pods (200)\n"
+  },
+  {
+   "case": "budget.py (projection), hasNextPage true, cursor a number: exit is not 0; no projection printed",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "account.py, hasNextPage true, cursor a number: exit not 0; the file and the summary say the pods are NOT known",
+   "ok": true,
+   "detail": "exit 1; saved {'utc': '2026-11-28T10:39:08+00:00', 'graphql_status': 200, 'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods_status': 'incomplete', 'pods': None}; printed {'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods': None, 'running': None}; err \"cannot list pods (incomplete): the account's pods are NOT known (this is not 'no pods')\""
+  },
+  {
+   "case": "account.py, hasNextPage true, cursor a number: no env value printed or saved",
+   "ok": true,
+   "detail": "lientBalance\": 100000.0,\n  \"currentSpendPerHr\": 0.021,\n  \"spendLimit\": 80\n },\n \"pods\": null,\n \"running\": null\n}\ncannot list pods (incomplete): the account's pods are NOT known (this is not 'no pods')\n"
+  },
+  {
+   "case": "host.py create, hasNextPage true, cursor a number: exit not 0, no create call, no intent",
+   "ok": true,
+   "detail": "exit 1; kinds ['list']; err 'cannot list pods (200)'"
+  },
+  {
+   "case": "budget.py check, the same cursor twice: exit is not 0 and not 3; no log line; nothing 'allowed'",
+   "ok": true,
+   "detail": "exit 1; out ''; err 'cannot list pods (200)'"
+  },
+  {
+   "case": "budget.py check, the same cursor twice: no env value printed or saved",
+   "ok": true,
+   "detail": "cannot list pods (200)\n"
+  },
+  {
+   "case": "budget.py (projection), the same cursor twice: exit is not 0; no projection printed",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "account.py, the same cursor twice: exit not 0; the file and the summary say the pods are NOT known",
+   "ok": true,
+   "detail": "exit 1; saved {'utc': '2026-11-28T10:39:09+00:00', 'graphql_status': 200, 'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods_status': 'incomplete', 'pods': None}; printed {'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods': None, 'running': None}; err \"cannot list pods (incomplete): the account's pods are NOT known (this is not 'no pods')\""
+  },
+  {
+   "case": "account.py, the same cursor twice: no env value printed or saved",
+   "ok": true,
+   "detail": "lientBalance\": 100000.0,\n  \"currentSpendPerHr\": 0.021,\n  \"spendLimit\": 80\n },\n \"pods\": null,\n \"running\": null\n}\ncannot list pods (incomplete): the account's pods are NOT known (this is not 'no pods')\n"
+  },
+  {
+   "case": "host.py create, the same cursor twice: exit not 0, no create call, no intent",
+   "ok": true,
+   "detail": "exit 1; kinds ['list', 'list']; err 'cannot list pods (200)'"
+  },
+  {
+   "case": "budget.py check, an item that is not an object: exit is not 0 and not 3; no log line; nothing 'allowed'",
+   "ok": true,
+   "detail": "exit 1; out ''; err 'cannot list pods (200)'"
+  },
+  {
+   "case": "budget.py check, an item that is not an object: no env value printed or saved",
+   "ok": true,
+   "detail": "cannot list pods (200)\n"
+  },
+  {
+   "case": "budget.py (projection), an item that is not an object: exit is not 0; no projection printed",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "account.py, an item that is not an object: exit not 0; the file and the summary say the pods are NOT known",
+   "ok": true,
+   "detail": "exit 1; saved {'utc': '2026-11-28T10:39:09+00:00', 'graphql_status': 200, 'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods_status': 'incomplete', 'pods': None}; printed {'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods': None, 'running': None}; err \"cannot list pods (incomplete): the account's pods are NOT known (this is not 'no pods')\""
+  },
+  {
+   "case": "account.py, an item that is not an object: no env value printed or saved",
+   "ok": true,
+   "detail": "lientBalance\": 100000.0,\n  \"currentSpendPerHr\": 0.021,\n  \"spendLimit\": 80\n },\n \"pods\": null,\n \"running\": null\n}\ncannot list pods (incomplete): the account's pods are NOT known (this is not 'no pods')\n"
+  },
+  {
+   "case": "host.py create, an item that is not an object: exit not 0, no create call, no intent",
+   "ok": true,
+   "detail": "exit 1; kinds ['list']; err 'cannot list pods (200)'"
+  },
+  {
+   "case": "budget.py check, pods null: exit is not 0 and not 3; no log line; nothing 'allowed'",
+   "ok": true,
+   "detail": "exit 1; out ''; err 'cannot list pods (200)'"
+  },
+  {
+   "case": "budget.py check, pods null: no env value printed or saved",
+   "ok": true,
+   "detail": "cannot list pods (200)\n"
+  },
+  {
+   "case": "budget.py (projection), pods null: exit is not 0; no projection printed",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "account.py, pods null: exit not 0; the file and the summary say the pods are NOT known",
+   "ok": true,
+   "detail": "exit 1; saved {'utc': '2026-11-28T10:39:10+00:00', 'graphql_status': 200, 'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods_status': 'incomplete', 'pods': None}; printed {'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods': None, 'running': None}; err \"cannot list pods (incomplete): the account's pods are NOT known (this is not 'no pods')\""
+  },
+  {
+   "case": "account.py, pods null: no env value printed or saved",
+   "ok": true,
+   "detail": "lientBalance\": 100000.0,\n  \"currentSpendPerHr\": 0.021,\n  \"spendLimit\": 80\n },\n \"pods\": null,\n \"running\": null\n}\ncannot list pods (incomplete): the account's pods are NOT known (this is not 'no pods')\n"
+  },
+  {
+   "case": "host.py create, pods null: exit not 0, no create call, no intent",
+   "ok": true,
+   "detail": "exit 1; kinds ['list']; err 'cannot list pods (200)'"
+  },
+  {
+   "case": "budget.py check, pods an object: exit is not 0 and not 3; no log line; nothing 'allowed'",
+   "ok": true,
+   "detail": "exit 1; out ''; err 'cannot list pods (200)'"
+  },
+  {
+   "case": "budget.py check, pods an object: no env value printed or saved",
+   "ok": true,
+   "detail": "cannot list pods (200)\n"
+  },
+  {
+   "case": "budget.py (projection), pods an object: exit is not 0; no projection printed",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "account.py, pods an object: exit not 0; the file and the summary say the pods are NOT known",
+   "ok": true,
+   "detail": "exit 1; saved {'utc': '2026-11-28T10:39:11+00:00', 'graphql_status': 200, 'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods_status': 'incomplete', 'pods': None}; printed {'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods': None, 'running': None}; err \"cannot list pods (incomplete): the account's pods are NOT known (this is not 'no pods')\""
+  },
+  {
+   "case": "account.py, pods an object: no env value printed or saved",
+   "ok": true,
+   "detail": "lientBalance\": 100000.0,\n  \"currentSpendPerHr\": 0.021,\n  \"spendLimit\": 80\n },\n \"pods\": null,\n \"running\": null\n}\ncannot list pods (incomplete): the account's pods are NOT known (this is not 'no pods')\n"
+  },
+  {
+   "case": "host.py create, pods an object: exit not 0, no create call, no intent",
+   "ok": true,
+   "detail": "exit 1; kinds ['list']; err 'cannot list pods (200)'"
+  },
+  {
+   "case": "budget.py check, a whole listing under 206: exit is not 0 and not 3; no log line; nothing 'allowed'",
+   "ok": true,
+   "detail": "exit 1; out ''; err 'cannot list pods (206)'"
+  },
+  {
+   "case": "budget.py check, a whole listing under 206: no env value printed or saved",
+   "ok": true,
+   "detail": "cannot list pods (206)\n"
+  },
+  {
+   "case": "budget.py (projection), a whole listing under 206: exit is not 0; no projection printed",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "account.py, a whole listing under 206: exit not 0; the file and the summary say the pods are NOT known",
+   "ok": true,
+   "detail": "exit 1; saved {'utc': '2026-11-28T10:39:11+00:00', 'graphql_status': 200, 'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods_status': 206, 'pods': None}; printed {'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods': None, 'running': None}; err \"cannot list pods (206): the account's pods are NOT known (this is not 'no pods')\""
+  },
+  {
+   "case": "account.py, a whole listing under 206: no env value printed or saved",
+   "ok": true,
+   "detail": " {\n  \"clientBalance\": 100000.0,\n  \"currentSpendPerHr\": 0.021,\n  \"spendLimit\": 80\n },\n \"pods\": null,\n \"running\": null\n}\ncannot list pods (206): the account's pods are NOT known (this is not 'no pods')\n"
+  },
+  {
+   "case": "host.py create, a whole listing under 206: exit not 0, no create call, no intent",
+   "ok": true,
+   "detail": "exit 1; kinds ['list']; err 'cannot list pods (206)'"
+  },
+  {
+   "case": "budget.py check, a whole listing under 201: exit is not 0 and not 3; no log line; nothing 'allowed'",
+   "ok": true,
+   "detail": "exit 1; out ''; err 'cannot list pods (201)'"
+  },
+  {
+   "case": "budget.py check, a whole listing under 201: no env value printed or saved",
+   "ok": true,
+   "detail": "cannot list pods (201)\n"
+  },
+  {
+   "case": "budget.py (projection), a whole listing under 201: exit is not 0; no projection printed",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "account.py, a whole listing under 201: exit not 0; the file and the summary say the pods are NOT known",
+   "ok": true,
+   "detail": "exit 1; saved {'utc': '2026-11-28T10:39:12+00:00', 'graphql_status': 200, 'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods_status': 201, 'pods': None}; printed {'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods': None, 'running': None}; err \"cannot list pods (201): the account's pods are NOT known (this is not 'no pods')\""
+  },
+  {
+   "case": "account.py, a whole listing under 201: no env value printed or saved",
+   "ok": true,
+   "detail": " {\n  \"clientBalance\": 100000.0,\n  \"currentSpendPerHr\": 0.021,\n  \"spendLimit\": 80\n },\n \"pods\": null,\n \"running\": null\n}\ncannot list pods (201): the account's pods are NOT known (this is not 'no pods')\n"
+  },
+  {
+   "case": "host.py create, a whole listing under 201: exit not 0, no create call, no intent",
+   "ok": true,
+   "detail": "exit 1; kinds ['list']; err 'cannot list pods (201)'"
+  },
+  {
+   "case": "budget.py check, 200 with a body that is not JSON: exit is not 0 and not 3; no log line; nothing 'allowed'",
+   "ok": true,
+   "detail": "exit 1; out ''; err 'cannot list pods (0)'"
+  },
+  {
+   "case": "budget.py check, 200 with a body that is not JSON: no env value printed or saved",
+   "ok": true,
+   "detail": "cannot list pods (0)\n"
+  },
+  {
+   "case": "budget.py (projection), 200 with a body that is not JSON: exit is not 0; no projection printed",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "account.py, 200 with a body that is not JSON: exit not 0; the file and the summary say the pods are NOT known",
+   "ok": true,
+   "detail": "exit 1; saved {'utc': '2026-11-28T10:39:13+00:00', 'graphql_status': 200, 'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods_status': 0, 'pods': None}; printed {'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods': None, 'running': None}; err \"cannot list pods (0): the account's pods are NOT known (this is not 'no pods')\""
+  },
+  {
+   "case": "account.py, 200 with a body that is not JSON: no env value printed or saved",
+   "ok": true,
+   "detail": "\": {\n  \"clientBalance\": 100000.0,\n  \"currentSpendPerHr\": 0.021,\n  \"spendLimit\": 80\n },\n \"pods\": null,\n \"running\": null\n}\ncannot list pods (0): the account's pods are NOT known (this is not 'no pods')\n"
+  },
+  {
+   "case": "host.py create, 200 with a body that is not JSON: exit not 0, no create call, no intent",
+   "ok": true,
+   "detail": "exit 1; kinds ['list']; err 'cannot list pods (0)'"
+  },
+  {
+   "case": "budget.py check, 200 with no body: exit is not 0 and not 3; no log line; nothing 'allowed'",
+   "ok": true,
+   "detail": "exit 1; out ''; err 'cannot list pods (200)'"
+  },
+  {
+   "case": "budget.py check, 200 with no body: no env value printed or saved",
+   "ok": true,
+   "detail": "cannot list pods (200)\n"
+  },
+  {
+   "case": "budget.py (projection), 200 with no body: exit is not 0; no projection printed",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "account.py, 200 with no body: exit not 0; the file and the summary say the pods are NOT known",
+   "ok": true,
+   "detail": "exit 1; saved {'utc': '2026-11-28T10:39:13+00:00', 'graphql_status': 200, 'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods_status': 'incomplete', 'pods': None}; printed {'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods': None, 'running': None}; err \"cannot list pods (incomplete): the account's pods are NOT known (this is not 'no pods')\""
+  },
+  {
+   "case": "account.py, 200 with no body: no env value printed or saved",
+   "ok": true,
+   "detail": "lientBalance\": 100000.0,\n  \"currentSpendPerHr\": 0.021,\n  \"spendLimit\": 80\n },\n \"pods\": null,\n \"running\": null\n}\ncannot list pods (incomplete): the account's pods are NOT known (this is not 'no pods')\n"
+  },
+  {
+   "case": "host.py create, 200 with no body: exit not 0, no create call, no intent",
+   "ok": true,
+   "detail": "exit 1; kinds ['list']; err 'cannot list pods (200)'"
+  },
+  {
+   "case": "budget.py check, 200 with null: exit is not 0 and not 3; no log line; nothing 'allowed'",
+   "ok": true,
+   "detail": "exit 1; out ''; err 'cannot list pods (200)'"
+  },
+  {
+   "case": "budget.py check, 200 with null: no env value printed or saved",
+   "ok": true,
+   "detail": "cannot list pods (200)\n"
+  },
+  {
+   "case": "budget.py (projection), 200 with null: exit is not 0; no projection printed",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "account.py, 200 with null: exit not 0; the file and the summary say the pods are NOT known",
+   "ok": true,
+   "detail": "exit 1; saved {'utc': '2026-11-28T10:39:14+00:00', 'graphql_status': 200, 'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods_status': 'incomplete', 'pods': None}; printed {'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods': None, 'running': None}; err \"cannot list pods (incomplete): the account's pods are NOT known (this is not 'no pods')\""
+  },
+  {
+   "case": "account.py, 200 with null: no env value printed or saved",
+   "ok": true,
+   "detail": "lientBalance\": 100000.0,\n  \"currentSpendPerHr\": 0.021,\n  \"spendLimit\": 80\n },\n \"pods\": null,\n \"running\": null\n}\ncannot list pods (incomplete): the account's pods are NOT known (this is not 'no pods')\n"
+  },
+  {
+   "case": "host.py create, 200 with null: exit not 0, no create call, no intent",
+   "ok": true,
+   "detail": "exit 1; kinds ['list']; err 'cannot list pods (200)'"
+  },
+  {
+   "case": "budget.py check, more than 50 pages (60 pods on pages of 1): exit is not 0 and not 3; no log line; nothing 'allowed'",
+   "ok": true,
+   "detail": "exit 1; out ''; err 'cannot list pods (200)'"
+  },
+  {
+   "case": "budget.py check, more than 50 pages (60 pods on pages of 1): no env value printed or saved",
+   "ok": true,
+   "detail": "cannot list pods (200)\n"
+  },
+  {
+   "case": "budget.py (projection), more than 50 pages (60 pods on pages of 1): exit is not 0; no projection printed",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "account.py, more than 50 pages (60 pods on pages of 1): exit not 0; the file and the summary say the pods are NOT known",
+   "ok": true,
+   "detail": "exit 1; saved {'utc': '2026-11-28T10:39:15+00:00', 'graphql_status': 200, 'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods_status': 'incomplete', 'pods': None}; printed {'myself': {'clientBalance': 100000.0, 'currentSpendPerHr': 0.021, 'spendLimit': 80}, 'pods': None, 'running': None}; err \"cannot list pods (incomplete): the account's pods are NOT known (this is not 'no pods')\""
+  },
+  {
+   "case": "account.py, more than 50 pages (60 pods on pages of 1): no env value printed or saved",
+   "ok": true,
+   "detail": "lientBalance\": 100000.0,\n  \"currentSpendPerHr\": 0.021,\n  \"spendLimit\": 80\n },\n \"pods\": null,\n \"running\": null\n}\ncannot list pods (incomplete): the account's pods are NOT known (this is not 'no pods')\n"
+  },
+  {
+   "case": "host.py create, more than 50 pages (60 pods on pages of 1): exit not 0, no create call, no intent",
+   "ok": true,
+   "detail": "exit 1; kinds ['list', 'list', 'list', 'list', 'list', 'list']; err 'cannot list pods (200)'"
+  },
+  {
+   "case": "exactly 50 pages: a whole listing, the pod on the last page is counted",
+   "ok": true,
+   "detail": "exit 0; {\"balance\": 1000.0, \"committed_upper_usd\": 30.0, \"new_pod_upper_usd\": 1.85, \"reserve_usd\": 6.0, \"allowed\": true}"
+  },
+  {
+   "case": "51 pages: refused, never a shorter list",
+   "ok": true,
+   "detail": "exit 1; "
+  },
+  {
+   "case": "budget.py check, GraphQL 500: exit is not 0 and not 3; no log line",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "budget.py check, GraphQL 500: no reply text printed",
+   "ok": true,
+   "detail": "--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-verify3-money-scratch/scripts/common.py\", line 149, in urlopen\n    raise urllib.error.HTTPError(url, status, \"synthetic\", None, io.BytesIO(data))\nurllib.error.HTTPError: HTTP Error 500: synthetic\n"
+  },
+  {
+   "case": "budget.py check, GraphQL 200 with errors and no data: exit is not 0 and not 3; no log line",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "budget.py check, GraphQL 200 with errors and no data: no reply text printed",
+   "ok": true,
+   "detail": "ily-probe-s78-olmo2-7b-0/budget.py\", line 149, in projection\n    me = call(\"POST\", GRAPHQL, {\"query\": \"query { myself { clientBalance currentSpendPerHr } }\"})[\"data\"][\"myself\"]\n         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^\nKeyError: 'data'\n"
+  },
+  {
+   "case": "budget.py check, GraphQL data null: exit is not 0 and not 3; no log line",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "budget.py check, GraphQL data null: no reply text printed",
+   "ok": true,
+   "detail": "49, in projection\n    me = call(\"POST\", GRAPHQL, {\"query\": \"query { myself { clientBalance currentSpendPerHr } }\"})[\"data\"][\"myself\"]\n         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^\nTypeError: 'NoneType' object is not subscriptable\n"
+  },
+  {
+   "case": "budget.py check, GraphQL myself null: exit is not 0 and not 3; no log line",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "budget.py check, GraphQL myself null: no reply text printed",
+   "ok": true,
+   "detail": "ne 164, in projection\n    return {\"utc\": now.isoformat(timespec=\"seconds\"), \"balance\": round(me[\"clientBalance\"], 2), \"spend_per_hr\": me[\"currentSpendPerHr\"],\n                                                                       ~~^^^^^^^^^^^^^^^^^\nTypeError: 'NoneType' object is not subscriptable\n"
+  },
+  {
+   "case": "budget.py check, GraphQL clientBalance null: exit is not 0 and not 3; no log line",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "budget.py check, GraphQL clientBalance null: no reply text printed",
+   "ok": true,
+   "detail": "projection\n    return {\"utc\": now.isoformat(timespec=\"seconds\"), \"balance\": round(me[\"clientBalance\"], 2), \"spend_per_hr\": me[\"currentSpendPerHr\"],\n                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: type NoneType doesn't define __round__ method\n"
+  },
+  {
+   "case": "budget.py check, GraphQL clientBalance a text: exit is not 0 and not 3; no log line",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "budget.py check, GraphQL clientBalance a text: no reply text printed",
+   "ok": true,
+   "detail": ", in projection\n    return {\"utc\": now.isoformat(timespec=\"seconds\"), \"balance\": round(me[\"clientBalance\"], 2), \"spend_per_hr\": me[\"currentSpendPerHr\"],\n                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: type str doesn't define __round__ method\n"
+  },
+  {
+   "case": "budget.py check, GraphQL clientBalance absent: exit is not 0 and not 3; no log line",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "budget.py check, GraphQL clientBalance absent: no reply text printed",
+   "ok": true,
+   "detail": "lmo2-7b-0/budget.py\", line 164, in projection\n    return {\"utc\": now.isoformat(timespec=\"seconds\"), \"balance\": round(me[\"clientBalance\"], 2), \"spend_per_hr\": me[\"currentSpendPerHr\"],\n                                                                       ~~^^^^^^^^^^^^^^^^^\nKeyError: 'clientBalance'\n"
+  },
+  {
+   "case": "budget.py check, GraphQL a body that is not JSON: exit is not 0 and not 3; no log line",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "budget.py check, GraphQL a body that is not JSON: no reply text printed",
+   "ok": true,
+   "detail": "^^^^^^^^^^^^^^^^^\n  File \"/Users/spiderishi/.local/share/uv/python/cpython-3.11.15-macos-aarch64-none/lib/python3.11/json/decoder.py\", line 355, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+  },
+  {
+   "case": "budget.py check, GraphQL no reply: exit is not 0 and not 3; no log line",
+   "ok": true,
+   "detail": "exit 1; out ''"
+  },
+  {
+   "case": "budget.py check, GraphQL no reply: no reply text printed",
+   "ok": true,
+   "detail": "  File \"/private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-verify3-money-scratch/scripts/common.py\", line 142, in urlopen\n    raise forced\nurllib.error.URLError: <urlopen error no route>\n"
+  },
+  {
+   "case": "budget.py without the key: exit not 0 and not 3, no call",
+   "ok": true,
+   "detail": "exit 1"
+  },
+  {
+   "case": "account.py without the key: exit not 0 and not 3, no call",
+   "ok": true,
+   "detail": "exit 1"
+  },
+  {
+   "case": "host.py without the key: exit not 0 and not 3, no call",
+   "ok": true,
+   "detail": "exit 1"
+  },
+  {
+   "case": "account.py, a whole listing over 2 pages",
+   "ok": true,
+   "detail": "exit 0; {\n \"myself\": {\n  \"clientBalance\": 100.0,\n  \"currentSpendPerHr\": 0.021,\n  \"spendLimit\": 80\n },\n \"pods\": 4,\n \"running\": [\n  [\n   \"a-running-pod\",\n   2.19\n  ],\n  [\n   \"a-starting-pod\",\n   null\n  ],\n  [\n   \"a-cluster-member\",\n   3.0\n  ]\n ]\n}\n"
+  },
+  {
+   "case": "account.py, a whole listing: no env value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "account.py, a whole listing that is empty",
+   "ok": true,
+   "detail": "{\n \"myself\": {\n  \"clientBalance\": 100.0,\n  \"currentSpendPerHr\": 0.021,\n  \"spendLimit\": 80\n },\n \"pods\": 0,\n \"running\": []\n}\n"
+  },
+  {
+   "case": "host.py create, the usual case: exit 0 and pod.json",
+   "ok": true,
+   "detail": "exit 0; err "
+  },
+  {
+   "case": "host.py reconcile with an untracked pod: exit 1, the text on stderr",
+   "ok": true,
+   "detail": "exit 1; a pod with this host's name existed without pod.json: it was stopped: stop confirmed for 1 of 1 (orphans.jsonl)"
+  },
+  {
+   "case": "host.py reconcile with an untracked pod in ERROR: exit 1, 'NOT every stop is confirmed'",
+   "ok": true,
+   "detail": "exit 1; a pod with this host's name existed without pod.json: NOT every stop is confirmed: stop confirmed for 0 of 1 (orphans.jsonl); [5, 10, 20, 40, 60, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10]"
+  },
+  {
+   "case": "host.py reconcile with no pod of the name: exit 0",
+   "ok": true,
+   "detail": "exit 0"
+  },
+  {
+   "case": "host.py stop of a RUNNING pod: exit 0, confirmed True, one stops.jsonl line",
+   "ok": true,
+   "detail": "exit 0; {\"utc\": \"2026-11-28T10:39:18+00:00\", \"status\": 200, \"attempts\": 1, \"desiredStatus\": \"EXITED\", \"confirmed\": true}"
+  },
+  {
+   "case": "host.py stop of a PROVISIONING pod: exit 0, confirmed True, one stops.jsonl line",
+   "ok": true,
+   "detail": "exit 0; {\"utc\": \"2026-11-28T10:39:18+00:00\", \"status\": 200, \"attempts\": 1, \"desiredStatus\": \"EXITED\", \"confirmed\": true}"
+  },
+  {
+   "case": "host.py stop of a STARTING pod: exit 0, confirmed True, one stops.jsonl line",
+   "ok": true,
+   "detail": "exit 0; {\"utc\": \"2026-11-28T10:39:18+00:00\", \"status\": 200, \"attempts\": 1, \"desiredStatus\": \"EXITED\", \"confirmed\": true}"
+  },
+  {
+   "case": "host.py stop of a ERROR pod: exit 1, confirmed False, one stops.jsonl line",
+   "ok": true,
+   "detail": "exit 1; {\"utc\": \"2026-11-28T10:39:18+00:00\", \"status\": 409, \"attempts\": 5, \"desiredStatus\": \"ERROR\", \"confirmed\": false}"
+  },
+  {
+   "case": "host.py stop of a TERMINATED pod: exit 1, confirmed False, one stops.jsonl line",
+   "ok": true,
+   "detail": "exit 1; {\"utc\": \"2026-11-28T10:39:19+00:00\", \"status\": 409, \"attempts\": 5, \"desiredStatus\": \"TERMINATED\", \"confirmed\": false}"
+  },
+  {
+   "case": "host.py stop of a EXITED pod: exit 0, confirmed True, one stops.jsonl line",
+   "ok": true,
+   "detail": "exit 0; {\"utc\": \"2026-11-28T10:39:19+00:00\", \"status\": 409, \"attempts\": 5, \"desiredStatus\": \"EXITED\", \"confirmed\": true}"
+  },
+  {
+   "case": "host.py stop when the pod stays RUNNING after an accepted action: exit 1, confirmed false",
+   "ok": true,
+   "detail": "exit 1; {\"utc\": \"2026-11-28T10:39:19+00:00\", \"status\": 200, \"attempts\": 1, \"desiredStatus\": \"RUNNING\", \"confirmed\": false}"
+  }
+ ]
+}

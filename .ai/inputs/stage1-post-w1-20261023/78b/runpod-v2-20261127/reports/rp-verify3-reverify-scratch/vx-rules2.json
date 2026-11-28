@@ -1,0 +1,25 @@
+{
+ "mutants": [
+  {
+   "id": "VX-m-r4-a-boolean-is-a-finite-number",
+   "file": "rules_78b.py",
+   "describes": "finite() takes a boolean as a number (the restructured line without its bool check)",
+   "find": "        bad = isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value)\n",
+   "replace": "        bad = not isinstance(value, (int, float)) or not math.isfinite(value)\n"
+  },
+  {
+   "id": "VX-m-r5-nan-and-infinity-are-finite",
+   "file": "rules_78b.py",
+   "describes": "finite() no longer asks math.isfinite (NaN and an infinite number pass; a too-large integer reaches float())",
+   "find": "        bad = isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value)\n",
+   "replace": "        bad = isinstance(value, bool) or not isinstance(value, (int, float))\n"
+  },
+  {
+   "id": "VX-m-r6-a-bad-value-is-not-refused",
+   "file": "rules_78b.py",
+   "describes": "finite() computes bad and does not refuse on it",
+   "find": "    if bad:\n        raise Refused(f\"a required field is missing or not finite: {value!r}\")\n",
+   "replace": "    if False:\n        raise Refused(f\"a required field is missing or not finite: {value!r}\")\n"
+  }
+ ]
+}

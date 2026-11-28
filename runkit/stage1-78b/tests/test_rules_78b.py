@@ -781,6 +781,52 @@ def test_10_zero_hold_guard(monkeypatch):
     assert R.launch_allowed(109.34, 10.5) and not R.launch_allowed(109.33, 10.5)
     assert R.price_allowed(1.79) and R.price_allowed(10.0) and not R.price_allowed(10.01)
     assert not R.price_allowed(None) and not R.price_allowed(float("nan")) and not R.price_allowed("1.79")
+    assert not R.price_allowed(0) and not R.price_allowed(0.0) and not R.price_allowed(-0.01) and R.price_allowed(0.01)
+    # R-93 (VM-1, VR-10): an integer too large for a float is not a price; the rule answers False and never raises
+    # (host.price_allowed and budget.counted_price handle it the same way). ``answer`` turns an OverflowError that
+    # comes through into a value, so a broken rule fails on these asserts.
+    def answer(call, *args):
+        try:
+            return call(*args)
+        except OverflowError as exc:
+            return type(exc).__name__
+    assert answer(R.price_allowed, 10 ** 400) is False and answer(R.price_allowed, -10 ** 400) is False
+    assert answer(R.price_allowed, 10 ** 308) is False and answer(R.free_space_ok, 10 ** 400) is False
+    for huge in (10 ** 400, -10 ** 400):
+        for call in (lambda: R.finite(huge), lambda: R.launch_allowed(huge, 1), lambda: R.launch_allowed(44.85, huge),
+                     lambda: R.launch_allowed(44.85, 21.0, price=huge)):
+            try:
+                refused = answer(call)
+            except R.Refused as exc:
+                refused = "Refused: " + str(exc)
+            assert refused == "Refused: a required field is an integer too large for a float", huge
+    assert R.finite(10 ** 308) == 1e308 and R.finite(7) == 7.0 and type(R.finite(7)) is float
+    # R-94 (VX-8): a FINITE number too large for the guard's cent arithmetic (1e26 or more: a float holds it, so
+    # finite() takes it, and Decimal's quantize raises InvalidOperation for it) is refused too: launch_allowed raises
+    # Refused for it as the balance, the cap or the price, with both signs. ``outcome`` turns an arithmetic error that
+    # comes through (decimal.InvalidOperation and OverflowError are both ArithmeticError) into a value, so a rule
+    # without the catch fails on these asserts.
+    def outcome(*args, **more):
+        try:
+            return R.launch_allowed(*args, **more)
+        except R.Refused as exc:
+            return "Refused: " + str(exc)
+        except ArithmeticError as exc:
+            return type(exc).__name__
+    too_large = "Refused: a balance, cap or price is too large for the guard's cent arithmetic"
+    for big in (1e26, 1e30, 10 ** 308, -1e26, -1e30, -10 ** 308):
+        assert outcome(big, 1) == too_large, big                         # the balance
+        assert outcome(44.85, big) == too_large, big                     # the cap
+        assert outcome(44.85, 21.0, price=big) == too_large, big         # the price
+        assert outcome(big, big, price=big) == too_large, big
+    assert outcome(1e25, 1) is True and outcome(-1e25, 1) is False       # a size the cents hold still answers
+    # Fix round 6 (VY-6): the edge is 1e26 itself, not a size some way under it (a rule that refuses from 5e25 fails
+    # here). Just under 1e26 answers, as the balance (both signs) and as cap x price; 1e26 is refused (above).
+    assert outcome(9.99e25, 1) is True and outcome(-9.99e25, 1) is False
+    assert outcome(1.0, 9.99e25, price=1.0) is False and outcome(1.0, 1.0, price=9.99e25) is False
+    assert outcome(9.999999999999999e25, 1) is True and outcome(1.0, 9.999999999999999e25, price=1.0) is False
+    assert outcome(44.85, 1e24) is False and outcome(44.85, 21.0, price=1e24) is False
+    assert outcome(109.34, 10.5) is True and outcome(109.33, 10.5) is False      # the hold set above: $83.91
 
 
 def test_10b_guard_refuses_a_bad_balance_or_cap():
@@ -811,8 +857,13 @@ def test_11_cross_kit_counting(tmp_path):
     assert any(fnmatch.fnmatch(R.WORKING_COPY_PREFIX + "llama31-8b-A", p) for p in patterns)
     assert re.search(r'^LOCK_NAME = "family-probe-budget.lock"$', budget_text(), re.M)
     assert R.LOCK_NAME == "family-probe-budget.lock"
-    # Functional: the stage-1 kit's budget.py, unchanged, inside a 7-8B working copy named by KD7 finds Gate B's and
-    # stage 1's hosts/*/pod.json beside it, and the stage-1 kit's copy finds the 7-8B pod; one lock path for both.
+    # Functional (R-92, RX-1): THIS kit's budget.py (since R-91 its own file: it reads the pods over REST v2, so it
+    # is no longer the stage-1 kit's bytes) inside a 7-8B working copy named by KD7 finds Gate B's and stage 1's
+    # hosts/*/pod.json beside it. The stage-1 kit's budget.py, unchanged, in its own folder finds the 7-8B pod: that
+    # is the FROZEN kit's guard seeing this kit's pods. One lock path for both; the same two lines in both files.
+    kit_budget = (KIT / "budget.py").read_text(encoding="utf-8")
+    assert kit_budget != budget_text() and ("\n" + glob_line.group(0) + " ") in kit_budget
+    assert re.search(r'^LOCK_NAME = "family-probe-budget.lock"$', kit_budget, re.M)
     tmp = tmp_path / "tmp"
     s78 = tmp / name
     (s78 / "hosts" / "olmo2-7b-0-1").mkdir(parents=True)
@@ -825,19 +876,23 @@ def test_11_cross_kit_counting(tmp_path):
     (s78 / "hosts" / "olmo2-7b-0-1" / "pod.json").write_text(json.dumps(
         {"id": "pod-s78", "cap_stop_utc": "2026-11-06T14:00:00+00:00"}))
     (s78 / "hosts" / "olmo2-7b-0-1" / "cap-override.json").write_text(json.dumps({"stop_at_utc": "2026-11-06T15:00:00Z"}))
-    for folder in (s78, tmp / "stage1-olmo"):
-        for file in ("budget.py", "stage1_rules.py"):
-            shutil.copy(STAGE1 / file, folder / file)
+    for file in ("budget.py", "stage1_rules.py"):
+        shutil.copy(KIT / file, s78 / file)                       # this kit's guard in its working copy
+        shutil.copy(STAGE1 / file, tmp / "stage1-olmo" / file)    # the stage-1 kit's guard, unchanged, in its own
+    assert (s78 / "budget.py").read_bytes() != (tmp / "stage1-olmo" / "budget.py").read_bytes()
     sys.modules.pop("stage1_rules", None)
     b78 = load_by_path("budget_in_s78_copy", s78 / "budget.py")
     assert set(p.name for p in b78.kit_folders()) == {name, "gate-b-olmo", "stage1-olmo"}
     caps = b78.caps_by_pod_id()
     assert set(caps) == {"pod-gateb", "pod-stage1", "pod-s78"}
     assert caps["pod-s78"] == "2026-11-06T15:00:00+00:00"              # the later cap-override wins
+    assert (caps["pod-gateb"], caps["pod-stage1"]) == ("2026-11-06T12:00:00+00:00", "2026-11-06T13:00:00+00:00")
+    assert pathlib.Path(b78.__file__).parent == s78 and "def counted_price(" in (s78 / "budget.py").read_text()
     assert b78.HERE.parent / b78.LOCK_NAME == tmp / "family-probe-budget.lock"
     sys.modules.pop("stage1_rules", None)
     b1 = load_by_path("budget_in_stage1_copy", tmp / "stage1-olmo" / "budget.py")
     assert "pod-s78" in b1.caps_by_pod_id() and b1.HERE.parent / b1.LOCK_NAME == tmp / "family-probe-budget.lock"
+    assert b1.caps_by_pod_id() == caps and not hasattr(b1, "counted_price")      # the frozen file, the same caps
     assert b1.KITS_GLOB == b78.KITS_GLOB and b1.LOCK_NAME == R.LOCK_NAME
     sys.modules.pop("stage1_rules", None)
 

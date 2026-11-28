@@ -1,0 +1,47 @@
+
+
+# ----- the round-5 re-verifier's probe tests (appended to a scratch COPY of test_gated_78b.py only) -------------------
+def test_vy_probe_h2_the_line_of_a_stop_whose_action_v2_refused_is_on_disk_before_the_next_pods_stop_starts(wo, monkeypatch):
+    """The 255 s case of orphan()'s docstring: v2 answers 409 to the stop of a pod in ERROR (5 tries: 135 s of sleeps),
+    then 12 reads (120 s). When the NEXT pod's stop action arrives, the ERROR pod's whole line (status 409, 5 attempts,
+    confirmed false) is in orphans.jsonl."""
+    w = wo
+    host = importlib.import_module("host")
+    name = host_of(w)
+    pod_name = host.name_of(name)
+    path = w.root / "hosts" / name / "orphans.jsonl"
+    conflict = (409, {"title": "Conflict", "status": 409, "detail": "not valid for ERROR " + ENV_CANARY})
+    fake = FakeRunpod([v2_pod("pod-failed", pod_name, "ERROR", actions=["start", "terminate"]),
+                       v2_pod("pod-ok", pod_name, "RUNNING")],
+                      answers={"action": [conflict] * 5}).install(monkeypatch, host)
+    on_disk = []
+    fake.at_action = lambda pod_id: on_disk.append((pod_id, path.read_text() if path.exists() else None))
+    with pytest.raises(SystemExit, match=r"NOT every stop is confirmed: stop confirmed for 1 of 2 \(orphans\.jsonl\)$"):
+        host.reconcile(name)
+    assert [pod_id for pod_id, _ in on_disk] == ["pod-failed"] * 5 + ["pod-ok"]
+    assert fake.slept == [5, 10, 20, 40, 60] + [10] * 12                  # 255 s before pod-ok's stop starts
+    at_next = on_disk[-1][1]                                              # the file as pod-ok's stop action found it
+    assert at_next is not None and at_next.endswith("\n") and at_next.count("\n") == 1
+    line = json.loads(at_next)
+    assert (line["id"], line["stop"]["status"], line["stop"]["attempts"], line["stop"]["desiredStatus"],
+            line["stop"]["confirmed"]) == ("pod-failed", 409, 5, "ERROR", False)
+
+
+def test_vy_probe_both_caps_without_a_zone(wo, monkeypatch, capsys):
+    """Not a mutant probe: what the kit does when one pod id is recorded in two kit folders and BOTH caps have no
+    zone. Reports through its assert messages only."""
+    w = wo
+    results = {}
+    for status in ("RUNNING", "EXITED"):
+        host, budget, fake, asked = _budget_world(w, monkeypatch, [v2_pod("pod-twice", "recorded-twice", status, cost=2.0)],
+                                                  balance=1000.5)
+        _fixed_clock(monkeypatch, budget)
+        here, last = w.root, w.root.parent / "stage1-olmo"
+        for kit_root, cap in ((here, "2026-11-27T21:00:00"), (last, "2026-11-27T22:00:00")):
+            write_json(kit_root / "hosts" / "h1" / "pod.json", {"id": "pod-twice", "name": "recorded-twice", "cap_stop_utc": cap})
+        caps = _or_raised(budget.caps_by_pod_id, (TypeError, ValueError))
+        monkeypatch.setattr(sys, "argv", ["budget.py", "check", "1", "1.85"])
+        results[status] = (caps, _or_raised(budget.main, (TypeError, ValueError)))
+        capsys.readouterr()
+    assert results == {"RUNNING": ({"pod-twice": "2026-11-27T22:00:00"}, {"raised": "TypeError"}),
+                       "EXITED": ({"pod-twice": "2026-11-27T22:00:00"}, 0)}, results

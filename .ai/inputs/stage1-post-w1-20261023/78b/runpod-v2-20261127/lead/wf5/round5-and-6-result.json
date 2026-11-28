@@ -1,0 +1,232 @@
+{
+  "summary": "Fix round 5 (ruling R-94) of the 7-8B kit move to RunPod REST v2, then an adversarial re-verify; one more fix and re-check only if a real defect remains",
+  "agentCount": 4,
+  "logs": [
+    "re-verifier-5: VERIFIED_WITH_MINOR; 1 major or minor, 6 nits"
+  ],
+  "result": {
+    "fix": "Round 5 fixer: DONE. Section \"Fix round 5\" (F5.0 to F5.9) is appended to /private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-fix3.md (line 642 on). Scratch: /private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-fix5-scratch (F5). Work was in B/ws-rp only (HEAD 5469c6a, no commit, same 14 status lines); nothing written or run in the main checkout; no network, pod, spend, install or message; no env or token printed. Started 13:24 UTC, written 13:48 UTC, 28 Nov 2026. KIT = runkit/stage1-78b, T = KIT/tests/test_gated_78b.py.\n\n## Each id\n\n| Id | State |\n|---|---|\n| VX-1 | not in this round (the lead's step: MAIN still needs the bytes of rounds 4 and 5 before a whole check run counts) |\n| VX-2 | fixed. New test T:2516 `test_r91_f5_the_line_of_a_stop_that_is_not_confirmed_is_on_disk_before_the_next_pods_stop_starts` (pod a's stop not confirmed via the fake's after_stop; its line with \"confirmed\": false is on disk when pod b's action arrives). Mutant `R94-m-vx2-orphans-line-flushed-only-when-its-stop-is-confirmed`: killed (assert, T:2541) |\n| VX-3 | fixed. VM-8's test (T:2553) has two pods more with caps `…T17:00:00+00:00` and `…T18:30:00+05:00`, both folder orders (totals now 58 h, $116). Mutant `R94-m-vx3-two-caps-of-one-pod-id-compared-as-text`: killed (assert, T:2602) |\n| VX-4 | fixed as decided (refusal kept, no code change). New test T:2615, 8 cases (RUNNING and EXITED × no zone / not a time × bad cap read first / last): caps_by_pod_id() raises, budget.main() check gives no answer (never 0, never 3), no stdout, no budget-checks line; control with a readable cap answers 0. Docstring sentence KIT/budget.py:82-84; README clause KIT/README.md:130-131. Extra mutant (not asked for) `R94-m-vx4-a-cap-that-cannot-be-compared-is-skipped` = the change R-94 decided against: killed (DID NOT RAISE, T:2638) |\n| VX-5 | fixed. T:2421 `assert (folder / \"price-guard-stop.json\").exists()`; the earlier `R93-m-vm4-price-guard-stop-recorded-only-when-confirmed` is now killed on that assert (M) |\n| VX-6 | fixed. KIT/README.md:126-132: \"three changed by R-91, R-92 and R-93\" and R-94's R-93 sentence word for word |\n| VX-7 | fixed. KIT/README.md:163-167: balance (both), billing mode's value, spend rate and spend limit removed; route names, 200s, date and the four field names kept. KIT/budget.py:17-19: the pointer to the README's values removed |\n| VX-8 | fixed. KIT/rules_78b.py:969-978: launch_allowed catches decimal.InvalidOperation around its free and need lines and raises Refused; cents() unchanged; KIT/RULES-78B.md:175-177. Test: KIT/tests/test_rules_78b.py:804-824 (1e26, 1e30, 10**308 and negatives, for each of the three arguments). Mutant `R94-m-rules-launch-invalid-operation-not-caught`: killed (assert, :818). The list asked for: NO other function says it never raises and can raise InvalidOperation (M: F5/never_raises_scan.py; the functions that say so are finisher.pull_states, plan_tool.check_block_a_content, rules_78b.price_allowed, rules_78b.plan_for_sigma and launch_allowed; only launch_allowed reaches decimal arithmetic) |\n| lead's point 7 | fixed. \"the account's last create (24 Nov 2026, over REST v2)\" at KIT/README.md:186, :198, :206, KIT/host.py:61-62 and :390 (docstrings only; M: host.py and budget.py equal round 4 but for docstrings), and two test docstrings (T:982-983, T:2297-2298). \"another kit of this project\" is gone |\n\nVX-6, VX-7 and point 7 are held by a new documents test, T:2891 `test_r91_f5_the_kit_holds_no_figure_of_the_account_and_names_the_accounts_last_create_one_way` (it holds none of the figures or names itself). Round 4's documents test now expects the R94 family (T:2879); README names `R94-m-*`, `R94-m-rules-*` and `test_r91_f5_*`.\n\nRejected: none. No disagreement with R-94.\n\n## Suites (M, network-deny sandbox, final bytes)\n- 7-8B kit: **900 passed** (890 before; 10 new cases: 1 + 8 + 1).\n- Stage-1 kit: **762 passed**. `git diff --quiet 5469c6a -- runkit/stage1-olmo`: exit 0.\n\n## Mutants (M): 15 killed, 0 survived, 0 invalid; every baseline exit 0 with the same command (424 gated, 72 rules)\n- New (4): the three gated `R94-m-vx2-…`, `R94-m-vx3-…`, `R94-m-vx4-…` and the rules `R94-m-rules-launch-invalid-operation-not-caught`. Each fails on an assert or pytest.raises, no ERROR line.\n- Earlier, run again (11): `T2-m-launch-no-finite` (the only earlier mutant whose find text lies in a changed line; its find text still occurs once, same mutation, NOT re-targeted), `T2-m-hold-floor`, `R93-m-rules-finite-overflow-not-caught`, `R92-m-rules-price-not-above-zero-allowed`; gated `R93-m-vm4-*` ×3, `R93-m-vm5-…`, `R93-m-vm8-…` ×2, `R91F3-m-rx4-only-the-first-orphan-is-stopped`.\n- Four specs: every find text exactly once, no duplicate id, no no-op: gated 300 (297 + 3), rules 256 (255 + 1), runner 151, scorer 292. Earlier entries unchanged; each of the two specs' notes got one R-94 sentence.\n- Not run: the other 290 gated and 251 rules mutants and the runner and scorer specs (R-94: the lead's run). Full-run commands as in F4.4 with gated 300 (shards of 14: 0 to 21) and rules 256.\n\n## Scanner and greps (M)\n- Scanner on a copy, `--scope rest`: exit 0; REST v1 call sites in live code without a marker: **0** (with a marker outside tests: 0); kept on purpose: the same 3 GraphQL sites (account.py:43, budget.py:43, :158).\n- Account figures (9.367, 9.37, 0.021, the billing mode's value, 9.41): 0 account values in the kit; the 4 matching lines are $19.41 guard figures and 2599.37 seconds.\n- Pointers to the 24 Nov create's folder, worktree, kit, host or port script: 0 lines; all 9 \"24 Nov\" lines in the kit are inside the one phrase.\n\n## Points for the lead\n1. One README phrase beyond R-94's four figures: \"the account had one pod\" (README.md:174) is now \"the whole listing came in one page\" (a pod count is a figure of the account under R-94's general rule). No test holds either form; revert if the rule means the four figures only.\n2. `R94-m-vx4-…` holds a change the lead decided against (as `R93-m-vr4-…` does).\n3. `InvalidOperation` is imported inside launch_allowed (rules_78b.py:973) because only that function was mine to edit; moving it to the import line (:62) is a one-line change.\n4. Side effect of the catch (M): under `T2-m-launch-no-finite`, test 10b's bad balances other than NaN now end in Refused through the new catch; the mutant is still killed (first by test 10, also by 10b's NaN). The comparison is kept outside the try so that mutant is not equivalent.\n5. cents() still raises InvalidOperation for 1e26 or more (unchanged by R-94); no docstring says otherwise.\n6. \"2.19\" stays (the catalog's secure GPU price, R-93's VR-5 words), not an account figure.\n\n## Changed files (9, all in this round's owned set), SHA-256 after the last run\n- runkit/stage1-78b/README.md 538fbbf21dffcc105efc6d01a18246f02f3a62f5cb1ba0cbc5d086a1379d3f2c\n- runkit/stage1-78b/budget.py 719de3b151c1ffdfa37b306d9e56a50ff481b1c0359d6cd3ff636ce4b400175c\n- runkit/stage1-78b/host.py cccc32a232b83496b12b45c40d81c1ca7394ebe7e7c46ae486cd88050b842f17\n- runkit/stage1-78b/rules_78b.py a1add998f3317199ac1f3790ea228169f2f87a4c6487c9458da4ab0e22530fa3\n- runkit/stage1-78b/RULES-78B.md 0d8c54bbb0f77e54970683bd032c9ee76a040587871094117c01e5240e8aa3f0\n- runkit/stage1-78b/tests/test_gated_78b.py c7293e319916b89ce545d686e10d8fcebef24a1df90795e01771f689726d9a25\n- runkit/stage1-78b/tests/test_rules_78b.py b7061ff75b61277200e6c043c72b3f7a67901bc92ab15716924c31c1cd910238\n- runkit/stage1-78b/tests/mutation_spec_gated_78b.json a401a26fe92a7c22090b9b4b0e5757706a8a32cf9e361b93d7563043b5ebf2c7\n- runkit/stage1-78b/tests/mutation_spec_rules_78b.json 87dc7b5aa6af2e85a4edfc6df78ca3f9ab7dd0930307f89b653f665925ccf15c\n\nUnchanged (equal to F4.6): account.py, COPY-MANIFEST.json, tests/test_pp10_guard.py, tests/test_stage1_runkit.py, the fixture. Evidence: F5/round5.diff, F5/before/, F5/sha-before.txt, F5/sha-final.txt, F5/suite-78b-final.out, F5/suite-stage1-final.out, F5/gf5-0*.json, F5/rf5-0*.json, F5/teeth-*.json, F5/probe-vx8.json, F5/scanner-fix5.json (all under /private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-fix5-scratch).",
+    "rv5": {
+      "verdict": "VERIFIED_WITH_MINOR",
+      "findings": [
+        {
+          "id": "VY-1",
+          "severity": "minor",
+          "where": "runkit/stage1-78b/tests/test_gated_78b.py:1400 (also :1415, :1630, :1669); runkit/stage1-78b/README.md:166",
+          "what": "A hit of R-94 point 6's rule \"No kit file may hold a figure of the account\", in its letter. The tests' fake GraphQL reply is {\"clientBalance\": 12.5, \"currentSpendPerHr\": 1.79, \"spendLimit\": 80}, and two asserts repeat it. 80 is the account's spend limit of 28 Nov (R-94 names the spend limit among the figures). The balance and rate of the fake are made up; the limit is not. So README.md:166's \"(R-94: no kit file holds a figure of the account)\" is not true as written. The value is older than round 5 (it came with the R-91 build, before the limit was measured), round 5 did not touch these lines, and the fixer's grep (F5.5) did not look for the limit. I (not checked, no network): 80 reads like the platform's default limit, so nothing private is shown.",
+          "evidence": "M: grep -rnIiE 'limit[^a-z0-9]{0,12}80\\b' over the kit's 64 files gives these 4 lines only. M: B/lead/live-billing-v2.out line 5 ('limit': 80). M: git show 5469c6a of the test file has no spendLimit; B/lead/round3-snapshot has the 4 lines. All other figure greps (balance 9.367/9.37/9.41, rate 0.021, billing mode value, pod id) give 0 account values.",
+          "fix": "Put another number in the four lines (for example 55: the two fake replies and the two asserts) and add the limit's value to the merge grep. Or the lead records that a made-up reply's value that equals the limit is not a figure of the account."
+        },
+        {
+          "id": "VY-2",
+          "severity": "nit",
+          "where": "runkit/stage1-78b/tests/test_gated_78b.py:2516 (code: runkit/stage1-78b/host.py:346; docstring host.py:336-338)",
+          "what": "The flush of an orphan's line is held for a confirmed stop (round 4) and for a stop that v2 accepts and never confirms (round 5, as R-94 point 1 decided). It is not held for a stop whose ACTION v2 refuses (409 for a pod in ERROR: 5 tries with 135 s of sleeps, then 12 reads). That is the 255 s case that orphan()'s docstring gives as the reason for the flush. In RX-7's test the ERROR pod is the last one, so its flush cannot be seen. The kit's code is right.",
+          "evidence": "M: my mutant VY-m-h2 survived the gated command (424 passed) and the kit's whole tests folder (900 passed). Exact text, host.py: find \"            handle.flush()                       # R-93 (VM-5): this pod's line is on disk before the next pod's stop\\n\" -> replace \"            if stops[-1][\\\"status\\\"] in (200, 201, 204):\\n                handle.flush()\\n\". M: my probe test passes on the kit's code and fails under the mutant (rp-verify5-scratch/out/probe-y.json).",
+          "fix": "One more test (or test_vy_probe_h2_... from rp-verify5-scratch/probe/test_vy_probe.py.txt): the ERROR pod first, five 409 replies, and its line (status 409, 5 attempts, confirmed false) in orphans.jsonl when the next pod's stop action arrives. Mutant: VY-m-h2 (rp-verify5-scratch/vy-gated.json)."
+        },
+        {
+          "id": "VY-3",
+          "severity": "nit",
+          "where": "runkit/stage1-78b/tests/test_gated_78b.py:780 (also :2328)",
+          "what": "VX-5's pattern is left at two other reads of price-guard-stop.json: read_text() with no exists() assert before it. R-94 point 4 named the one test at T:2420, and that one is fixed (the R93-m-vm4 mutant now fails on the assert at T:2421). A mutant that leaves the file out for a missing or null price is killed at T:780 by FileNotFoundError raised through the test body, not by an assert. No kit-spec mutant that I ran is killed that way.",
+          "evidence": "M: rp-verify5-scratch/out/teeth-y-gated.json: VY-m-h3, where ...test_gated_78b.py:780, \"E   FileNotFoundError: [Errno 2] No such file or directory\". Mutant text, host.py: find \"        save(root / \\\"price-guard-stop.json\\\", {\\\"utc\\\": now(), \\\"costPerHr\\\": price, \\\"stop\\\": result})\\n\" -> the same line under \"        if price is not None:\\n\" (killed, exit 1, FAILED, no ERROR line).",
+          "fix": "The same one-line assert (the file exists) before each of the two reads."
+        },
+        {
+          "id": "VY-4",
+          "severity": "nit",
+          "where": "runkit/stage1-78b/budget.py:82 (to :84); runkit/stage1-78b/README.md:130",
+          "what": "The new docstring sentence of caps_by_pod_id() and the README clause say more than the code does. When one pod id is recorded in two kit folders and BOTH caps have no zone, the comparison does not raise. A RUNNING pod then still ends in a traceback and exit 1, but from hours_left; an EXITED pod gets exit 0, allowed. So \"for a stopped pod too\" holds only when exactly one cap has no zone or one cap is not a time. No money effect (a stopped pod is not counted; a counted pod still refuses), and the case is not reachable with today's records. The test's 8 cases have one bad cap each.",
+          "evidence": "M: budget.py check run as a real process in a scratch kit copy (rp-verify5-scratch/out/proc-probe.txt): one bad cap, either folder order, RUNNING or EXITED: exit 1, 8 of 8 (R-94's refusal holds at process level); both caps without a zone: exit 1 for RUNNING, exit 0 for EXITED. M: the in-process probe gives the same (out/probe-y.json).",
+          "fix": "Docstring: \"if exactly one of them has no zone, or one is not a time, the comparison raises ...; two caps without a zone compare, and only a counted pod then refuses (in hours_left)\". The README clause is R-94's own wording: leave it, or add the same limit in brackets."
+        },
+        {
+          "id": "VY-5",
+          "severity": "nit",
+          "where": "runkit/stage1-78b/tests/test_gated_78b.py:2891 (to :2934)",
+          "what": "The new documents test holds less than its name and docstring say. (a) \"the kit holds no figure of the account\": it holds that the README's sentences on the two routes have no digit and that no value follows a field name in five files; a balance written into budget.py's docstring away from a field name passes, and so does VY-1's value. (b) \"no kit file names the folder, the kit or the host that made it\": it holds only that each \"24 Nov\" is inside the phrase; the words point 7 removed (\"another kit of this project\") can come back after the phrase. Part of this is a limit of any test (it cannot name the figures or the names); the fixer said so for (b).",
+          "evidence": "M: two of my mutants survived the gated command (424) and the whole folder (900). VY-m-d2, budget.py: find \"on 28 Nov 2026 (the lead's read-only calls). They are the fallback if GraphQL stops working; this file does not call\\n\" -> replace \"on 28 Nov 2026 (the lead's read-only calls; the account held 12.34 USD then). They are the fallback if GraphQL stops working; this file does not call\\n\" (12.34 is made up). VY-m-d3, README.md: find \"account's last create (24 Nov 2026, over REST v2) answered `RUNNING` in its 201 reply\" -> replace \"account's last create (24 Nov 2026, over REST v2), made by another kit of this project, answered `RUNNING` in its 201 reply\". M: VY-m-d1 (a figure next to a field name in the README) is killed on an assert at T:2914.",
+          "fix": "Cheap, with no name and no figure in the test: (1) apply the no-digit rule also to the three docstring sentences on the two routes (budget.py:16-19, host.py:47-49, account.py:8-10); (2) assert that no kit text file holds \"another kit of this project\" (built from two parts, as the date is at T:2922); (3) say in the docstring what the test does not hold. Or keep the grep as the merge check and reword the docstring only."
+        },
+        {
+          "id": "VY-6",
+          "severity": "nit",
+          "where": "runkit/stage1-78b/tests/test_rules_78b.py:814 (to :823); text: runkit/stage1-78b/rules_78b.py:969, runkit/stage1-78b/RULES-78B.md:175",
+          "what": "The size from which launch_allowed refuses as too large is held only to a factor of 10. The docstring and RULES-78B.md say \"1e26 or more\"; the tests have 1e25 (an answer) and 1e26 (a refusal) for the balance, and 2.1e25 and 1.85e26 for cap x price. The code's edge is exactly 1e26. No kit code calls launch_allowed, so nothing depends on the edge at run time.",
+          "evidence": "M: my mutant VY-m-r6 survived the rules command (72 passed) and the whole folder (900 passed). Exact text, rules_78b.py: before the line \"    try:\\n\" of launch_allowed insert \"    if abs(finite(free_after_commitments_usd)) >= 5e25 or abs(finite(cap_h) * finite(price)) >= 5e25:\\n        raise Refused(\\\"a balance, cap or price is too large for the guard's cent arithmetic\\\")\\n\" (the find text is the five lines from \"    try:\" to the raise). M: rp-verify5-scratch/out/probe-launch.json: 9.999999999999999e25 answers, 1e26 refuses; 636,056 argument combinations give an answer or Refused, 0 other exceptions.",
+          "fix": "One line in test 10: assert outcome(9.99e25, 1) is True and outcome(1.0, 9.99e25, price=1.0) is False. Or leave it: the edge comes from decimal's default precision, not from a kit constant."
+        },
+        {
+          "id": "VY-7",
+          "severity": "nit",
+          "where": "runkit/stage1-78b/budget.py:1 (also :30, :73, :122)",
+          "what": "Four inherited sentences in budget.py's docstrings are stale against the code (HEAD's words, not round 5's; listed because the task asks for every stale sentence): the header (\"Budget guard for the Gate B kit ... its rule unchanged\": this is the 7-8B kit's guard and three of its rules changed), \"gateb_rules.PLANNING_PRICE_USD\" (the module is stage1_rules; the kit has no gateb_rules.py), kit_folders() (\"tmp/family-probe-*\": KITS_GLOB has three patterns), hours_left() (\"a RUNNING pod's\": since R-91 every counted pod).",
+          "evidence": "R: budget.py:1-2, :30, :73, :122 against :37, :41, :58, :164-166. M: git show 5469c6a:runkit/stage1-78b/budget.py has the four sentences; the kit folder has no gateb_rules.py.",
+          "fix": "Reword the four (docstrings only), or the lead records them as inherited text of the stage-1 kit's file."
+        }
+      ],
+      "checks": "All M, in my own copy under the network-deny sandbox, every command in the foreground and under 10 min (longest 4 min 21 s): R-94 points 1-7 each done as decided (8 of 8 items); files: 9 differ from F4.6, all in the fixer's nine, 5 equal, host.py and budget.py docstrings only, rules_78b.py differs in launch_allowed only; suites: 7-8B kit 900 passed, stage-1 kit 762 passed (plus scripts/scale78b/tests 734 passed, 58 skipped); specs: every find text exactly once, no id twice (gated 300, rules 256, runner 151, scorer 292); kit mutants run again: whole rules spec 256 of 256 killed, 10 gated (the 3 R94-m-* and 7 next to them) 10 killed, 0 invalid, every baseline exit 0 with the same command, each R94-m- kill read (4 asserts or pytest.raises, 0 exceptions through a test body); my own mutants: 16, none equal to a kit mutant, 12 killed, 4 survived (also survive the whole folder, 900 passed), 0 invalid; the earlier verifier's 6 rules mutants: 6 killed; launch_allowed probe: 636,056 combinations, 0 exceptions other than Refused; budget.py check as a real process: exit 1 in 8 of 8 one-bad-cap cases; 18 new or changed test cases each pass alone; greps over the kit's 64 files: 0 names or paths of the 24 Nov create, 1 account figure (the spend limit, 4 lines, VY-1); scanner: 0 REST v1 call sites in live code; 7 findings: 1 minor, 6 nit, 0 major. Not run by me: the other 290 gated mutants and the runner and scorer specs (the lead's step). WS unchanged (HEAD 5469c6a, 14 status lines, same hashes); my copy and mutation scratch deleted.",
+      "report_path": "/private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-verify5.md"
+    },
+    "fix6": "Fix round 6: DONE. \"Fix round 6\" (sections F6.0 to F6.9) is appended to /private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-fix3.md (line 886 on). Scratch: /private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-fix6-scratch (F6). Work only in B/ws-rp and B/reports; nothing written, run or created in the main checkout; no network, pod, spend, install, git state change, commit, message, subagent; no env or token printed. KIT = runkit/stage1-78b, T = KIT/tests/test_gated_78b.py.\n\nRESULT PER ID (all fixed; none rejected; no fix conflicts with R-93 or R-94)\n- VY-1 (minor): fixed. The fake GraphQL reply's spendLimit and its two asserts are a made-up 55 (R: T:1401, :1416, :1632, :1671). M: `grep -rnIiE 'limit[^a-z0-9]{0,12}80\\b'` over the kit: 0 lines (4 before). No rule, no mutant; the 10 account.py mutants run again: killed. No test can hold \"not the account's figure\" without holding the figure: add that grep pattern to the merge grep.\n- VY-2 (nit): fixed, no code change. New test T:2556 `test_r91_f6_the_line_of_a_stop_whose_action_v2_refused_is_on_disk_before_the_next_pods_stop_starts` (ERROR pod first, five 409 replies, 255 s of sleeps). Mutant `R94-m-vy2-orphans-line-flushed-only-when-its-stop-action-was-accepted` killed on an assert (T:2579).\n- VY-3 (nit): fixed. `exists()` assert before the two other reads (R: T:780, T:2330). Mutant `R94-m-vy3-price-guard-stop-recorded-only-for-a-numeric-price` killed on that assert, no FileNotFoundError.\n- VY-4 (nit): fixed, docstrings and one README sentence only. R: KIT/budget.py:85-89 (caps_by_pod_id), :127-130 (hours_left); KIT/README.md:131-132, one bracketed sentence AFTER R-94's sentence, which stays word for word. New test T:2696 `test_r91_f6_caps_without_a_zone_compare_and_the_guard_refuses_only_for_a_counted_pod` (6 cases). Mutant `R94-m-vy4-a-cap-without-a-zone-is-read-as-utc` killed on an assert (T:2729).\n- VY-5 (nit): fixed in the round-5 documents test (T:2985): the no-digit rule now also holds for the three docstring sentences on the two routes (budget.py, host.py, account.py); no kit text file holds the words point 7 removed (built from two parts); the docstring says what the test does not hold. Mutant `R94-m-vy5-a-made-up-figure-in-budget-pys-sentence-on-the-two-routes` killed (T:3032). The verifier's VY-m-d3 is killed too (T:3044), run from the verifier's own spec file; it is NOT in the kit's spec because its text would put the removed words into a kit file.\n- VY-6 (nit): fixed. Test 10 has 9.99e25 and 9.999999999999999e25 (an answer) beside 1e26 (R: KIT/tests/test_rules_78b.py:823-827). Mutant `R94-m-rules-launch-too-large-from-5e25-not-from-1e26` killed (:825).\n- VY-7 (nit): fixed. Four stale docstring sentences of budget.py reworded (R: :1-4, :32, :75-76, :127-130). New documents test T:3052 `test_r91_f6_budget_pys_docstrings_and_the_readme_say_what_this_kits_code_does`. A sentence; no rule, no mutant.\n\nNO CODE LINE CHANGED (M): budget.py differs in docstrings only (syntax tree without docstrings and comment tokens equal round 5's); host.py, rules_78b.py, account.py, RULES-78B.md unchanged.\n\nSUITES (M, under the network-deny sandbox, PY -B, PYTHONDONTWRITEBYTECODE=1): 7-8B kit 908 passed (900 before; 8 new cases: 1 + 6 + 1); stage-1 kit 762 passed. `git diff --quiet 5469c6a -- runkit/stage1-olmo scripts experiments`: exit 0.\n\nMUTANTS (M; the kit's own runners, baseline first with the same command; kill = exit 1 with a FAILED line and no ERROR line): 36 killed, 0 survived, 0 invalid, no timeout. Baselines exit 0: 432 passed (gated, 6 shards), 72 passed (rules, 2 shards).\n- New, 5: the four gated `R94-m-vy2` to `-vy5` above and the rules mutant; each killed on an assert.\n- Earlier, run again, 31: gated 26 (all 10 account.py mutants; R93-m-vm5, R94-m-vx2, R91F3-m-rx4; the three R93-m-vm4-*; the two R93-m-vm8, R94-m-vx3, R94-m-vx4, the three R91F2-m-rw2-*, R91F3-m-rx3, R91F3-m-rx1-caps-of-this-kit-only, R93-m-vt9); rules 5 (R94-m-rules-launch-invalid-operation-not-caught, T2-m-launch-no-finite, T2-m-hold-floor, R93-m-rules-finite-overflow-not-caught, R92-m-rules-price-not-above-zero-allowed).\n- Existing mutants with a find text in a changed line: none (M: touched_mutants.py over the four specs). None re-targeted.\n- Find-text check (M: check_specs.py, exit 0): every find text occurs exactly once, no id twice, no no-op: gated 304 (300 + 4), rules 257 (256 + 1), runner 151, scorer 292. Earlier entries equal and in order.\n- The round-5 verifier's five mutants (VY-m-h2, -h3, -d2, -d3, -r6) on the final bytes: all killed on an assert (before: 4 survived, -h3 killed by an exception).\n- Not run: the other 274 gated and 251 rules mutants, the runner and scorer specs (the lead's run after the merge).\n\nSCANNER AND GREPS (M): REST v1 hits in live code without a marker 0; kept on purpose the same 3 GraphQL sites (account.py:43, budget.py:45, :165); 12 prose hits as before. Account figures: 0. Pointers to the 24 Nov create: 0; every \"24 Nov\" (9 lines) is inside the phrase.\n\nCHANGED FILES WITH SHA-256 (6, all in round 5's owned set; under B/ws-rp)\n- runkit/stage1-78b/README.md 03983554b974394409e56a6d6f6765ac30a8979c980ed2b7c86585451cf6265b\n- runkit/stage1-78b/budget.py 67e96944eb5f9d3c50dd79db23dccd5f16fcad31cc44e0b42fdcf09e25f92b62\n- runkit/stage1-78b/tests/test_gated_78b.py 5429c0154ac415f5df1a6c482f378ec1299f1d1ee9486a6a78830f73ceda1274\n- runkit/stage1-78b/tests/test_rules_78b.py ac662d2b19b519bfbae9e7eb0cccecdfae41f9b8bdd1fd4aa4d5072feff7bbfa\n- runkit/stage1-78b/tests/mutation_spec_gated_78b.json 3573fbc8c430ef3da0c07c835b4ed9b5494b21fb3961b718794d33ec8d7e3279\n- runkit/stage1-78b/tests/mutation_spec_rules_78b.json 3ca2834725cb819b84cc5b5859cc752362c3e9d1bb5f73c4e513a053a07d8912\nUnchanged: host.py cccc32a2…, rules_78b.py a1add998…, RULES-78B.md 0d8c54bb…, account.py d3d89c28…, COPY-MANIFEST.json, tests/test_pp10_guard.py, tests/test_stage1_runkit.py, the fixture. git status in WS: the same 13 modified + 1 new, HEAD 5469c6a, no commit, no __pycache__.\n\nPOINTS FOR THE LEAD (F6.8)\n1. VY-4 holds what the code does today; one half is not \"the safe side\": two caps without a zone for one pod id and the pod stopped: the guard answers. The stricter rule (refuse in caps_by_pod_id for any cap without a zone) is a code change R-94 did not decide, so it was not made; that half has no mutant on purpose. No money effect; no record of today has such a cap.\n2. The README bracket of VY-4 stands after R-94's own sentence; drop it (and the assert at T:3082-3084) if that sentence should stand alone.\n3. `R94-m-vy5-…`'s text holds a made-up \"12.34 USD\" in the gated spec; the merge grep for the account's figures does not match it.\n4. Not findings, left as they are: KIT/README.md:175 \"and with `limit=1`\" (whether it is a figure is the lead's call) and KIT/RULES-78B.md:23 \"103\" mutants (older than this change; the rules spec holds 257).\n5. Still open from round 5: VX-1 (the main checkout needs these bytes before the whole check run counts; here 30 of 304 gated and 6 of 257 rules mutants ran on the final bytes), and what needs a live pod (a real create, stop and SSH; `cost` in a live 201 reply; a real second page; the in-pod stop on a v2-created pod).\n\nFull-run commands for the lead are those of F4.4; counts are now gated 304 (shards of 14: 0 to 21) and rules 257.",
+    "rv6": {
+      "verdict": "VERIFIED_WITH_MINOR",
+      "findings": [
+        {
+          "id": "VZ-1",
+          "severity": "nit",
+          "where": "runkit/stage1-78b/tests/test_gated_78b.py:2490-2589 (code: runkit/stage1-78b/host.py:346)",
+          "what": "The flush of an orphan's line is held for three kinds of stop (confirmed; accepted and never confirmed; refused with 409). It is not held for a stop that reads no status at all: the action fails five times and every read fails (the API is down), so the result's desiredStatus is None. That is a 255 s stop too. A change that flushes a line only when the pod's status was read passes all 908 tests. It is the third survivor on this one line (VX-2, VY-2, this one). The kit's code is right.",
+          "evidence": "M: my mutant VZ-m-h1 survived the kit's gated command (432 passed) and the kit's whole tests folder (908 passed); baselines exit 0 with the same command. Exact text (host.py): find `            handle.flush()                       # R-93 (VM-5): this pod's line is on disk before the next pod's stop\\n` -> replace `            if stops[-1][\"desiredStatus\"] is not None:\\n                handle.flush()\\n`. M: my probe test (five 503 replies to the action, 12 reads that answer 503, then a second pod) passes on the kit's code and fails under the mutant (rp-verify6-scratch/out/probe-z.json).",
+          "fix": "One test that ends the series: four pods of the host's name in one listing, one per kind of stop (confirmed; accepted, never confirmed; 409 five times; no usable reply to the action or to any read), and at each later pod's stop action the file holds every earlier pod's whole line. Or take test_vz_probe_h1_... from rp-verify6-scratch/probe/test_vz_probe.py.txt, with VZ-m-h1 (rp-verify6-scratch/vz-gated.json) as its R94-m- mutant. No code change."
+        },
+        {
+          "id": "VZ-2",
+          "severity": "nit",
+          "where": "runkit/stage1-78b/host.py:150",
+          "what": "Failure's docstring says \"It is built in api() only\" and names two forms. create() builds a third one, Failure(error=\"not a created pod\"), for a create reply under a status that is not 200 or 201 and whose body is not a Failure. The rule that matters (\"holds no text of a reply\") stays true. The sentence is older than round 6 (it is in round 3's snapshot); listed because item 6 asks for every false sentence.",
+          "evidence": "R: host.py:433; tests/test_gated_78b.py:1476 asserts {\"error\": \"not a created pod\"} in create-result.json. M: grep 'Failure(' over the kit's Python files: host.py:171, :175, :433.",
+          "fix": "Docstring only: \"It is built in api(), and once in create() with a fixed text (not a created pod), and holds no text of a reply: ...\"."
+        },
+        {
+          "id": "VZ-3",
+          "severity": "nit",
+          "where": "runkit/stage1-78b/budget.py:52",
+          "what": "Two inherited texts that round 6's rewording of budget.py (VY-7) left. lock()'s docstring says the lock is shared \"by every family-probe kit beside this one\", but Gate B's and the stage-1 kit's working copies take the same lock file. The comment on CAP_FALLBACK_H (budget.py:42) says \"the largest probe cap: a running pod with no known cap\", but since R-91 it is every counted pod, and this kit plans caps above 15 h. HEAD's words; the same kind as VY-7's rows.",
+          "evidence": "R: budget.py:44, :53, :60; runkit/stage1-olmo/budget.py:26, :32; runkit/gate-b-olmo/budget.py:26, :32 (the same LOCK_NAME beside the kits); rules_78b.py:266, :343 (16.5 h). M: git show 5469c6a:runkit/stage1-78b/budget.py has both texts.",
+          "fix": "\"An exclusive lock on the one lock file beside the kits (LOCK_NAME): every kit folder that KITS_GLOB matches takes the same file\"; \"a counted pod with no known cap counts at 15 h\". Or the lead records them as inherited text."
+        },
+        {
+          "id": "VZ-4",
+          "severity": "nit",
+          "where": "runkit/stage1-78b/README.md:234",
+          "what": "The tests sentence of \"The RunPod API\" lists the test name patterns of section 4d (\"fix rounds 2's to 6's, the test_r91_f3_*, test_r91_f4_*, test_r91_f5_* and test_r91_f6_* tests\") and leaves out fix round 2's test_r91_f2_* (5 tests). Rounds 5 and 6 each edited this sentence; the list has that form since round 4.",
+          "evidence": "R: tests/test_gated_78b.py:1796 (the 4d heading, fix round 2), :1826, :1867, :1917, :1969, :1998. M: grep -c '^def test_r91_f2_' gives 5. R: the two asserts on this sentence (test_gated_78b.py:3049, :3085) ask only for the round-5 and round-6 patterns and for \"rounds 2's to 6's\".",
+          "fix": "Add the one pattern: \"... the `test_r91_f2_*`, `test_r91_f3_*`, `test_r91_f4_*`, `test_r91_f5_*` and `test_r91_f6_*` tests\". The asserts at :3049 and :3085 stay true."
+        },
+        {
+          "id": "VZ-5",
+          "severity": "nit",
+          "where": "runkit/stage1-78b/budget.py:87",
+          "what": "Round 6's new sentences (budget.py:87-89, README.md:131-132, and the test docstring at tests/test_gated_78b.py:2704) say that two caps without a zone compare with no error in caps_by_pod_id() and that the guard then refuses only for a counted pod, not for a stopped one. That does not hold when a host folder with such a cap also holds a cap-override.json (extend-cap writes its stop with a zone): the older comparison at budget.py:100 raises TypeError, so the guard refuses for a stopped pod too, with one record or two. It is the safe side, HEAD's line, no money effect, and not reachable with today's records.",
+          "evidence": "M: rp-verify6-scratch/out/probe-z2.json (test_vz_probe_override..., 4 cases: RUNNING and EXITED x one folder and two; caps_by_pod_id() and budget.main() both raise TypeError). R: budget.py:97-101; the same line in runkit/stage1-olmo/budget.py.",
+          "fix": "No fix round for this alone. With the next edit of that docstring add: \"(a cap without a zone beside a cap-override.json raises at the override's comparison, for a stopped pod too)\". Or the lead records it as a known limit of the sentence."
+        }
+      ],
+      "checks": "All M, in my cp -pR copy under sandbox-exec with PY -B: 7-8B suite 908 passed, stage-1 suite 762 passed; four specs 304/257/151/292, every find text exactly once, no id twice; 9 files differ from F4.6, all in the nine owned files, code differs from round 4 in launch_allowed only (syntax trees), round 6 changed no code line; VY-1 to VY-7 fixed and VX-2 to VX-8 plus point 7 still done, all 9 R94-m- mutants killed on an assert or pytest.raises (0 by an exception through a test body); kit mutants run again: rules 257 of 257 killed, gated 67 of 304 killed (budget.py 52, account.py 10, host.py 5), 0 invalid, 13 baselines exit 0 with the same command; my own 13 mutants (6 on launch_allowed, 7 on lines the new tests hold; none equal to 1,038 known mutants): 12 killed on asserts, 1 survived (VZ-1; also the whole folder, 908 passed; probe shows the code is right); changed tests pass alone (66 cases) and under 3 time zones (3 x 255); greps over the kit's 64 files: 0 account figures (limit pattern 0 lines), 0 names or paths of the 24 Nov create; scanner 0 REST v1 call sites in live code; WS unchanged (HEAD 5469c6a, 14 status lines, same hash before and after); 5 findings, all nits.",
+      "report_path": "/private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-verify6.md"
+    }
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Fix"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Re-verify"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 3,
+      "title": "Fix again"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "fixer-5",
+      "phaseIndex": 1,
+      "phaseTitle": "Fix",
+      "agentId": "a99db7dc21cb01a63",
+      "agentType": "general-purpose",
+      "model": "claude-fable-5-2",
+      "state": "done",
+      "startedAt": 1795872090642,
+      "queuedAt": 1795872090227,
+      "attempt": 1,
+      "lastToolName": "SubagentHandback",
+      "lastToolSummary": "Round 5 fixer: DONE. Section \"Fix round 5\" (F5.0 to F5.9) i…",
+      "promptPreview": "You are the fixer, round 5, for the main-study lead (General Implementation XII), on the 7-8B kit's move to RunPod REST v2 (rulings R-91 to R-93). Read first: the first brief /private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/lead/rp-build-brief.md (\"Paths and rules\"), the round-3 brief /private/t…",
+      "promptFramed": true,
+      "lastProgressAt": 1795873852082,
+      "tokens": 307947,
+      "toolCalls": 60,
+      "durationMs": 1761438,
+      "resultPreview": "Round 5 fixer: DONE. Section \"Fix round 5\" (F5.0 to F5.9) is appended to /private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-fix3.md (line 642 on). Scratch: /private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331a…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "re-verifier-5",
+      "phaseIndex": 2,
+      "phaseTitle": "Re-verify",
+      "agentId": "ac898058b27c826b8",
+      "agentType": "general-purpose",
+      "model": "claude-fable-5-2",
+      "state": "done",
+      "startedAt": 1795873852107,
+      "queuedAt": 1795873852085,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "VERIFIED_WITH_MINOR",
+      "promptPreview": "You are an adversarial re-verifier for the main-study lead (General Implementation XII) of \"Diagnose or Retrain?\". Find real defects; do not approve by default. Your subject: fix round 5 of the 7-8B kit's move to RunPod REST v2 (finding ids VY-1, VY-2, ...).\n\nRead first: the first brief /private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-73…",
+      "promptFramed": true,
+      "lastProgressAt": 1795876646223,
+      "tokens": 405022,
+      "toolCalls": 97,
+      "durationMs": 2794114,
+      "resultPreview": "{\"verdict\":\"VERIFIED_WITH_MINOR\",\"findings\":[{\"id\":\"VY-1\",\"severity\":\"minor\",\"where\":\"runkit/stage1-78b/tests/test_gated_78b.py:1400 (also :1415, :1630, :1669); runkit/stage1-78b/README.md:166\",\"what\":\"A hit of R-94 point 6's rule \\\"No kit file may hold a figure of the account\\\", in its letter. The tests' fake GraphQL reply is {\\\"clientBalance\\\": 12.5, \\\"currentSpendPerHr\\\": 1.79, \\\"spendLimit\\\": …"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "fixer-6",
+      "phaseIndex": 3,
+      "phaseTitle": "Fix again",
+      "agentId": "ab1505e00f449cb1f",
+      "agentType": "general-purpose",
+      "model": "claude-fable-5-2",
+      "state": "done",
+      "startedAt": 1795876646234,
+      "queuedAt": 1795876646229,
+      "attempt": 1,
+      "lastToolName": "SubagentHandback",
+      "lastToolSummary": "Fix round 6: DONE. \"Fix round 6\" (sections F6.0 to F6.9) is…",
+      "promptPreview": "You are the fixer, round 6, for the main-study lead (General Implementation XII), on the 7-8B kit's move to RunPod REST v2. Everything in the round-5 fixer's brief binds you: the first brief /private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/lead/rp-build-brief.md, the round-3 brief /private/tmp/c…",
+      "promptFramed": true,
+      "lastProgressAt": 1795878162121,
+      "tokens": 283594,
+      "toolCalls": 52,
+      "durationMs": 1515885,
+      "resultPreview": "Fix round 6: DONE. \"Fix round 6\" (sections F6.0 to F6.9) is appended to /private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-fix3.md (line 886 on). Scratch: /private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 4,
+      "label": "re-verifier-6",
+      "phaseIndex": 3,
+      "phaseTitle": "Fix again",
+      "agentId": "ab33ca0a5972f4b0e",
+      "agentType": "general-purpose",
+      "model": "claude-fable-5-2",
+      "state": "done",
+      "startedAt": 1795878162134,
+      "queuedAt": 1795878162127,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "VERIFIED_WITH_MINOR",
+      "promptPreview": "You are an adversarial re-verifier for the main-study lead (General Implementation XII) of \"Diagnose or Retrain?\". Find real defects; do not approve by default. Your subject: fix round 6 of the 7-8B kit's move to RunPod REST v2 (finding ids VZ-1, VZ-2, ...).\n\nRead first: the first brief /private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-73…",
+      "promptFramed": true,
+      "lastProgressAt": 1795880455323,
+      "tokens": 420629,
+      "toolCalls": 80,
+      "durationMs": 2293188,
+      "resultPreview": "{\"verdict\":\"VERIFIED_WITH_MINOR\",\"findings\":[{\"id\":\"VZ-1\",\"severity\":\"nit\",\"where\":\"runkit/stage1-78b/tests/test_gated_78b.py:2490-2589 (code: runkit/stage1-78b/host.py:346)\",\"what\":\"The flush of an orphan's line is held for three kinds of stop (confirmed; accepted and never confirmed; refused with 409). It is not held for a stop that reads no status at all: the action fails five times and every r…"
+    }
+  ],
+  "totalTokens": 1417192,
+  "totalToolCalls": 289
+}

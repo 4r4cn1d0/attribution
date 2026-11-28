@@ -1,0 +1,88 @@
+{
+ "mutants": [
+  {
+   "id": "VX-m-h1-flush-before-the-write",
+   "file": "host.py",
+   "describes": "the flush comes BEFORE the line is written (each pod's line reaches the file one stop late)",
+   "find": "            handle.write(json.dumps({\"utc\": now(), \"id\": pod.get(\"id\"), \"name\": pod.get(\"name\"), \"why\": why,\n                                     \"stop\": stops[-1]}) + \"\\n\")\n            handle.flush()                       # R-93 (VM-5): this pod's line is on disk before the next pod's stop\n",
+   "replace": "            handle.flush()                       # R-93 (VM-5): this pod's line is on disk before the next pod's stop\n            handle.write(json.dumps({\"utc\": now(), \"id\": pod.get(\"id\"), \"name\": pod.get(\"name\"), \"why\": why,\n                                     \"stop\": stops[-1]}) + \"\\n\")\n"
+  },
+  {
+   "id": "VX-m-h2-flush-only-a-confirmed-stops-line",
+   "file": "host.py",
+   "describes": "only the line of a CONFIRMED stop is flushed (the line of a stop that is not confirmed, the slow case, waits for the end)",
+   "find": "            handle.flush()                       # R-93 (VM-5): this pod's line is on disk before the next pod's stop\n",
+   "replace": "            if stops[-1][\"confirmed\"]:\n                handle.flush()\n"
+  },
+  {
+   "id": "VX-m-h3-flush-only-the-first-line",
+   "file": "host.py",
+   "describes": "only the first pod's line is flushed",
+   "find": "            handle.flush()                       # R-93 (VM-5): this pod's line is on disk before the next pod's stop\n",
+   "replace": "            if len(stops) == 1:\n                handle.flush()\n"
+  },
+  {
+   "id": "VX-m-h4-flush-only-an-unconfirmed-stops-line",
+   "file": "host.py",
+   "describes": "only the line of a stop that is NOT confirmed is flushed",
+   "find": "            handle.flush()                       # R-93 (VM-5): this pod's line is on disk before the next pod's stop\n",
+   "replace": "            if not stops[-1][\"confirmed\"]:\n                handle.flush()\n"
+  },
+  {
+   "id": "VX-m-b1-the-earliest-cap-is-kept",
+   "file": "budget.py",
+   "describes": "a pod id in two kit folders keeps the EARLIEST of its caps",
+   "find": "            if earlier is None or dt.datetime.fromisoformat(cap) > dt.datetime.fromisoformat(earlier):\n",
+   "replace": "            if earlier is None or dt.datetime.fromisoformat(cap) < dt.datetime.fromisoformat(earlier):\n"
+  },
+  {
+   "id": "VX-m-b2-caps-compared-as-text",
+   "file": "budget.py",
+   "describes": "the two caps are compared as text, not as times",
+   "find": "            if earlier is None or dt.datetime.fromisoformat(cap) > dt.datetime.fromisoformat(earlier):\n",
+   "replace": "            if earlier is None or cap > earlier:\n"
+  },
+  {
+   "id": "VX-m-b3-the-recorded-cap-is-compared-not-the-override",
+   "file": "budget.py",
+   "describes": "the comparison uses pod.json's own cap, not the later override of that folder",
+   "find": "            if earlier is None or dt.datetime.fromisoformat(cap) > dt.datetime.fromisoformat(earlier):\n",
+   "replace": "            if earlier is None or dt.datetime.fromisoformat(rec[\"cap_stop_utc\"]) > dt.datetime.fromisoformat(earlier):\n"
+  },
+  {
+   "id": "VX-m-b4-the-recorded-cap-is-stored-not-the-override",
+   "file": "budget.py",
+   "describes": "the cap that is stored is pod.json's own, not the later override",
+   "find": "                out[rec[\"id\"]] = cap\n",
+   "replace": "                out[rec[\"id\"]] = rec[\"cap_stop_utc\"]\n"
+  },
+  {
+   "id": "VX-m-y1-price-guard-exit-says-confirmed-when-the-action-was-accepted",
+   "file": "host.py",
+   "describes": "the price guard's exit text says 'stop confirmed: True' when the stop ACTION was accepted (200), whatever was read",
+   "find": "f\"stop confirmed: {result['confirmed']}\")\n",
+   "replace": "f\"stop confirmed: {result['status'] in (200, 201, 204)}\")\n"
+  },
+  {
+   "id": "VX-m-y3-two-looks-after-a-failed-create",
+   "file": "host.py",
+   "describes": "a create whose reply failed looks for its pod twice, not three times",
+   "find": "        for _ in range(3):                       # review fix 11",
+   "replace": "        for _ in range(2):                       # review fix 11"
+  },
+  {
+   "id": "VX-m-y4-earlier-attempt-archived-when-an-untracked-pod-is-found",
+   "file": "host.py",
+   "describes": "reconcile archives the earlier attempt's records also when it finds and stops an untracked pod",
+   "find": "        stops = orphan(host, found, \"a pod with this host's name exists without pod.json\")\n",
+   "replace": "        archive_attempt(root)\n        stops = orphan(host, found, \"a pod with this host's name exists without pod.json\")\n"
+  },
+  {
+   "id": "VX-m-y5-a-page-without-a-pods-key-is-an-empty-page",
+   "file": "host.py",
+   "describes": "a 200 page with NO pods key is an empty page (a null pods still refuses)",
+   "find": "        pods = body.get(\"pods\") if isinstance(body, dict)",
+   "replace": "        pods = body.get(\"pods\", []) if isinstance(body, dict)"
+  }
+ ]
+}

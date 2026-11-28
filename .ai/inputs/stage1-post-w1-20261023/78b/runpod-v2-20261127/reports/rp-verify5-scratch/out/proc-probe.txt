@@ -1,0 +1,12 @@
+control: two readable caps | status RUNNING | exit 3 | stdout: {"balance": 1000.5, "committed_upper_usd": 1263955.36, "new_pod_upper_usd": 1.85, "reserve_usd": 6.0, "allowed | stderr last:  | budget-checks lines: 1
+no zone, bad cap in this kit | status RUNNING | exit 1 | stdout:  | stderr last: TypeError: can't compare offset-naive and offset-aware datetimes | budget-checks lines: 0
+no zone, bad cap in the sibling | status RUNNING | exit 1 | stdout:  | stderr last: TypeError: can't compare offset-naive and offset-aware datetimes | budget-checks lines: 0
+not a time, bad cap in this kit | status RUNNING | exit 1 | stdout:  | stderr last: ValueError: Invalid isoformat string: 'not a time' | budget-checks lines: 0
+not a time, bad cap in the sibling | status RUNNING | exit 1 | stdout:  | stderr last: ValueError: Invalid isoformat string: 'not a time' | budget-checks lines: 0
+BOTH caps without a zone | status RUNNING | exit 1 | stdout:  | stderr last: TypeError: can't subtract offset-naive and offset-aware datetimes | budget-checks lines: 0
+control: two readable caps | status EXITED | exit 0 | stdout: {"balance": 1000.5, "committed_upper_usd": 0, "new_pod_upper_usd": 1.85, "reserve_usd": 6.0, "allowed": true} | stderr last:  | budget-checks lines: 1
+no zone, bad cap in this kit | status EXITED | exit 1 | stdout:  | stderr last: TypeError: can't compare offset-naive and offset-aware datetimes | budget-checks lines: 0
+no zone, bad cap in the sibling | status EXITED | exit 1 | stdout:  | stderr last: TypeError: can't compare offset-naive and offset-aware datetimes | budget-checks lines: 0
+not a time, bad cap in this kit | status EXITED | exit 1 | stdout:  | stderr last: ValueError: Invalid isoformat string: 'not a time' | budget-checks lines: 0
+not a time, bad cap in the sibling | status EXITED | exit 1 | stdout:  | stderr last: ValueError: Invalid isoformat string: 'not a time' | budget-checks lines: 0
+BOTH caps without a zone | status EXITED | exit 0 | stdout: {"balance": 1000.5, "committed_upper_usd": 0, "new_pod_upper_usd": 1.85, "reserve_usd": 6.0, "allowed": true} | stderr last:  | budget-checks lines: 1

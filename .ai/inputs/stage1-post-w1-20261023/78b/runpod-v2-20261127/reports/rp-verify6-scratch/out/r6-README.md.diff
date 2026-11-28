@@ -1,0 +1,32 @@
+--- /private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-fix6-scratch/before/README.md	2026-11-28 18:57:52
++++ /private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-verify6-scratch/C/runkit/stage1-78b/README.md	2026-11-28 20:13:46
+@@ -128,8 +128,9 @@
+ Two of the three changed rules are in "The RunPod API" below: which pods the budget guard counts and at what price
+ (R-91: by v2's status; a counted pod without a price counts at $10/h), and the create-time price guard (R-92: a
+ price that is not above 0 is refused too). R-93: a pod id recorded in two kit folders counts to the later of its
+-caps; if one of those caps is not a time with a zone, the guard refuses. Everything else in this section is the
+-stage-1 kit's.
++caps; if one of those caps is not a time with a zone, the guard refuses. (Fix round 6: two caps that BOTH have no
++zone compare as written; the guard then refuses only when that pod is counted, not when it is stopped.) Everything
++else in this section is the stage-1 kit's.
+ 
+ Planning price $1.85/h at the guard, spend rate $1.79/h, create refused above $10.00/h, $6 reserve, contingency 1.25;
+ `GATE_B_HOLD_USD = 0` ("Gate B closed 23 Oct (FOCUS 'GATE B CLOSED', recorded 2026-10-23T05:26 UTC); its last judge
+@@ -231,7 +232,7 @@
+ exit is non-zero. `"pods": []` and `"pods": 0` mean the whole listing was read and holds no pod.
+ 
+ Tests: `tests/test_gated_78b.py` sections 4b, 4c and 4d (the `test_r91_*` tests; 4c holds fix round 1's and 4d fix
+-rounds 2's to 5's, the `test_r91_f3_*`, `test_r91_f4_*` and `test_r91_f5_*` tests), against `tests/fixtures/runpod_v2_pods_openapi_extract.json` (RunPod's v2 OpenAPI file, structure only,
++rounds 2's to 6's, the `test_r91_f3_*`, `test_r91_f4_*`, `test_r91_f5_*` and `test_r91_f6_*` tests), against `tests/fixtures/runpod_v2_pods_openapi_extract.json` (RunPod's v2 OpenAPI file, structure only,
+ with the source file's SHA-256). Not tested without a live pod: a real create, stop and SSH.
+ 
+ ## Launching block 0 (K3: the launch path; T4 step 2)
+@@ -424,7 +425,7 @@
+ `tests/run_mutants_runner_78b.py`
+ (K2), `tests/run_mutants_gated_78b.py` (K3's 34 mutants, fix-K-gated's 15 `FG-m-*` and 11 `FX-m-*`, R-91's
+ `R91-m-*`, its fix rounds 1 to 3's `R91F1-m-*`, `R91F2-m-*` and `R91F3-m-*`, fix round 4's `R93-m-*` and fix
+-round 5's `R94-m-*`).
++rounds 5's and 6's `R94-m-*`).
+ 
+ ## Tests never reach the network or a real process (PP10)
+ 

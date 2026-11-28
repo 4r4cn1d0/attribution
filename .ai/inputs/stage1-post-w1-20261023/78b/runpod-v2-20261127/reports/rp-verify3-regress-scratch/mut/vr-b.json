@@ -1,0 +1,94 @@
+{
+ "utc_start": "2026-11-28T09:54:54Z",
+ "source": "/private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-verify3-regress-scratch/C",
+ "tests": "wide",
+ "results": [
+  {
+   "id": "VB06-check-writes-no-log-line",
+   "file": "budget.py",
+   "describes": "budget.py check writes no line to budget-checks.jsonl",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_the_guard_counts_the_new_pod_at_its_full_cap"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 70 passed in 18.55s",
+    "seconds": 20.1,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py runkit/stage1-78b/tests/test_rules_78b.py runkit/stage1-78b/tests/test_stage1_runkit.py runkit/stage1-78b/tests/test_kit_78b_shell.py"
+   },
+   "verdict": "killed"
+  },
+  {
+   "id": "VB07-free-ignores-the-commitments",
+   "file": "budget.py",
+   "describes": "free_after_commitments_usd is the balance (running pods are not taken off)",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_r91_the_budget_counts_every_pod_whose_status_is_not_exited_or_terminated[PROVISIONING-True]"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 134 passed in 34.32s",
+    "seconds": 36.8,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py runkit/stage1-78b/tests/test_rules_78b.py runkit/stage1-78b/tests/test_stage1_runkit.py runkit/stage1-78b/tests/test_kit_78b_shell.py"
+   },
+   "verdict": "killed"
+  },
+  {
+   "id": "VB08-kit-folders-without-this-kit",
+   "file": "budget.py",
+   "describes": "kit_folders() leaves out this kit's own folder when its name matches no pattern",
+   "result": {
+    "exit": 0,
+    "failed": [],
+    "errors": 0,
+    "tail": "493 passed in 82.53s (0:01:22)",
+    "seconds": 87.4,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py runkit/stage1-78b/tests/test_rules_78b.py runkit/stage1-78b/tests/test_stage1_runkit.py runkit/stage1-78b/tests/test_kit_78b_shell.py"
+   },
+   "verdict": "survived"
+  },
+  {
+   "id": "VB09-glob-first-pattern-only",
+   "file": "budget.py",
+   "describes": "only family-probe-* folders are read (Gate B's and stage 1's caps and intents are not)",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_the_guard_reads_every_kit_folder_beside_the_working_copy_and_shares_the_lock"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 69 passed in 15.24s",
+    "seconds": 16.5,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py runkit/stage1-78b/tests/test_rules_78b.py runkit/stage1-78b/tests/test_stage1_runkit.py runkit/stage1-78b/tests/test_kit_78b_shell.py"
+   },
+   "verdict": "killed"
+  },
+  {
+   "id": "VB10-new-pod-need-is-zero",
+   "file": "budget.py",
+   "describes": "the new pod's own cost is not taken off",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_the_guard_counts_the_new_pod_at_its_full_cap"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 70 passed in 14.77s",
+    "seconds": 15.9,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py runkit/stage1-78b/tests/test_rules_78b.py runkit/stage1-78b/tests/test_stage1_runkit.py runkit/stage1-78b/tests/test_kit_78b_shell.py"
+   },
+   "verdict": "killed"
+  }
+ ],
+ "baseline": {
+  "exit": 0,
+  "failed": [],
+  "errors": 0,
+  "tail": "493 passed in 71.36s (0:01:11)",
+  "seconds": 76.2,
+  "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py runkit/stage1-78b/tests/test_rules_78b.py runkit/stage1-78b/tests/test_stage1_runkit.py runkit/stage1-78b/tests/test_kit_78b_shell.py"
+ },
+ "utc_end": "2026-11-28T09:59:07Z"
+}
