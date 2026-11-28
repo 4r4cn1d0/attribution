@@ -1,0 +1,124 @@
+{
+ "utc_start": "2026-11-27T18:20:19Z",
+ "source": "/private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-verify-scratch/ws-copy",
+ "tests": "gated",
+ "results": [
+  {
+   "id": "Y01-error-status-not-counted",
+   "file": "budget.py",
+   "describes": "a pod in ERROR is not counted",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_r91_the_budget_counts_every_pod_whose_status_is_not_exited_or_terminated[PROVISIONING-True]"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 124 passed in 7.42s",
+    "seconds": 8.0,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+   },
+   "verdict": "killed"
+  },
+  {
+   "id": "Y02-budget-incomplete-listing-is-no-pods",
+   "file": "budget.py",
+   "describes": "the budget reads a listing that failed or is not complete as an account without pods",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_r91_a_listing_that_is_not_complete_refuses_and_never_gives_a_shorter_list[a bare list (REST v1's form)]"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 112 passed in 6.64s",
+    "seconds": 7.1,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+   },
+   "verdict": "killed"
+  },
+  {
+   "id": "Y03-only-incomplete-read-is-no-reply",
+   "file": "host.py",
+   "describes": "of http.client's errors only IncompleteRead counts as no reply (a status line that is no HTTP is a traceback)",
+   "result": {
+    "exit": 0,
+    "failed": [],
+    "errors": 0,
+    "tail": "332 passed in 14.20s",
+    "seconds": 15.1,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+   },
+   "verdict": "survived"
+  },
+  {
+   "id": "Y04-ssh-direct-on-any-status",
+   "file": "host.py",
+   "describes": "ssh.direct gives the SSH address on a pod that is not RUNNING (the specification: it can stay on a stopped pod)",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_r91_the_ssh_address_is_port_22_over_tcp_from_the_v2_ports_and_connection_refuses_without_one[ssh.direct left on a stopped pod]"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 77 passed in 4.67s",
+    "seconds": 5.1,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+   },
+   "verdict": "killed"
+  },
+  {
+   "id": "Y05-list-next-page-without-cursor-is-the-end",
+   "file": "host.py",
+   "describes": "hasNextPage true without a cursor ends the listing with the pods read so far",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_r91_a_listing_that_is_not_complete_refuses_and_never_gives_a_shorter_list[a next page with an empty cursor]"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 113 passed in 6.72s",
+    "seconds": 7.2,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+   },
+   "verdict": "killed"
+  },
+  {
+   "id": "Y06-account-status-from-a-key-the-record-lacks",
+   "file": "account.py",
+   "describes": "account.py reads the status from a key the kit's record does not have",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_r91_account_lists_the_pods_the_same_way_and_prints_the_same_summary_fields"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 143 passed in 8.56s",
+    "seconds": 9.1,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+   },
+   "verdict": "killed"
+  },
+  {
+   "id": "Y07-pod-past-its-cap-counts-zero-hours",
+   "file": "budget.py",
+   "describes": "a counted pod whose recorded cap has passed counts for zero hours",
+   "result": {
+    "exit": 0,
+    "failed": [],
+    "errors": 0,
+    "tail": "332 passed in 14.42s",
+    "seconds": 15.3,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+   },
+   "verdict": "survived"
+  }
+ ],
+ "baseline": {
+  "exit": 0,
+  "failed": [],
+  "errors": 0,
+  "tail": "332 passed in 14.65s",
+  "seconds": 15.6,
+  "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+ },
+ "utc_end": "2026-11-27T18:21:42Z"
+}

@@ -1,0 +1,2710 @@
+{
+ "kind": "stage1-78b gated-path mutants (K3)",
+ "note": "Mutants for K3's changes (launch.py's gated precheck: whoami, the Range check, the record, the scrubbed children, the detached orchestrate child, the scrub after the loop, the redirect handler, the family check; orchestrate.py's gated step and stdin hand-over; host.py's gated-download, pull-states, the price and pod-name fixes; setup/download_models_stage1.py's gated run), in the stage-1 kit's spec form. Run with tests/run_mutants_gated_78b.py (tests/test_gated_78b.py, -x): the baseline first with the same command; a mutant is killed only by a real test failure (pytest exit 1, FAILED lines, no ERROR line); an error, a timeout or a find text not exactly once is INVALID, never a kill. fix-K-gated (verify-K-gated D1, D2, D4, D5, D6) added the FG-m-* mutants and re-targeted K3-m-redirect-keeps-auth to the moved clause. fix-K-gated's second attempt added the FX-m-* mutants (F1: a token value a header cannot carry; http_get's ValueError branch; failure_text's two scrubs, the re-verifier's two survivors). K4a (6 Nov) added the K4-m-* mutants: RV2-1 (TLS verification), RV2-2 (no token fragment), RV2-3 (every redirect code), RV2-4, RV2-5, RV2-9 (the D6 paths by hand), and conftest.py's process-wide layer and fixture (DK-1, DK-2, RV2-6, RV2-7). The runner now also runs tests/test_pp10_guard.py and tests/test_pp10_process_wide.py and refuses a Python without huggingface_hub; run the whole spec under sandbox-exec with outbound IP denied (RV2-6). Round 4b (6 Nov): K4bf-m-* for the security verifier's D1 (the wrapper's sendto, sendmsg and AF_INET6 checks), D2 (the hook under the flag, in a non-main thread, bytes hosts) and D3 (the redirect handler's own https_open); run under sandbox-exec with outbound IP denied. K5 (round 5) added 8 mutants (K5-H-d1-wrapper-skips-dgram ... K5-H-d3-global-unverified-at-call). R-91 (27 Nov 2026; the lead's ruling: RunPod REST v1's host name no longer resolves): the R91-m-* mutants for host.py's REST v2 transport, the one record mapping (record_of, ssh_address), create_body, the stop action and its confirmation, the paged listing, budget.py's count by status and account.py; the K3 host.py mutants' find texts did not change (none re-targeted). For RunPod's inventory scanner: rp-migrate: ignore file (the mutants' replace texts hold REST v1 forms on purpose; no kit code reads them). R-91 fix round 1 (27 Nov 2026; the verifier's RV-1 to RV-9): the R91F1-m-* mutants for budget.py's counted_price (a counted pod without a price counts at MAX_PRICE), account.py (a listing that is not complete is null and a non-zero exit, never 'no pods'), host.py's IncompleteRead handling and the listing's limit, and the verifier's nine surviving mutants (V01, V03, V04, V05, V06, V11, V13, V17, V18). Re-targeted with the same mutation, because the fixes changed the line: R91-m-list-no-cluster-pods (the query now holds limit) and R91-m-account-running-only (the line now ends 'if listed else None'). R-91 fix round 2 (27 Nov 2026; the re-verifier's RW-1 to RW-4): the R91F2-m-* mutants for the price rule on every counted status and on a pod with a recorded cap (the survivors X03 and X04), a counted pod whose recorded cap has passed (Y07), http.client's errors beside IncompleteRead (Y03), and a stop that v2 refuses for a pod in ERROR (exit 1, never terminate); and for the builder's own finding BW-1 (a create-intent.json without a pod.json is in the committed spend: no test of this kit held it). No kit code changed in this round and no earlier mutant was re-targeted. R-91 fix round 3 (28 Nov 2026; the lead's ruling R-92 on the re-verifier's RX-1 to RX-7 and RW-5): the R91F3-m-* mutants. The verifier's survivors, with its own mutations: Z01, Z02, Z03 (rx1), Z04 (rx2), Z06 (rx3), H09 (rx4), H27 (rx5), H45 (rx6). New rules of this round: the orphan exits' text (rx7: orphan() gives its stop results and stops_text() says for how many pods the stop was confirmed) and RW-5 choice A (rw5: host.price_allowed refuses a price that is not above 0). H09's find text is this round's loop line (the same mutation: pods[:1]). No earlier mutant was re-targeted: every earlier find text still occurs exactly once (R91-m-price-guard-off's line kept its first words; its comment changed). R-91 fix round 4 (28 Nov 2026; the lead's ruling R-93 on the round-3 verifiers' VM-*, VT-* and VR-* findings): the R93-m-* mutants. The verifiers' survivors, with their own mutations: VH1, VH2, VH30 (vm4; the tests verifier's a03 and a26 are VH1 and VH2), VB02, VB03, VA01 (vr9; a15 is VB02), b04 (vt1), a21, a19 (vt2), a09 (vt3), a10, a11 (vt4), x01 (vt5), a12 (vt6), a14 (vt7), b14 (vt8), b15 (vt9), and b01 (vt10: killed before by one line of another rule's test). New rules of this round: orphans.jsonl is flushed after each line (vm5) and a pod id recorded in two kit folders keeps the later cap (vm8, two mutants). vr4 is the change R-93 decided AGAINST (runtime.ports read only while RUNNING). No earlier mutant was re-targeted: every earlier find text still occurs exactly once. VT-11: five earlier entries have a new killed_by from a run after the tests were re-arranged (the three R91F3-m-rw5-* mutants: the one-line check left the 30-case test, so the first failing test is the create case of that price; R91F3-m-rx1-cap-override-ignored and R91F3-m-rx3-cap-above-the-fallback-counts-fifteen-hours: the RX-3 block has its own test). R-91 fix round 5 (28 Nov 2026; the lead's ruling R-94 on the re-verifier's VX-2 to VX-8): three R94-m-* mutants. vx2 and vx3 are the re-verifier's two survivors (VX-m-h2, VX-m-b2), now killed: the flush of an orphan's line does not depend on its stop (a new test with a stop that is not confirmed), and the two caps of one pod id are compared as times (VM-8's test has two pods with a cap of another UTC offset). vx4 is the change R-94 decided AGAINST (a cap that cannot be compared is skipped): the guard refuses for it, and a new test holds that. VX-5: R93-m-vm4-price-guard-stop-recorded-only-when-confirmed is now killed on an assert (the file exists), not on a FileNotFoundError. No earlier mutant was re-targeted: every earlier find text still occurs exactly once.",
+ "mutants": [
+  {
+   "id": "K3-m-whoami-status-unchecked",
+   "part": "K3 (launch.py: the gated precheck, the scrubbed children, the detached child, the scrub after the loop)",
+   "describes": "whoami-v2's status is not checked (an HTTP error passes)",
+   "file": "launch.py",
+   "find": "    if status != 200:\n        raise SystemExit(f\"whoami-v2 answered {status}: the token is not valid\")\n",
+   "replace": "    if False:\n        raise SystemExit(f\"whoami-v2 answered {status}: the token is not valid\")\n",
+   "killed_by": "tests/test_gated_78b.py::test_whoami_refuses_an_http_error_before_any_range_request_and_records_nothing"
+  },
+  {
+   "id": "K3-m-range-any-status",
+   "part": "K3 (launch.py: the gated precheck, the scrubbed children, the detached child, the scrub after the loop)",
+   "describes": "a non-206 Range reply passes",
+   "file": "launch.py",
+   "find": "    bad = {k: v for k, v in ranges.items() if v != 206}\n",
+   "replace": "    bad = {}\n",
+   "killed_by": "tests/test_gated_78b.py::test_the_range_requests_cover_every_gated_file_at_the_pinned_revision_and_a_non_206_refuses"
+  },
+  {
+   "id": "K3-m-range-empty-passes",
+   "part": "K3 (launch.py: the gated precheck, the scrubbed children, the detached child, the scrub after the loop)",
+   "describes": "no gated file to check passes",
+   "file": "launch.py",
+   "find": "    if bad or not ranges:\n",
+   "replace": "    if bad:\n",
+   "killed_by": "tests/test_gated_78b.py::test_the_range_requests_cover_every_gated_file_at_the_pinned_revision_and_a_non_206_refuses"
+  },
+  {
+   "id": "K3-m-record-holds-token",
+   "part": "K3 (launch.py: the gated precheck, the scrubbed children, the detached child, the scrub after the loop)",
+   "describes": "token-check.json holds the token",
+   "file": "launch.py",
+   "find": "    record = {\"utc\": now().isoformat(timespec=\"seconds\"), \"family\": rules.FAMILY, \"host\": host,\n",
+   "replace": "    record = {\"utc\": now().isoformat(timespec=\"seconds\"), \"family\": rules.FAMILY, \"host\": host, \"token\": token,\n",
+   "killed_by": "tests/test_gated_78b.py::test_the_role_and_the_scope_names_are_recorded...; the llama launch test (files_holding)"
+  },
+  {
+   "id": "K3-m-open-family-reads-token",
+   "part": "K3 (launch.py: the gated precheck, the scrubbed children, the detached child, the scrub after the loop)",
+   "describes": "an open family runs the token checks too",
+   "file": "launch.py",
+   "find": "    if not entries:\n        return None\n",
+   "replace": "    if not entries and False:\n        return None\n",
+   "killed_by": "tests/test_gated_78b.py::test_an_olmo_launch_never_touches_the_gated_path..."
+  },
+  {
+   "id": "K3-m-precheck-skipped",
+   "part": "K3 (launch.py: the gated precheck, the scrubbed children, the detached child, the scrub after the loop)",
+   "describes": "the gated precheck does not run before the loop",
+   "file": "launch.py",
+   "find": "            gated_precheck(host)\n",
+   "replace": "            pass\n",
+   "killed_by": "tests/test_gated_78b.py::test_a_llama_launch_checks_the_token_before_any_create...; the no-token launch test"
+  },
+  {
+   "id": "K3-m-no-scrub-after-loop",
+   "part": "K3 (launch.py: the gated precheck, the scrubbed children, the detached child, the scrub after the loop)",
+   "describes": "the token stays in the launch process's environment after the loop",
+   "file": "launch.py",
+   "find": "        secret_scan.scrub_process(os.environ, rules.TOKEN_ENV_NAMES)   # no token in this process after the loop\n",
+   "replace": "        pass   # no token in this process after the loop\n",
+   "killed_by": "tests/test_gated_78b.py::test_a_llama_launch_checks_the_token_before_any_create..."
+  },
+  {
+   "id": "K3-m-guard-child-keeps-env",
+   "part": "K3 (launch.py: the gated precheck, the scrubbed children, the detached child, the scrub after the loop)",
+   "describes": "budget.py check inherits the token variable",
+   "file": "launch.py",
+   "find": "str(rules.PLANNING_PRICE_USD)], cwd=HERE,\n                            capture_output=True, text=True, env=clean_env())\n",
+   "replace": "str(rules.PLANNING_PRICE_USD)], cwd=HERE,\n                            capture_output=True, text=True, env=dict(os.environ))\n",
+   "killed_by": "tests/test_gated_78b.py::test_a_llama_launch_checks_the_token_before_any_create...; _launch_round's assertion"
+  },
+  {
+   "id": "K3-m-create-child-keeps-env",
+   "part": "K3 (launch.py: the gated precheck, the scrubbed children, the detached child, the scrub after the loop)",
+   "describes": "host.py create inherits the token variable",
+   "file": "launch.py",
+   "find": "                result = run([sys.executable, \"host.py\", \"create\", host], cwd=HERE, capture_output=True, text=True,\n                             env=clean_env())\n",
+   "replace": "                result = run([sys.executable, \"host.py\", \"create\", host], cwd=HERE, capture_output=True, text=True,\n                             env=dict(os.environ))\n",
+   "killed_by": "tests/test_gated_78b.py::test_a_llama_launch_checks_the_token_before_any_create..."
+  },
+  {
+   "id": "K3-m-orchestrate-child-scrubbed",
+   "part": "K3 (launch.py: the gated precheck, the scrubbed children, the detached child, the scrub after the loop)",
+   "describes": "the detached orchestrate child is scrubbed too (no token to hand over)",
+   "file": "launch.py",
+   "find": "    return dict(os.environ) if gated_entries() else clean_env()\n",
+   "replace": "    return clean_env()\n",
+   "killed_by": "tests/test_gated_78b.py::test_a_llama_launch_checks_the_token_before_any_create...; test_the_token_variable..."
+  },
+  {
+   "id": "K3-m-orchestrate-child-always-full",
+   "part": "K3 (launch.py: the gated precheck, the scrubbed children, the detached child, the scrub after the loop)",
+   "describes": "an open family's orchestrate child keeps the token",
+   "file": "launch.py",
+   "find": "    return dict(os.environ) if gated_entries() else clean_env()\n",
+   "replace": "    return dict(os.environ)\n",
+   "killed_by": "tests/test_gated_78b.py::test_an_olmo_launch_never_touches_the_gated_path...; test_the_token_variable..."
+  },
+  {
+   "id": "K3-m-redirect-keeps-auth",
+   "part": "K3 (launch.py: the gated precheck, the scrubbed children, the detached child, the scrub after the loop)",
+   "describes": "the Authorization header follows a redirect off the Hub (fix-K-gated: re-targeted to the moved clause; the same mutation)",
+   "file": "launch.py",
+   "find": "        if new is not None and not same_origin(req.full_url, newurl):\n",
+   "replace": "        if False:\n",
+   "killed_by": "tests/test_gated_78b.py::test_the_redirect_handler_drops_the_authorization_header_when_the_redirect_leaves_the_hub"
+  },
+  {
+   "id": "K3-m-family-check-dropped",
+   "part": "K3 (launch.py: the gated precheck, the scrubbed children, the detached child, the scrub after the loop)",
+   "describes": "launch takes another family's plan.json (KD7)",
+   "file": "launch.py",
+   "find": "    if plan.get(\"family\") != family or plan.get(\"kit_block\") != rules.KIT_BLOCK:\n",
+   "replace": "    if False:\n",
+   "killed_by": "tests/test_gated_78b.py::test_launch_refuses_a_wrong_cap_another_familys_plan_or_an_unknown_host..."
+  },
+  {
+   "id": "K3-m-orch-token-as-argument",
+   "part": "K3 (orchestrate.py: the gated step and the stdin hand-over)",
+   "describes": "the token goes to host.py as an argument, not on stdin",
+   "file": "orchestrate.py",
+   "find": "    done = tool(\"gated-download\", host, stdin_text=token + \"\\n\")\n",
+   "replace": "    done = tool(\"gated-download\", host, token)\n",
+   "killed_by": "tests/test_gated_78b.py::test_orchestrate_hands_the_token_to_host_py_over_stdin..."
+  },
+  {
+   "id": "K3-m-orch-no-scrub",
+   "part": "K3 (orchestrate.py: the gated step and the stdin hand-over)",
+   "describes": "the orchestrate process keeps the token after the hand-over",
+   "file": "orchestrate.py",
+   "find": "    token = None\n    secret_scan.scrub_process(os.environ, rules.TOKEN_ENV_NAMES)           # no token in this process after use\n",
+   "replace": "    token = None\n",
+   "killed_by": "tests/test_gated_78b.py::test_orchestrate_hands_the_token_to_host_py_over_stdin..."
+  },
+  {
+   "id": "K3-m-orch-record-unchecked",
+   "part": "K3 (orchestrate.py: the gated step and the stdin hand-over)",
+   "describes": "a record saying ok false passes",
+   "file": "orchestrate.py",
+   "find": "    if done.returncode != 0 or record.get(\"ok\") is not True:\n",
+   "replace": "    if done.returncode != 0:\n",
+   "killed_by": "tests/test_gated_78b.py::test_orchestrate_hands_the_token_to_host_py_over_stdin... (record_ok False)"
+  },
+  {
+   "id": "K3-m-orch-exit-unchecked",
+   "part": "K3 (orchestrate.py: the gated step and the stdin hand-over)",
+   "describes": "host.py's non-zero exit passes",
+   "file": "orchestrate.py",
+   "find": "    if done.returncode != 0 or record.get(\"ok\") is not True:\n",
+   "replace": "    if record.get(\"ok\") is not True:\n",
+   "killed_by": "tests/test_gated_78b.py::test_orchestrate_hands_the_token_to_host_py_over_stdin... (tool_exit 1)"
+  },
+  {
+   "id": "K3-m-orch-open-family-reads-token",
+   "part": "K3 (orchestrate.py: the gated step and the stdin hand-over)",
+   "describes": "an open family runs the gated step",
+   "file": "orchestrate.py",
+   "find": "    if not gated_entries(host):\n        secret_scan.scrub_process(os.environ, rules.TOKEN_ENV_NAMES)       # an open family never needs the token\n        return\n",
+   "replace": "    if False:\n        pass\n",
+   "killed_by": "tests/test_gated_78b.py::test_orchestrate_on_olmo_never_reads_the_token...",
+   "note_r3": "R3 K3: re-targeted to the changed code (same mutation)"
+  },
+  {
+   "id": "K3-m-orch-gated-step-dropped",
+   "part": "K3 (orchestrate.py: the gated step and the stdin hand-over)",
+   "describes": "after-create skips the gated step",
+   "file": "orchestrate.py",
+   "find": "    step[\"name\"] = \"gated-download\"                      # K3: before the preflight (which loads the policy)\n    gated_download(host)\n",
+   "replace": "    step[\"name\"] = \"gated-download\"\n",
+   "killed_by": "tests/test_gated_78b.py::test_the_gated_step_runs_after_the_bootstrap_check_and_before_the_preflight"
+  },
+  {
+   "id": "K3-m-orch-gated-after-preflight",
+   "part": "K3 (orchestrate.py: the gated step and the stdin hand-over)",
+   "describes": "the gated step runs after the preflight (which needs the policy)",
+   "file": "orchestrate.py",
+   "find": "    gated_download(host)\n    step[\"name\"] = \"preflight\"\n    done = preflight(host)\n",
+   "replace": "    step[\"name\"] = \"preflight\"\n    done = preflight(host)\n    gated_download(host)\n",
+   "killed_by": "tests/test_gated_78b.py::test_the_gated_step_runs_after_the_bootstrap_check_and_before_the_preflight"
+  },
+  {
+   "id": "K3-m-host-token-not-on-stdin",
+   "part": "K3 (host.py: gated-download over ssh's stdin; pull-states; the price and pod-name fixes)",
+   "describes": "the token is not written to ssh's stdin",
+   "file": "host.py",
+   "find": "input=token + \"\\n\",\n                  capture_output=True",
+   "replace": "input=None,\n                  capture_output=True",
+   "killed_by": "tests/test_gated_78b.py::test_host_gated_download_writes_the_token_to_ssh_stdin_only...",
+   "note_r3": "R3 K3: re-targeted to the changed code (same mutation)"
+  },
+  {
+   "id": "K3-m-host-token-in-record",
+   "part": "K3 (host.py: gated-download over ssh's stdin; pull-states; the price and pod-name fixes)",
+   "describes": "gated-download.json holds the token",
+   "file": "host.py",
+   "find": "    record = {\"utc\": now(), \"ok\": done.returncode == 0, \"exit\": done.returncode, \"attempt\": stamp}\n",
+   "replace": "    record = {\"utc\": now(), \"ok\": done.returncode == 0, \"exit\": done.returncode, \"attempt\": stamp, \"token\": token}\n",
+   "killed_by": "tests/test_gated_78b.py::test_host_gated_download_writes_the_token_to_ssh_stdin_only..."
+  },
+  {
+   "id": "K3-m-host-gated-command-open",
+   "part": "K3 (host.py: gated-download over ssh's stdin; pull-states; the price and pod-name fixes)",
+   "describes": "the pod runs the open download instead of the gated one",
+   "file": "host.py",
+   "find": "\"venv/bin/python download_models_stage1.py --gated --token-stdin\" + (\" --with-base\" if with_base else \"\"))",
+   "replace": "\"venv/bin/python download_models_stage1.py\" + (\" --with-base\" if with_base else \"\"))",
+   "killed_by": "tests/test_gated_78b.py::test_host_gated_download_writes_the_token_to_ssh_stdin_only...",
+   "note_r3": "R3 K3: re-targeted to the changed code (same mutation)"
+  },
+  {
+   "id": "K3-m-host-child-env-unscrubbed",
+   "part": "K3 (host.py: gated-download over ssh's stdin; pull-states; the price and pod-name fixes)",
+   "describes": "the ssh child inherits the token variable",
+   "file": "host.py",
+   "find": "    done = runner([\"ssh\", *ssh_base(host), gated_command(stamp, runs_safe_lora(host))], input=token + \"\\n\",\n                  capture_output=True, text=True,\n                  env=clean_env())\n",
+   "replace": "    done = runner([\"ssh\", *ssh_base(host), gated_command(stamp, runs_safe_lora(host))], input=token + \"\\n\",\n                  capture_output=True, text=True,\n                  env=dict(os.environ))\n",
+   "killed_by": "tests/test_gated_78b.py::test_host_gated_download_writes_the_token_to_ssh_stdin_only...",
+   "note_r3": "R3 K3: re-targeted to the changed code (same mutation)"
+  },
+  {
+   "id": "K3-m-host-empty-archive-kept",
+   "part": "K3 (host.py: gated-download over ssh's stdin; pull-states; the price and pod-name fixes)",
+   "describes": "pull-states keeps an archive without a file",
+   "file": "host.py",
+   "find": "    if tar_file_count(part) < 1:                 # an empty -T list still gives an archive; never keep it\n",
+   "replace": "    if False:\n",
+   "killed_by": "tests/test_gated_78b.py::test_pull_states_keeps_only_an_archive_that_holds_a_file_and_records_it"
+  },
+  {
+   "id": "K3-m-host-price-overflow-allowed",
+   "part": "K3 (host.py: gated-download over ssh's stdin; pull-states; the price and pod-name fixes)",
+   "describes": "an integer too large for a float is an allowed price",
+   "file": "host.py",
+   "find": "    except OverflowError:\n        return False\n",
+   "replace": "    except OverflowError:\n        return True\n",
+   "killed_by": "tests/test_gated_78b.py::test_create_refuses_a_missing_non_finite_or_over_ten_dollar_price_and_names_the_78b_pod"
+  },
+  {
+   "id": "K3-m-host-pod-name-stage1",
+   "part": "K3 (host.py: gated-download over ssh's stdin; pull-states; the price and pod-name fixes)",
+   "describes": "the pod is named with stage 1's prefix",
+   "file": "host.py",
+   "find": "    return f\"{rules.POD_NAME_PREFIX}{host}{suffix}\"",
+   "replace": "    return f\"attribution-s1-{host}{suffix}\"",
+   "killed_by": "tests/test_gated_78b.py::test_create_refuses_a_missing_non_finite_or_over_ten_dollar_price_and_names_the_78b_pod"
+  },
+  {
+   "id": "K3-m-dl-open-gets-token",
+   "part": "K3 (setup/download_models_stage1.py: the gated run live for llama31-8b, open with token=False for olmo2-7b)",
+   "describes": "an open repository is downloaded with the token value",
+   "file": "setup/download_models_stage1.py",
+   "find": "token=token if entry[\"gated\"] else False))",
+   "replace": "token=token))",
+   "killed_by": "tests/test_gated_78b.py::test_the_open_run_on_llama_downloads_the_guard_only_with_token_false...; the olmo run test"
+  },
+  {
+   "id": "K3-m-dl-gated-on-open-plan",
+   "part": "K3 (setup/download_models_stage1.py: the gated run live for llama31-8b, open with token=False for olmo2-7b)",
+   "describes": "a --gated run on an open family's plan proceeds",
+   "file": "setup/download_models_stage1.py",
+   "find": "    if a.gated and not any(e[\"gated\"] for e in plan):\n",
+   "replace": "    if False:\n",
+   "killed_by": "tests/test_gated_78b.py::test_the_olmo_run_is_open_for_every_repository_and_its_gated_run_refuses"
+  },
+  {
+   "id": "K3-m-dl-env-unchecked-before-read",
+   "part": "K3 (setup/download_models_stage1.py: the gated run live for llama31-8b, open with token=False for olmo2-7b)",
+   "describes": "a set token variable is not refused before the token is read",
+   "file": "setup/download_models_stage1.py",
+   "find": "    no_token_left()\n    token = None\n",
+   "replace": "    token = None\n",
+   "killed_by": "tests/test_gated_78b.py::test_the_gated_run_refuses_a_set_token_variable..."
+  },
+  {
+   "id": "K3-m-dl-cache-scan-off",
+   "part": "K3 (setup/download_models_stage1.py: the gated run live for llama31-8b, open with token=False for olmo2-7b)",
+   "describes": "the HF cache is not scanned for token patterns",
+   "file": "setup/download_models_stage1.py",
+   "find": "        receipt[\"cache_token_pattern_count\"] = cache_pattern_count()\n",
+   "replace": "        receipt[\"cache_token_pattern_count\"] = 0\n",
+   "killed_by": "tests/test_gated_78b.py::test_a_wrong_weight_pin_a_blob_mismatch_or_a_token_pattern_in_the_cache_refuses_with_ok_false"
+  },
+  {
+   "id": "K3-m-dl-pins-unchecked",
+   "part": "K3 (setup/download_models_stage1.py: the gated run live for llama31-8b, open with token=False for olmo2-7b)",
+   "describes": "the policy's weight pins are not checked",
+   "file": "setup/download_models_stage1.py",
+   "find": "        check_pins(models, probe[\"weight_pins\"])\n",
+   "replace": "        pass\n",
+   "killed_by": "tests/test_gated_78b.py::test_a_wrong_weight_pin_a_blob_mismatch_or_a_token_pattern_in_the_cache_refuses_with_ok_false"
+  },
+  {
+   "id": "K3-m-dl-blob-unchecked",
+   "part": "K3 (setup/download_models_stage1.py: the gated run live for llama31-8b, open with token=False for olmo2-7b)",
+   "describes": "a safetensors file's SHA-256 is not compared with its blob name",
+   "file": "setup/download_models_stage1.py",
+   "find": "            if path.suffix == \".safetensors\" and not (len(blob) == 64 and actual == blob):\n",
+   "replace": "            if False:\n",
+   "killed_by": "tests/test_gated_78b.py::test_a_wrong_weight_pin_a_blob_mismatch_or_a_token_pattern_in_the_cache_refuses_with_ok_false"
+  },
+  {
+   "id": "K3-m-dl-receipt-holds-token",
+   "part": "K3 (setup/download_models_stage1.py: the gated run live for llama31-8b, open with token=False for olmo2-7b)",
+   "describes": "the gated receipt records the token as its source",
+   "file": "setup/download_models_stage1.py",
+   "find": "\"token_source\": \"stdin\" if a.gated else None,",
+   "replace": "\"token_source\": token,",
+   "killed_by": "tests/test_gated_78b.py::test_the_gated_run_passes_the_token_to_snapshot_download_only_and_writes_a_receipt_without_it"
+  },
+  {
+   "id": "FG-m-http-get-no-redirect-handler",
+   "part": "FG (fix-K-gated: launch.py's http_get, same_origin, the no-reply refusals)",
+   "describes": "http_get builds its opener without SameHostAuthRedirect (the verifier's V-m-http-get-no-redirect-handler)",
+   "file": "launch.py",
+   "find": "    opener = urllib.request.build_opener(SameHostAuthRedirect)\n",
+   "replace": "    opener = urllib.request.build_opener()\n",
+   "killed_by": "tests/test_gated_78b.py::test_d1_http_get_builds_its_opener_with_the_same_origin_redirect_handler_and_the_precheck_runs_through_it"
+  },
+  {
+   "id": "FG-m-http-get-no-reply-propagates",
+   "part": "FG (fix-K-gated: launch.py's http_get, same_origin, the no-reply refusals)",
+   "describes": "a URLError, timeout, TLS failure or broken reply propagates out of http_get (a traceback, not a refusal)",
+   "file": "launch.py",
+   "find": "    except (urllib.error.URLError, OSError, http.client.HTTPException) as exc:\n",
+   "replace": "    except () as exc:\n",
+   "killed_by": "tests/test_gated_78b.py::test_d4_a_failure_before_any_reply_is_a_clean_refusal_that_scrubs_the_token_and_names_no_token"
+  },
+  {
+   "id": "FG-m-failure-text-keeps-token",
+   "part": "FG (fix-K-gated: launch.py's http_get, same_origin, the no-reply refusals)",
+   "describes": "the no-reply description is not scrubbed of the token",
+   "file": "launch.py",
+   "find": "    if token:\n        text = text.replace(token, \"<token>\")\n    text = secret_scan.PATTERNS[\"hf_token\"].sub(\"<token>\", text)\n",
+   "replace": "    pass\n",
+   "killed_by": "tests/test_gated_78b.py::test_d4_a_failure_before_any_reply_is_a_clean_refusal_that_scrubs_the_token_and_names_no_token[reason-holds-the-token]"
+  },
+  {
+   "id": "FG-m-range-no-reply-continues",
+   "part": "FG (fix-K-gated: launch.py's http_get, same_origin, the no-reply refusals)",
+   "describes": "a Range request that got no reply is recorded as status 0 and the next requests are still sent",
+   "file": "launch.py",
+   "find": "            if status == NO_REPLY:         # D4: stop at the first request that got no reply; no further request\n",
+   "replace": "            if False:\n",
+   "killed_by": "tests/test_gated_78b.py::test_d4_a_no_reply_on_a_range_request_refuses_at_once_and_sends_no_further_request"
+  },
+  {
+   "id": "FG-m-redirect-scheme-ignored",
+   "part": "FG (fix-K-gated: launch.py's http_get, same_origin, the no-reply refusals)",
+   "describes": "same_origin compares the host only: an https -> http redirect on the Hub's host keeps the Authorization header",
+   "file": "launch.py",
+   "find": "    return (a.scheme.lower(), a.netloc.lower()) == (b.scheme.lower(), b.netloc.lower())\n",
+   "replace": "    return a.netloc.lower() == b.netloc.lower()\n",
+   "killed_by": "tests/test_gated_78b.py::test_d5_a_same_host_redirect_that_changes_the_scheme_drops_the_authorization_header"
+  },
+  {
+   "id": "FG-m-dl-post-check-dropped",
+   "part": "FG (fix-K-gated: setup/download_models_stage1.py's after-download check and the library's paths; the preflight)",
+   "describes": "the after-download no_token_left() is dropped (the verifier's V-m-dl-post-check-dropped)",
+   "file": "setup/download_models_stage1.py",
+   "find": "        token = None                                          # nothing below sees it\n        no_token_left()\n",
+   "replace": "        token = None                                          # nothing below sees it\n",
+   "killed_by": "tests/test_gated_78b.py::test_d2_a_download_that_leaves_a_stored_login_or_a_token_variable_behind_is_refused_after_the_download"
+  },
+  {
+   "id": "FG-m-dl-no-receipt-before-post-check",
+   "part": "FG (fix-K-gated: setup/download_models_stage1.py's after-download check and the library's paths; the preflight)",
+   "describes": "no receipt is written when the after-download check refuses",
+   "file": "setup/download_models_stage1.py",
+   "find": "        pathlib.Path(receipt_name).write_text(json.dumps(receipt, indent=1) + \"\\n\")   # ok false until every check passes\n",
+   "replace": "        pass\n",
+   "killed_by": "tests/test_gated_78b.py::test_d2_a_download_that_leaves_a_stored_login_or_a_token_variable_behind_is_refused_after_the_download"
+  },
+  {
+   "id": "FG-m-hf-home-ignored",
+   "part": "FG (fix-K-gated: setup/download_models_stage1.py's after-download check and the library's paths; the preflight)",
+   "describes": "hf_home ignores HF_HOME",
+   "file": "setup/download_models_stage1.py",
+   "find": "    return _hf_path(os.getenv(\"HF_HOME\", os.path.join(os.getenv(\"XDG_CACHE_HOME\", default_home), \"huggingface\")))\n",
+   "replace": "    return _hf_path(os.path.join(os.getenv(\"XDG_CACHE_HOME\", default_home), \"huggingface\"))\n",
+   "killed_by": "tests/test_gated_78b.py::test_d6_the_cache_and_token_paths_follow_huggingface_hub_exactly[hf-home]"
+  },
+  {
+   "id": "FG-m-xdg-ignored",
+   "part": "FG (fix-K-gated: setup/download_models_stage1.py's after-download check and the library's paths; the preflight)",
+   "describes": "hf_home ignores XDG_CACHE_HOME",
+   "file": "setup/download_models_stage1.py",
+   "find": "    return _hf_path(os.getenv(\"HF_HOME\", os.path.join(os.getenv(\"XDG_CACHE_HOME\", default_home), \"huggingface\")))\n",
+   "replace": "    return _hf_path(os.getenv(\"HF_HOME\", os.path.join(default_home, \"huggingface\")))\n",
+   "killed_by": "tests/test_gated_78b.py::test_d6_the_cache_and_token_paths_follow_huggingface_hub_exactly[xdg]"
+  },
+  {
+   "id": "FG-m-token-path-ignored",
+   "part": "FG (fix-K-gated: setup/download_models_stage1.py's after-download check and the library's paths; the preflight)",
+   "describes": "token_file ignores HF_TOKEN_PATH",
+   "file": "setup/download_models_stage1.py",
+   "find": "    return _hf_path(os.getenv(\"HF_TOKEN_PATH\", os.path.join(str(hf_home()), \"token\")))\n",
+   "replace": "    return _hf_path(os.path.join(str(hf_home()), \"token\"))\n",
+   "killed_by": "tests/test_gated_78b.py::test_d6_the_cache_and_token_paths_follow_huggingface_hub_exactly[token-path]"
+  },
+  {
+   "id": "FG-m-legacy-hub-cache-ignored",
+   "part": "FG (fix-K-gated: setup/download_models_stage1.py's after-download check and the library's paths; the preflight)",
+   "describes": "hf_cache ignores the legacy HUGGINGFACE_HUB_CACHE",
+   "file": "setup/download_models_stage1.py",
+   "find": "    legacy = os.getenv(\"HUGGINGFACE_HUB_CACHE\", os.path.join(str(hf_home()), \"hub\"))\n",
+   "replace": "    legacy = os.path.join(str(hf_home()), \"hub\")\n",
+   "killed_by": "tests/test_gated_78b.py::test_d6_the_cache_and_token_paths_follow_huggingface_hub_exactly[legacy-hub-cache]"
+  },
+  {
+   "id": "FG-m-hub-cache-ignores-hf-home",
+   "part": "FG (fix-K-gated: setup/download_models_stage1.py's after-download check and the library's paths; the preflight)",
+   "describes": "hf_cache falls back to ~/.cache/huggingface/hub whatever HF_HOME says (the kit round's reading)",
+   "file": "setup/download_models_stage1.py",
+   "find": "    return _hf_path(os.getenv(\"HF_HUB_CACHE\", legacy))\n",
+   "replace": "    return _hf_path(os.getenv(\"HF_HUB_CACHE\", os.path.join(os.path.expanduser(\"~\"), \".cache\", \"huggingface\", \"hub\")))\n",
+   "killed_by": "tests/test_gated_78b.py::test_d6_the_cache_and_token_paths_follow_huggingface_hub_exactly[hf-home]"
+  },
+  {
+   "id": "FG-m-stored-tokens-unchecked",
+   "part": "FG (fix-K-gated: setup/download_models_stage1.py's after-download check and the library's paths; the preflight)",
+   "describes": "a stored_tokens file beside the token file passes",
+   "file": "setup/download_models_stage1.py",
+   "find": "    for path in (token_file(), stored_tokens_file()):\n",
+   "replace": "    for path in (token_file(),):\n",
+   "killed_by": "tests/test_gated_78b.py::test_d2_...[stored-tokens]; test_d6_hf_token_path_stored_tokens_and_the_staging_switch_refuse..."
+  },
+  {
+   "id": "FG-m-staging-unchecked",
+   "part": "FG (fix-K-gated: setup/download_models_stage1.py's after-download check and the library's paths; the preflight)",
+   "describes": "HUGGINGFACE_CO_STAGING set passes (the library would use the staging Hub and other paths)",
+   "file": "setup/download_models_stage1.py",
+   "find": "    if env.get(\"HUGGINGFACE_CO_STAGING\"):    # the library's staging mode moves its endpoint, cache and token file (D6)\n",
+   "replace": "    if False:\n",
+   "killed_by": "tests/test_gated_78b.py::test_d6_hf_token_path_stored_tokens_and_the_staging_switch_refuse_and_the_preflight_reads_the_same_path"
+  },
+  {
+   "id": "FG-m-preflight-hygiene-default-path",
+   "part": "FG (fix-K-gated: setup/download_models_stage1.py's after-download check and the library's paths; the preflight)",
+   "describes": "the preflight's token_hygiene reads ~/.cache/huggingface/token only (the kit round's code), not the library's path",
+   "file": "setup/preflight_stage1.py",
+   "find": "    downloads.no_token_left()\n",
+   "replace": "    if (pathlib.Path.home() / \".cache\" / \"huggingface\" / \"token\").exists():\n        raise SystemExit(\"~/.cache/huggingface/token exists\")\n",
+   "killed_by": "tests/test_gated_78b.py::test_d6_hf_token_path_stored_tokens_and_the_staging_switch_refuse_and_the_preflight_reads_the_same_path"
+  },
+  {
+   "id": "FX-m-header-check-dropped",
+   "part": "FX (fix-K-gated, second attempt: launch.py's F1 header check, http_get's ValueError branch, failure_text's two scrubs)",
+   "describes": "token_checks no longer refuses a token a header cannot carry",
+   "file": "launch.py",
+   "find": "    if not header_safe(token):             # F1: before any request; the message names no part of the value\n        raise SystemExit(f\"{HF_TOKEN_ENV} holds a character a request header cannot carry (a space, a line break, a \"\n                         \"control or a non-ASCII character): no request was sent and no pod was created; put the \"\n                         \"token's exact value in the variable and launch again\")\n",
+   "replace": "    pass\n",
+   "killed_by": "tests/test_gated_78b.py::test_f1_a_token_a_header_cannot_carry_refuses_before_any_request_and_names_no_part_of_it"
+  },
+  {
+   "id": "FX-m-header-check-after-whoami",
+   "part": "FX (fix-K-gated, second attempt: launch.py's F1 header check, http_get's ValueError branch, failure_text's two scrubs)",
+   "describes": "the header check runs after the whoami request (the request is built, and may raise, first)",
+   "file": "launch.py",
+   "find": "    if not header_safe(token):             # F1: before any request; the message names no part of the value\n        raise SystemExit(f\"{HF_TOKEN_ENV} holds a character a request header cannot carry (a space, a line break, a \"\n                         \"control or a non-ASCII character): no request was sent and no pod was created; put the \"\n                         \"token's exact value in the variable and launch again\")\n    status, body = get(f\"{HUB}/api/whoami-v2\", token, None, WHOAMI_LIMIT)\n",
+   "replace": "    status, body = get(f\"{HUB}/api/whoami-v2\", token, None, WHOAMI_LIMIT)\n    if not header_safe(token):             # F1: before any request; the message names no part of the value\n        raise SystemExit(f\"{HF_TOKEN_ENV} holds a character a request header cannot carry (a space, a line break, a \"\n                         \"control or a non-ASCII character): no request was sent and no pod was created; put the \"\n                         \"token's exact value in the variable and launch again\")\n",
+   "killed_by": "tests/test_gated_78b.py::test_f1_a_token_a_header_cannot_carry_refuses_before_any_request_and_names_no_part_of_it"
+  },
+  {
+   "id": "FX-m-header-safe-allows-space",
+   "part": "FX (fix-K-gated, second attempt: launch.py's F1 header check, http_get's ValueError branch, failure_text's two scrubs)",
+   "describes": "header_safe lets a space through",
+   "file": "launch.py",
+   "find": "    return bool(token) and all(\"\\x21\" <= ch <= \"\\x7e\" for ch in token)\n",
+   "replace": "    return bool(token) and all(\"\\x20\" <= ch <= \"\\x7e\" for ch in token)\n",
+   "killed_by": "tests/test_gated_78b.py::test_f1_header_safe_accepts_visible_ascii_only"
+  },
+  {
+   "id": "FX-m-header-safe-allows-non-ascii",
+   "part": "FX (fix-K-gated, second attempt: launch.py's F1 header check, http_get's ValueError branch, failure_text's two scrubs)",
+   "describes": "header_safe lets a non-ASCII character through",
+   "file": "launch.py",
+   "find": "    return bool(token) and all(\"\\x21\" <= ch <= \"\\x7e\" for ch in token)\n",
+   "replace": "    return bool(token) and all(\"\\x21\" <= ch <= \"\\U0010ffff\" for ch in token)\n",
+   "killed_by": "tests/test_gated_78b.py::test_f1_header_safe_accepts_visible_ascii_only"
+  },
+  {
+   "id": "FX-m-header-safe-allows-empty",
+   "part": "FX (fix-K-gated, second attempt: launch.py's F1 header check, http_get's ValueError branch, failure_text's two scrubs)",
+   "describes": "header_safe accepts an empty value",
+   "file": "launch.py",
+   "find": "    return bool(token) and all(\"\\x21\" <= ch <= \"\\x7e\" for ch in token)\n",
+   "replace": "    return all(\"\\x21\" <= ch <= \"\\x7e\" for ch in token)\n",
+   "killed_by": "tests/test_gated_78b.py::test_f1_header_safe_accepts_visible_ascii_only"
+  },
+  {
+   "id": "FX-m-valueerror-propagates",
+   "part": "FX (fix-K-gated, second attempt: launch.py's F1 header check, http_get's ValueError branch, failure_text's two scrubs)",
+   "describes": "http_get lets a ValueError (whose text may quote the header) propagate",
+   "file": "launch.py",
+   "find": "    except ValueError as exc:              # the request could not be built",
+   "replace": "    except ZeroDivisionError as exc:              # the request could not be built",
+   "killed_by": "tests/test_gated_78b.py::test_f1_http_get_withholds_the_detail_of_a_value_error_and_keeps_a_tls_verify_failures_reason"
+  },
+  {
+   "id": "FX-m-valueerror-detail-kept",
+   "part": "FX (fix-K-gated, second attempt: launch.py's F1 header check, http_get's ValueError branch, failure_text's two scrubs)",
+   "describes": "http_get's ValueError branch keeps the (scrubbed) message",
+   "file": "launch.py",
+   "find": "        return NO_REPLY, f\"{type(exc).__name__}: the request could not be built (detail withheld)\".encode()",
+   "replace": "        return NO_REPLY, failure_text(exc, token).encode()",
+   "killed_by": "tests/test_gated_78b.py::test_f1_http_get_withholds_the_detail_of_a_value_error_and_keeps_a_tls_verify_failures_reason"
+  },
+  {
+   "id": "FX-m-exact-value-not-replaced",
+   "part": "FX (fix-K-gated, second attempt: launch.py's F1 header check, http_get's ValueError branch, failure_text's two scrubs)",
+   "describes": "failure_text keeps the pattern scrub only (a token value not of the HF shape stays in the line; the re-verifier's RV-m-d4-exact-value-not-replaced)",
+   "file": "launch.py",
+   "find": "    if token:\n        text = text.replace(token, \"<token>\")\n",
+   "replace": "    pass\n",
+   "killed_by": "tests/test_gated_78b.py::test_d4_failure_text_replaces_the_exact_value_and_any_other_hf_shaped_string"
+  },
+  {
+   "id": "FX-m-pattern-not-replaced",
+   "part": "FX (fix-K-gated, second attempt: launch.py's F1 header check, http_get's ValueError branch, failure_text's two scrubs)",
+   "describes": "failure_text keeps the exact-value scrub only (another HF-shaped string stays; the re-verifier's RV-m-d4-pattern-not-replaced)",
+   "file": "launch.py",
+   "find": "    text = secret_scan.PATTERNS[\"hf_token\"].sub(\"<token>\", text)\n",
+   "replace": "    pass\n",
+   "killed_by": "tests/test_gated_78b.py::test_d4_failure_text_replaces_the_exact_value_and_any_other_hf_shaped_string"
+  },
+  {
+   "id": "FX-m-dl-header-check-dropped",
+   "part": "FX (fix-K-gated, second attempt: setup/download_models_stage1.py's F1 header check on the token line)",
+   "describes": "the pod no longer refuses a token line a header cannot carry",
+   "file": "setup/download_models_stage1.py",
+   "find": "        if not all(\"\\x21\" <= ch <= \"\\x7e\" for ch in token):   # fix-K-gated F1: a header error would quote the token\n",
+   "replace": "        if False:\n",
+   "killed_by": "tests/test_gated_78b.py::test_f1_the_pod_refuses_a_token_line_a_header_cannot_carry_before_any_request"
+  },
+  {
+   "id": "FX-m-dl-header-allows-space",
+   "part": "FX (fix-K-gated, second attempt: setup/download_models_stage1.py's F1 header check on the token line)",
+   "describes": "the pod's header check lets a space through",
+   "file": "setup/download_models_stage1.py",
+   "find": "        if not all(\"\\x21\" <= ch <= \"\\x7e\" for ch in token):   # fix-K-gated F1: a header error would quote the token\n",
+   "replace": "        if not all(\"\\x20\" <= ch <= \"\\x7e\" for ch in token):   # fix-K-gated F1: a header error would quote the token\n",
+   "killed_by": "tests/test_gated_78b.py::test_f1_the_pod_refuses_a_token_line_a_header_cannot_carry_before_any_request"
+  },
+  {
+   "id": "K4-m-tls-handler-unverified",
+   "part": "K4a (RV2-1)",
+   "describes": "http_get's opener gets an HTTPS handler that verifies no certificate",
+   "file": "launch.py",
+   "find": "    opener = urllib.request.build_opener(SameHostAuthRedirect)\n",
+   "replace": "    opener = urllib.request.build_opener(SameHostAuthRedirect)\n    opener.add_handler(urllib.request.HTTPSHandler(context=__import__('ssl')._create_unverified_context()))\n",
+   "killed_by": "tests/test_gated_78b.py::test_rv2_1_http_get_verifies_the_hubs_tls_certificate_and_host_name"
+  },
+  {
+   "id": "K4-m-tls-handler-no-hostname",
+   "part": "K4a (RV2-1)",
+   "describes": "http_get's opener gets an HTTPS handler that skips the host-name check",
+   "file": "launch.py",
+   "find": "    opener = urllib.request.build_opener(SameHostAuthRedirect)\n",
+   "replace": "    opener = urllib.request.build_opener(SameHostAuthRedirect)\n    opener.add_handler(urllib.request.HTTPSHandler(context=(lambda c: (setattr(c, 'check_hostname', False), c)[1])(__import__('ssl').create_default_context())))\n",
+   "killed_by": "tests/test_gated_78b.py::test_rv2_1_http_get_verifies_the_hubs_tls_certificate_and_host_name"
+  },
+  {
+   "id": "K4-m-tls-default-context-unverified",
+   "part": "K4a (RV2-1)",
+   "describes": "launch.py makes ssl's default HTTPS context unverified",
+   "file": "launch.py",
+   "find": "HTTP_TIMEOUT_S = 60\n",
+   "replace": "HTTP_TIMEOUT_S = 60\n__import__('ssl')._create_default_https_context = __import__('ssl')._create_unverified_context\n",
+   "killed_by": "tests/test_gated_78b.py::test_rv2_1_http_get_verifies_the_hubs_tls_certificate_and_host_name"
+  },
+  {
+   "id": "K4-m-http-get-failure-text-without-token",
+   "part": "K4a (RV2-2)",
+   "describes": "http_get calls failure_text without the token (the pattern alone scrubs)",
+   "file": "launch.py",
+   "find": "        return NO_REPLY, failure_text(exc, token).encode()\n",
+   "replace": "        return NO_REPLY, failure_text(exc, \"\").encode()\n",
+   "killed_by": "tests/test_gated_78b.py::test_rv2_2_a_no_reply_detail_holds_no_fragment_of_a_token_of_any_shape"
+  },
+  {
+   "id": "K4-m-failure-text-truncates-before-scrub",
+   "part": "K4a (RV2-2)",
+   "describes": "failure_text cuts to 200 characters before the scrubs",
+   "file": "launch.py",
+   "find": "    text = f\"{type(exc).__name__}: {reason if reason is not None else exc}\"\n",
+   "replace": "    text = f\"{type(exc).__name__}: {reason if reason is not None else exc}\"[:200]\n",
+   "killed_by": "tests/test_gated_78b.py::test_rv2_2_a_no_reply_detail_holds_no_fragment_of_a_token_of_any_shape"
+  },
+  {
+   "id": "K4-m-noreply-line-echoes-token-unprefixed-at-end",
+   "part": "K4a (RV2-2)",
+   "describes": "the whoami no-reply refusal ends with token[3:]",
+   "file": "launch.py",
+   "find": "\"TLS failed before any answer; no pod was created; check the connection and launch again\")",
+   "replace": "\"TLS failed before any answer; no pod was created; check the connection and launch again \" + token[3:])",
+   "killed_by": "tests/test_gated_78b.py::test_d4_a_failure_before_any_reply_is_a_clean_refusal_that_scrubs_the_token_and_names_no_token"
+  },
+  {
+   "id": "K4-m-redirect-302-only",
+   "part": "K4a (RV2-3)",
+   "describes": "the Authorization header is dropped on a 302 only",
+   "file": "launch.py",
+   "find": "        if new is not None and not same_origin(req.full_url, newurl):",
+   "replace": "        if new is not None and code == 302 and not same_origin(req.full_url, newurl):",
+   "killed_by": "tests/test_gated_78b.py::test_the_redirect_handler_drops_the_authorization_header_when_the_redirect_leaves_the_hub"
+  },
+  {
+   "id": "K4-m-redirect-307-308-kept",
+   "part": "K4a (RV2-3)",
+   "describes": "the header follows a 307 or 308 off-origin redirect",
+   "file": "launch.py",
+   "find": "        if new is not None and not same_origin(req.full_url, newurl):",
+   "replace": "        if new is not None and code in (301, 302, 303) and not same_origin(req.full_url, newurl):",
+   "killed_by": "tests/test_gated_78b.py::test_the_redirect_handler_drops_the_authorization_header_when_the_redirect_leaves_the_hub"
+  },
+  {
+   "id": "K4-m-dl-one-token-variable",
+   "part": "K4a (RV2-4)",
+   "describes": "the pod script's token-variable list drops HUGGING_FACE_HUB_TOKEN",
+   "file": "setup/download_models_stage1.py",
+   "find": "TOKEN_ENV_NAMES = (\"HF_TOKEN\", \"HUGGING_FACE_HUB_TOKEN\")",
+   "replace": "TOKEN_ENV_NAMES = (\"HF_TOKEN\",)",
+   "killed_by": "tests/test_gated_78b.py::test_the_gated_run_refuses_a_set_token_variable_a_missing_token_a_bad_flag_pair_or_another_endpoint"
+  },
+  {
+   "id": "K4-m-dl-staging-only-value-1",
+   "part": "K4a (RV2-5)",
+   "describes": "the staging refusal fires for '1' only",
+   "file": "setup/download_models_stage1.py",
+   "find": "    if env.get(\"HUGGINGFACE_CO_STAGING\"):",
+   "replace": "    if env.get(\"HUGGINGFACE_CO_STAGING\") == \"1\":",
+   "killed_by": "tests/test_gated_78b.py::test_d6_hf_token_path_stored_tokens_and_the_staging_switch_refuse_and_the_preflight_reads_the_same_path"
+  },
+  {
+   "id": "K4-m-dl-no-expandvars",
+   "part": "K4a (RV2-9)",
+   "describes": "_hf_path does not expand $VAR",
+   "file": "setup/download_models_stage1.py",
+   "find": "    return pathlib.Path(os.path.expandvars(os.path.expanduser(value)))",
+   "replace": "    return pathlib.Path(os.path.expanduser(value))",
+   "killed_by": "tests/test_gated_78b.py::test_d6_the_cache_and_token_paths_follow_huggingface_hub_exactly / test_rv2_9_..."
+  },
+  {
+   "id": "K4-m-dl-xdg-over-hf-home",
+   "part": "K4a (RV2-9)",
+   "describes": "XDG_CACHE_HOME is read before HF_HOME",
+   "file": "setup/download_models_stage1.py",
+   "find": "    return _hf_path(os.getenv(\"HF_HOME\", os.path.join(os.getenv(\"XDG_CACHE_HOME\", default_home), \"huggingface\")))",
+   "replace": "    return _hf_path(os.path.join(os.getenv(\"XDG_CACHE_HOME\"), \"huggingface\") if os.getenv(\"XDG_CACHE_HOME\") else os.getenv(\"HF_HOME\", os.path.join(default_home, \"huggingface\")))",
+   "killed_by": "tests/test_gated_78b.py::test_d6_the_cache_and_token_paths_follow_huggingface_hub_exactly / test_rv2_9_..."
+  },
+  {
+   "id": "K4-m-guard-hook-not-installed",
+   "part": "K4a (DK-1; conftest.py)",
+   "describes": "the audit hook is never installed",
+   "file": "tests/conftest.py",
+   "find": "    sys.addaudithook(_audit)\n",
+   "replace": "    pass\n",
+   "killed_by": "tests/test_pp10_process_wide.py or tests/test_pp10_guard.py"
+  },
+  {
+   "id": "K4-m-guard-hook-any-subprocess",
+   "part": "K4a (DK-1; conftest.py)",
+   "describes": "the hook lets every subprocess.Popen through",
+   "file": "tests/conftest.py",
+   "find": "            if program_allowed(args[0]):",
+   "replace": "            if True:",
+   "killed_by": "tests/test_pp10_process_wide.py or tests/test_pp10_guard.py"
+  },
+  {
+   "id": "K4-m-guard-hook-by-base-name",
+   "part": "K4a (DK-2; conftest.py)",
+   "describes": "the hook allows a program by base name, not by exact path",
+   "file": "tests/conftest.py",
+   "find": "    return prog in ALLOWED and os.path.basename(prog) not in NEVER\n",
+   "replace": "    return os.path.basename(prog) in {os.path.basename(p) for p in ALLOWED} and os.path.basename(prog) not in NEVER\n",
+   "killed_by": "tests/test_pp10_process_wide.py or tests/test_pp10_guard.py"
+  },
+  {
+   "id": "K4-m-guard-hook-no-os-system",
+   "part": "K4a (DK-1; conftest.py)",
+   "describes": "os.system is not audited",
+   "file": "tests/conftest.py",
+   "find": "\"os.system\": \"process\", ",
+   "replace": "",
+   "killed_by": "tests/test_pp10_process_wide.py or tests/test_pp10_guard.py"
+  },
+  {
+   "id": "K4-m-guard-hook-no-os-exec",
+   "part": "K4a (DK-1; conftest.py)",
+   "describes": "os.exec* is not audited",
+   "file": "tests/conftest.py",
+   "find": "\"os.exec\": \"process\", ",
+   "replace": "",
+   "killed_by": "tests/test_pp10_process_wide.py or tests/test_pp10_guard.py"
+  },
+  {
+   "id": "K4-m-guard-hook-no-posix-spawn",
+   "part": "K4a (DK-1; conftest.py)",
+   "describes": "os.posix_spawn is not audited",
+   "file": "tests/conftest.py",
+   "find": "\"os.posix_spawn\": \"process\",",
+   "replace": "",
+   "killed_by": "tests/test_pp10_process_wide.py or tests/test_pp10_guard.py"
+  },
+  {
+   "id": "K4-m-guard-hook-no-os-spawn",
+   "part": "K4a (DK-1; conftest.py)",
+   "describes": "os.spawn* is not audited",
+   "file": "tests/conftest.py",
+   "find": "\"os.spawn\": \"process\", ",
+   "replace": "",
+   "killed_by": "tests/test_pp10_process_wide.py or tests/test_pp10_guard.py"
+  },
+  {
+   "id": "K4-m-guard-hook-no-fork",
+   "part": "K4a (DK-1; conftest.py)",
+   "describes": "os.fork is not audited",
+   "file": "tests/conftest.py",
+   "find": "\"os.fork\": \"process\", ",
+   "replace": "",
+   "killed_by": "tests/test_pp10_process_wide.py or tests/test_pp10_guard.py"
+  },
+  {
+   "id": "K4-m-guard-hook-no-forkpty",
+   "part": "K4a (DK-1; conftest.py)",
+   "describes": "os.forkpty is not audited",
+   "file": "tests/conftest.py",
+   "find": "\"os.forkpty\": \"process\",",
+   "replace": "",
+   "killed_by": "tests/test_pp10_process_wide.py or tests/test_pp10_guard.py"
+  },
+  {
+   "id": "K4-m-guard-hook-socket-any-address",
+   "part": "K4a (DK-1; conftest.py)",
+   "describes": "the hook lets a socket call to any address through",
+   "file": "tests/conftest.py",
+   "find": "        if detail is not None:\n            _refuse_hook(event, detail)\n",
+   "replace": "        if False:\n            _refuse_hook(event, detail)\n",
+   "killed_by": "tests/test_pp10_process_wide.py or tests/test_pp10_guard.py"
+  },
+  {
+   "id": "K4-m-guard-hook-no-connect",
+   "part": "K4a (DK-1; conftest.py)",
+   "describes": "socket.connect is not audited",
+   "file": "tests/conftest.py",
+   "find": "\"socket.connect\": \"socket\", ",
+   "replace": "",
+   "killed_by": "tests/test_pp10_process_wide.py or tests/test_pp10_guard.py"
+  },
+  {
+   "id": "K4-m-guard-hook-no-sendto",
+   "part": "K4a (DK-1; conftest.py)",
+   "describes": "socket.sendto is not audited",
+   "file": "tests/conftest.py",
+   "find": "\"socket.sendto\": \"socket\", ",
+   "replace": "",
+   "killed_by": "tests/test_pp10_process_wide.py or tests/test_pp10_guard.py"
+  },
+  {
+   "id": "K4-m-guard-hook-no-sendmsg",
+   "part": "K4a (DK-1; conftest.py)",
+   "describes": "socket.sendmsg is not audited",
+   "file": "tests/conftest.py",
+   "find": "\"socket.sendmsg\": \"socket\",",
+   "replace": "",
+   "killed_by": "tests/test_pp10_process_wide.py or tests/test_pp10_guard.py"
+  },
+  {
+   "id": "K4-m-guard-loopback-substring",
+   "part": "K4a (DK-1; conftest.py)",
+   "describes": "any host name holding 'localhost' counts as loopback",
+   "file": "tests/conftest.py",
+   "find": "    if host.lower() == \"localhost\":",
+   "replace": "    if \"localhost\" in host.lower():",
+   "killed_by": "tests/test_pp10_process_wide.py or tests/test_pp10_guard.py"
+  },
+  {
+   "id": "K4-m-guard-loopback-any-ip",
+   "part": "K4a (DK-1; conftest.py)",
+   "describes": "any IP address counts as loopback",
+   "file": "tests/conftest.py",
+   "find": "        return ipaddress.ip_address(host.split(\"%\", 1)[0]).is_loopback\n",
+   "replace": "        return ipaddress.ip_address(host.split(\"%\", 1)[0]) is not None\n",
+   "killed_by": "tests/test_pp10_process_wide.py or tests/test_pp10_guard.py"
+  },
+  {
+   "id": "K4-m-guard-hook-no-getaddrinfo",
+   "part": "K4a (DK-1; conftest.py)",
+   "describes": "getaddrinfo is not audited",
+   "file": "tests/conftest.py",
+   "find": "\"socket.getaddrinfo\": \"lookup\", ",
+   "replace": "",
+   "killed_by": "tests/test_pp10_process_wide.py or tests/test_pp10_guard.py"
+  },
+  {
+   "id": "K4-m-guard-hook-no-gethostbyname",
+   "part": "K4a (DK-1; conftest.py)",
+   "describes": "gethostbyname(_ex) is not audited",
+   "file": "tests/conftest.py",
+   "find": "\"socket.gethostbyname\": \"lookup\", ",
+   "replace": "",
+   "killed_by": "tests/test_pp10_process_wide.py or tests/test_pp10_guard.py"
+  },
+  {
+   "id": "K4-m-guard-hook-no-gethostbyaddr",
+   "part": "K4a (DK-1; conftest.py)",
+   "describes": "gethostbyaddr is not audited",
+   "file": "tests/conftest.py",
+   "find": "\"socket.gethostbyaddr\": \"lookup\",",
+   "replace": "",
+   "killed_by": "tests/test_pp10_process_wide.py or tests/test_pp10_guard.py"
+  },
+  {
+   "id": "K4-m-guard-hook-no-getnameinfo",
+   "part": "K4a (DK-1; conftest.py)",
+   "describes": "getnameinfo is not audited",
+   "file": "tests/conftest.py",
+   "find": "\"socket.getnameinfo\": \"lookup\", ",
+   "replace": "",
+   "killed_by": "tests/test_pp10_process_wide.py or tests/test_pp10_guard.py"
+  },
+  {
+   "id": "K4-m-guard-hook-no-urllib",
+   "part": "K4a (DK-1; conftest.py)",
+   "describes": "urllib opens are not audited",
+   "file": "tests/conftest.py",
+   "find": "\"urllib.Request\": \"urllib\", ",
+   "replace": "",
+   "killed_by": "tests/test_pp10_process_wide.py or tests/test_pp10_guard.py"
+  },
+  {
+   "id": "K4-m-guard-hook-no-http-client",
+   "part": "K4a (DK-1; conftest.py)",
+   "describes": "http.client's connect is not audited",
+   "file": "tests/conftest.py",
+   "find": ", \"http.client.connect\": \"http\"}",
+   "replace": "}",
+   "killed_by": "tests/test_pp10_process_wide.py or tests/test_pp10_guard.py"
+  },
+  {
+   "id": "K4-m-guard-no-fork-exec-refusal",
+   "part": "K4a (DK-1; conftest.py)",
+   "describes": "multiprocessing's fork_exec is not replaced",
+   "file": "tests/conftest.py",
+   "find": "    _posixsubprocess.fork_exec = _fork_exec_refused\n",
+   "replace": "    pass\n",
+   "killed_by": "tests/test_pp10_process_wide.py or tests/test_pp10_guard.py"
+  },
+  {
+   "id": "K4-m-guard-no-socket-wrappers",
+   "part": "K4a (DK-1; conftest.py)",
+   "describes": "socket.socket's methods are not wrapped process-wide",
+   "file": "tests/conftest.py",
+   "find": "        setattr(socket.socket, name, _checked_socket_method(name, getattr(_socket.socket, name)))\n",
+   "replace": "        pass\n",
+   "killed_by": "tests/test_pp10_process_wide.py or tests/test_pp10_guard.py"
+  },
+  {
+   "id": "K4-m-guard-socket-wrapper-any-address",
+   "part": "K4a (DK-1; conftest.py)",
+   "describes": "the process-wide socket wrapper lets any address through",
+   "file": "tests/conftest.py",
+   "find": "        if detail is not None:\n            _refuse_hook(f\"socket {name} (before any name resolution)\", detail)\n",
+   "replace": "        if False:\n            _refuse_hook(f\"socket {name} (before any name resolution)\", detail)\n",
+   "killed_by": "tests/test_pp10_process_wide.py or tests/test_pp10_guard.py"
+  },
+  {
+   "id": "K4-m-guard-flag-not-cleared",
+   "part": "K4a (DK-1; conftest.py)",
+   "describes": "the flag (ALLOWED) outlives the test that set it",
+   "file": "tests/conftest.py",
+   "find": "        allowed.clear()                                # the flag never outlives the test that set it\n",
+   "replace": "        pass\n",
+   "killed_by": "tests/test_pp10_process_wide.py or tests/test_pp10_guard.py"
+  },
+  {
+   "id": "K4-m-guard-fixture-executable-unchecked",
+   "part": "K4a (RV2-7; conftest.py)",
+   "describes": "the fixture ignores Popen's executable=",
+   "file": "tests/conftest.py",
+   "find": "        programs = [prog] + ([os.fsdecode(executable)] if executable is not None else [])\n",
+   "replace": "        programs = [prog]\n",
+   "killed_by": "tests/test_pp10_process_wide.py or tests/test_pp10_guard.py"
+  },
+  {
+   "id": "K4-m-guard-fixture-by-base-name",
+   "part": "K4a (DK-2; conftest.py)",
+   "describes": "the fixture allows a program by base name, not by exact path",
+   "file": "tests/conftest.py",
+   "find": "        if all(p in allowed and os.path.basename(p) not in NEVER for p in programs):",
+   "replace": "        if all(os.path.basename(p) in {os.path.basename(x) for x in allowed} and os.path.basename(p) not in NEVER for p in programs):",
+   "killed_by": "tests/test_pp10_process_wide.py or tests/test_pp10_guard.py"
+  },
+  {
+   "id": "K4-m-guard-fixture-any-under-local",
+   "part": "K4a (RV2-7; conftest.py)",
+   "describes": "under local_processes the fixture allows any program not in NEVER",
+   "file": "tests/conftest.py",
+   "find": "        if all(p in allowed and os.path.basename(p) not in NEVER for p in programs):",
+   "replace": "        if all((bool(allowed) or p in allowed) and os.path.basename(p) not in NEVER for p in programs):",
+   "killed_by": "tests/test_pp10_process_wide.py or tests/test_pp10_guard.py"
+  },
+  {
+   "id": "K4-m-guard-fixture-no-getnameinfo",
+   "part": "K4a (RV2-7; conftest.py)",
+   "describes": "the fixture does not replace getnameinfo",
+   "file": "tests/conftest.py",
+   "find": "    monkeypatch.setattr(socket, \"getnameinfo\", nameinfo)\n",
+   "replace": "    pass\n",
+   "killed_by": "tests/test_pp10_process_wide.py or tests/test_pp10_guard.py"
+  },
+  {
+   "id": "K4-m-guard-fixture-sendto-inet-only",
+   "part": "K4a (RV2-7; conftest.py)",
+   "describes": "the fixture's datagram refusal covers AF_INET only",
+   "file": "tests/conftest.py",
+   "find": "            if self.family in (socket.AF_INET, socket.AF_INET6):\n                _refuse(f\"socket {_name}\"",
+   "replace": "            if self.family in (socket.AF_INET,):\n                _refuse(f\"socket {_name}\"",
+   "killed_by": "tests/test_pp10_process_wide.py or tests/test_pp10_guard.py"
+  },
+  {
+   "id": "K4-m-guard-fixture-no-connect",
+   "part": "K4a (RV2-6; conftest.py)",
+   "describes": "the fixture does not replace socket.connect",
+   "file": "tests/conftest.py",
+   "find": "    monkeypatch.setattr(socket.socket, \"connect\", lambda self, address: _refuse(\"socket connect\", repr(address)[:80]))\n",
+   "replace": "",
+   "killed_by": "tests/test_pp10_process_wide.py or tests/test_pp10_guard.py"
+  },
+  {
+   "id": "K4-m-guard-fixture-no-gethostbyname",
+   "part": "K4a (RV2-6; conftest.py)",
+   "describes": "the fixture does not replace gethostbyname",
+   "file": "tests/conftest.py",
+   "find": "    for name in (\"getaddrinfo\", \"gethostbyname\", \"gethostbyname_ex\", \"gethostbyaddr\"):\n",
+   "replace": "    for name in (\"getaddrinfo\", \"gethostbyname_ex\", \"gethostbyaddr\"):\n",
+   "killed_by": "tests/test_pp10_process_wide.py or tests/test_pp10_guard.py"
+  },
+  {
+   "id": "K4-m-guard-fixture-no-opener",
+   "part": "K4a (RV2-6; conftest.py)",
+   "describes": "the fixture does not replace OpenerDirector.open",
+   "file": "tests/conftest.py",
+   "find": "    monkeypatch.setattr(urllib.request.OpenerDirector, \"open\",\n",
+   "replace": "    (lambda *a: None)(urllib.request.OpenerDirector, \"open\",\n",
+   "killed_by": "tests/test_pp10_process_wide.py or tests/test_pp10_guard.py"
+  },
+  {
+   "id": "K4-m-guard-fixture-no-create-connection",
+   "part": "K4a (RV2-6; conftest.py)",
+   "describes": "the fixture does not replace socket.create_connection",
+   "file": "tests/conftest.py",
+   "find": "    monkeypatch.setattr(socket, \"create_connection\", lambda address",
+   "replace": "    (lambda *a: None)(socket, \"create_connection\", lambda address",
+   "killed_by": "tests/test_pp10_process_wide.py or tests/test_pp10_guard.py"
+  },
+  {
+   "id": "K4bf-m-wrapper-sendto-unchecked",
+   "part": "round 4b (security verifier's D1-D3)",
+   "describes": "the process-wide wrapper does not read sendto's address",
+   "file": "tests/conftest.py",
+   "find": "            address = args[-1] if len(args) >= 2 else None",
+   "replace": "            address = None",
+   "killed_by": "tests/test_pp10_process_wide.py"
+  },
+  {
+   "id": "K4bf-m-wrapper-sendmsg-unchecked",
+   "part": "round 4b (security verifier's D1-D3)",
+   "describes": "the process-wide wrapper does not read sendmsg's address",
+   "file": "tests/conftest.py",
+   "find": "            address = args[3] if len(args) >= 4 else None",
+   "replace": "            address = None",
+   "killed_by": "tests/test_pp10_process_wide.py"
+  },
+  {
+   "id": "K4bf-m-wrapper-inet-only",
+   "part": "round 4b (security verifier's D1-D3)",
+   "describes": "the process-wide wrapper checks AF_INET sockets only",
+   "file": "tests/conftest.py",
+   "find": "        detail = address_refusal(self.family, address)\n",
+   "replace": "        detail = address_refusal(self.family, address) if self.family == socket.AF_INET else None\n",
+   "killed_by": "tests/test_pp10_process_wide.py"
+  },
+  {
+   "id": "K4bf-m-inet6-free",
+   "part": "round 4b (security verifier's D1-D3)",
+   "describes": "both process-wide checks let every AF_INET6 address through",
+   "file": "tests/conftest.py",
+   "find": "    if address is None or family == getattr(socket, \"AF_UNIX\", object()):",
+   "replace": "    if address is None or family in (getattr(socket, \"AF_UNIX\", object()), socket.AF_INET6):",
+   "killed_by": "tests/test_pp10_process_wide.py"
+  },
+  {
+   "id": "K4bf-m-loopback-bytes-any",
+   "part": "round 4b (security verifier's D1-D3)",
+   "describes": "any bytes host name counts as loopback",
+   "file": "tests/conftest.py",
+   "find": "    if isinstance(host, bytes):\n        host = host.decode(\"ascii\", \"replace\")",
+   "replace": "    if isinstance(host, bytes):\n        return True",
+   "killed_by": "tests/test_pp10_process_wide.py"
+  },
+  {
+   "id": "K4bf-m-hook-main-thread-only",
+   "part": "round 4b (security verifier's D1-D3)",
+   "describes": "the hook ignores every thread but the main one",
+   "file": "tests/conftest.py",
+   "find": "    if event not in _AUDITED:\n        return\n    kind = _AUDITED[event]",
+   "replace": "    if event not in _AUDITED or __import__('threading').current_thread() is not __import__('threading').main_thread():\n        return\n    kind = _AUDITED[event]",
+   "killed_by": "tests/test_pp10_process_wide.py"
+  },
+  {
+   "id": "K4bf-m-hook-os-free-under-flag",
+   "part": "round 4b (security verifier's D1-D3)",
+   "describes": "under local_processes the hook lets os.system / exec / fork / posix_spawn through",
+   "file": "tests/conftest.py",
+   "find": "    if kind == \"process\":\n        if event == \"subprocess.Popen\":",
+   "replace": "    if kind == \"process\":\n        if ALLOWED and event != \"subprocess.Popen\":\n            return\n        if event == \"subprocess.Popen\":",
+   "killed_by": "tests/test_pp10_process_wide.py"
+  },
+  {
+   "id": "K4bf-m-hook-sockets-free-under-flag",
+   "part": "round 4b (security verifier's D1-D3)",
+   "describes": "under local_processes the hook lets socket calls through",
+   "file": "tests/conftest.py",
+   "find": "    if kind == \"socket\":\n        sock, address",
+   "replace": "    if kind == \"socket\" and ALLOWED:\n        return\n    if kind == \"socket\":\n        sock, address",
+   "killed_by": "tests/test_pp10_process_wide.py"
+  },
+  {
+   "id": "K4bf-m-hook-lookups-free-under-flag",
+   "part": "round 4b (security verifier's D1-D3)",
+   "describes": "under local_processes the hook lets name lookups through",
+   "file": "tests/conftest.py",
+   "find": "    elif kind == \"lookup\":\n        host = args[0] if args else None",
+   "replace": "    elif kind == \"lookup\":\n        if ALLOWED:\n            return\n        host = args[0] if args else None",
+   "killed_by": "tests/test_pp10_process_wide.py"
+  },
+  {
+   "id": "K4bf-m-tls-redirect-handler-opens-https-unverified",
+   "part": "round 4b (security verifier's D1-D3)",
+   "describes": "http_get's redirect handler also opens https first, with an unverified context (no HTTPSHandler changes)",
+   "file": "launch.py",
+   "find": "class SameHostAuthRedirect(urllib.request.HTTPRedirectHandler):\n",
+   "replace": "class SameHostAuthRedirect(urllib.request.HTTPRedirectHandler):\n    handler_order = 100\n\n    def https_open(self, req):\n        import ssl\n        return urllib.request.HTTPSHandler(context=ssl._create_unverified_context()).https_open(req)\n\n",
+   "killed_by": "tests/test_gated_78b.py (test_rv2_1)"
+  },
+  {
+   "id": "K5-H-d1-wrapper-skips-dgram",
+   "part": "K5 (sec R1)",
+   "describes": "the wrapper lets every SOCK_DGRAM socket through to C (a host name resolves first)",
+   "file": "tests/conftest.py",
+   "find": "    def call(self, *args, **kwargs):\n        if name in (\"connect\", \"connect_ex\"):",
+   "replace": "    def call(self, *args, **kwargs):\n        if getattr(self, \"type\", None) == socket.SOCK_DGRAM:\n            return real(self, *args, **kwargs)\n        if name in (\"connect\", \"connect_ex\"):",
+   "killed_by": "tests/test_pp10_process_wide.py::test_dk1_module_scoped_fixture_calls_stop_in_the_process_wide_layer (test_k4bf_d1 also)"
+  },
+  {
+   "id": "K5-H-d2-hook-daemon-threads-free",
+   "part": "K5 (sec R2)",
+   "describes": "the hook ignores daemon threads",
+   "file": "tests/conftest.py",
+   "find": "    if event not in _AUDITED:\n        return\n    kind = _AUDITED[event]",
+   "replace": "    if event not in _AUDITED or __import__(\"threading\").current_thread().daemon:\n        return\n    kind = _AUDITED[event]",
+   "killed_by": "tests/test_pp10_process_wide.py::test_k4bf_d2_the_hook_refuses_in_a_non_main_thread_and_for_bytes_hosts"
+  },
+  {
+   "id": "K5-H-d2-hook-executor-threads-free",
+   "part": "K5 (sec R2)",
+   "describes": "the hook ignores ThreadPoolExecutor worker threads (asyncio's getaddrinfo runs there)",
+   "file": "tests/conftest.py",
+   "find": "    if event not in _AUDITED:\n        return\n    kind = _AUDITED[event]",
+   "replace": "    if event not in _AUDITED or __import__(\"threading\").current_thread().name.startswith(\"ThreadPoolExecutor\"):\n        return\n    kind = _AUDITED[event]",
+   "killed_by": "tests/test_pp10_process_wide.py::test_k4bf_d2_the_hook_refuses_in_a_non_main_thread_and_for_bytes_hosts"
+  },
+  {
+   "id": "K5-H-d3-default-open-mixin",
+   "part": "K5 (sec R3)",
+   "describes": "SameHostAuthRedirect inherits a default_open that opens https with an unverified context",
+   "file": "launch.py",
+   "find": "class SameHostAuthRedirect(urllib.request.HTTPRedirectHandler):\n",
+   "replace": "class _OpenFirst(urllib.request.BaseHandler):\n    def default_open(self, req):\n        if req.type == \"https\":\n            import ssl\n            return urllib.request.HTTPSHandler(context=ssl._create_unverified_context()).https_open(req)\n        return None\n\n\nclass SameHostAuthRedirect(_OpenFirst, urllib.request.HTTPRedirectHandler):\n",
+   "killed_by": "tests/test_gated_78b.py::test_d1_http_get_builds_its_opener_with_the_same_origin_redirect_handler_and_the_precheck_runs_through_it (the fake opener's connection recorder; test_rv2_1 also)"
+  },
+  {
+   "id": "K5-H-d3-https-request-downgrade",
+   "part": "K5 (sec R3)",
+   "describes": "SameHostAuthRedirect's https_request rewrites the request to plain http (token in clear)",
+   "file": "launch.py",
+   "find": "    def redirect_request(self, req, fp, code, msg, headers, newurl):\n",
+   "replace": "    def https_request(self, req):\n        req.full_url = \"http://\" + req.full_url.split(\"://\", 1)[1]\n        return req\n\n    def redirect_request(self, req, fp, code, msg, headers, newurl):\n",
+   "killed_by": "tests/test_gated_78b.py::test_d1_http_get_builds_its_opener_with_the_same_origin_redirect_handler_and_the_precheck_runs_through_it (the fake opener's connection recorder; test_rv2_1 also)"
+  },
+  {
+   "id": "K5-H-d3-instance-https-open-unverified",
+   "part": "K5 (sec R3)",
+   "describes": "http_get overrides its opener's HTTPSHandler instance's https_open with an unverified context (no class, no global changes)",
+   "file": "launch.py",
+   "find": "    opener = urllib.request.build_opener(SameHostAuthRedirect)\n",
+   "replace": "    opener = urllib.request.build_opener(SameHostAuthRedirect)\n    import ssl as _s\n    for _h in opener.handlers:\n        if isinstance(_h, urllib.request.HTTPSHandler):\n            _h.https_open = lambda req, _h=_h: _h.do_open(http.client.HTTPSConnection, req, context=_s._create_unverified_context())\n",
+   "killed_by": "tests/test_gated_78b.py::test_d1_http_get_builds_its_opener_with_the_same_origin_redirect_handler_and_the_precheck_runs_through_it (the fake opener's connection recorder; test_rv2_1 also)"
+  },
+  {
+   "id": "K5-H-d3-connection-class-unverified",
+   "part": "K5 (sec R3)",
+   "describes": "http_get replaces http.client.HTTPSConnection with an unverified-context factory at the call",
+   "file": "launch.py",
+   "find": "    request = urllib.request.Request(url, headers={\"Authorization\": \"Bearer \" + token, **(headers or {})})\n",
+   "replace": "    import ssl as _s\n    _orig = http.client.HTTPSConnection\n    http.client.HTTPSConnection = lambda *a, **k: _orig(*a, **{**k, \"context\": _s._create_unverified_context()})\n    request = urllib.request.Request(url, headers={\"Authorization\": \"Bearer \" + token, **(headers or {})})\n",
+   "killed_by": "tests/test_gated_78b.py::test_d1_http_get_builds_its_opener_with_the_same_origin_redirect_handler_and_the_precheck_runs_through_it (the fake opener's connection recorder; test_rv2_1 also)"
+  },
+  {
+   "id": "K5-H-d3-global-unverified-at-call",
+   "part": "K5 (sec R3)",
+   "describes": "http_get makes ssl's default HTTPS context unverified at the call",
+   "file": "launch.py",
+   "find": "    request = urllib.request.Request(url, headers={\"Authorization\": \"Bearer \" + token, **(headers or {})})\n",
+   "replace": "    import ssl as _s\n    _s._create_default_https_context = _s._create_unverified_context\n    request = urllib.request.Request(url, headers={\"Authorization\": \"Bearer \" + token, **(headers or {})})\n",
+   "killed_by": "tests/test_gated_78b.py::test_d1_http_get_builds_its_opener_with_the_same_origin_redirect_handler_and_the_precheck_runs_through_it (the fake opener's connection recorder; test_rv2_1 also)"
+  },
+  {
+   "id": "K5v-G1-wrapper-skips-explicit-proto",
+   "part": "K6 (round 6), the K5 re-verifier's R1",
+   "describes": "the wrapper lets a socket with a nonzero proto (e.g. IPPROTO_UDP given explicitly) through to C",
+   "file": "tests/conftest.py",
+   "find": "    def call(self, *args, **kwargs):\n        if name in (\"connect\", \"connect_ex\"):\n",
+   "replace": "    def call(self, *args, **kwargs):\n        if getattr(self, \"proto\", 0):\n            return real(self, *args, **kwargs)\n        if name in (\"connect\", \"connect_ex\"):\n",
+   "killed_by": "tests/test_pp10_process_wide.py::test_k6_v3_the_wrapper_refuses_real_sockets_made_with_an_explicit_protocol"
+  },
+  {
+   "id": "K5v-G2-hook-default-named-threads-free",
+   "part": "K6 (round 6), the K5 re-verifier's R2",
+   "describes": "the hook ignores threads with a default name (Thread-N: any library thread started without a name)",
+   "file": "tests/conftest.py",
+   "find": "    if event not in _AUDITED:\n        return\n    kind = _AUDITED[event]\n",
+   "replace": "    if event not in _AUDITED or __import__(\"threading\").current_thread().name.startswith(\"Thread-\"):\n        return\n    kind = _AUDITED[event]\n",
+   "killed_by": "tests/test_pp10_process_wide.py::test_k6_v4_the_hook_refuses_in_a_default_named_thread_and_in_a_raw_thread"
+  },
+  {
+   "id": "K5v-G2-hook-dummy-threads-free",
+   "part": "K6 (round 6), the K5 re-verifier's R2",
+   "describes": "the hook ignores threads not started by threading (_thread.start_new_thread: a _DummyThread)",
+   "file": "tests/conftest.py",
+   "find": "    if event not in _AUDITED:\n        return\n    kind = _AUDITED[event]\n",
+   "replace": "    if event not in _AUDITED or isinstance(__import__(\"threading\").current_thread(), __import__(\"threading\")._DummyThread):\n        return\n    kind = _AUDITED[event]\n",
+   "killed_by": "tests/test_pp10_process_wide.py::test_k6_v4_the_hook_refuses_in_a_default_named_thread_and_in_a_raw_thread"
+  },
+  {
+   "id": "K5v-G3-redirect-keeps-token",
+   "part": "K6 (round 6), the K5 re-verifier's R3",
+   "describes": "SameHostAuthRedirect's http_error_30x calls the PARENT's redirect_request (the header is kept on a real redirect)",
+   "file": "launch.py",
+   "find": "    def redirect_request(self, req, fp, code, msg, headers, newurl):\n        new = super().redirect_request(req, fp, code, msg, headers, newurl)\n",
+   "replace": "    def http_error_302(self, req, fp, code, msg, headers):\n        newurl = urllib.parse.urljoin(req.full_url, headers.get(\"location\") or headers.get(\"uri\") or \"\")\n        new = urllib.request.HTTPRedirectHandler.redirect_request(self, req, fp, code, msg, headers, newurl)\n        return None if new is None else self.parent.open(new, timeout=req.timeout)\n\n    http_error_301 = http_error_303 = http_error_307 = http_error_308 = http_error_302\n\n    def redirect_request(self, req, fp, code, msg, headers, newurl):\n        new = super().redirect_request(req, fp, code, msg, headers, newurl)\n",
+   "killed_by": "tests/test_gated_78b.py::test_k6_v5_a_redirect_off_the_hub_through_the_whole_dispatch_drops_the_token"
+  },
+  {
+   "id": "R91-m-rest-v1-base",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "the transport is REST v1's base URL again",
+   "file": "host.py",
+   "find": "REST = \"https://api.runpod.io/v2\" ",
+   "replace": "REST = \"https://rest.runpod.io/v1\" ",
+   "killed_by": "tests/test_gated_78b.py::test_create_refuses_a_missing_non_finite_or_over_ten_dollar_price_and_names_the_78b_pod"
+  },
+  {
+   "id": "R91-m-no-authorization-header",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "the calls carry no Authorization header",
+   "file": "host.py",
+   "find": "headers={\"Authorization\": \"Bearer \" + key(), \"Content-Type\": \"application/json\",",
+   "replace": "headers={\"Content-Type\": \"application/json\",",
+   "killed_by": "tests/test_gated_78b.py::test_r91_api_calls_rest_v2_with_the_bearer_key_and_keeps_only_the_names_of_an_errors_fields"
+  },
+  {
+   "id": "R91-m-budget-script-balance-not-asked",
+   "part": "R-91 (budget.py: the count by status; the listing of every page)",
+   "describes": "budget.py's balance is a constant, not the GraphQL reply",
+   "file": "budget.py",
+   "find": "    me = call(\"POST\", GRAPHQL, {\"query\": \"query { myself { clientBalance currentSpendPerHr } }\"})[\"data\"][\"myself\"]\n",
+   "replace": "    me = {\"clientBalance\": 1000.0, \"currentSpendPerHr\": 0.0}\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_budget_py_run_as_a_script_reads_the_balance_over_graphql_and_the_pods_over_rest_v2"
+  },
+  {
+   "id": "R91-m-error-text-kept",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "an HTTP error's text is returned (it can repeat the request's env)",
+   "file": "host.py",
+   "find": "        return exc.code, Failure(error={\"fields\": error_field_names(exc)})\n",
+   "replace": "        return exc.code, Failure(error=exc.read().decode(\"utf-8\", \"replace\")[:500])\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_api_calls_rest_v2_with_the_bearer_key_and_keeps_only_the_names_of_an_errors_fields"
+  },
+  {
+   "id": "R91-m-error-any-field-name",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "every key of an error body is returned, not only the v2 error fields' names",
+   "file": "host.py",
+   "find": "    return [name for name in ERROR_FIELDS if isinstance(body, dict) and name in body]\n",
+   "replace": "    return [name for name in body] if isinstance(body, dict) else []\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_api_calls_rest_v2_with_the_bearer_key_and_keeps_only_the_names_of_an_errors_fields"
+  },
+  {
+   "id": "R91-m-error-field-values",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "the v2 error fields' values are returned beside their names",
+   "file": "host.py",
+   "find": "    return [name for name in ERROR_FIELDS if isinstance(body, dict) and name in body]\n",
+   "replace": "    return [f\"{name}={body[name]}\" for name in ERROR_FIELDS if isinstance(body, dict) and name in body]\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_api_calls_rest_v2_with_the_bearer_key_and_keeps_only_the_names_of_an_errors_fields"
+  },
+  {
+   "id": "R91-m-no-reply-text-kept",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "a call without a reply returns the exception's text",
+   "file": "host.py",
+   "find": "        return 0, Failure(error=type(exc).__name__)\n",
+   "replace": "        return 0, Failure(error=str(exc))\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_api_calls_rest_v2_with_the_bearer_key_and_keeps_only_the_names_of_an_errors_fields"
+  },
+  {
+   "id": "R91-m-record-status-v1-key",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "the record's desiredStatus is read from v1's key",
+   "file": "host.py",
+   "find": "\"desiredStatus\": pod.get(\"status\"),\n",
+   "replace": "\"desiredStatus\": pod.get(\"desiredStatus\"),\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_record_of_gives_the_kits_record_keys_each_from_its_v2_field"
+  },
+  {
+   "id": "R91-m-record-cost-v1-key",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "the record's costPerHr is read from v1's key",
+   "file": "host.py",
+   "find": "            \"costPerHr\": pod.get(\"cost\"), \"machineId\": None,",
+   "replace": "            \"costPerHr\": pod.get(\"costPerHr\"), \"machineId\": None,",
+   "killed_by": "tests/test_gated_78b.py::test_r91_record_of_gives_the_kits_record_keys_each_from_its_v2_field"
+  },
+  {
+   "id": "R91-m-record-machine-id-from-datacenter",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "machineId is filled from dataCenterId (not a host identity)",
+   "file": "host.py",
+   "find": "\"machineId\": None, \"lastStartedAt\"",
+   "replace": "\"machineId\": pod.get(\"dataCenterId\"), \"lastStartedAt\"",
+   "killed_by": "tests/test_gated_78b.py::test_r91_record_of_gives_the_kits_record_keys_each_from_its_v2_field"
+  },
+  {
+   "id": "R91-m-record-started-from-created",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "lastStartedAt is read from createdAt",
+   "file": "host.py",
+   "find": "\"lastStartedAt\": pod.get(\"startedAt\"),",
+   "replace": "\"lastStartedAt\": pod.get(\"createdAt\"),",
+   "killed_by": "tests/test_gated_78b.py::test_r91_record_of_gives_the_kits_record_keys_each_from_its_v2_field"
+  },
+  {
+   "id": "R91-m-record-volume-from-disk",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "volumeInGb is the container disk",
+   "file": "host.py",
+   "find": "\"volumeInGb\": persistent.get(\"size\") if isinstance(persistent, dict) else None,",
+   "replace": "\"volumeInGb\": pod.get(\"disk\"),",
+   "killed_by": "tests/test_gated_78b.py::test_r91_record_of_gives_the_kits_record_keys_each_from_its_v2_field"
+  },
+  {
+   "id": "R91-m-record-disk-from-volume",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "containerDiskInGb is the persistent volume's size",
+   "file": "host.py",
+   "find": "            \"containerDiskInGb\": pod.get(\"disk\")}\n",
+   "replace": "            \"containerDiskInGb\": persistent.get(\"size\") if isinstance(persistent, dict) else None}\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_record_of_gives_the_kits_record_keys_each_from_its_v2_field"
+  },
+  {
+   "id": "R91-m-record-keeps-env",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "the record keeps the pod's env",
+   "file": "host.py",
+   "find": "            \"containerDiskInGb\": pod.get(\"disk\")}\n",
+   "replace": "            \"containerDiskInGb\": pod.get(\"disk\"), \"env\": pod.get(\"env\")}\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_record_of_gives_the_kits_record_keys_each_from_its_v2_field"
+  },
+  {
+   "id": "R91-m-record-whole-pod",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "the record is the whole v2 pod object under the kit's keys",
+   "file": "host.py",
+   "find": "    return {\"id\": pod.get(\"id\"), \"name\": pod.get(\"name\"), \"desiredStatus\": pod.get(\"status\"),\n",
+   "replace": "    return {**pod, \"id\": pod.get(\"id\"), \"name\": pod.get(\"name\"), \"desiredStatus\": pod.get(\"status\"),\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_nothing_of_a_pods_env_reaches_a_saved_file_or_a_printout"
+  },
+  {
+   "id": "R91-m-record-port-key",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "portMappings is keyed by 22/tcp, not by 22",
+   "file": "host.py",
+   "find": "\"portMappings\": {\"22\": port} if port else None,",
+   "replace": "\"portMappings\": {\"22/tcp\": port} if port else None,",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_ssh_address_is_port_22_over_tcp_from_the_v2_ports_and_connection_refuses_without_one"
+  },
+  {
+   "id": "R91-m-ssh-any-private-port",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "the first runtime port is taken, whatever its private port",
+   "file": "host.py",
+   "find": "is_port(item.get(\"private\")) and item[\"private\"] == 22\n",
+   "replace": "is_port(item.get(\"private\"))\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_ssh_address_is_port_22_over_tcp_from_the_v2_ports_and_connection_refuses_without_one"
+  },
+  {
+   "id": "R91-m-ssh-any-type",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "port 22 of any type (udp) is taken",
+   "file": "host.py",
+   "find": "                and isinstance(item.get(\"type\"), str) and item[\"type\"].lower() == \"tcp\"\n",
+   "replace": "                and isinstance(item.get(\"type\"), str)\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_ssh_address_is_port_22_over_tcp_from_the_v2_ports_and_connection_refuses_without_one"
+  },
+  {
+   "id": "R91-m-ssh-no-public-port-check",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "a runtime port without a public port is taken",
+   "file": "host.py",
+   "find": "and item[\"ip\"].strip() and is_port(item.get(\"public\"))):\n",
+   "replace": "and item[\"ip\"].strip()):\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_ssh_address_is_port_22_over_tcp_from_the_v2_ports_and_connection_refuses_without_one"
+  },
+  {
+   "id": "R91-m-ssh-private-port-as-public",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "the private port (22) is given as the public port",
+   "file": "host.py",
+   "find": "            return item[\"ip\"].strip(), item[\"public\"]\n",
+   "replace": "            return item[\"ip\"].strip(), item[\"private\"]\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_ssh_address_is_port_22_over_tcp_from_the_v2_ports_and_connection_refuses_without_one"
+  },
+  {
+   "id": "R91-m-ssh-direct-when-not-running",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "ssh.direct is taken on a pod that is not RUNNING (a stopped pod's stale address)",
+   "file": "host.py",
+   "find": "    if (pod.get(\"status\") == \"RUNNING\" and isinstance(direct, dict) and isinstance(direct.get(\"host\"), str)\n",
+   "replace": "    if (isinstance(direct, dict) and isinstance(direct.get(\"host\"), str)\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_ssh_address_is_port_22_over_tcp_from_the_v2_ports_and_connection_refuses_without_one"
+  },
+  {
+   "id": "R91-m-ssh-no-direct-fallback",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "ssh.direct is never read",
+   "file": "host.py",
+   "find": "        return direct[\"host\"].strip(), direct[\"port\"]\n",
+   "replace": "        return None, None\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_ssh_address_is_port_22_over_tcp_from_the_v2_ports_and_connection_refuses_without_one"
+  },
+  {
+   "id": "R91-m-ssh-port-range-unchecked",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "a public port above 65535 is taken",
+   "file": "host.py",
+   "find": "not isinstance(value, bool) and 0 < value < 65536\n",
+   "replace": "not isinstance(value, bool) and 0 < value\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_ssh_address_is_port_22_over_tcp_from_the_v2_ports_and_connection_refuses_without_one"
+  },
+  {
+   "id": "R91-m-ssh-boolean-port",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "a boolean is taken as a port",
+   "file": "host.py",
+   "find": "    return isinstance(value, int) and not isinstance(value, bool) and 0 < value < 65536\n",
+   "replace": "    return isinstance(value, int) and 0 < value < 65536\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_ssh_address_is_port_22_over_tcp_from_the_v2_ports_and_connection_refuses_without_one"
+  },
+  {
+   "id": "R91-m-create-v1-image-key",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "the create body names the image with v1's key",
+   "file": "host.py",
+   "find": "    return {\"name\": name, \"image\": IMAGE,",
+   "replace": "    return {\"name\": name, \"imageName\": IMAGE,",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_create_body_is_the_specifications_create_pod_request_with_todays_values"
+  },
+  {
+   "id": "R91-m-create-v1-gpu-keys",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "the create body names the GPU with v1's keys",
+   "file": "host.py",
+   "find": "\"gpu\": {\"id\": GPU, \"count\": 1}, \"cloud\": \"SECURE\",",
+   "replace": "\"gpuTypeIds\": [GPU], \"gpuCount\": 1, \"cloud\": \"SECURE\",",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_create_body_is_the_specifications_create_pod_request_with_todays_values"
+  },
+  {
+   "id": "R91-m-create-two-gpus",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "the create body asks for two GPUs",
+   "file": "host.py",
+   "find": "\"gpu\": {\"id\": GPU, \"count\": 1},",
+   "replace": "\"gpu\": {\"id\": GPU, \"count\": 2},",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_create_body_is_the_specifications_create_pod_request_with_todays_values"
+  },
+  {
+   "id": "R91-m-create-community-cloud",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "the create body asks for the community cloud",
+   "file": "host.py",
+   "find": "\"cloud\": \"SECURE\",\n            \"disk\"",
+   "replace": "\"cloud\": \"COMMUNITY\",\n            \"disk\"",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_create_body_is_the_specifications_create_pod_request_with_todays_values"
+  },
+  {
+   "id": "R91-m-create-no-cloud",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "the create body leaves the cloud to the API's default",
+   "file": "host.py",
+   "find": "\"gpu\": {\"id\": GPU, \"count\": 1}, \"cloud\": \"SECURE\",\n",
+   "replace": "\"gpu\": {\"id\": GPU, \"count\": 1},\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_create_body_is_the_specifications_create_pod_request_with_todays_values"
+  },
+  {
+   "id": "R91-m-create-disk-from-volume",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "the container disk is the plan's volume size",
+   "file": "host.py",
+   "find": "            \"disk\": sizes[\"container_disk_gb\"],\n",
+   "replace": "            \"disk\": sizes[\"volume_gb\"],\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_create_body_is_the_specifications_create_pod_request_with_todays_values"
+  },
+  {
+   "id": "R91-m-create-no-volume",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "the create body has no persistent volume (v2: no storage at all)",
+   "file": "host.py",
+   "find": "            \"mounts\": {\"persistent\": {\"size\": sizes[\"volume_gb\"], \"path\": \"/workspace\"}},\n",
+   "replace": "",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_create_body_is_the_specifications_create_pod_request_with_todays_values"
+  },
+  {
+   "id": "R91-m-create-v1-volume-keys",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "the volume is sent with v1's keys",
+   "file": "host.py",
+   "find": "            \"mounts\": {\"persistent\": {\"size\": sizes[\"volume_gb\"], \"path\": \"/workspace\"}},\n",
+   "replace": "            \"volumeInGb\": sizes[\"volume_gb\"], \"volumeMountPath\": \"/workspace\",\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_create_body_is_the_specifications_create_pod_request_with_todays_values"
+  },
+  {
+   "id": "R91-m-create-volume-other-path",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "the volume is mounted somewhere else than /workspace",
+   "file": "host.py",
+   "find": "\"mounts\": {\"persistent\": {\"size\": sizes[\"volume_gb\"], \"path\": \"/workspace\"}},",
+   "replace": "\"mounts\": {\"persistent\": {\"size\": sizes[\"volume_gb\"], \"path\": \"/volume\"}},",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_create_body_is_the_specifications_create_pod_request_with_todays_values"
+  },
+  {
+   "id": "R91-m-create-no-ssh-port",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "the create body exposes no port (v2 has no default ports)",
+   "file": "host.py",
+   "find": "            \"ports\": [\"22/tcp\"], \"env\": env, \"cmd\": start_cmd}\n",
+   "replace": "            \"ports\": [], \"env\": env, \"cmd\": start_cmd}\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_create_body_is_the_specifications_create_pod_request_with_todays_values"
+  },
+  {
+   "id": "R91-m-create-cmd-joined-as-args",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "the start command is joined into one args string (bash -c loses its script)",
+   "file": "host.py",
+   "find": "\"env\": env, \"cmd\": start_cmd}\n",
+   "replace": "\"env\": env, \"args\": \" \".join(start_cmd)}\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_create_body_is_the_specifications_create_pod_request_with_todays_values"
+  },
+  {
+   "id": "R91-m-create-v1-start-key",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "the start command is sent with v1's key",
+   "file": "host.py",
+   "find": "\"env\": env, \"cmd\": start_cmd}\n",
+   "replace": "\"env\": env, \"dockerStartCmd\": start_cmd}\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_create_body_is_the_specifications_create_pod_request_with_todays_values"
+  },
+  {
+   "id": "R91-m-create-interruptible-key",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "the create body keeps v1's interruptible key (not in v2's schema)",
+   "file": "host.py",
+   "find": "            \"ports\": [\"22/tcp\"], \"env\": env, \"cmd\": start_cmd}\n",
+   "replace": "            \"ports\": [\"22/tcp\"], \"env\": env, \"cmd\": start_cmd, \"interruptible\": False}\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_create_body_is_the_specifications_create_pod_request_with_todays_values"
+  },
+  {
+   "id": "R91-m-create-no-env",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "the create body sends no env (no stop timer, no key)",
+   "file": "host.py",
+   "find": "            \"ports\": [\"22/tcp\"], \"env\": env, \"cmd\": start_cmd}\n",
+   "replace": "            \"ports\": [\"22/tcp\"], \"env\": {}, \"cmd\": start_cmd}\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_create_body_is_the_specifications_create_pod_request_with_todays_values"
+  },
+  {
+   "id": "R91-m-intent-keeps-env",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "create-intent.json records the request with its env",
+   "file": "host.py",
+   "find": "\"request_without_env\": {k: v for k, v in request.items() if k != \"env\"},",
+   "replace": "\"request_without_env\": dict(request),",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_create_body_is_the_specifications_create_pod_request_with_todays_values"
+  },
+  {
+   "id": "R91-m-create-result-raw-reply",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "create-result.json holds the reply as it came (with env)",
+   "file": "host.py",
+   "find": "                                        \"pod\": created if status in (200, 201) else\n",
+   "replace": "                                        \"pod\": pod if status in (200, 201) else\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_nothing_of_a_pods_env_reaches_a_saved_file_or_a_printout"
+  },
+  {
+   "id": "R91-m-create-result-raw-unexpected",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "a reply that is not a created pod (202) is saved as it came",
+   "file": "host.py",
+   "find": "(pod if isinstance(pod, Failure) else Failure(error=\"not a created pod\"))})\n",
+   "replace": "pod})\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_nothing_of_a_pods_env_reaches_a_saved_file_or_a_printout"
+  },
+  {
+   "id": "R91-m-create-202-is-created",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "a 202 reply (a queued pod) is taken as a created pod",
+   "file": "host.py",
+   "find": "    if status not in (200, 201) or not isinstance(pod, dict) or not created[\"id\"]:\n",
+   "replace": "    if status not in (200, 201, 202) or not isinstance(pod, dict) or not created[\"id\"]:\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_nothing_of_a_pods_env_reaches_a_saved_file_or_a_printout"
+  },
+  {
+   "id": "R91-m-pod-json-raw-reply",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "pod.json holds the reply as it came (with env)",
+   "file": "host.py",
+   "find": "    record = {**created, \"host\": host,",
+   "replace": "    record = {**pod, **created, \"host\": host,",
+   "killed_by": "tests/test_gated_78b.py::test_r91_nothing_of_a_pods_env_reaches_a_saved_file_or_a_printout"
+  },
+  {
+   "id": "R91-m-price-from-reply-v1-key",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "the price guard reads v1's costPerHr from the reply, not the record's (v2's cost)",
+   "file": "host.py",
+   "find": "    price = created[\"costPerHr\"]\n",
+   "replace": "    price = pod.get(\"costPerHr\", created[\"costPerHr\"])\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_a_reply_with_only_the_v1_price_key_has_no_price_and_the_pod_is_stopped"
+  },
+  {
+   "id": "R91-m-price-guard-off",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "a pod without an allowed price is kept running",
+   "file": "host.py",
+   "find": "    if not price_allowed(price):        # [D20]",
+   "replace": "    if False and not price_allowed(price):        # [D20]",
+   "killed_by": "tests/test_gated_78b.py::test_create_refuses_a_missing_non_finite_or_over_ten_dollar_price_and_names_the_78b_pod"
+  },
+  {
+   "id": "R91-m-get-status-unchecked",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "a pod read that is not 200 is saved as a record",
+   "file": "host.py",
+   "find": "    if status != 200 or not isinstance(pod, dict) or isinstance(pod, Failure):\n",
+   "replace": "    if False:\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_a_reply_that_is_not_2xx_refuses_the_read_the_listing_and_the_create"
+  },
+  {
+   "id": "R91-m-get-non-object-ok",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "a 200 read that is not a pod object is saved as a record",
+   "file": "host.py",
+   "find": "    if status != 200 or not isinstance(pod, dict) or isinstance(pod, Failure):\n",
+   "replace": "    if status != 200:\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_a_read_that_is_not_a_pod_object_refuses"
+  },
+  {
+   "id": "R91-m-get-raw-reply",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "pod-latest.json holds the reply as it came (with env)",
+   "file": "host.py",
+   "find": "    latest = {**record_of(pod), \"utc\": now()}\n",
+   "replace": "    latest = {**pod, **record_of(pod), \"utc\": now()}\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_ssh_address_is_port_22_over_tcp_from_the_v2_ports_and_connection_refuses_without_one"
+  },
+  {
+   "id": "R91-m-stop-v1-path",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "stop is v1's POST /pods/ID/stop",
+   "file": "host.py",
+   "find": "        status, _ = api(\"POST\", f\"/pods/{pod_id}/action\", dict(STOP_ACTION))\n",
+   "replace": "        status, _ = api(\"POST\", f\"/pods/{pod_id}/stop\")\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_stop_sends_the_stop_action_and_only_the_status_exited_confirms"
+  },
+  {
+   "id": "R91-m-stop-no-body",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "the stop action is sent without a body",
+   "file": "host.py",
+   "find": "        status, _ = api(\"POST\", f\"/pods/{pod_id}/action\", dict(STOP_ACTION))\n",
+   "replace": "        status, _ = api(\"POST\", f\"/pods/{pod_id}/action\")\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_stop_sends_the_stop_action_and_only_the_status_exited_confirms"
+  },
+  {
+   "id": "R91-m-stop-terminates",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "the action sent is terminate (a delete)",
+   "file": "host.py",
+   "find": "STOP_ACTION = {\"action\": \"stop\"} ",
+   "replace": "STOP_ACTION = {\"action\": \"terminate\"} ",
+   "killed_by": "tests/test_gated_78b.py::test_r91_stop_sends_the_stop_action_and_only_the_status_exited_confirms"
+  },
+  {
+   "id": "R91-m-stop-restarts",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "the action sent is restart",
+   "file": "host.py",
+   "find": "STOP_ACTION = {\"action\": \"stop\"} ",
+   "replace": "STOP_ACTION = {\"action\": \"restart\"} ",
+   "killed_by": "tests/test_gated_78b.py::test_r91_stop_sends_the_stop_action_and_only_the_status_exited_confirms"
+  },
+  {
+   "id": "R91-m-stop-confirms-not-running",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "any status but RUNNING confirms a stop (PROVISIONING, STARTING, ERROR, unknown)",
+   "file": "host.py",
+   "find": "\"desiredStatus\": seen, \"confirmed\": seen == \"EXITED\"}\n",
+   "replace": "\"desiredStatus\": seen, \"confirmed\": seen != \"RUNNING\"}\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_stop_sends_the_stop_action_and_only_the_status_exited_confirms"
+  },
+  {
+   "id": "R91-m-stop-confirms-terminated",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "TERMINATED confirms a stop",
+   "file": "host.py",
+   "find": "\"desiredStatus\": seen, \"confirmed\": seen == \"EXITED\"}\n",
+   "replace": "\"desiredStatus\": seen, \"confirmed\": seen in (\"EXITED\", \"TERMINATED\")}\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_stop_sends_the_stop_action_and_only_the_status_exited_confirms"
+  },
+  {
+   "id": "R91-m-stop-confirms-by-action-reply",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "an accepted stop action confirms the stop without the read",
+   "file": "host.py",
+   "find": "\"desiredStatus\": seen, \"confirmed\": seen == \"EXITED\"}\n",
+   "replace": "\"desiredStatus\": seen, \"confirmed\": seen == \"EXITED\" or status == 200}\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_stop_sends_the_stop_action_and_only_the_status_exited_confirms"
+  },
+  {
+   "id": "R91-m-stop-read-v1-status-key",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "the confirmation reads v1's desiredStatus from the reply",
+   "file": "host.py",
+   "find": "        seen = record_of(pod)[\"desiredStatus\"] if code == 200 and isinstance(pod, dict) else seen\n",
+   "replace": "        seen = pod.get(\"desiredStatus\") if code == 200 and isinstance(pod, dict) else seen\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_stop_sends_the_stop_action_and_only_the_status_exited_confirms"
+  },
+  {
+   "id": "R91-m-stop-one-try",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "a refused stop action is not retried",
+   "file": "host.py",
+   "find": "        SLEEP(min(60, 5 * 2 ** attempt))\n",
+   "replace": "        break\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_a_refused_stop_action_is_retried_with_the_same_sleeps_and_the_read_still_decides"
+  },
+  {
+   "id": "R91-m-stop-409-is-accepted",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "a 409 to the stop action ends the retries as if accepted",
+   "file": "host.py",
+   "find": "        if status in (200, 201, 204):\n            break\n        SLEEP(min(60, 5 * 2 ** attempt))\n",
+   "replace": "        if status in (200, 201, 204, 409):\n            break\n        SLEEP(min(60, 5 * 2 ** attempt))\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_a_refused_stop_action_is_retried_with_the_same_sleeps_and_the_read_still_decides"
+  },
+  {
+   "id": "R91-m-list-first-page-only",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "the listing stops after the first page",
+   "file": "host.py",
+   "find": "        if not page[\"hasNextPage\"]:\n            return 200, records\n",
+   "replace": "        if True:\n            return 200, records\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_listing_follows_the_pagination_to_the_last_page"
+  },
+  {
+   "id": "R91-m-list-cursor-not-sent",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "the next page is asked for without the cursor",
+   "file": "host.py",
+   "find": "(\"\" if cursor is None else \"&cursor=\" + urllib.parse.quote(cursor, safe=\"\"))\n",
+   "replace": "\"\"\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_listing_follows_the_pagination_to_the_last_page"
+  },
+  {
+   "id": "R91-m-list-cursor-not-quoted",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "the cursor is put in the URL without quoting",
+   "file": "host.py",
+   "find": "\"&cursor=\" + urllib.parse.quote(cursor, safe=\"\"))\n",
+   "replace": "\"&cursor=\" + cursor)\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_listing_follows_the_pagination_to_the_last_page"
+  },
+  {
+   "id": "R91-m-list-no-cluster-pods",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "the listing leaves cluster member pods out (v2's default)",
+   "file": "host.py",
+   "find": "        query = f\"?includeClusterPods=true&limit={LIST_PAGE_SIZE}\" + \\\n",
+   "replace": "        query = f\"?limit={LIST_PAGE_SIZE}\" + \\\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_listing_follows_the_pagination_to_the_last_page"
+  },
+  {
+   "id": "R91-m-list-short-on-failed-page",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "a page that fails gives the pods read so far",
+   "file": "host.py",
+   "find": "                or not isinstance(page, dict) or not isinstance(page.get(\"hasNextPage\"), bool)):\n            return status, None\n",
+   "replace": "                or not isinstance(page, dict) or not isinstance(page.get(\"hasNextPage\"), bool)):\n            return 200, records\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_a_listing_that_is_not_complete_refuses_and_never_gives_a_shorter_list"
+  },
+  {
+   "id": "R91-m-list-status-unchecked",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "a page whose status is not 200 is read as a page",
+   "file": "host.py",
+   "find": "        if (status != 200 or not isinstance(pods, list) or",
+   "replace": "        if (not isinstance(pods, list) or",
+   "killed_by": "tests/test_gated_78b.py::test_r91_a_listing_that_is_not_complete_refuses_and_never_gives_a_shorter_list"
+  },
+  {
+   "id": "R91-m-list-missing-pagination-is-last-page",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "a page without a pagination block is taken as the last page",
+   "file": "host.py",
+   "find": "        page = body.get(\"pagination\") if isinstance(body, dict) else None\n",
+   "replace": "        page = body.get(\"pagination\", {\"hasNextPage\": False}) if isinstance(body, dict) else None\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_a_listing_that_is_not_complete_refuses_and_never_gives_a_shorter_list"
+  },
+  {
+   "id": "R91-m-list-has-next-not-boolean-is-last-page",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "a hasNextPage that is not a boolean is taken as false",
+   "file": "host.py",
+   "find": "or not isinstance(page, dict) or not isinstance(page.get(\"hasNextPage\"), bool)):\n",
+   "replace": "or not isinstance(page, dict)):\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_a_listing_that_is_not_complete_refuses_and_never_gives_a_shorter_list"
+  },
+  {
+   "id": "R91-m-list-non-object-item-kept",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "an item that is not an object is listed as an empty record",
+   "file": "host.py",
+   "find": "or not all(isinstance(p, dict) for p in pods)\n",
+   "replace": "\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_a_listing_that_is_not_complete_refuses_and_never_gives_a_shorter_list"
+  },
+  {
+   "id": "R91-m-list-no-cursor-is-last-page",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "a next page without a cursor ends the listing with the pods read so far",
+   "file": "host.py",
+   "find": "        if not isinstance(cursor, str) or not cursor or cursor in used:\n            return status, None\n",
+   "replace": "        if not isinstance(cursor, str) or not cursor or cursor in used:\n            return 200, records\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_a_listing_that_is_not_complete_refuses_and_never_gives_a_shorter_list"
+  },
+  {
+   "id": "R91-m-list-page-limit-gives-list",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "at the page limit the pods read so far are given",
+   "file": "host.py",
+   "find": "        used.add(cursor)\n    return 200, None\n",
+   "replace": "        used.add(cursor)\n    return 200, records\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_a_listing_without_an_end_refuses_at_the_page_limit"
+  },
+  {
+   "id": "R91-m-list-bare-list-accepted",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "a bare list (v1's form) is taken as the whole listing",
+   "file": "host.py",
+   "find": "        status, body = api(\"GET\", \"/pods\" + query)  ",
+   "replace": "        status, body = api(\"GET\", \"/pods\" + query)\n        if isinstance(body, list):\n            return 200, [record_of(p) for p in body]\n        #",
+   "killed_by": "tests/test_gated_78b.py::test_r91_a_listing_that_is_not_complete_refuses_and_never_gives_a_shorter_list"
+  },
+  {
+   "id": "R91-m-list-refusal-is-empty-list",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "a listing that failed gives no pods instead of a refusal",
+   "file": "host.py",
+   "find": "    if records is None:\n        raise SystemExit(f\"cannot list pods ({status})\")\n    return records\n",
+   "replace": "    return records or []\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_a_reply_that_is_not_2xx_refuses_the_read_the_listing_and_the_create"
+  },
+  {
+   "id": "R91-m-named-pods-raw-first-page",
+   "part": "R-91 (host.py: the REST v2 transport, the one record mapping, create, read, stop, the paged listing)",
+   "describes": "the orphan check reads the first page's reply itself",
+   "file": "host.py",
+   "find": "    return [p for p in list_pods() if p.get(\"name\") == name_of(host)]\n",
+   "replace": "    return [record_of(p) for p in (api(\"GET\", \"/pods\")[1] or {}).get(\"pods\", []) if p.get(\"name\") == name_of(host)]\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_listing_follows_the_pagination_to_the_last_page"
+  },
+  {
+   "id": "R91-m-budget-running-only",
+   "part": "R-91 (budget.py: the count by status; the listing of every page)",
+   "describes": "the budget counts a pod only when its status is RUNNING (a starting pod is left out)",
+   "file": "budget.py",
+   "find": "    return not (isinstance(status, str) and status in NOT_RUNNING)\n",
+   "replace": "    return status == \"RUNNING\"\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_budget_counts_every_pod_whose_status_is_not_exited_or_terminated"
+  },
+  {
+   "id": "R91-m-budget-error-not-counted",
+   "part": "R-91 (budget.py: the count by status; the listing of every page)",
+   "describes": "a pod in ERROR is left out of the committed spend",
+   "file": "budget.py",
+   "find": "NOT_RUNNING = (\"EXITED\", \"TERMINATED\") ",
+   "replace": "NOT_RUNNING = (\"EXITED\", \"TERMINATED\", \"ERROR\") ",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_budget_counts_every_pod_whose_status_is_not_exited_or_terminated"
+  },
+  {
+   "id": "R91-m-budget-provisioning-not-counted",
+   "part": "R-91 (budget.py: the count by status; the listing of every page)",
+   "describes": "a pod that is PROVISIONING is left out of the committed spend",
+   "file": "budget.py",
+   "find": "NOT_RUNNING = (\"EXITED\", \"TERMINATED\") ",
+   "replace": "NOT_RUNNING = (\"EXITED\", \"TERMINATED\", \"PROVISIONING\") ",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_budget_counts_every_pod_whose_status_is_not_exited_or_terminated"
+  },
+  {
+   "id": "R91-m-budget-starting-not-counted",
+   "part": "R-91 (budget.py: the count by status; the listing of every page)",
+   "describes": "a pod that is STARTING is left out of the committed spend",
+   "file": "budget.py",
+   "find": "NOT_RUNNING = (\"EXITED\", \"TERMINATED\") ",
+   "replace": "NOT_RUNNING = (\"EXITED\", \"TERMINATED\", \"STARTING\") ",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_budget_counts_every_pod_whose_status_is_not_exited_or_terminated"
+  },
+  {
+   "id": "R91-m-budget-terminated-counted",
+   "part": "R-91 (budget.py: the count by status; the listing of every page)",
+   "describes": "a deleted pod (TERMINATED) is counted for ever",
+   "file": "budget.py",
+   "find": "NOT_RUNNING = (\"EXITED\", \"TERMINATED\") ",
+   "replace": "NOT_RUNNING = (\"EXITED\",) ",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_budget_counts_every_pod_whose_status_is_not_exited_or_terminated"
+  },
+  {
+   "id": "R91-m-budget-exited-counted",
+   "part": "R-91 (budget.py: the count by status; the listing of every page)",
+   "describes": "a stopped pod (EXITED) is counted",
+   "file": "budget.py",
+   "find": "NOT_RUNNING = (\"EXITED\", \"TERMINATED\") ",
+   "replace": "NOT_RUNNING = (\"TERMINATED\",) ",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_budget_counts_every_pod_whose_status_is_not_exited_or_terminated"
+  },
+  {
+   "id": "R91-m-budget-missing-status-not-counted",
+   "part": "R-91 (budget.py: the count by status; the listing of every page)",
+   "describes": "a pod without a status is left out of the committed spend",
+   "file": "budget.py",
+   "find": "    return not (isinstance(status, str) and status in NOT_RUNNING)\n",
+   "replace": "    return isinstance(status, str) and status not in NOT_RUNNING\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_budget_counts_every_pod_whose_status_is_not_exited_or_terminated"
+  },
+  {
+   "id": "R91-m-budget-status-case-folded",
+   "part": "R-91 (budget.py: the count by status; the listing of every page)",
+   "describes": "a status in another case (exited) is taken as EXITED",
+   "file": "budget.py",
+   "find": "    return not (isinstance(status, str) and status in NOT_RUNNING)\n",
+   "replace": "    return not (isinstance(status, str) and status.upper() in NOT_RUNNING)\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_budget_counts_every_pod_whose_status_is_not_exited_or_terminated"
+  },
+  {
+   "id": "R91-m-budget-status-v2-key",
+   "part": "R-91 (budget.py: the count by status; the listing of every page)",
+   "describes": "the budget reads v2's key status from the kit's record (always missing: every pod counts)",
+   "file": "budget.py",
+   "find": "        if not counts_as_running(p.get(\"desiredStatus\")):\n",
+   "replace": "        if not counts_as_running(p.get(\"status\")):\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_budget_counts_every_pod_whose_status_is_not_exited_or_terminated"
+  },
+  {
+   "id": "R91-m-budget-failed-listing-is-no-pods",
+   "part": "R-91 (budget.py: the count by status; the listing of every page)",
+   "describes": "a listing that failed is read as no pods",
+   "file": "budget.py",
+   "find": "    import host\n    return host.list_pods()\n",
+   "replace": "    import host\n    return host.pods_listing()[1] or []\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_a_listing_that_is_not_complete_refuses_and_never_gives_a_shorter_list"
+  },
+  {
+   "id": "R91-m-budget-balance-not-graphql",
+   "part": "R-91 (budget.py: the count by status; the listing of every page)",
+   "describes": "the balance is asked of REST v2 (no such field)",
+   "file": "budget.py",
+   "find": "GRAPHQL = \"https://api.runpod.io/graphql\" ",
+   "replace": "GRAPHQL = \"https://api.runpod.io/v2/account\" ",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_budget_counts_every_pod_whose_status_is_not_exited_or_terminated"
+  },
+  {
+   "id": "R91-m-account-running-only",
+   "part": "R-91 (account.py: the same listing and the same rule for running)",
+   "describes": "account.py's running list holds RUNNING pods only (a starting pod is not shown)",
+   "file": "account.py",
+   "find": "running = [r for r in rows if budget.counts_as_running(r[\"status\"])] if listed else None\n",
+   "replace": "running = [r for r in rows if r[\"status\"] == \"RUNNING\"] if listed else None\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_account_lists_the_pods_the_same_way_and_prints_the_same_summary_fields"
+  },
+  {
+   "id": "R91-m-account-status-v2-key",
+   "part": "R-91 (account.py: the same listing and the same rule for running)",
+   "describes": "account.py reads v2's key status from the kit's record",
+   "file": "account.py",
+   "find": "\"status\": p.get(\"desiredStatus\"),",
+   "replace": "\"status\": p.get(\"status\"),",
+   "killed_by": "tests/test_gated_78b.py::test_r91_account_lists_the_pods_the_same_way_and_prints_the_same_summary_fields"
+  },
+  {
+   "id": "R91-m-account-first-page-only",
+   "part": "R-91 (account.py: the same listing and the same rule for running)",
+   "describes": "account.py lists the first page's reply itself",
+   "file": "account.py",
+   "find": "s2, pods = host.pods_listing()\n",
+   "replace": "s2, pods = host.api(\"GET\", \"/pods\")\npods = [host.record_of(p) for p in pods[\"pods\"]] if s2 == 200 else None\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_account_lists_the_pods_the_same_way_and_prints_the_same_summary_fields"
+  },
+  {
+   "id": "R91F1-m-rv1-no-price-counts-zero",
+   "part": "R-91 fix round 1 (budget.py: RV-1, a counted pod's price; RV-6)",
+   "describes": "RV-1: a counted pod without a price counts at $0 (the rule before the fix)",
+   "file": "budget.py",
+   "find": "    return MAX_PRICE\n",
+   "replace": "    return 0.0\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f1_a_counted_pod_without_a_price_counts_at_the_ten_dollar_limit_never_at_zero"
+  },
+  {
+   "id": "R91F1-m-rv1-zero-is-a-price",
+   "part": "R-91 fix round 1 (budget.py: RV-1, a counted pod's price; RV-6)",
+   "describes": "RV-1: a cost of 0 is taken as the price",
+   "file": "budget.py",
+   "find": "        if isinstance(price, (int, float)) and not isinstance(price, bool) and math.isfinite(price) and price > 0:\n",
+   "replace": "        if isinstance(price, (int, float)) and not isinstance(price, bool) and math.isfinite(price) and price >= 0:\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f1_a_counted_pod_without_a_price_counts_at_the_ten_dollar_limit_never_at_zero"
+  },
+  {
+   "id": "R91F1-m-rv1-negative-is-a-price",
+   "part": "R-91 fix round 1 (budget.py: RV-1, a counted pod's price; RV-6)",
+   "describes": "RV-1: a negative cost is taken as the price (it lowers the committed spend)",
+   "file": "budget.py",
+   "find": "        if isinstance(price, (int, float)) and not isinstance(price, bool) and math.isfinite(price) and price > 0:\n",
+   "replace": "        if isinstance(price, (int, float)) and not isinstance(price, bool) and math.isfinite(price):\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f1_a_counted_pod_without_a_price_counts_at_the_ten_dollar_limit_never_at_zero"
+  },
+  {
+   "id": "R91F1-m-rv1-boolean-is-a-price",
+   "part": "R-91 fix round 1 (budget.py: RV-1, a counted pod's price; RV-6)",
+   "describes": "RV-1: true is taken as a price of $1/h",
+   "file": "budget.py",
+   "find": "        if isinstance(price, (int, float)) and not isinstance(price, bool) and math.isfinite(price) and price > 0:\n",
+   "replace": "        if isinstance(price, (int, float)) and math.isfinite(price) and price > 0:\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f1_a_counted_pod_without_a_price_counts_at_the_ten_dollar_limit_never_at_zero"
+  },
+  {
+   "id": "R91F1-m-rv1-non-finite-is-a-price",
+   "part": "R-91 fix round 1 (budget.py: RV-1, a counted pod's price; RV-6)",
+   "describes": "RV-1: an infinite or too large cost is taken as the price",
+   "file": "budget.py",
+   "find": "        if isinstance(price, (int, float)) and not isinstance(price, bool) and math.isfinite(price) and price > 0:\n",
+   "replace": "        if isinstance(price, (int, float)) and not isinstance(price, bool) and price > 0:\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f1_a_counted_pod_without_a_price_counts_at_the_ten_dollar_limit_never_at_zero"
+  },
+  {
+   "id": "R91F1-m-rv1-too-large-counts-zero",
+   "part": "R-91 fix round 1 (budget.py: RV-1, a counted pod's price; RV-6)",
+   "describes": "RV-1: an integer too large for a float counts at $0",
+   "file": "budget.py",
+   "find": "    except OverflowError:                   # an integer too large for a float is not a price either\n        pass\n",
+   "replace": "    except OverflowError:                   # an integer too large for a float is not a price either\n        return 0.0\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f1_a_counted_pod_without_a_price_counts_at_the_ten_dollar_limit_never_at_zero"
+  },
+  {
+   "id": "R91F1-m-rv1-no-price-at-the-planning-price",
+   "part": "R-91 fix round 1 (budget.py: RV-1, a counted pod's price; RV-6)",
+   "describes": "RV-1: a pod without a price counts at the planning price ($1.85/h), not the limit",
+   "file": "budget.py",
+   "find": "MAX_PRICE = rules.MAX_PRICE_USD ",
+   "replace": "MAX_PRICE = rules.PLANNING_PRICE_USD ",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f1_a_counted_pod_without_a_price_counts_at_the_ten_dollar_limit_never_at_zero"
+  },
+  {
+   "id": "R91F1-m-rv1-committed-from-the-raw-price",
+   "part": "R-91 fix round 1 (budget.py: RV-1, a counted pod's price; RV-6)",
+   "describes": "RV-1: the row shows the counted price but the money uses the reply's price or 0",
+   "file": "budget.py",
+   "find": "                        \"committed_usd\": round(hours * price, 2)})\n",
+   "replace": "                        \"committed_usd\": round(hours * (p.get(\"costPerHr\") or 0.0), 2)})\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f1_a_counted_pod_without_a_price_counts_at_the_ten_dollar_limit_never_at_zero"
+  },
+  {
+   "id": "R91F1-m-rv1-row-shows-the-raw-price",
+   "part": "R-91 fix round 1 (budget.py: RV-1, a counted pod's price; RV-6)",
+   "describes": "RV-1: the row's costPerHr is the reply's value, not the price that was counted",
+   "file": "budget.py",
+   "find": "\"costPerHr\": price, \"hours_left_upper\"",
+   "replace": "\"costPerHr\": p.get(\"costPerHr\"), \"hours_left_upper\"",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f1_a_counted_pod_without_a_price_counts_at_the_ten_dollar_limit_never_at_zero"
+  },
+  {
+   "id": "R91F1-m-rv2-incomplete-keeps-200",
+   "part": "R-91 fix round 1 (account.py: RV-2, a listing that is not complete is not 'no pods')",
+   "describes": "RV-2: a listing that is not complete under status 200 is saved with pods_status 200",
+   "file": "account.py",
+   "find": "pods_status = s2 if listed or s2 != 200 else \"incomplete\"\n",
+   "replace": "pods_status = s2\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f1_account_never_shows_a_listing_that_is_not_complete_as_an_account_without_pods"
+  },
+  {
+   "id": "R91F1-m-rv2-not-listed-is-no-rows",
+   "part": "R-91 fix round 1 (account.py: RV-2, a listing that is not complete is not 'no pods')",
+   "describes": "RV-2: a listing that gave no records is saved as an empty list of pods",
+   "file": "account.py",
+   "find": "for p in pods] if listed else None\n",
+   "replace": "for p in (pods if listed else [])]\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_account_lists_the_pods_the_same_way_and_prints_the_same_summary_fields"
+  },
+  {
+   "id": "R91F1-m-rv2-printed-pods-zero",
+   "part": "R-91 fix round 1 (account.py: RV-2, a listing that is not complete is not 'no pods')",
+   "describes": "RV-2: the summary prints 0 pods for a listing that gave no records",
+   "file": "account.py",
+   "find": "\"pods\": len(rows) if listed else None,\n",
+   "replace": "\"pods\": len(rows or []),\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_account_lists_the_pods_the_same_way_and_prints_the_same_summary_fields"
+  },
+  {
+   "id": "R91F1-m-rv2-printed-running-empty",
+   "part": "R-91 fix round 1 (account.py: RV-2, a listing that is not complete is not 'no pods')",
+   "describes": "RV-2: the summary prints an empty running list for a listing that gave no records",
+   "file": "account.py",
+   "find": "for r in running] if listed else None}, indent=1))\n",
+   "replace": "for r in running or []]}, indent=1))\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_account_lists_the_pods_the_same_way_and_prints_the_same_summary_fields"
+  },
+  {
+   "id": "R91F1-m-rv2-exit-zero",
+   "part": "R-91 fix round 1 (account.py: RV-2, a listing that is not complete is not 'no pods')",
+   "describes": "RV-2: account.py exits 0 although the pods are not known",
+   "file": "account.py",
+   "find": "if not listed:\n    raise SystemExit(",
+   "replace": "if False:\n    raise SystemExit(",
+   "killed_by": "tests/test_gated_78b.py::test_r91_account_lists_the_pods_the_same_way_and_prints_the_same_summary_fields"
+  },
+  {
+   "id": "R91F1-m-rv8-cut-reply-not-caught",
+   "part": "R-91 fix round 1 (host.py: the verifier's RV-3 to RV-9)",
+   "describes": "RV-8: api() lets a reply cut short (IncompleteRead) through as a traceback",
+   "file": "host.py",
+   "find": "    except (urllib.error.URLError, http.client.HTTPException, OSError, ValueError) as exc:\n",
+   "replace": "    except (urllib.error.URLError, OSError, ValueError) as exc:\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f1_a_reply_cut_short_is_no_reply_so_the_stops_tries_go_on_and_a_create_looks_for_its_pod"
+  },
+  {
+   "id": "R91F1-m-rv8-cut-error-body-not-caught",
+   "part": "R-91 fix round 1 (host.py: the verifier's RV-3 to RV-9)",
+   "describes": "RV-8: an HTTP error whose body is cut short is a traceback",
+   "file": "host.py",
+   "find": "    except (OSError, ValueError, AttributeError, http.client.HTTPException):",
+   "replace": "    except (OSError, ValueError, AttributeError):",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f1_a_reply_cut_short_is_no_reply_so_the_stops_tries_go_on_and_a_create_looks_for_its_pod"
+  },
+  {
+   "id": "R91F1-m-rv9-no-limit",
+   "part": "R-91 fix round 1 (host.py: the verifier's RV-3 to RV-9)",
+   "describes": "RV-9: the listing sends no limit (v2's default page of 1000)",
+   "file": "host.py",
+   "find": "        query = f\"?includeClusterPods=true&limit={LIST_PAGE_SIZE}\" + \\\n",
+   "replace": "        query = \"?includeClusterPods=true\" + \\\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_listing_follows_the_pagination_to_the_last_page"
+  },
+  {
+   "id": "R91F1-m-rv9-limit-first-page-only",
+   "part": "R-91 fix round 1 (host.py: the verifier's RV-3 to RV-9)",
+   "describes": "RV-9: limit is sent on the first page only (a cursor needs the same parameters)",
+   "file": "host.py",
+   "find": "        query = f\"?includeClusterPods=true&limit={LIST_PAGE_SIZE}\" + \\\n            (\"\" if cursor is None else \"&cursor=\" + urllib.parse.quote(cursor, safe=\"\"))\n",
+   "replace": "        query = \"?includeClusterPods=true\" + \\\n            (f\"&limit={LIST_PAGE_SIZE}\" if cursor is None else \"&cursor=\" + urllib.parse.quote(cursor, safe=\"\"))\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_listing_follows_the_pagination_to_the_last_page"
+  },
+  {
+   "id": "R91F1-m-rv9-page-size-default",
+   "part": "R-91 fix round 1 (host.py: the verifier's RV-3 to RV-9)",
+   "describes": "RV-9: the page size is v2's default of 1000",
+   "file": "host.py",
+   "find": "LIST_PAGE_SIZE = 100 ",
+   "replace": "LIST_PAGE_SIZE = 1000 ",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_listing_follows_the_pagination_to_the_last_page"
+  },
+  {
+   "id": "R91F1-m-rv3-record-status-falls-back-to-v1-key",
+   "part": "R-91 fix round 1 (host.py: the verifier's RV-3 to RV-9)",
+   "describes": "RV-3 (V01): a pod without status takes v1's desiredStatus",
+   "file": "host.py",
+   "find": "\"desiredStatus\": pod.get(\"status\"),\n",
+   "replace": "\"desiredStatus\": pod.get(\"status\") or pod.get(\"desiredStatus\"),\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_record_of_gives_the_kits_record_keys_each_from_its_v2_field"
+  },
+  {
+   "id": "R91F1-m-rv5-stop-read-any-2xx",
+   "part": "R-91 fix round 1 (host.py: the verifier's RV-3 to RV-9)",
+   "describes": "RV-5 (V03): the stop confirmation reads a pod under any 2xx status",
+   "file": "host.py",
+   "find": "seen = record_of(pod)[\"desiredStatus\"] if code == 200 and isinstance(pod, dict) else seen\n",
+   "replace": "seen = record_of(pod)[\"desiredStatus\"] if 200 <= code < 300 and isinstance(pod, dict) else seen\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f1_a_pod_read_under_a_status_that_is_not_200_confirms_no_stop"
+  },
+  {
+   "id": "R91F1-m-rv5-stop-read-status-unchecked",
+   "part": "R-91 fix round 1 (host.py: the verifier's RV-3 to RV-9)",
+   "describes": "RV-5 (V04): the stop confirmation reads any object, whatever the status code",
+   "file": "host.py",
+   "find": "seen = record_of(pod)[\"desiredStatus\"] if code == 200 and isinstance(pod, dict) else seen\n",
+   "replace": "seen = record_of(pod)[\"desiredStatus\"] if isinstance(pod, dict) else seen\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f1_a_pod_read_under_a_status_that_is_not_200_confirms_no_stop"
+  },
+  {
+   "id": "R91F1-m-rv6-stop-confirms-case-folded",
+   "part": "R-91 fix round 1 (host.py: the verifier's RV-3 to RV-9)",
+   "describes": "RV-6 (V05): a status that is EXITED only after case folding confirms the stop",
+   "file": "host.py",
+   "find": "\"desiredStatus\": seen, \"confirmed\": seen == \"EXITED\"}\n",
+   "replace": "\"desiredStatus\": seen, \"confirmed\": str(seen).upper() == \"EXITED\"}\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_stop_sends_the_stop_action_and_only_the_status_exited_confirms"
+  },
+  {
+   "id": "R91F1-m-rv6-stop-confirms-stripped",
+   "part": "R-91 fix round 1 (host.py: the verifier's RV-3 to RV-9)",
+   "describes": "RV-6: a status with spaces around EXITED confirms the stop",
+   "file": "host.py",
+   "find": "\"desiredStatus\": seen, \"confirmed\": seen == \"EXITED\"}\n",
+   "replace": "\"desiredStatus\": seen, \"confirmed\": str(seen).strip() == \"EXITED\"}\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_stop_sends_the_stop_action_and_only_the_status_exited_confirms"
+  },
+  {
+   "id": "R91F1-m-rv4-create-reply-without-id-is-created",
+   "part": "R-91 fix round 1 (host.py: the verifier's RV-3 to RV-9)",
+   "describes": "RV-4 (V06): a 201 reply whose object has no id is a created pod",
+   "file": "host.py",
+   "find": "if status not in (200, 201) or not isinstance(pod, dict) or not created[\"id\"]:\n",
+   "replace": "if status not in (200, 201) or not isinstance(pod, dict):\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f1_a_created_reply_without_an_id_is_not_a_created_pod"
+  },
+  {
+   "id": "R91F1-m-rv5-get-any-2xx",
+   "part": "R-91 fix round 1 (host.py: the verifier's RV-3 to RV-9)",
+   "describes": "RV-5 (V11): host.py get accepts a pod under any 2xx status",
+   "file": "host.py",
+   "find": "    if status != 200 or not isinstance(pod, dict) or isinstance(pod, Failure):\n",
+   "replace": "    if not 200 <= status < 300 or not isinstance(pod, dict) or isinstance(pod, Failure):\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_a_read_that_is_not_a_pod_object_refuses"
+  },
+  {
+   "id": "R91F1-m-rv7-intent-saves-the-public-key",
+   "part": "R-91 fix round 1 (host.py: the verifier's RV-3 to RV-9)",
+   "describes": "RV-7 (V13): create-intent.json holds the request's PUBLIC_KEY",
+   "file": "host.py",
+   "find": "\"request_without_env\": {k: v for k, v in request.items() if k != \"env\"},",
+   "replace": "\"request_without_env\": {k: v for k, v in request.items() if k != \"env\"}, \"public_key\": env[\"PUBLIC_KEY\"],",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_create_body_is_the_specifications_create_pod_request_with_todays_values"
+  },
+  {
+   "id": "R91F1-m-rv7-intent-saves-a-settings-env-value",
+   "part": "R-91 fix round 1 (host.py: the verifier's RV-3 to RV-9)",
+   "describes": "RV-7: create-intent.json holds one value of the stop timer's env",
+   "file": "host.py",
+   "find": "\"env_names\": sorted(env)})\n",
+   "replace": "\"env_names\": sorted(env), \"cap_minutes\": env[\"POD_TIMER_CAP_MINUTES\"]})\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_create_body_is_the_specifications_create_pod_request_with_todays_values"
+  },
+  {
+   "id": "R91F1-m-rv6-budget-status-stripped",
+   "part": "R-91 fix round 1 (budget.py: RV-1, a counted pod's price; RV-6)",
+   "describes": "RV-6 (V17): a status with spaces around EXITED is not counted",
+   "file": "budget.py",
+   "find": "    return not (isinstance(status, str) and status in NOT_RUNNING)\n",
+   "replace": "    return not (isinstance(status, str) and status.strip() in NOT_RUNNING)\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_budget_counts_every_pod_whose_status_is_not_exited_or_terminated"
+  },
+  {
+   "id": "R91F1-m-rv6-budget-skips-a-pod-without-id",
+   "part": "R-91 fix round 1 (budget.py: RV-1, a counted pod's price; RV-6)",
+   "describes": "RV-6 (V18): a listed pod without an id is left out of the committed spend",
+   "file": "budget.py",
+   "find": "        if not counts_as_running(p.get(\"desiredStatus\")):\n",
+   "replace": "        if not counts_as_running(p.get(\"desiredStatus\")) or not p.get(\"id\"):\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f1_the_budget_counts_a_listed_pod_without_an_id_at_the_fallback_cap"
+  },
+  {
+   "id": "R91F2-m-rw1-running-pod-without-a-price-counts-zero",
+   "part": "R-91 fix round 2 (budget.py: RW-1, the price rule for every counted pod; RW-2, a cap that has passed; BW-1, a create intent without a pod record)",
+   "describes": "RW-1 (X03): a RUNNING pod without a price counts at $0",
+   "file": "budget.py",
+   "find": "        price = counted_price(p.get(\"costPerHr\"))       # never $0: a pod without a price counts at MAX_PRICE\n",
+   "replace": "        price = counted_price(p.get(\"costPerHr\")) if p.get(\"desiredStatus\") != \"RUNNING\" else (p.get(\"costPerHr\") or 0.0)\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f2_the_price_rule_holds_for_every_counted_status_with_a_recorded_cap_and_without_one"
+  },
+  {
+   "id": "R91F2-m-rw1-capped-pod-without-a-price-counts-zero",
+   "part": "R-91 fix round 2 (budget.py: RW-1, the price rule for every counted pod; RW-2, a cap that has passed; BW-1, a create intent without a pod record)",
+   "describes": "RW-1 (X04): a pod WITH a recorded cap (a kit's own pod) and without a price counts at $0",
+   "file": "budget.py",
+   "find": "        price = counted_price(p.get(\"costPerHr\"))       # never $0: a pod without a price counts at MAX_PRICE\n",
+   "replace": "        price = counted_price(p.get(\"costPerHr\")) if p.get(\"id\") not in caps else (p.get(\"costPerHr\") or 0.0)\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f2_the_price_rule_holds_for_every_counted_status_with_a_recorded_cap_and_without_one"
+  },
+  {
+   "id": "R91F2-m-rw1-price-rule-only-while-starting",
+   "part": "R-91 fix round 2 (budget.py: RW-1, the price rule for every counted pod; RW-2, a cap that has passed; BW-1, a create intent without a pod record)",
+   "describes": "RW-1: only a PROVISIONING or STARTING pod without a price counts at the limit (RUNNING, ERROR, unknown: $0)",
+   "file": "budget.py",
+   "find": "        price = counted_price(p.get(\"costPerHr\"))       # never $0: a pod without a price counts at MAX_PRICE\n",
+   "replace": "        price = counted_price(p.get(\"costPerHr\")) if p.get(\"desiredStatus\") in (\"PROVISIONING\", \"STARTING\") else (p.get(\"costPerHr\") or 0.0)\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f2_the_price_rule_holds_for_every_counted_status_with_a_recorded_cap_and_without_one"
+  },
+  {
+   "id": "R91F2-m-rw1-price-rule-not-for-an-unknown-status",
+   "part": "R-91 fix round 2 (budget.py: RW-1, the price rule for every counted pod; RW-2, a cap that has passed; BW-1, a create intent without a pod record)",
+   "describes": "RW-1: a pod of an unknown status, or without a status, and without a price counts at $0",
+   "file": "budget.py",
+   "find": "        price = counted_price(p.get(\"costPerHr\"))       # never $0: a pod without a price counts at MAX_PRICE\n",
+   "replace": "        price = counted_price(p.get(\"costPerHr\")) if p.get(\"desiredStatus\") in (\"PROVISIONING\", \"STARTING\", \"RUNNING\", \"ERROR\") else (p.get(\"costPerHr\") or 0.0)\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f2_the_price_rule_holds_for_every_counted_status_with_a_recorded_cap_and_without_one"
+  },
+  {
+   "id": "R91F2-m-rw2-past-cap-counts-zero-hours",
+   "part": "R-91 fix round 2 (budget.py: RW-1, the price rule for every counted pod; RW-2, a cap that has passed; BW-1, a create intent without a pod record)",
+   "describes": "RW-2 (Y07): a counted pod whose recorded cap has passed counts for zero hours",
+   "file": "budget.py",
+   "find": "    return hours if hours > 0 else CAP_FALLBACK_H\n",
+   "replace": "    return hours if hours > 0 else 0.0\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f2_a_counted_pod_whose_recorded_cap_has_passed_counts_for_the_fallback_fifteen_hours"
+  },
+  {
+   "id": "R91F2-m-rw2-past-cap-counts-negative-hours",
+   "part": "R-91 fix round 2 (budget.py: RW-1, the price rule for every counted pod; RW-2, a cap that has passed; BW-1, a create intent without a pod record)",
+   "describes": "RW-2: a counted pod whose recorded cap has passed counts its negative hours (it lowers the committed spend)",
+   "file": "budget.py",
+   "find": "    return hours if hours > 0 else CAP_FALLBACK_H\n",
+   "replace": "    return hours\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f2_a_counted_pod_whose_recorded_cap_has_passed_counts_for_the_fallback_fifteen_hours"
+  },
+  {
+   "id": "R91F2-m-rw2-cap-at-this-second-counts-zero-hours",
+   "part": "R-91 fix round 2 (budget.py: RW-1, the price rule for every counted pod; RW-2, a cap that has passed; BW-1, a create intent without a pod record)",
+   "describes": "RW-2: a cap that is the present second has not passed (0 h, $0)",
+   "file": "budget.py",
+   "find": "    return hours if hours > 0 else CAP_FALLBACK_H\n",
+   "replace": "    return hours if hours >= 0 else CAP_FALLBACK_H\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f2_a_counted_pod_whose_recorded_cap_has_passed_counts_for_the_fallback_fifteen_hours"
+  },
+  {
+   "id": "R91F2-m-bw1-no-intent-is-counted",
+   "part": "R-91 fix round 2 (budget.py: RW-1, the price rule for every counted pod; RW-2, a cap that has passed; BW-1, a create intent without a pod record)",
+   "describes": "BW-1: a create intent without a pod record is left out of the committed spend",
+   "file": "budget.py",
+   "find": "    running += pending_intents(now)\n",
+   "replace": "    running += []\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f2_a_create_intent_without_a_pod_record_is_in_the_committed_spend_until_its_cap"
+  },
+  {
+   "id": "R91F2-m-bw1-intent-beside-a-pod-record-is-counted",
+   "part": "R-91 fix round 2 (budget.py: RW-1, the price rule for every counted pod; RW-2, a cap that has passed; BW-1, a create intent without a pod record)",
+   "describes": "BW-1: an intent WITH a pod.json beside it is counted too (the created pod twice)",
+   "file": "budget.py",
+   "find": "            if (intent.parent / \"pod.json\").exists():\n                continue\n",
+   "replace": "            if (intent.parent / \"pod.json\").exists():\n                pass\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f2_a_create_intent_without_a_pod_record_is_in_the_committed_spend_until_its_cap"
+  },
+  {
+   "id": "R91F2-m-bw1-intent-without-a-cap-counts-zero-hours",
+   "part": "R-91 fix round 2 (budget.py: RW-1, the price rule for every counted pod; RW-2, a cap that has passed; BW-1, a create intent without a pod record)",
+   "describes": "BW-1: an intent without a recorded cap counts for 0 h",
+   "file": "budget.py",
+   "find": "            hours = (dt.datetime.fromisoformat(cap) - now).total_seconds() / 3600 if cap else CAP_FALLBACK_H\n",
+   "replace": "            hours = (dt.datetime.fromisoformat(cap) - now).total_seconds() / 3600 if cap else 0.0\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f2_a_create_intent_without_a_pod_record_is_in_the_committed_spend_until_its_cap"
+  },
+  {
+   "id": "R91F2-m-bw1-intent-past-its-cap-counts-negative-hours",
+   "part": "R-91 fix round 2 (budget.py: RW-1, the price rule for every counted pod; RW-2, a cap that has passed; BW-1, a create intent without a pod record)",
+   "describes": "BW-1: an intent whose cap has passed counts its negative hours (it lowers the committed spend)",
+   "file": "budget.py",
+   "find": "            hours = hours if hours > 0 else 0.0\n",
+   "replace": "            hours = hours if hours > 0 else hours\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f2_a_create_intent_without_a_pod_record_is_in_the_committed_spend_until_its_cap"
+  },
+  {
+   "id": "R91F2-m-bw1-intent-counts-zero-dollars",
+   "part": "R-91 fix round 2 (budget.py: RW-1, the price rule for every counted pod; RW-2, a cap that has passed; BW-1, a create intent without a pod record)",
+   "describes": "BW-1: an intent's row shows the planning price but adds $0",
+   "file": "budget.py",
+   "find": "\"committed_usd\": round(hours * PLANNING_PRICE, 2)})\n",
+   "replace": "\"committed_usd\": 0.0})\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f2_a_create_intent_without_a_pod_record_is_in_the_committed_spend_until_its_cap"
+  },
+  {
+   "id": "R91F2-m-rw3-only-incomplete-read-is-no-reply",
+   "part": "R-91 fix round 2 (host.py: RW-3, every http.client error is no reply; RW-4, a pod in ERROR is never stopped or terminated)",
+   "describes": "RW-3 (Y03): of http.client's errors only IncompleteRead is no reply (a status line that is not HTTP is a traceback)",
+   "file": "host.py",
+   "find": "    except (urllib.error.URLError, http.client.HTTPException, OSError, ValueError) as exc:\n",
+   "replace": "    except (urllib.error.URLError, http.client.IncompleteRead, OSError, ValueError) as exc:\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f2_every_http_client_error_is_no_reply_for_the_read_the_stop_the_listing_and_the_create"
+  },
+  {
+   "id": "R91F2-m-rw3-only-a-cut-reply-and-a-bad-status-line",
+   "part": "R-91 fix round 2 (host.py: RW-3, every http.client error is no reply; RW-4, a pod in ERROR is never stopped or terminated)",
+   "describes": "RW-3: of http.client's errors only IncompleteRead and BadStatusLine are no reply",
+   "file": "host.py",
+   "find": "    except (urllib.error.URLError, http.client.HTTPException, OSError, ValueError) as exc:\n",
+   "replace": "    except (urllib.error.URLError, http.client.IncompleteRead, http.client.BadStatusLine, OSError, ValueError) as exc:\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f2_every_http_client_error_is_no_reply_for_the_read_the_stop_the_listing_and_the_create"
+  },
+  {
+   "id": "R91F2-m-rw4-unconfirmed-stop-exits-zero",
+   "part": "R-91 fix round 2 (host.py: RW-3, every http.client error is no reply; RW-4, a pod in ERROR is never stopped or terminated)",
+   "describes": "RW-4: host.py stop exits 0 although the stop is not confirmed",
+   "file": "host.py",
+   "find": "        print(json.dumps(result)); return 0 if result[\"confirmed\"] else 1\n",
+   "replace": "        print(json.dumps(result)); return 0\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_stop_sends_the_stop_action_and_only_the_status_exited_confirms"
+  },
+  {
+   "id": "R91F2-m-rw4-refused-stop-falls-back-to-terminate",
+   "part": "R-91 fix round 2 (host.py: RW-3, every http.client error is no reply; RW-4, a pod in ERROR is never stopped or terminated)",
+   "describes": "RW-4: a stop action that v2 refuses with 409 (a pod in ERROR) is followed by terminate (a delete)",
+   "file": "host.py",
+   "find": "    seen = None\n    # rp-migrate: ignore start (the kit's record keys, not API fields)\n    for _ in range(CONFIRM_TRIES):\n",
+   "replace": "    if status == 409:\n        api(\"POST\", f\"/pods/{pod_id}/action\", {\"action\": \"terminate\"})\n    seen = None\n    # rp-migrate: ignore start (the kit's record keys, not API fields)\n    for _ in range(CONFIRM_TRIES):\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_a_refused_stop_action_is_retried_with_the_same_sleeps_and_the_read_still_decides"
+  },
+  {
+   "id": "R91F3-m-rx1-cap-override-ignored",
+   "part": "R-91 fix round 3, R-92 (budget.py: RX-1, the later of the cap and its override, over every kit; RX-2, the intents of every kit; RX-3, a cap above the fallback)",
+   "describes": "RX-1 (Z01): a pod's cap-override.json (an extended cap) is ignored: the pod counts until its first cap only",
+   "file": "budget.py",
+   "find": "            if override.exists():\n",
+   "replace": "            if False and override.exists():\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f3_a_pods_cap_is_the_later_of_its_record_and_its_override_over_every_kit_beside_this_one"
+  },
+  {
+   "id": "R91F3-m-rx1-earlier-override-replaces-the-cap",
+   "part": "R-91 fix round 3, R-92 (budget.py: RX-1, the later of the cap and its override, over every kit; RX-2, the intents of every kit; RX-3, a cap above the fallback)",
+   "describes": "RX-1 (Z02): an override EARLIER than the recorded cap replaces it (the rule is the later of the two)",
+   "file": "budget.py",
+   "find": "                if later and dt.datetime.fromisoformat(later.replace(\"Z\", \"+00:00\")) > dt.datetime.fromisoformat(cap):\n",
+   "replace": "                if later and dt.datetime.fromisoformat(later.replace(\"Z\", \"+00:00\")) != dt.datetime.fromisoformat(cap):\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f3_a_pods_cap_is_the_later_of_its_record_and_its_override_over_every_kit_beside_this_one"
+  },
+  {
+   "id": "R91F3-m-rx1-caps-of-this-kit-only",
+   "part": "R-91 fix round 3, R-92 (budget.py: RX-1, the later of the cap and its override, over every kit; RX-2, the intents of every kit; RX-3, a cap above the fallback)",
+   "describes": "RX-1 (Z03): the recorded caps are read from this kit's hosts folder only, not from every kit beside it",
+   "file": "budget.py",
+   "find": "    for kit in kit_folders():\n        for p in (kit / \"hosts\").glob(\"*/pod.json\"):\n",
+   "replace": "    for kit in [HERE.resolve()]:\n        for p in (kit / \"hosts\").glob(\"*/pod.json\"):\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f3_a_pods_cap_is_the_later_of_its_record_and_its_override_over_every_kit_beside_this_one"
+  },
+  {
+   "id": "R91F3-m-rx2-intents-of-this-kit-only",
+   "part": "R-91 fix round 3, R-92 (budget.py: RX-1, the later of the cap and its override, over every kit; RX-2, the intents of every kit; RX-3, a cap above the fallback)",
+   "describes": "RX-2 (Z04): create intents are counted from this kit's hosts folder only, not from every kit beside it",
+   "file": "budget.py",
+   "find": "    for kit in kit_folders():\n        for intent in (kit / \"hosts\").glob(\"*/create-intent.json\"):\n",
+   "replace": "    for kit in [HERE.resolve()]:\n        for intent in (kit / \"hosts\").glob(\"*/create-intent.json\"):\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f2_a_create_intent_without_a_pod_record_is_in_the_committed_spend_until_its_cap"
+  },
+  {
+   "id": "R91F3-m-rx3-cap-above-the-fallback-counts-fifteen-hours",
+   "part": "R-91 fix round 3, R-92 (budget.py: RX-1, the later of the cap and its override, over every kit; RX-2, the intents of every kit; RX-3, a cap above the fallback)",
+   "describes": "RX-3 (Z06): a recorded cap more than 15 h ahead counts for 15 h only",
+   "file": "budget.py",
+   "find": "    return hours if hours > 0 else CAP_FALLBACK_H\n",
+   "replace": "    return min(hours, CAP_FALLBACK_H) if hours > 0 else CAP_FALLBACK_H\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f3_a_pods_cap_is_the_later_of_its_record_and_its_override_over_every_kit_beside_this_one"
+  },
+  {
+   "id": "R91F3-m-rx4-only-the-first-orphan-is-stopped",
+   "part": "R-91 fix round 3, R-92 (host.py: RX-4, every orphan is stopped; RX-5, the intent before the create call; RX-6, a reply that is not JSON; RX-7, the orphan exits' text; RW-5, a price not above 0)",
+   "describes": "RX-4 (H09): of several untracked pods with this host's name only the first is stopped",
+   "file": "host.py",
+   "find": "        for pod in pods:\n            stops.append(stop_id(pod[\"id\"]))\n",
+   "replace": "        for pod in pods[:1]:\n            stops.append(stop_id(pod[\"id\"]))\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f3_every_untracked_pod_of_the_hosts_name_is_stopped_on_whichever_page_it_is"
+  },
+  {
+   "id": "R91F3-m-rx5-intent-written-after-the-create-call",
+   "part": "R-91 fix round 3, R-92 (host.py: RX-4, every orphan is stopped; RX-5, the intent before the create call; RX-6, a reply that is not JSON; RX-7, the orphan exits' text; RW-5, a price not above 0)",
+   "describes": "RX-5 (H27): create-intent.json is written after the create call, not before it",
+   "file": "host.py",
+   "find": "    save(root / \"create-intent.json\", {\"utc\": now(), \"cap_stop_utc\": settings[\"cap_stop_utc\"], \"cap_hours\": cap_hours,\n                                        \"request_without_env\": {k: v for k, v in request.items() if k != \"env\"},\n                                        \"env_names\": sorted(env)})\n    status, pod = api(\"POST\", \"/pods\", request)     # rp-migrate: ignore (a path under REST, the v2 base)\n",
+   "replace": "    status, pod = api(\"POST\", \"/pods\", request)     # rp-migrate: ignore (a path under REST, the v2 base)\n    save(root / \"create-intent.json\", {\"utc\": now(), \"cap_stop_utc\": settings[\"cap_stop_utc\"], \"cap_hours\": cap_hours,\n                                        \"request_without_env\": {k: v for k, v in request.items() if k != \"env\"},\n                                        \"env_names\": sorted(env)})\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_create_body_is_the_specifications_create_pod_request_with_todays_values[olmo2-7b]"
+  },
+  {
+   "id": "R91F3-m-rx6-a-200-reply-that-is-not-json-is-a-traceback",
+   "part": "R-91 fix round 3, R-92 (host.py: RX-4, every orphan is stopped; RX-5, the intent before the create call; RX-6, a reply that is not JSON; RX-7, the orphan exits' text; RW-5, a price not above 0)",
+   "describes": "RX-6 (H45): a reply whose body is not JSON is not 'no reply' (ValueError is not caught)",
+   "file": "host.py",
+   "find": "    except (urllib.error.URLError, http.client.HTTPException, OSError, ValueError) as exc:\n",
+   "replace": "    except (urllib.error.URLError, http.client.HTTPException, OSError) as exc:\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f3_a_200_reply_whose_body_is_not_json_is_no_reply_for_the_read_the_stop_the_listing_and_the_create[JSON that is cut]"
+  },
+  {
+   "id": "R91F3-m-rx7-every-stop-counts-as-confirmed",
+   "part": "R-91 fix round 3, R-92 (host.py: RX-4, every orphan is stopped; RX-5, the intent before the create call; RX-6, a reply that is not JSON; RX-7, the orphan exits' text; RW-5, a price not above 0)",
+   "describes": "RX-7: an orphan exit counts every stop as confirmed, whatever its result",
+   "file": "host.py",
+   "find": "    confirmed = sum(1 for stop in stops if stop.get(\"confirmed\") is True)\n",
+   "replace": "    confirmed = len(stops)\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f3_an_orphan_exit_says_for_how_many_pods_the_stop_was_confirmed"
+  },
+  {
+   "id": "R91F3-m-rx7-it-was-stopped-whatever-was-confirmed",
+   "part": "R-91 fix round 3, R-92 (host.py: RX-4, every orphan is stopped; RX-5, the intent before the create call; RX-6, a reply that is not JSON; RX-7, the orphan exits' text; RW-5, a price not above 0)",
+   "describes": "RX-7: an orphan exit says 'it was stopped' although a stop is not confirmed",
+   "file": "host.py",
+   "find": "    lead = \"it was stopped\" if stops and confirmed == len(stops) else \"NOT every stop is confirmed\"\n",
+   "replace": "    lead = \"it was stopped\"\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f3_an_orphan_exit_says_for_how_many_pods_the_stop_was_confirmed"
+  },
+  {
+   "id": "R91F3-m-rx7-reconcile-exit-ignores-its-stops",
+   "part": "R-91 fix round 3, R-92 (host.py: RX-4, every orphan is stopped; RX-5, the intent before the create call; RX-6, a reply that is not JSON; RX-7, the orphan exits' text; RW-5, a price not above 0)",
+   "describes": "RX-7: reconcile's orphan exit does not read its stops' results (v1's text: stopped, whatever happened)",
+   "file": "host.py",
+   "find": "        raise SystemExit(\"a pod with this host's name existed without pod.json: \" + stops_text(stops))\n",
+   "replace": "        raise SystemExit(\"a pod with this host's name existed without pod.json: \" + stops_text([{\"confirmed\": True}] * len(stops)))\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f3_an_orphan_exit_says_for_how_many_pods_the_stop_was_confirmed"
+  },
+  {
+   "id": "R91F3-m-rx7-create-exit-ignores-its-stops",
+   "part": "R-91 fix round 3, R-92 (host.py: RX-4, every orphan is stopped; RX-5, the intent before the create call; RX-6, a reply that is not JSON; RX-7, the orphan exits' text; RW-5, a price not above 0)",
+   "describes": "RX-7: create's orphan exit does not read its stops' results",
+   "file": "host.py",
+   "find": "                raise SystemExit(\"the create reply failed but the pod exists: \" + stops_text(stops))\n",
+   "replace": "                raise SystemExit(\"the create reply failed but the pod exists: \" + stops_text([{\"confirmed\": True}] * len(stops)))\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f3_an_orphan_exit_says_for_how_many_pods_the_stop_was_confirmed"
+  },
+  {
+   "id": "R91F3-m-rw5-a-price-not-above-zero-is-allowed",
+   "part": "R-91 fix round 3, R-92 (host.py: RX-4, every orphan is stopped; RX-5, the intent before the create call; RX-6, a reply that is not JSON; RX-7, the orphan exits' text; RW-5, a price not above 0)",
+   "describes": "RW-5 (choice A): the create-time guard allows a price of 0 or below (the rule before R-92)",
+   "file": "host.py",
+   "find": "                and price > 0 and price <= MAX_PRICE)\n",
+   "replace": "                and price <= MAX_PRICE)\n",
+   "killed_by": "tests/test_gated_78b.py::test_create_refuses_a_missing_non_finite_or_over_ten_dollar_price_and_names_the_78b_pod[olmo2-7b-0-False]"
+  },
+  {
+   "id": "R91F3-m-rw5-a-price-of-zero-is-allowed",
+   "part": "R-91 fix round 3, R-92 (host.py: RX-4, every orphan is stopped; RX-5, the intent before the create call; RX-6, a reply that is not JSON; RX-7, the orphan exits' text; RW-5, a price not above 0)",
+   "describes": "RW-5 (choice A): the create-time guard allows a price of exactly 0 (only a negative price is refused)",
+   "file": "host.py",
+   "find": "                and price > 0 and price <= MAX_PRICE)\n",
+   "replace": "                and price >= 0 and price <= MAX_PRICE)\n",
+   "killed_by": "tests/test_gated_78b.py::test_create_refuses_a_missing_non_finite_or_over_ten_dollar_price_and_names_the_78b_pod[olmo2-7b-0-False]"
+  },
+  {
+   "id": "R91F3-m-rw5-a-negative-price-is-allowed",
+   "part": "R-91 fix round 3, R-92 (host.py: RX-4, every orphan is stopped; RX-5, the intent before the create call; RX-6, a reply that is not JSON; RX-7, the orphan exits' text; RW-5, a price not above 0)",
+   "describes": "RW-5 (choice A): the create-time guard allows a negative price (only 0 is refused)",
+   "file": "host.py",
+   "find": "                and price > 0 and price <= MAX_PRICE)\n",
+   "replace": "                and price != 0 and price <= MAX_PRICE)\n",
+   "killed_by": "tests/test_gated_78b.py::test_create_refuses_a_missing_non_finite_or_over_ten_dollar_price_and_names_the_78b_pod[olmo2-7b--1-False]"
+  },
+  {
+   "id": "R93-m-vm4-price-guard-exit-always-says-stop-confirmed",
+   "part": "R-91 fix round 4, R-93 (host.py: VM-4, a stop that is not confirmed; VM-5, orphans.jsonl line by line; VT-1, a page without pods; VT-2, the recorded caps' writers; VT-3, the later looks; VT-4, the archive; VT-5, a second create; VR-4, runtime.ports in every status)",
+   "describes": "VM-4 (VH1): the price guard's exit text says 'stop confirmed: True' whatever the stop gave",
+   "file": "host.py",
+   "find": "                         f\"stop confirmed: {result['confirmed']}\")\n",
+   "replace": "                         \"stop confirmed: True\")\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f4_a_price_guard_stop_that_is_not_confirmed_says_so_is_recorded_and_the_pod_stays_counted[PROVISIONING-0]"
+  },
+  {
+   "id": "R93-m-vm4-price-guard-stop-recorded-only-when-confirmed",
+   "part": "R-91 fix round 4, R-93 (host.py: VM-4, a stop that is not confirmed; VM-5, orphans.jsonl line by line; VT-1, a page without pods; VT-2, the recorded caps' writers; VT-3, the later looks; VT-4, the archive; VT-5, a second create; VR-4, runtime.ports in every status)",
+   "describes": "VM-4 (VH2): price-guard-stop.json is written only when the guard's stop was confirmed",
+   "file": "host.py",
+   "find": "        save(root / \"price-guard-stop.json\", {\"utc\": now(), \"costPerHr\": price, \"stop\": result})\n",
+   "replace": "        if result[\"confirmed\"]:\n            save(root / \"price-guard-stop.json\", {\"utc\": now(), \"costPerHr\": price, \"stop\": result})\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f4_a_price_guard_stop_that_is_not_confirmed_says_so_is_recorded_and_the_pod_stays_counted[PROVISIONING-0]"
+  },
+  {
+   "id": "R93-m-vm4-an-accepted-stop-action-counts-as-confirmed",
+   "part": "R-91 fix round 4, R-93 (host.py: VM-4, a stop that is not confirmed; VM-5, orphans.jsonl line by line; VT-1, a page without pods; VT-2, the recorded caps' writers; VT-3, the later looks; VT-4, the archive; VT-5, a second create; VR-4, runtime.ports in every status)",
+   "describes": "VM-4 (VH30): an orphan exit counts a stop as confirmed when its action was accepted (200), not only when EXITED was read",
+   "file": "host.py",
+   "find": "    confirmed = sum(1 for stop in stops if stop.get(\"confirmed\") is True)\n",
+   "replace": "    confirmed = sum(1 for stop in stops if stop.get(\"confirmed\") is True or stop.get(\"status\") == 200)\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f4_an_orphan_stop_that_v2_accepts_but_never_confirms_is_not_counted_as_confirmed"
+  },
+  {
+   "id": "R93-m-vm5-orphans-jsonl-not-flushed-after-each-line",
+   "part": "R-91 fix round 4, R-93 (host.py: VM-4, a stop that is not confirmed; VM-5, orphans.jsonl line by line; VT-1, a page without pods; VT-2, the recorded caps' writers; VT-3, the later looks; VT-4, the archive; VT-5, a second create; VR-4, runtime.ports in every status)",
+   "describes": "VM-5: orphans.jsonl is written when the last stop ends, not after each pod's stop (the flush is dropped)",
+   "file": "host.py",
+   "find": "            handle.flush()                       # R-93 (VM-5): this pod's line is on disk before the next pod's stop\n",
+   "replace": "",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f4_each_orphans_line_is_on_disk_before_the_next_pods_stop_starts"
+  },
+  {
+   "id": "R93-m-vm8-the-kit-folder-read-last-gives-the-cap",
+   "part": "R-91 fix round 4, R-93 (budget.py: VM-8, one pod id in two kit folders; VR-9, the lock; VT-6, an intent's cap above 15 h; VT-7, the check's price; VT-9, this kit's own folder; VT-10, the count goes on after a stopped pod)",
+   "describes": "VM-8: a pod id recorded in two kit folders takes the cap of the folder that sorts last (the rule before R-93), not the later cap",
+   "file": "budget.py",
+   "find": "            if earlier is None or dt.datetime.fromisoformat(cap) > dt.datetime.fromisoformat(earlier):\n",
+   "replace": "            if True:\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f4_a_pod_id_recorded_in_two_kit_folders_keeps_the_later_cap"
+  },
+  {
+   "id": "R93-m-vm8-the-kit-folder-read-first-gives-the-cap",
+   "part": "R-91 fix round 4, R-93 (budget.py: VM-8, one pod id in two kit folders; VR-9, the lock; VT-6, an intent's cap above 15 h; VT-7, the check's price; VT-9, this kit's own folder; VT-10, the count goes on after a stopped pod)",
+   "describes": "VM-8: a pod id recorded in two kit folders takes the cap of the folder that sorts first, not the later cap",
+   "file": "budget.py",
+   "find": "            if earlier is None or dt.datetime.fromisoformat(cap) > dt.datetime.fromisoformat(earlier):\n",
+   "replace": "            if earlier is None:\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f4_a_pod_id_recorded_in_two_kit_folders_keeps_the_later_cap"
+  },
+  {
+   "id": "R93-m-vr9-budget-lock-is-shared-not-exclusive",
+   "part": "R-91 fix round 4, R-93 (budget.py: VM-8, one pod id in two kit folders; VR-9, the lock; VT-6, an intent's cap above 15 h; VT-7, the check's price; VT-9, this kit's own folder; VT-10, the count goes on after a stopped pod)",
+   "describes": "VR-9 (VB02): budget.lock() takes a shared lock: two launches can both hold it and both pass on the same free balance",
+   "file": "budget.py",
+   "find": "        fcntl.flock(handle, fcntl.LOCK_EX)\n",
+   "replace": "        fcntl.flock(handle, fcntl.LOCK_SH)\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f4_the_budget_lock_is_exclusive_and_is_released"
+  },
+  {
+   "id": "R93-m-vr9-budget-lock-takes-no-lock",
+   "part": "R-91 fix round 4, R-93 (budget.py: VM-8, one pod id in two kit folders; VR-9, the lock; VT-6, an intent's cap above 15 h; VT-7, the check's price; VT-9, this kit's own folder; VT-10, the count goes on after a stopped pod)",
+   "describes": "VR-9 (VB03): budget.lock() opens the file and takes no lock",
+   "file": "budget.py",
+   "find": "        fcntl.flock(handle, fcntl.LOCK_EX)\n",
+   "replace": "        pass\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f4_the_budget_lock_is_exclusive_and_is_released"
+  },
+  {
+   "id": "R93-m-vr9-account-query-drops-spend-limit",
+   "part": "R-91 fix round 4, R-93 (account.py: VT-8, running is the budget's rule; VR-9, the query's fields)",
+   "describes": "VR-9 (VA01): account.py asks GraphQL for the balance without spendLimit",
+   "file": "account.py",
+   "find": "clientBalance currentSpendPerHr spendLimit",
+   "replace": "clientBalance currentSpendPerHr",
+   "killed_by": "tests/test_gated_78b.py::test_r91_account_lists_the_pods_the_same_way_and_prints_the_same_summary_fields"
+  },
+  {
+   "id": "R93-m-vr4-runtime-ports-read-only-while-running",
+   "part": "R-91 fix round 4, R-93 (host.py: VM-4, a stop that is not confirmed; VM-5, orphans.jsonl line by line; VT-1, a page without pods; VT-2, the recorded caps' writers; VT-3, the later looks; VT-4, the archive; VT-5, a second create; VR-4, runtime.ports in every status)",
+   "describes": "VR-4: runtime.ports[] is read only while the status is RUNNING (R-93 decided against this change: a stopped pod keeps its last address in the record, as the v1 records did)",
+   "file": "host.py",
+   "find": "        if (isinstance(item, dict) and is_port(item.get(\"private\")) and item[\"private\"] == 22\n",
+   "replace": "        if (pod.get(\"status\") == \"RUNNING\" and isinstance(item, dict) and is_port(item.get(\"private\")) and item[\"private\"] == 22\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_record_of_gives_the_kits_record_keys_each_from_its_v2_field"
+  },
+  {
+   "id": "R93-m-vt1-a-page-without-pods-is-an-empty-page",
+   "part": "R-91 fix round 4, R-93 (host.py: VM-4, a stop that is not confirmed; VM-5, orphans.jsonl line by line; VT-1, a page without pods; VT-2, the recorded caps' writers; VT-3, the later looks; VT-4, the archive; VT-5, a second create; VR-4, runtime.ports in every status)",
+   "describes": "VT-1 (b04): a 200 page whose 'pods' is missing or null is read as a page without pods (an account without pods)",
+   "file": "host.py",
+   "find": "        pods = body.get(\"pods\") if isinstance(body, dict) and not isinstance(body, Failure) else None\n",
+   "replace": "        pods = (body.get(\"pods\") or []) if isinstance(body, dict) and not isinstance(body, Failure) else None\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_a_listing_that_is_not_complete_refuses_and_never_gives_a_shorter_list[no pods key]"
+  },
+  {
+   "id": "R93-m-vt2-pod-json-cap-is-the-create-time",
+   "part": "R-91 fix round 4, R-93 (host.py: VM-4, a stop that is not confirmed; VM-5, orphans.jsonl line by line; VT-1, a page without pods; VT-2, the recorded caps' writers; VT-3, the later looks; VT-4, the archive; VT-5, a second create; VR-4, runtime.ports in every status)",
+   "describes": "VT-2 (a21): pod.json's cap_stop_utc is the time of the create, not the stop timer's cap (the budget then reads a cap that has passed)",
+   "file": "host.py",
+   "find": "\"created_utc\": now(), \"cap_stop_utc\": settings[\"cap_stop_utc\"]}",
+   "replace": "\"created_utc\": now(), \"cap_stop_utc\": now()}",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f4_a_created_pods_record_holds_the_stop_timers_cap_and_the_budget_counts_to_it"
+  },
+  {
+   "id": "R93-m-vt2-extend-cap-writes-the-new-stop-under-another-key",
+   "part": "R-91 fix round 4, R-93 (host.py: VM-4, a stop that is not confirmed; VM-5, orphans.jsonl line by line; VT-1, a page without pods; VT-2, the recorded caps' writers; VT-3, the later looks; VT-4, the archive; VT-5, a second create; VR-4, runtime.ports in every status)",
+   "describes": "VT-2 (a19): host.py extend-cap writes cap-override.json without stop_at_utc (the key budget.py reads): the budget counts the extended pod to its first cap only",
+   "file": "host.py",
+   "find": "\"stop_at_utc\": line[\"stop_at_utc\"], \"added_hours\": round(added_h, 4),",
+   "replace": "\"stop_utc\": line[\"stop_at_utc\"], \"added_hours\": round(added_h, 4),",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f4_an_extension_written_by_extend_cap_is_the_cap_the_budget_counts"
+  },
+  {
+   "id": "R93-m-vt3-create-finds-its-pod-at-the-first-look-only",
+   "part": "R-91 fix round 4, R-93 (host.py: VM-4, a stop that is not confirmed; VM-5, orphans.jsonl line by line; VT-1, a page without pods; VT-2, the recorded caps' writers; VT-3, the later looks; VT-4, the archive; VT-5, a second create; VR-4, runtime.ports in every status)",
+   "describes": "VT-3 (a09): a create whose reply failed lists the pods three times but takes a pod from the FIRST look only",
+   "file": "host.py",
+   "find": "            found = named_pods(host)\n            if found:\n",
+   "replace": "            found = [p for p in named_pods(host) if _ == 0]\n            if found:\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f4_a_pod_that_shows_only_at_a_later_look_after_a_failed_create_is_stopped[2]"
+  },
+  {
+   "id": "R93-m-vt4-earlier-attempt-archived-before-the-listing",
+   "part": "R-91 fix round 4, R-93 (host.py: VM-4, a stop that is not confirmed; VM-5, orphans.jsonl line by line; VT-1, a page without pods; VT-2, the recorded caps' writers; VT-3, the later looks; VT-4, the archive; VT-5, a second create; VR-4, runtime.ports in every status)",
+   "describes": "VT-4 (a10): reconcile archives the earlier attempt's records BEFORE the listing (a listing that fails then leaves no intent for the budget to count)",
+   "file": "host.py",
+   "find": "    found = named_pods(host)\n    if found:                                    # review fixes 11 and 19",
+   "replace": "    archive_attempt(root)\n    found = named_pods(host)\n    if found:                                    # review fixes 11 and 19",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f4_an_earlier_attempts_records_are_renamed_only_after_a_listing_without_the_pod"
+  },
+  {
+   "id": "R93-m-vt4-earlier-attempt-never-archived",
+   "part": "R-91 fix round 4, R-93 (host.py: VM-4, a stop that is not confirmed; VM-5, orphans.jsonl line by line; VT-1, a page without pods; VT-2, the recorded caps' writers; VT-3, the later looks; VT-4, the archive; VT-5, a second create; VR-4, runtime.ports in every status)",
+   "describes": "VT-4 (a11): archive_attempt renames nothing (the next create writes over the earlier attempt's records)",
+   "file": "host.py",
+   "find": "    for name in (\"create-intent.json\", \"create-result.json\", \"timer-settings.json\"):\n",
+   "replace": "    for name in ():\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f4_an_earlier_attempts_records_are_renamed_only_after_a_listing_without_the_pod"
+  },
+  {
+   "id": "R93-m-vt5-a-second-create-is-not-refused",
+   "part": "R-91 fix round 4, R-93 (host.py: VM-4, a stop that is not confirmed; VM-5, orphans.jsonl line by line; VT-1, a page without pods; VT-2, the recorded caps' writers; VT-3, the later looks; VT-4, the archive; VT-5, a second create; VR-4, runtime.ports in every status)",
+   "describes": "VT-5 (x01): reconcile does not refuse a host that has pod.json already (its running pod is then stopped as an orphan)",
+   "file": "host.py",
+   "find": "    if (root / \"pod.json\").exists():\n        raise SystemExit(\"a pod was already created for this host; reconcile before creating another\")\n",
+   "replace": "    if False:\n        raise SystemExit(\"a pod was already created for this host; reconcile before creating another\")\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f4_a_host_that_has_a_pod_record_is_refused_before_any_call"
+  },
+  {
+   "id": "R93-m-vt6-intent-cap-above-fifteen-hours-counts-fifteen",
+   "part": "R-91 fix round 4, R-93 (budget.py: VM-8, one pod id in two kit folders; VR-9, the lock; VT-6, an intent's cap above 15 h; VT-7, the check's price; VT-9, this kit's own folder; VT-10, the count goes on after a stopped pod)",
+   "describes": "VT-6 (a12): a create intent whose cap is more than 15 h ahead counts for 15 h only",
+   "file": "budget.py",
+   "find": "            hours = hours if hours > 0 else 0.0\n",
+   "replace": "            hours = min(hours, CAP_FALLBACK_H) if hours > 0 else 0.0\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f4_a_create_intent_counts_until_its_cap_also_above_fifteen_hours"
+  },
+  {
+   "id": "R93-m-vt7-check-ignores-its-price-argument",
+   "part": "R-91 fix round 4, R-93 (budget.py: VM-8, one pod id in two kit folders; VR-9, the lock; VT-6, an intent's cap above 15 h; VT-7, the check's price; VT-9, this kit's own folder; VT-10, the count goes on after a stopped pod)",
+   "describes": "VT-7 (a14): budget.py check HOURS PRICE counts the new pod at the planning price, whatever PRICE is",
+   "file": "budget.py",
+   "find": "        need = hours * price\n",
+   "replace": "        need = hours * PLANNING_PRICE\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f4_the_check_counts_the_new_pod_at_the_price_it_is_given[3.7-43.0-0]"
+  },
+  {
+   "id": "R93-m-vt9-this-kits-folder-only-by-the-glob",
+   "part": "R-91 fix round 4, R-93 (budget.py: VM-8, one pod id in two kit folders; VR-9, the lock; VT-6, an intent's cap above 15 h; VT-7, the check's price; VT-9, this kit's own folder; VT-10, the count goes on after a stopped pod)",
+   "describes": "VT-9 (b15): kit_folders() holds this kit's own folder only when its name matches KITS_GLOB",
+   "file": "budget.py",
+   "find": "    folders = {HERE.resolve()}\n",
+   "replace": "    folders = set()\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f4_a_kit_folder_whose_name_matches_no_pattern_still_reads_its_own_hosts"
+  },
+  {
+   "id": "R93-m-vt10-a-stopped-pod-ends-the-count",
+   "part": "R-91 fix round 4, R-93 (budget.py: VM-8, one pod id in two kit folders; VR-9, the lock; VT-6, an intent's cap above 15 h; VT-7, the check's price; VT-9, this kit's own folder; VT-10, the count goes on after a stopped pod)",
+   "describes": "VT-10 (b01): the first EXITED or TERMINATED pod of the listing ends the count (pods listed after it are left out)",
+   "file": "budget.py",
+   "find": "        if not counts_as_running(p.get(\"desiredStatus\")):\n            continue\n",
+   "replace": "        if not counts_as_running(p.get(\"desiredStatus\")):\n            break\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_the_budget_counts_every_pod_whose_status_is_not_exited_or_terminated[PROVISIONING-True]"
+  },
+  {
+   "id": "R93-m-vt8-account-shows-a-deleted-pod-as-running",
+   "part": "R-91 fix round 4, R-93 (account.py: VT-8, running is the budget's rule; VR-9, the query's fields)",
+   "describes": "VT-8 (b14): account.py's running list leaves out EXITED only (a TERMINATED pod is shown as running)",
+   "file": "account.py",
+   "find": "running = [r for r in rows if budget.counts_as_running(r[\"status\"])] if listed else None\n",
+   "replace": "running = [r for r in rows if r[\"status\"] != \"EXITED\"] if listed else None\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f4_accounts_running_list_is_the_budgets_rule_for_every_status"
+  },
+  {
+   "id": "R94-m-vx2-orphans-line-flushed-only-when-its-stop-is-confirmed",
+   "part": "R-91 fix round 5, R-94 (host.py: VX-2, the flush of an orphan's line does not depend on its stop)",
+   "describes": "VX-2 (the re-verifier's VX-m-h2): only the line of a CONFIRMED stop is flushed (the line of a stop that is not confirmed, the slow case, waits for the end)",
+   "file": "host.py",
+   "find": "            handle.flush()                       # R-93 (VM-5): this pod's line is on disk before the next pod's stop\n",
+   "replace": "            if stops[-1][\"confirmed\"]:\n                handle.flush()\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f5_the_line_of_a_stop_that_is_not_confirmed_is_on_disk_before_the_next_pods_stop_starts"
+  },
+  {
+   "id": "R94-m-vx3-two-caps-of-one-pod-id-compared-as-text",
+   "part": "R-91 fix round 5, R-94 (budget.py: VX-3, two caps of one pod id are compared as times; VX-4, a cap that cannot be compared refuses)",
+   "describes": "VX-3 (the re-verifier's VX-m-b2): the two caps of one pod id are compared as text, not as times (a cap written with another UTC offset can be the later text and the earlier time)",
+   "file": "budget.py",
+   "find": "            if earlier is None or dt.datetime.fromisoformat(cap) > dt.datetime.fromisoformat(earlier):\n",
+   "replace": "            if earlier is None or cap > earlier:\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f4_a_pod_id_recorded_in_two_kit_folders_keeps_the_later_cap"
+  },
+  {
+   "id": "R94-m-vx4-a-cap-that-cannot-be-compared-is-skipped",
+   "part": "R-91 fix round 5, R-94 (budget.py: VX-3, two caps of one pod id are compared as times; VX-4, a cap that cannot be compared refuses)",
+   "describes": "VX-4: the change R-94 decided AGAINST (catch the two errors and keep the cap that can be compared): a pod id in two kit folders with a cap that is no time with a zone no longer makes the guard refuse",
+   "file": "budget.py",
+   "find": "            earlier = out.get(rec[\"id\"])                # R-93 (VM-8): the same pod id in another kit folder\n            if earlier is None or dt.datetime.fromisoformat(cap) > dt.datetime.fromisoformat(earlier):\n                out[rec[\"id\"]] = cap\n",
+   "replace": "            earlier = out.get(rec[\"id\"])                # R-93 (VM-8): the same pod id in another kit folder\n            try:\n                later_cap = earlier is None or dt.datetime.fromisoformat(cap) > dt.datetime.fromisoformat(earlier)\n            except (TypeError, ValueError):\n                later_cap = False\n            if later_cap:\n                out[rec[\"id\"]] = cap\n",
+   "killed_by": "tests/test_gated_78b.py::test_r91_f5_one_pod_id_in_two_kit_folders_with_a_cap_that_is_no_time_with_a_zone_makes_the_guard_refuse[RUNNING-no zone-bad cap read first]"
+  }
+ ]
+}

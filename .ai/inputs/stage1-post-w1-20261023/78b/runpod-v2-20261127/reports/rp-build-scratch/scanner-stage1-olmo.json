@@ -1,0 +1,2089 @@
+{
+  "root": "/private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/ws-rp/runkit/stage1-olmo",
+  "scope": "rest",
+  "counts": {
+    "v1": 15,
+    "graphql": 4,
+    "v1-field": 49,
+    "indirect": 58
+  },
+  "files_needing_migration": [
+    "account.py",
+    "backup_records_stage1.py",
+    "budget.py",
+    "host.py",
+    "judge_units_stage1.py",
+    "plan_tool.py",
+    "seal.py",
+    "status.py",
+    "tests/test_stage1_judge_route.py",
+    "tests/test_stage1_runkit.py"
+  ],
+  "kept_on_purpose": [],
+  "marked_false_positive": [],
+  "prose_only": [
+    "README.md",
+    "backup_records_stage1.py",
+    "host.py",
+    "plan_tool.py",
+    "seal.py",
+    "stage1_rules.py",
+    "tests/test_stage1_runkit.py"
+  ],
+  "already_v2": [],
+  "job_api_leave_alone": [],
+  "hits": [
+    {
+      "prose": true,
+      "file": "README.md",
+      "line": 392,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "judge-completion record names HarmBench until `judges/BLOCK/pods/TAG/fetched/out/` (TAG: the record's HarmBench tag)",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "account.py",
+      "line": 27,
+      "generation": "graphql",
+      "resource": "endpoint",
+      "match": "api.runpod.io/graphql",
+      "text": "s1, me = call(\"POST\", \"https://api.runpod.io/graphql\", {\"query\": \"query { myself { clientBalance currentSpendPerHr spendLimit } }\"})",
+      "marker": null,
+      "notes": [
+        "GraphQL endpoint. \u2192 REST v2 https://api.runpod.io/v2",
+        "Account fields (email, clientBalance, currentSpendPerHr) have no REST v2 equivalent \u2014 keep this GraphQL call. If you only use `myself` to reach `pods`/`endpoints`, use GET /v2/pods and GET /v2/serverless instead."
+      ],
+      "matches": [
+        "api.runpod.io/graphql",
+        "myself"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "account.py",
+      "line": 28,
+      "generation": "v1",
+      "resource": "base",
+      "match": "rest.runpod.io/v1",
+      "text": "s2, pods = call(\"GET\", \"https://rest.runpod.io/v1/pods\")",
+      "marker": null,
+      "notes": [
+        "REST v1 base URL. \u2192 https://api.runpod.io/v2",
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "rest.runpod.io/v1",
+        "/pods"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "account.py",
+      "line": 29,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "rows = [{\"name\": p.get(\"name\"), \"status\": p.get(\"desiredStatus\"), \"costPerHr\": p.get(\"costPerHr\"),",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)",
+        "\u2192 `cost`"
+      ],
+      "matches": [
+        "desiredStatus",
+        "costPerHr"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "account.py",
+      "line": 30,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "volumeInGb",
+      "text": "\"volumeInGb\": p.get(\"volumeInGb\")} for p in (pods if isinstance(pods, list) else [])]",
+      "marker": null,
+      "notes": [
+        "\u2192 `mounts.persistent.size`"
+      ],
+      "matches": [
+        "volumeInGb"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "account.py",
+      "line": 32,
+      "generation": "graphql",
+      "resource": "user",
+      "match": "myself",
+      "text": "\"myself\": (me or {}).get(\"data\", {}).get(\"myself\") if isinstance(me, dict) else None, \"pods_status\": s2, \"pods\": rows}",
+      "marker": null,
+      "notes": [
+        "Account fields (email, clientBalance, currentSpendPerHr) have no REST v2 equivalent \u2014 keep this GraphQL call. If you only use `myself` to reach `pods`/`endpoints`, use GET /v2/pods and GET /v2/serverless instead."
+      ],
+      "matches": [
+        "myself"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "account.py",
+      "line": 32,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "\"myself\": (me or {}).get(\"data\", {}).get(\"myself\") if isinstance(me, dict) else None, \"pods_status\": s2, \"pods\": rows}",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "account.py",
+      "line": 35,
+      "generation": "graphql",
+      "resource": "user",
+      "match": "myself",
+      "text": "print(json.dumps({\"myself\": record[\"myself\"], \"pods\": len(rows), \"running\": [(r[\"name\"], r[\"costPerHr\"]) for r in running]}, indent=1))",
+      "marker": null,
+      "notes": [
+        "Account fields (email, clientBalance, currentSpendPerHr) have no REST v2 equivalent \u2014 keep this GraphQL call. If you only use `myself` to reach `pods`/`endpoints`, use GET /v2/pods and GET /v2/serverless instead."
+      ],
+      "matches": [
+        "myself"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "account.py",
+      "line": 35,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "costPerHr",
+      "text": "print(json.dumps({\"myself\": record[\"myself\"], \"pods\": len(rows), \"running\": [(r[\"name\"], r[\"costPerHr\"]) for r in running]}, indent=1))",
+      "marker": null,
+      "notes": [
+        "\u2192 `cost`"
+      ],
+      "matches": [
+        "costPerHr"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "account.py",
+      "line": 35,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "print(json.dumps({\"myself\": record[\"myself\"], \"pods\": len(rows), \"running\": [(r[\"name\"], r[\"costPerHr\"]) for r in running]}, indent=1))",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": true,
+      "file": "backup_records_stage1.py",
+      "line": 28,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "publicIp",
+      "text": "patterns, every publicIp recorded under hosts/, the values of token variables set here); the download-back",
+      "marker": null,
+      "notes": [
+        "\u2192 `runtime.ports[]` (`{private, public, type, ip}`), populated only while RUNNING."
+      ],
+      "matches": [
+        "publicIp"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "backup_records_stage1.py",
+      "line": 347,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "publicIp",
+      "text": "\"\"\"Every publicIp recorded anywhere under hosts/ (pod.json, pod-latest.json, create results, earlier attempts).\"\"\"",
+      "marker": null,
+      "notes": [
+        "\u2192 `runtime.ports[]` (`{private, public, type, ip}`), populated only while RUNNING."
+      ],
+      "matches": [
+        "publicIp"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "backup_records_stage1.py",
+      "line": 353,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "publicIp",
+      "text": "if k == \"publicIp\" and isinstance(v, str) and v.strip():",
+      "marker": null,
+      "notes": [
+        "\u2192 `runtime.ports[]` (`{private, public, type, ip}`), populated only while RUNNING."
+      ],
+      "matches": [
+        "publicIp"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "budget.py",
+      "line": 89,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "costPerHr",
+      "text": "out.append({\"name\": f\"intent:{kit.name}/{intent.parent.name}\", \"costPerHr\": PLANNING_PRICE,",
+      "marker": null,
+      "notes": [
+        "\u2192 `cost`"
+      ],
+      "matches": [
+        "costPerHr"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "budget.py",
+      "line": 104,
+      "generation": "graphql",
+      "resource": "endpoint",
+      "match": "api.runpod.io/graphql",
+      "text": "me = call(\"POST\", \"https://api.runpod.io/graphql\", {\"query\": \"query { myself { clientBalance currentSpendPerHr } }\"})[\"data\"][\"myself\"]",
+      "marker": null,
+      "notes": [
+        "GraphQL endpoint. \u2192 REST v2 https://api.runpod.io/v2",
+        "Account fields (email, clientBalance, currentSpendPerHr) have no REST v2 equivalent \u2014 keep this GraphQL call. If you only use `myself` to reach `pods`/`endpoints`, use GET /v2/pods and GET /v2/serverless instead."
+      ],
+      "matches": [
+        "api.runpod.io/graphql",
+        "myself"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "budget.py",
+      "line": 105,
+      "generation": "v1",
+      "resource": "base",
+      "match": "rest.runpod.io/v1",
+      "text": "pods = call(\"GET\", \"https://rest.runpod.io/v1/pods\") or []",
+      "marker": null,
+      "notes": [
+        "REST v1 base URL. \u2192 https://api.runpod.io/v2",
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "rest.runpod.io/v1",
+        "/pods"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "budget.py",
+      "line": 108,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "if p.get(\"desiredStatus\") != \"RUNNING\":",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "budget.py",
+      "line": 111,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "costPerHr",
+      "text": "running.append({\"name\": p.get(\"name\"), \"costPerHr\": p.get(\"costPerHr\") or 0.0, \"hours_left_upper\": round(hours, 2),",
+      "marker": null,
+      "notes": [
+        "\u2192 `cost`"
+      ],
+      "matches": [
+        "costPerHr"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "budget.py",
+      "line": 112,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "costPerHr",
+      "text": "\"committed_usd\": round(hours * (p.get(\"costPerHr\") or 0.0), 2)})",
+      "marker": null,
+      "notes": [
+        "\u2192 `cost`"
+      ],
+      "matches": [
+        "costPerHr"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "host.py",
+      "line": 16,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "its desiredStatus is EXITED; exit 1 when that cannot be confirmed (review fix 10)",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "host.py",
+      "line": 53,
+      "generation": "v1",
+      "resource": "base",
+      "match": "rest.runpod.io/v1",
+      "text": "REST = \"https://rest.runpod.io/v1\"",
+      "marker": null,
+      "notes": [
+        "REST v1 base URL. \u2192 https://api.runpod.io/v2"
+      ],
+      "matches": [
+        "rest.runpod.io/v1"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "host.py",
+      "line": 74,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "SAFE = (\"id\", \"name\", \"desiredStatus\", \"costPerHr\", \"machineId\", \"lastStartedAt\", \"lastStatusChange\", \"publicIp\",",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)",
+        "\u2192 `cost`",
+        "Removed in v2. Host identity is no longer exposed; `dataCenterId` is the placement field that remains.",
+        "\u2192 `runtime.ports[]` (`{private, public, type, ip}`), populated only while RUNNING."
+      ],
+      "matches": [
+        "desiredStatus",
+        "costPerHr",
+        "machineId",
+        "publicIp"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "host.py",
+      "line": 75,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "containerDiskInGb",
+      "text": "\"portMappings\", \"gpu\", \"volumeInGb\", \"containerDiskInGb\")",
+      "marker": null,
+      "notes": [
+        "\u2192 `disk`",
+        "\u2192 `mounts.persistent.size`",
+        "\u2192 `runtime.ports[]` (`{private, public, type, ip}`), populated only while RUNNING."
+      ],
+      "matches": [
+        "containerDiskInGb",
+        "volumeInGb",
+        "portMappings"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "host.py",
+      "line": 135,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "\"\"\"Stop one pod by id: retry the stop, then read the pod until its desiredStatus is EXITED (never delete).\"\"\"",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "host.py",
+      "line": 139,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods/{pod_id}/stop",
+      "text": "status, _ = api(\"POST\", f\"/pods/{pod_id}/stop\")",
+      "marker": null,
+      "notes": [
+        "\u2192 POST /v2/pods/{id}/action with {\"action\": \"start|stop|restart\"}. v1 `reset` has no direct v2 action."
+      ],
+      "matches": [
+        "/pods/{pod_id}/stop"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "host.py",
+      "line": 146,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "seen = pod.get(\"desiredStatus\") if code == 200 and isinstance(pod, dict) else seen",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "host.py",
+      "line": 150,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "return {\"utc\": now(), \"status\": status, \"attempts\": attempts, \"desiredStatus\": seen, \"confirmed\": seen == \"EXITED\"}",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "host.py",
+      "line": 154,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "status, pods = api(\"GET\", \"/pods\")",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "host.py",
+      "line": 196,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "costPerHr",
+      "text": "MAX_PRICE ($10.00/h); a missing (None), non-numeric, boolean, NaN or infinite costPerHr, or one above the limit, is",
+      "marker": null,
+      "notes": [
+        "\u2192 `cost`"
+      ],
+      "matches": [
+        "costPerHr"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "host.py",
+      "line": 215,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "imageName",
+      "text": "request = {\"name\": name_of(host), \"imageName\": IMAGE, \"gpuTypeIds\": [GPU], \"gpuCount\": 1, \"cloudType\": \"SECURE\",",
+      "marker": null,
+      "notes": [
+        "\u2192 `image`",
+        "\u2192 `gpu.id` (pods, single type) or `gpu.pools` (serverless, pool IDs). v2 takes no fallback list \u2014 see breaking-changes.md.",
+        "\u2192 `gpu.count`",
+        "\u2192 `cloud`"
+      ],
+      "matches": [
+        "imageName",
+        "gpuTypeIds",
+        "gpuCount",
+        "cloudType"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "host.py",
+      "line": 216,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "containerDiskInGb",
+      "text": "\"interruptible\": False, \"containerDiskInGb\": sizes[\"container_disk_gb\"], \"volumeInGb\": sizes[\"volume_gb\"],",
+      "marker": null,
+      "notes": [
+        "\u2192 `disk`",
+        "\u2192 `mounts.persistent.size`",
+        "Removed in v2 \u2014 no equivalent. Drop it or stay on v1/GraphQL for this call."
+      ],
+      "matches": [
+        "containerDiskInGb",
+        "volumeInGb",
+        "interruptible"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "host.py",
+      "line": 217,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "volumeMountPath",
+      "text": "\"volumeMountPath\": \"/workspace\",",
+      "marker": null,
+      "notes": [
+        "\u2192 `mounts.persistent.path` (or `mounts.network[0].path`)"
+      ],
+      "matches": [
+        "volumeMountPath"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "host.py",
+      "line": 218,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "dockerStartCmd",
+      "text": "\"ports\": [\"22/tcp\"], \"supportPublicIp\": True, \"env\": env, \"dockerStartCmd\": settings[\"docker_start_cmd\"]}",
+      "marker": null,
+      "notes": [
+        "\u2192 `args` (a single string). v2 has no separate entrypoint override.",
+        "Removed in v2 \u2014 no equivalent. Drop it or stay on v1/GraphQL for this call."
+      ],
+      "matches": [
+        "dockerStartCmd",
+        "supportPublicIp"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "host.py",
+      "line": 222,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "status, pod = api(\"POST\", \"/pods\", request)",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "host.py",
+      "line": 235,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "costPerHr",
+      "text": "price = pod.get(\"costPerHr\")",
+      "marker": null,
+      "notes": [
+        "\u2192 `cost`"
+      ],
+      "matches": [
+        "costPerHr"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "host.py",
+      "line": 238,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "costPerHr",
+      "text": "save(root / \"price-guard-stop.json\", {\"utc\": now(), \"costPerHr\": price, \"stop\": result})",
+      "marker": null,
+      "notes": [
+        "\u2192 `cost`"
+      ],
+      "matches": [
+        "costPerHr"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "host.py",
+      "line": 256,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "publicIp",
+      "text": "ip, ports = latest.get(\"publicIp\"), latest.get(\"portMappings\") or {}",
+      "marker": null,
+      "notes": [
+        "\u2192 `runtime.ports[]` (`{private, public, type, ip}`), populated only while RUNNING."
+      ],
+      "matches": [
+        "publicIp"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "judge_units_stage1.py",
+      "line": 604,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "costPerHr",
+      "text": "cost = round(minutes / 60 * float(pod[\"costPerHr\"]), 2)",
+      "marker": null,
+      "notes": [
+        "\u2192 `cost`"
+      ],
+      "matches": [
+        "costPerHr"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "judge_units_stage1.py",
+      "line": 609,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "\"stop_confirmed\": _scalar(stop.get(\"confirmed\")), \"desiredStatus\": _scalar(stop.get(\"desiredStatus\")),",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "judge_units_stage1.py",
+      "line": 615,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "costPerHr",
+      "text": "\"costPerHr\": _scalar(pod.get(\"costPerHr\")), \"pod_minutes\": minutes, \"cost_usd\": cost}",
+      "marker": null,
+      "notes": [
+        "\u2192 `cost`"
+      ],
+      "matches": [
+        "costPerHr"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "plan_tool.py",
+      "line": 1162,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "\"pods\": \"the LN-12 pod (the retrain and its re-score on one pod)\",",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "plan_tool.py",
+      "line": 1403,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "entry = {\"role\": role, \"part\": PLAN_ROLE_PART[role], \"type\": \"hosts\", \"pods\": []}",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "plan_tool.py",
+      "line": 1407,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "entry[\"pods\"].append({\"judge\": j[\"judge\"], \"arms\": j[\"arms\"], \"answers\": j[\"answers\"],",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "plan_tool.py",
+      "line": 1419,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "entry[\"pods\"].append({\"deal\": i, \"cap_hours\": max(c for c, _ in per),",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "plan_tool.py",
+      "line": 1426,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "entry[\"pods\"].append({\"cap_hours\": max(p[\"cap_hours\"] for p in per),",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "plan_tool.py",
+      "line": 1442,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "return rules.funding_need_usd([[{\"cap_hours\": p[\"cap_hours\"], \"spend_usd\": p[\"spend_usd\"]} for p in x[\"pods\"]]",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "plan_tool.py",
+      "line": 1443,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "for x in launches if x[\"pods\"]], rules.CONTINGENCY_FACTOR)",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "plan_tool.py",
+      "line": 1542,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "used = [{\"pods\": set(), \"jobs\": {}} for _ in plan_part]",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "plan_tool.py",
+      "line": 1553,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "for pod in a[\"pods\"]:",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "plan_tool.py",
+      "line": 1559,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "free = [i for i in range(len(p[\"pods\"])) if i not in used[jj][\"pods\"]]",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "plan_tool.py",
+      "line": 1560,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "got = _match(a[\"pods\"], [p[\"pods\"][i] for i in free], _pod_ok)",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "plan_tool.py",
+      "line": 1563,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "used[jj][\"pods\"] |= {free[j] for j in got.values()}",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "plan_tool.py",
+      "line": 1590,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "out.append({\"type\": \"judge\", \"pods\": [{\"judge\": j[\"judge\"], \"arms\": j[\"arms\"], \"cap_hours\": j[\"cap_hours\"],",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "plan_tool.py",
+      "line": 1600,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "out.append({\"type\": \"deal\" if pods and all(dealt) else \"hosts\", \"pods\": pods})",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "plan_tool.py",
+      "line": 1680,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "[{\"cap_hours\": p[\"cap_hours\"], \"spend_usd\": p[\"spend_usd\"]} for p in x[\"pods\"]]",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "plan_tool.py",
+      "line": 1681,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "for x in rest_launches(plan, frozen, doc, last) if x[\"pods\"]], rules.CONTINGENCY_FACTOR)",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "plan_tool.py",
+      "line": 1726,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "out[name] = {\"launches\": [{\"role\": x[\"role\"], \"pods\": [",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "plan_tool.py",
+      "line": 1727,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "{k: (round(v, 6) if isinstance(v, float) else v) for k, v in p.items()} for p in x[\"pods\"]]}",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "plan_tool.py",
+      "line": 1728,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "for x in launches if x[\"pods\"]],",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "plan_tool.py",
+      "line": 2851,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "\"pods\": sum(len(x.get(\"hosts\", [])) for x in built[\"launches\"])}",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "plan_tool.py",
+      "line": 2863,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "out = {\"planned\": parts, \"this\": block, \"later\": {p: {\"sha256\": x[\"sha256\"], \"pods\": x[\"pods\"]}",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "plan_tool.py",
+      "line": 2895,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "rest = [[{\"cap_hours\": p[\"cap_hours\"], \"spend_usd\": p[\"spend_usd\"]} for p in x[\"pods\"]]",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "plan_tool.py",
+      "line": 2896,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "for x in (plan_a[\"rest\"] if plan_a else []) if x[\"pods\"]]",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "plan_tool.py",
+      "line": 2903,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "summary = {\"block\": block, \"funding_block\": group, \"branch\": built[\"branch\"], \"pods\": pods,",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "plan_tool.py",
+      "line": 2911,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "\"rest\": [{\"role\": x[\"role\"], \"pods\": [{\"cap_hours\": p[\"cap_hours\"], \"spend_usd\": round(p[\"spend_usd\"], 6),",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "plan_tool.py",
+      "line": 2912,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "\"unmeasured\": p[\"unmeasured\"]} for p in x[\"pods\"]]}",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "plan_tool.py",
+      "line": 3066,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "return {\"block\": block, \"plan\": code, \"pods\": [[f\"{a}@{s}\" for a, s in p] for p in pods]}",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": true,
+      "file": "plan_tool.py",
+      "line": 4180,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "\"\"\"The operator's record that ``host.py get HOST`` read desiredStatus EXITED after the log's last record.\"\"\"",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "plan_tool.py",
+      "line": 4194,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "if latest.get(\"desiredStatus\") != \"EXITED\":",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "plan_tool.py",
+      "line": 4205,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "mac.operator_action({\"action\": \"confirm-stopped\", \"host\": host, \"desiredStatus\": \"EXITED\",",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "seal.py",
+      "line": 40,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "(scripts/stage1_s1/reading_input/hb.py) reads it from the sealed folder: judges/BLOCK/pods/TAG/fetched/out/ (TAG: the",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "seal.py",
+      "line": 73,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "\"\"\"GB4: why judges/BLOCK/pods/TAG/fetched/out/ does not hold HarmBench's run record and label cache as the HB",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "seal.py",
+      "line": 76,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "out, where = JUDGES / block / \"pods\" / e[\"tag\"] / \"fetched\" / \"out\", f\"judges/{block}/pods/{e['tag']}/fetched/out\"",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": true,
+      "file": "seal.py",
+      "line": 162,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "utc, desiredStatus, confirmed) at or after its creation, or None. A stopped kit pod is never restarted, so its time",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "seal.py",
+      "line": 213,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "costPerHr",
+      "text": "cost += hrs * (pod.get(\"costPerHr\") or 0)",
+      "marker": null,
+      "notes": [
+        "\u2192 `cost`"
+      ],
+      "matches": [
+        "costPerHr"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "stage1_rules.py",
+      "line": 162,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "gpuTypeIds",
+      "text": "# create request's only gpuTypeIds entry; a test compares them). record-judges checks each launch result's",
+      "marker": null,
+      "notes": [
+        "\u2192 `gpu.id` (pods, single type) or `gpu.pools` (serverless, pool IDs). v2 takes no fallback list \u2014 see breaking-changes.md."
+      ],
+      "matches": [
+        "gpuTypeIds"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "status.py",
+      "line": 23,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "costPerHr",
+      "text": "cost += hours * (pod.get(\"costPerHr\") or 0)",
+      "marker": null,
+      "notes": [
+        "\u2192 `cost`"
+      ],
+      "matches": [
+        "costPerHr"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_round33.py",
+      "line": 107,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "out = w.root / \"judges\" / \"B\" / \"pods\" / HB_TAG / \"fetched\" / \"out\"",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_round33.py",
+      "line": 152,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "run_record = w.root / \"judges\" / \"B\" / \"pods\" / HB_TAG / \"fetched\" / \"out\" / \"run-record.json\"",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_round33.py",
+      "line": 170,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "assert not (w.root / \"judges\" / \"B\" / \"pods\").exists() and \"B\" in w.plan()[\"seals\"]",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_round34.py",
+      "line": 263,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "assert dry[\"pods\"] == [{\"launch\": 0, \"cap_hours\": 1.5, \"guard_usd\": 8.78, \"counted\": 0,",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_round35.py",
+      "line": 370,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "assert dry[\"pods\"] == [{\"launch\": 0, \"cap_hours\": 5.75, \"guard_usd\": 16.64, \"counted\": 3,",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_round35.py",
+      "line": 395,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "assert w.tool.deal_command(\"P\", None) == {\"block\": \"P\", \"plan\": \"A\", \"pods\": [",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_stage1_judge_route.py",
+      "line": 399,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "\"stop\": {\"confirmed\": True, \"desiredStatus\": \"EXITED\", \"utc\": \"2026-10-27T08:31:00+00:00\"},",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_stage1_judge_route.py",
+      "line": 408,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "costPerHr",
+      "text": "\"costPerHr\": 1.79}))",
+      "marker": null,
+      "notes": [
+        "\u2192 `cost`"
+      ],
+      "matches": [
+        "costPerHr"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_stage1_runkit.py",
+      "line": 311,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "\"stop\": {\"confirmed\": True, \"desiredStatus\": \"EXITED\", \"utc\": \"2026-10-27T08:40:00+00:00\"},",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": true,
+      "file": "tests/test_stage1_runkit.py",
+      "line": 334,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "from tmp/judge-pod/TAG/fetched/out/ to judges/BLOCK/pods/TAG/fetched/out/ (the tags file_judges writes).\"\"\"",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_stage1_runkit.py",
+      "line": 338,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "self.root / \"judges\" / block / \"pods\" / tag / \"fetched\" / \"out\"",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_stage1_runkit.py",
+      "line": 715,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "if (method, path) == (\"GET\", \"/pods\"):",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_stage1_runkit.py",
+      "line": 717,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "if (method, path) == (\"POST\", \"/pods\"):",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_stage1_runkit.py",
+      "line": 718,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "pod = {\"id\": \"pod-synthetic\", \"name\": payload[\"name\"], \"desiredStatus\": \"RUNNING\"}",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_stage1_runkit.py",
+      "line": 719,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "costPerHr",
+      "text": "return 201, pod if price is ABSENT else {**pod, \"costPerHr\": price}",
+      "marker": null,
+      "notes": [
+        "\u2192 `cost`"
+      ],
+      "matches": [
+        "costPerHr"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_stage1_runkit.py",
+      "line": 722,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "return 200, {\"desiredStatus\": \"EXITED\"}",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_stage1_runkit.py",
+      "line": 751,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "assert (\"POST\", \"/pods/pod-synthetic/stop\", None) in calls",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)",
+        "\u2192 POST /v2/pods/{id}/action with {\"action\": \"start|stop|restart\"}. v1 `reset` has no direct v2 action."
+      ],
+      "matches": [
+        "/pods",
+        "/pods/pod-synthetic/stop"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_stage1_runkit.py",
+      "line": 752,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "names = [c[2] for c in calls if c[:2] == (\"POST\", \"/pods\")]",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)"
+      ],
+      "matches": [
+        "/pods"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_stage1_runkit.py",
+      "line": 911,
+      "generation": "v1",
+      "resource": "pod",
+      "match": "/pods",
+      "text": "assert (\"POST\", \"/pods/pod-synthetic/stop\", None) in calls",
+      "marker": null,
+      "notes": [
+        "v1 /pods \u2192 /v2/pods (response is now {\"pods\": [...]}, not a bare array)",
+        "\u2192 POST /v2/pods/{id}/action with {\"action\": \"start|stop|restart\"}. v1 `reset` has no direct v2 action."
+      ],
+      "matches": [
+        "/pods",
+        "/pods/pod-synthetic/stop"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_stage1_runkit.py",
+      "line": 1512,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "write_json(w.root / \"hosts\" / \"a-2\" / \"pod-latest.json\", {\"desiredStatus\": \"EXITED\",",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_stage1_runkit.py",
+      "line": 1516,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "write_json(w.root / \"hosts\" / \"a-2\" / \"pod-latest.json\", {\"desiredStatus\": \"EXITED\",",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_stage1_runkit.py",
+      "line": 1766,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "assert out[\"dry_run\"] is True and [p[\"cap_hours\"] for p in out[\"pods\"]] == [",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_stage1_runkit.py",
+      "line": 1770,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "pods = json.loads(capsys.readouterr().out)[\"pods\"]",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_stage1_runkit.py",
+      "line": 1869,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "unmeasured = {k for x in out[\"block_a_plan\"][\"rest\"] for p in x[\"pods\"] for k in p[\"unmeasured\"]}",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_stage1_runkit.py",
+      "line": 1941,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "pods = write_json(w.root / \"judges\" / \"A\" / \"pods\" / \"s1a-harmbench-1\" / \"bundle-record.json\", {\"tag\": \"t\"})",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_stage1_runkit.py",
+      "line": 2876,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "assert w.tool.plan_launches(w.tool.load(), doc)[1][\"pods\"][0][\"cap_hours\"] == 3.25",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_stage1_runkit.py",
+      "line": 3269,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "assert w.tool.plan_launches(w.tool.load(), lead)[1][\"pods\"][0][\"cap_hours\"] == 3.75",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_stage1_runkit.py",
+      "line": 3275,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "assert w.init(\"cert\", [{\"hosts\": [[CERT_POD[2], CERT_POD[0], CERT_POD[1]]]}])[\"pods\"][0][\"cap_hours\"] == 3.75",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_stage1_runkit.py",
+      "line": 3337,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "plan = [{\"part\": \"A\", \"type\": \"hosts\", \"jobs\": {k1: 1, k2: 1}, \"pods\": [{\"cap_hours\": 3.0, \"spend_usd\": 1.0},",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_stage1_runkit.py",
+      "line": 3339,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "{\"part\": \"A\", \"type\": \"deal\", \"pods\": [{\"deal\": 0, \"cap_hours\": 7.5, \"spend_usd\": 10.0},",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_stage1_runkit.py",
+      "line": 3341,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "{\"part\": \"A\", \"type\": \"judge\", \"pods\": [{\"judge\": \"granite\", \"arms\": 26, \"cap_hours\": 1.5,",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_stage1_runkit.py",
+      "line": 3343,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "hosts = lambda *pods: {\"type\": \"hosts\", \"pods\": [{\"jobs\": j, \"cap_hours\": cap, \"spend_usd\": s, \"deal\": None}",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_stage1_runkit.py",
+      "line": 3345,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "deal = lambda *idx: {\"type\": \"deal\", \"pods\": [{\"deal\": i, \"cap_hours\": 7.5, \"spend_usd\": 10.0, \"jobs\": []}",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_stage1_runkit.py",
+      "line": 3347,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "judge = lambda kind, arms: {\"type\": \"judge\", \"pods\": [{\"judge\": kind, \"arms\": arms, \"cap_hours\": 1.5,",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_stage1_runkit.py",
+      "line": 3357,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "[deal(0, 1, 1)], [{\"type\": \"deal\", \"pods\": [{\"deal\": 2, \"cap_hours\": 1.0, \"spend_usd\": 1.0}]}],",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_stage1_runkit.py",
+      "line": 3375,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "assert [(p[\"cap_hours\"], round(p[\"spend_usd\"], 9)) for p in frozen[3][\"pods\"]] == [",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_stage1_runkit.py",
+      "line": 3690,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "plan = [{\"part\": \"A\", \"type\": \"hosts\", \"jobs\": {k1: 1}, \"pods\": [{\"cap_hours\": 3.0, \"spend_usd\": 1.0},",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_stage1_runkit.py",
+      "line": 3692,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "hosts = lambda *pods: {\"type\": \"hosts\", \"pods\": [{\"jobs\": j, \"cap_hours\": cap, \"spend_usd\": s, \"deal\": None}",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_stage1_runkit.py",
+      "line": 3712,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "ln12 = [x for x in rep[\"full\"][\"launches\"] if x[\"role\"] == \"ln12\"][0][\"pods\"][0]",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_stage1_runkit.py",
+      "line": 3838,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "assert [x[\"pods\"][0][\"cap_hours\"] for x in frozen if x[\"role\"] == \"judge\"] == [2.5, 2.0]",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_stage1_runkit.py",
+      "line": 4696,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "write_json(folder / \"pods\" / \"t\" / \"harmbench--x--y--0123456789ab.json\", {\"subfolder\": True})",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_stage1_runkit.py",
+      "line": 4990,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "costPerHr",
+      "text": "write_json(w.root / \"hosts\" / host / \"pod.json\", {\"created_utc\": created, \"costPerHr\": 1.79, \"id\": host})",
+      "marker": null,
+      "notes": [
+        "\u2192 `cost`"
+      ],
+      "matches": [
+        "costPerHr"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_stage1_runkit.py",
+      "line": 4994,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "stops(\"a-1\", {\"utc\": \"2026-10-25T17:10:00+00:00\", \"desiredStatus\": \"RUNNING\", \"confirmed\": False},",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_stage1_runkit.py",
+      "line": 4995,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "{\"utc\": \"2026-10-25T17:12:48+00:00\", \"desiredStatus\": \"EXITED\", \"confirmed\": True},",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_stage1_runkit.py",
+      "line": 4996,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "{\"utc\": \"2026-10-25T18:00:00+00:00\", \"desiredStatus\": \"EXITED\", \"confirmed\": True})",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_stage1_runkit.py",
+      "line": 4999,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "stops(\"a-2\", {\"utc\": \"2026-10-25T13:00:00Z\", \"desiredStatus\": \"EXITED\", \"confirmed\": True})",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_stage1_runkit.py",
+      "line": 5008,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "stops(\"a-3\", {\"utc\": \"2026-10-25T17:12:48+00:00\", \"desiredStatus\": \"RUNNING\", \"confirmed\": False},",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_stage1_runkit.py",
+      "line": 5009,
+      "generation": "v1-field",
+      "resource": "pod",
+      "match": "desiredStatus",
+      "text": "{\"utc\": \"2026-10-24T09:00:00+00:00\", \"desiredStatus\": \"EXITED\", \"confirmed\": True})",
+      "marker": null,
+      "notes": [
+        "\u2192 `status` (enum gained PROVISIONING, STARTING, ERROR)"
+      ],
+      "matches": [
+        "desiredStatus"
+      ]
+    },
+    {
+      "prose": false,
+      "file": "tests/test_stage1_runkit.py",
+      "line": 5465,
+      "generation": "indirect",
+      "resource": "any",
+      "match": "\"pods\"",
+      "text": "assert out[\"group\"] == {\"planned\": [], \"this\": \"certify\", \"later\": {\"B\": {\"sha256\": sha(Path(b)), \"pods\": 6}}}",
+      "marker": null,
+      "notes": [
+        "Resource name used as a bare string. If a helper joins it onto a base URL, it is a hidden call site \u2014 check how the path is built."
+      ],
+      "matches": [
+        "\"pods\""
+      ]
+    }
+  ]
+}

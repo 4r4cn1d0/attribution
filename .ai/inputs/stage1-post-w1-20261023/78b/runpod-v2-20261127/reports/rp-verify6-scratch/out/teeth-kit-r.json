@@ -1,0 +1,83 @@
+{
+ "BASELINE": {
+  "exit": 0,
+  "tail": "72 passed in 1.29s"
+ },
+ "R94-m-rules-launch-invalid-operation-not-caught": {
+  "exit": 1,
+  "failed": [
+   "test_10_zero_hold_guard"
+  ],
+  "errors": 0,
+  "where": [
+   "runkit/stage1-78b/tests/test_rules_78b.py:818: in test_10_zero_hold_guard"
+  ],
+  "last_frame": [
+   "runkit/stage1-78b/tests/test_rules_78b.py:818: in test_10_zero_hold_guard"
+  ],
+  "kind": "assert",
+  "E": [
+   "E   AssertionError: 1e+26",
+   "E   assert 'InvalidOperation' == 'Refused: a b...nt arithmetic'",
+   "E",
+   "E     - Refused: a balance, cap or price is too large for the guard's cent arithmetic"
+  ]
+ },
+ "R94-m-rules-launch-too-large-from-5e25-not-from-1e26": {
+  "exit": 1,
+  "failed": [
+   "test_10_zero_hold_guard"
+  ],
+  "errors": 0,
+  "where": [
+   "runkit/stage1-78b/tests/test_rules_78b.py:825: in test_10_zero_hold_guard"
+  ],
+  "last_frame": [
+   "runkit/stage1-78b/tests/test_rules_78b.py:825: in test_10_zero_hold_guard"
+  ],
+  "kind": "assert",
+  "E": [
+   "E   assert (\"Refused: a balance, cap or price is too large for the guard's cent arithmetic\" is True)",
+   "E    +  where \"Refused: a balance, cap or price is too large for the guard's cent arithmetic\" = <function test_10_zero_hold_guard.<locals>.outcome at 0x1070bab60>(9.99e+25, 1)"
+  ]
+ },
+ "T2-m-launch-no-finite": {
+  "exit": 1,
+  "failed": [
+   "test_10_zero_hold_guard"
+  ],
+  "errors": 0,
+  "where": [
+   "runkit/stage1-78b/tests/test_rules_78b.py:802: in test_10_zero_hold_guard"
+  ],
+  "last_frame": [
+   "runkit/stage1-78b/tests/test_rules_78b.py:802: in test_10_zero_hold_guard"
+  ],
+  "kind": "assert",
+  "E": [
+   "E   AssertionError: 100000000000000000...0000000000000000000",
+   "E   assert 'Refused: a b...nt arithmetic' == 'Refused: a r...e for a float'",
+   "E",
+   "E     - Refused: a required field is an integer too large for a float"
+  ]
+ },
+ "R93-m-rules-finite-overflow-not-caught": {
+  "exit": 1,
+  "failed": [
+   "test_10_zero_hold_guard"
+  ],
+  "errors": 0,
+  "where": [
+   "runkit/stage1-78b/tests/test_rules_78b.py:793: in test_10_zero_hold_guard"
+  ],
+  "last_frame": [
+   "runkit/stage1-78b/tests/test_rules_78b.py:793: in test_10_zero_hold_guard"
+  ],
+  "kind": "assert",
+  "E": [
+   "E   AssertionError: assert ('OverflowError' is False)",
+   "E    +  where 'OverflowError' = <function test_10_zero_hold_guard.<locals>.answer at 0x10a82eac0>(<function price_allowed at 0x10a82b4c0>, (10 ** 400))",
+   "E    +    where <function price_allowed at 0x10a82b4c0> = R.price_allowed"
+  ]
+ }
+}

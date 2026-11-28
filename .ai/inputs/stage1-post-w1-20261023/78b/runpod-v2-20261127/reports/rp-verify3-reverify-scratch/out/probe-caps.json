@@ -1,0 +1,204 @@
+{
+ "two aware caps, later first": {
+  "before": {
+   "caps": {
+    "p": "2026-12-01T02:00:00+00:00"
+   },
+   "projection": {
+    "EXITED": {
+     "committed": 0,
+     "hours": []
+    },
+    "RUNNING": {
+     "committed": 122.28,
+     "hours": [
+      61.14
+     ]
+    }
+   }
+  },
+  "after": {
+   "caps": {
+    "p": "2026-12-01T09:00:00+00:00"
+   },
+   "projection": {
+    "EXITED": {
+     "committed": 0,
+     "hours": []
+    },
+    "RUNNING": {
+     "committed": 136.28,
+     "hours": [
+      68.14
+     ]
+    }
+   }
+  }
+ },
+ "one cap without a zone": {
+  "before": {
+   "caps": {
+    "p": "2026-12-01T02:00:00+00:00"
+   },
+   "projection": {
+    "EXITED": {
+     "committed": 0,
+     "hours": []
+    },
+    "RUNNING": {
+     "committed": 122.28,
+     "hours": [
+      61.14
+     ]
+    }
+   }
+  },
+  "after": {
+   "caps": {
+    "raised": "TypeError"
+   },
+   "projection": {
+    "EXITED": {
+     "raised": "TypeError"
+    },
+    "RUNNING": {
+     "raised": "TypeError"
+    }
+   }
+  }
+ },
+ "one cap that is not a time": {
+  "before": {
+   "caps": {
+    "p": "2026-12-01T02:00:00+00:00"
+   },
+   "projection": {
+    "EXITED": {
+     "committed": 0,
+     "hours": []
+    },
+    "RUNNING": {
+     "committed": 122.28,
+     "hours": [
+      61.14
+     ]
+    }
+   }
+  },
+  "after": {
+   "caps": {
+    "raised": "ValueError"
+   },
+   "projection": {
+    "EXITED": {
+     "raised": "ValueError"
+    },
+    "RUNNING": {
+     "raised": "ValueError"
+    }
+   }
+  }
+ },
+ "Z form and +00:00 form": {
+  "before": {
+   "caps": {
+    "p": "2026-12-01T02:00:00+00:00"
+   },
+   "projection": {
+    "EXITED": {
+     "committed": 0,
+     "hours": []
+    },
+    "RUNNING": {
+     "committed": 122.28,
+     "hours": [
+      61.14
+     ]
+    }
+   }
+  },
+  "after": {
+   "caps": {
+    "p": "2026-12-01T09:00:00Z"
+   },
+   "projection": {
+    "EXITED": {
+     "committed": 0,
+     "hours": []
+    },
+    "RUNNING": {
+     "committed": 136.28,
+     "hours": [
+      68.14
+     ]
+    }
+   }
+  }
+ },
+ "another zone, earlier instant, later text": {
+  "before": {
+   "caps": {
+    "p": "2026-12-01T10:30:00+05:00"
+   },
+   "projection": {
+    "EXITED": {
+     "committed": 0,
+     "hours": []
+    },
+    "RUNNING": {
+     "committed": 129.28,
+     "hours": [
+      64.64
+     ]
+    }
+   }
+  },
+  "after": {
+   "caps": {
+    "p": "2026-12-01T09:00:00+00:00"
+   },
+   "projection": {
+    "EXITED": {
+     "committed": 0,
+     "hours": []
+    },
+    "RUNNING": {
+     "committed": 136.28,
+     "hours": [
+      68.14
+     ]
+    }
+   }
+  }
+ },
+ "one record, cap without a zone (no second folder)": {
+  "before": {
+   "caps": {
+    "p": "2026-12-01T09:00:00"
+   },
+   "projection": {
+    "EXITED": {
+     "committed": 0,
+     "hours": []
+    },
+    "RUNNING": {
+     "raised": "TypeError"
+    }
+   }
+  },
+  "after": {
+   "caps": {
+    "p": "2026-12-01T09:00:00"
+   },
+   "projection": {
+    "EXITED": {
+     "committed": 0,
+     "hours": []
+    },
+    "RUNNING": {
+     "raised": "TypeError"
+    }
+   }
+  }
+ }
+}

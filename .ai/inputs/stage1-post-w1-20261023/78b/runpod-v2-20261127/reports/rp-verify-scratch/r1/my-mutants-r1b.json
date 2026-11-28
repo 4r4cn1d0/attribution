@@ -1,0 +1,54 @@
+{
+ "kind": "rp-verify round 1, second batch",
+ "mutants": [
+  {
+   "id": "Y01-error-status-not-counted",
+   "file": "budget.py",
+   "describes": "a pod in ERROR is not counted",
+   "find": "NOT_RUNNING = (\"EXITED\", \"TERMINATED\") ",
+   "replace": "NOT_RUNNING = (\"EXITED\", \"TERMINATED\", \"ERROR\") "
+  },
+  {
+   "id": "Y02-budget-incomplete-listing-is-no-pods",
+   "file": "budget.py",
+   "describes": "the budget reads a listing that failed or is not complete as an account without pods",
+   "find": "    import host\n    return host.list_pods()\n",
+   "replace": "    import host\n    return host.pods_listing()[1] or []\n"
+  },
+  {
+   "id": "Y03-only-incomplete-read-is-no-reply",
+   "file": "host.py",
+   "describes": "of http.client's errors only IncompleteRead counts as no reply (a status line that is no HTTP is a traceback)",
+   "find": "    except (urllib.error.URLError, http.client.HTTPException, OSError, ValueError) as exc:\n",
+   "replace": "    except (urllib.error.URLError, http.client.IncompleteRead, OSError, ValueError) as exc:\n"
+  },
+  {
+   "id": "Y04-ssh-direct-on-any-status",
+   "file": "host.py",
+   "describes": "ssh.direct gives the SSH address on a pod that is not RUNNING (the specification: it can stay on a stopped pod)",
+   "find": "    if (pod.get(\"status\") == \"RUNNING\" and isinstance(direct, dict) and isinstance(direct.get(\"host\"), str)\n",
+   "replace": "    if (isinstance(direct, dict) and isinstance(direct.get(\"host\"), str)\n"
+  },
+  {
+   "id": "Y05-list-next-page-without-cursor-is-the-end",
+   "file": "host.py",
+   "describes": "hasNextPage true without a cursor ends the listing with the pods read so far",
+   "find": "        if not page[\"hasNextPage\"]:\n            return 200, records\n",
+   "replace": "        if not page[\"hasNextPage\"] or not page.get(\"nextCursor\"):\n            return 200, records\n"
+  },
+  {
+   "id": "Y06-account-status-from-a-key-the-record-lacks",
+   "file": "account.py",
+   "describes": "account.py reads the status from a key the kit's record does not have",
+   "find": "\"status\": p.get(\"desiredStatus\"),",
+   "replace": "\"status\": p.get(\"status\"),"
+  },
+  {
+   "id": "Y07-pod-past-its-cap-counts-zero-hours",
+   "file": "budget.py",
+   "describes": "a counted pod whose recorded cap has passed counts for zero hours",
+   "find": "    return hours if hours > 0 else CAP_FALLBACK_H\n",
+   "replace": "    return hours if hours > 0 else 0.0\n"
+  }
+ ]
+}

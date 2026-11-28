@@ -1,0 +1,104 @@
+{
+ "utc_start": "2026-11-27T20:09:30Z",
+ "source": "/private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-verify-scratch/r2/C",
+ "tests": "gated",
+ "results": [
+  {
+   "id": "Z04-intents-of-this-kit-only",
+   "file": "budget.py",
+   "describes": "create intents are counted from this kit's hosts folder only, not from every kit beside it",
+   "result": {
+    "exit": 0,
+    "failed": [],
+    "errors": 0,
+    "tail": "349 passed in 43.35s",
+    "seconds": 45.9,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+   },
+   "verdict": "survived"
+  },
+  {
+   "id": "Z05-no-intent-counted-beside-a-listed-pod",
+   "file": "budget.py",
+   "describes": "the pending intents are left out whenever a listed pod is counted",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_r91_f2_a_create_intent_without_a_pod_record_is_in_the_committed_spend_until_its_cap"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 209 passed in 32.99s",
+    "seconds": 35.0,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+   },
+   "verdict": "killed"
+  },
+  {
+   "id": "Z06-cap-above-the-fallback-counts-fifteen-hours",
+   "file": "budget.py",
+   "describes": "a recorded cap more than 15 h ahead counts for 15 h only",
+   "result": {
+    "exit": 0,
+    "failed": [],
+    "errors": 0,
+    "tail": "349 passed in 40.19s",
+    "seconds": 42.9,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+   },
+   "verdict": "survived"
+  },
+  {
+   "id": "Z07-no-status-and-no-price-counts-zero",
+   "file": "budget.py",
+   "describes": "a pod whose status is not text (null, absent) and that has no price counts at $0",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_r91_f2_the_price_rule_holds_for_every_counted_status_with_a_recorded_cap_and_without_one[no status]"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 198 passed in 27.16s",
+    "seconds": 28.7,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+   },
+   "verdict": "killed"
+  },
+  {
+   "id": "H09-only-the-first-orphan-is-stopped",
+   "file": "host.py",
+   "describes": "of several untracked pods with this host's name only the first is stopped",
+   "result": {
+    "exit": 0,
+    "failed": [],
+    "errors": 0,
+    "tail": "349 passed in 30.93s",
+    "seconds": 32.8,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+   },
+   "verdict": "survived"
+  },
+  {
+   "id": "H27-intent-written-after-the-create-call",
+   "file": "host.py",
+   "describes": "create-intent.json is written after the create call, not before it",
+   "result": {
+    "exit": 0,
+    "failed": [],
+    "errors": 0,
+    "tail": "349 passed in 34.75s",
+    "seconds": 37.3,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+   },
+   "verdict": "survived"
+  }
+ ],
+ "baseline": {
+  "exit": 0,
+  "failed": [],
+  "errors": 0,
+  "tail": "349 passed in 48.00s",
+  "seconds": 51.2,
+  "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+ },
+ "utc_end": "2026-11-27T20:14:04Z"
+}

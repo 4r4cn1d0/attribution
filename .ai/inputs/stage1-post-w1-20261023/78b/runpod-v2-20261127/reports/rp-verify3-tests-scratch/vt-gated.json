@@ -1,0 +1,187 @@
+{
+ "kind": "verifier 3 mutants",
+ "mutants": [
+  {
+   "id": "VT3-m-a01-float-zero-is-an-allowed-price",
+   "describes": "price_allowed refuses the integer 0 but allows a float zero (0.0, -0.0: what a JSON reply would hold)",
+   "file": "host.py",
+   "find": "                and price > 0 and price <= MAX_PRICE)\n",
+   "replace": "                and (price > 0 or (isinstance(price, float) and price == 0)) and price <= MAX_PRICE)\n"
+  },
+  {
+   "id": "VT3-m-a02-create-guard-skips-a-price-not-above-zero",
+   "describes": "price_allowed is right, but the guard at create does not stop a pod whose price is 0 or negative",
+   "file": "host.py",
+   "find": "    if not price_allowed(price):        # [D20]",
+   "replace": "    if not price_allowed(price) and not (type(price) in (int, float) and -1e9 < price <= 0):        # [D20]"
+  },
+  {
+   "id": "VT3-m-a03-price-guard-exit-always-says-stop-confirmed",
+   "describes": "the price guard's exit text says 'stop confirmed: True' whatever the stop's result was",
+   "file": "host.py",
+   "find": "                         f\"stop confirmed: {result['confirmed']}\")\n",
+   "replace": "                         \"stop confirmed: True\")\n"
+  },
+  {
+   "id": "VT3-m-a04-stops-text-counts-any-truthy-confirmed",
+   "describes": "stops_text counts a stop as confirmed when its 'confirmed' is any truthy value, not only True",
+   "file": "host.py",
+   "find": "    confirmed = sum(1 for stop in stops if stop.get(\"confirmed\") is True)\n",
+   "replace": "    confirmed = sum(1 for stop in stops if stop.get(\"confirmed\"))\n"
+  },
+  {
+   "id": "VT3-m-a05-stops-text-no-stop-is-it-was-stopped",
+   "describes": "stops_text says 'it was stopped' for an empty list of stops (0 of 0)",
+   "file": "host.py",
+   "find": "    lead = \"it was stopped\" if stops and confirmed == len(stops) else \"NOT every stop is confirmed\"\n",
+   "replace": "    lead = \"it was stopped\" if confirmed == len(stops) else \"NOT every stop is confirmed\"\n"
+  },
+  {
+   "id": "VT3-m-a06-stops-text-one-confirmed-is-it-was-stopped",
+   "describes": "stops_text says 'it was stopped' as soon as ONE stop is confirmed",
+   "file": "host.py",
+   "find": "    lead = \"it was stopped\" if stops and confirmed == len(stops) else \"NOT every stop is confirmed\"\n",
+   "replace": "    lead = \"it was stopped\" if stops and confirmed >= 1 else \"NOT every stop is confirmed\"\n"
+  },
+  {
+   "id": "VT3-m-a07-orphan-returns-only-the-confirmed-stops",
+   "describes": "orphan() returns only the stops that were confirmed (the exits then count 'N of N')",
+   "file": "host.py",
+   "find": "    suffix_file.write_text(f\"-r{number}\\n\")\n    return stops\n",
+   "replace": "    suffix_file.write_text(f\"-r{number}\\n\")\n    return [stop for stop in stops if stop.get(\"confirmed\")]\n"
+  },
+  {
+   "id": "VT3-m-a08-orphans-jsonl-holds-the-first-stops-result",
+   "describes": "every line of orphans.jsonl holds the FIRST pod's stop result",
+   "file": "host.py",
+   "find": "                                     \"stop\": stops[-1]}) + \"\\n\")\n",
+   "replace": "                                     \"stop\": stops[0]}) + \"\\n\")\n"
+  },
+  {
+   "id": "VT3-m-a09-create-finds-its-pod-at-the-first-look-only",
+   "describes": "a create whose reply failed lists the pods three times but takes a pod only from the FIRST look (a pod that shows 40 or 60 s after the reply is not stopped)",
+   "file": "host.py",
+   "find": "            found = named_pods(host)\n            if found:\n",
+   "replace": "            found = [p for p in named_pods(host) if _ == 0]\n            if found:\n"
+  },
+  {
+   "id": "VT3-m-a10-earlier-attempt-archived-before-the-listing",
+   "describes": "reconcile archives the earlier attempt's records BEFORE the listing (a listing that fails then leaves no intent for the budget to count)",
+   "file": "host.py",
+   "find": "    found = named_pods(host)\n    if found:                                    # review fixes 11 and 19",
+   "replace": "    archive_attempt(root)\n    found = named_pods(host)\n    if found:                                    # review fixes 11 and 19"
+  },
+  {
+   "id": "VT3-m-a11-earlier-attempt-never-archived",
+   "describes": "archive_attempt renames nothing (the earlier attempt's records are overwritten by the next create)",
+   "file": "host.py",
+   "find": "    for name in (\"create-intent.json\", \"create-result.json\", \"timer-settings.json\"):\n",
+   "replace": "    for name in ():\n"
+  },
+  {
+   "id": "VT3-m-a12-intent-cap-above-fifteen-hours-counts-fifteen",
+   "describes": "a create intent whose cap is more than 15 h ahead counts for 15 h only",
+   "file": "budget.py",
+   "find": "            hours = hours if hours > 0 else 0.0\n",
+   "replace": "            hours = min(hours, CAP_FALLBACK_H) if hours > 0 else 0.0\n"
+  },
+  {
+   "id": "VT3-m-a13-override-of-another-kit-ignored",
+   "describes": "a cap-override.json is read in this kit's own folder only (an extended pod of a kit beside this one counts to its first cap)",
+   "file": "budget.py",
+   "find": "            if override.exists():\n",
+   "replace": "            if override.exists() and kit == HERE.resolve():\n"
+  },
+  {
+   "id": "VT3-m-a14-check-ignores-its-price-argument",
+   "describes": "budget.py check HOURS PRICE counts the new pod at the planning price, whatever PRICE is",
+   "file": "budget.py",
+   "find": "        need = hours * price\n",
+   "replace": "        need = hours * PLANNING_PRICE\n"
+  },
+  {
+   "id": "VT3-m-a15-budget-lock-is-shared-not-exclusive",
+   "describes": "budget.lock() takes a shared lock (two launches can both hold it and both pass on the same free balance)",
+   "file": "budget.py",
+   "find": "        fcntl.flock(handle, fcntl.LOCK_EX)\n",
+   "replace": "        fcntl.flock(handle, fcntl.LOCK_SH)\n"
+  },
+  {
+   "id": "VT3-m-a16-only-a-json-decode-error-is-no-reply",
+   "describes": "of the ValueErrors only json.JSONDecodeError is 'no reply' (a 200 body that is not UTF-8 is a traceback)",
+   "file": "host.py",
+   "find": "    except (urllib.error.URLError, http.client.HTTPException, OSError, ValueError) as exc:\n",
+   "replace": "    except (urllib.error.URLError, http.client.HTTPException, OSError, json.JSONDecodeError) as exc:\n"
+  },
+  {
+   "id": "VT3-m-a17-a-200-body-that-is-not-json-is-a-200-without-a-body",
+   "describes": "a 2xx reply whose body is not JSON keeps its status with no body (a stop action is then taken as accepted)",
+   "file": "host.py",
+   "find": "            return response.status, (json.loads(body) if body else None)\n",
+   "replace": "            try:\n                return response.status, (json.loads(body) if body else None)\n            except ValueError:\n                return response.status, None\n"
+  },
+  {
+   "id": "VT3-m-a18-pod-json-only-after-the-price-guard",
+   "describes": "pod.json is written only after the price guard passes (a pod stopped by the guard leaves no record)",
+   "file": "host.py",
+   "find": "    save(root / \"pod.json\", record)\n    # rp-migrate: ignore start (the kit's record keys, not API fields)\n    price = created[\"costPerHr\"]\n",
+   "replace": "    # rp-migrate: ignore start (the kit's record keys, not API fields)\n    price = created[\"costPerHr\"]\n    if price_allowed(price):\n        save(root / \"pod.json\", record)\n"
+  },
+  {
+   "id": "VT3-m-b01-a-stopped-pod-ends-the-count",
+   "describes": "the first EXITED or TERMINATED pod of the listing ends the count (pods listed after it are left out)",
+   "file": "budget.py",
+   "find": "        if not counts_as_running(p.get(\"desiredStatus\")):\n            continue\n",
+   "replace": "        if not counts_as_running(p.get(\"desiredStatus\")):\n            break\n"
+  },
+  {
+   "id": "VT3-m-b02-a-price-above-the-limit-counts-at-the-limit",
+   "describes": "a counted pod priced above $10/h counts at $10/h",
+   "file": "budget.py",
+   "find": "            return price\n    except OverflowError:",
+   "replace": "            return min(price, MAX_PRICE)\n    except OverflowError:"
+  },
+  {
+   "id": "VT3-m-b03-only-the-four-named-statuses-count",
+   "describes": "only PROVISIONING, STARTING, RUNNING and ERROR count (an unknown status and a missing status are left out)",
+   "file": "budget.py",
+   "find": "    return not (isinstance(status, str) and status in NOT_RUNNING)\n",
+   "replace": "    return status in (\"PROVISIONING\", \"STARTING\", \"RUNNING\", \"ERROR\")\n"
+  },
+  {
+   "id": "VT3-m-b04-a-page-without-pods-is-an-empty-page",
+   "describes": "a 200 page whose 'pods' is missing or null is read as a page without pods (an account without pods)",
+   "file": "host.py",
+   "find": "        pods = body.get(\"pods\") if isinstance(body, dict) and not isinstance(body, Failure) else None\n",
+   "replace": "        pods = (body.get(\"pods\") or []) if isinstance(body, dict) and not isinstance(body, Failure) else None\n"
+  },
+  {
+   "id": "VT3-m-b14-account-shows-a-deleted-pod-as-running",
+   "describes": "account.py's running list leaves out EXITED only (a TERMINATED pod is shown as running)",
+   "file": "account.py",
+   "find": "running = [r for r in rows if budget.counts_as_running(r[\"status\"])] if listed else None\n",
+   "replace": "running = [r for r in rows if r[\"status\"] != \"EXITED\"] if listed else None\n"
+  },
+  {
+   "id": "VT3-m-b15-this-kits-folder-only-by-the-glob",
+   "describes": "kit_folders() holds this kit's own folder only when its name matches KITS_GLOB",
+   "file": "budget.py",
+   "find": "    folders = {HERE.resolve()}\n",
+   "replace": "    folders = set()\n"
+  },
+  {
+   "id": "VT3-m-b18-the-reserve-is-not-kept",
+   "describes": "the check allows a new pod that leaves less than the $6 reserve (down to $0)",
+   "file": "budget.py",
+   "find": "        ok = proj[\"free_after_commitments_usd\"] - need >= RESERVE_USD\n",
+   "replace": "        ok = proj[\"free_after_commitments_usd\"] - need >= 0.0\n"
+  },
+  {
+   "id": "VT3-m-x01-a-second-create-is-not-refused",
+   "describes": "reconcile does not refuse a host that has pod.json already (a second pod can be created for it)",
+   "file": "host.py",
+   "find": "    if (root / \"pod.json\").exists():\n        raise SystemExit(\"a pod was already created for this host; reconcile before creating another\")\n",
+   "replace": "    if False:\n        raise SystemExit(\"a pod was already created for this host; reconcile before creating another\")\n"
+  }
+ ]
+}

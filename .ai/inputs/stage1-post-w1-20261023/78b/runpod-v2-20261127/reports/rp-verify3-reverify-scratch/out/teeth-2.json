@@ -1,0 +1,79 @@
+{
+ "BASELINE": {
+  "exit": 0,
+  "tail": "414 passed in 81.79s (0:01:21)"
+ },
+ "R93-m-vt1-a-page-without-pods-is-an-empty-page": {
+  "exit": 1,
+  "failed": [
+   "test_r91_a_listing_that_is_not_complete_refuses_and_never_gives_a_shorter_list[no pods key]"
+  ],
+  "errors": 0,
+  "where": [
+   "runkit/stage1-78b/tests/test_gated_78b.py:1253: in test_r91_a_listing_that_is_not_complete_refuses_and_never_gives_a_shorter_list"
+  ],
+  "E": [
+   "E   assert ([] is None)"
+  ]
+ },
+ "R93-m-vt2-pod-json-cap-is-the-create-time": {
+  "exit": 1,
+  "failed": [
+   "test_r91_f4_a_created_pods_record_holds_the_stop_timers_cap_and_the_budget_counts_to_it"
+  ],
+  "errors": 0,
+  "where": [
+   "runkit/stage1-78b/tests/test_gated_78b.py:2390: in test_r91_f4_a_created_pods_record_holds_the_stop_timers_cap_and_the_budget_counts_to_it"
+  ],
+  "E": [
+   "E   AssertionError: assert '2026-11-28T12:56:15+00:00' == '2026-11-20T20:00:00+00:00'",
+   "E",
+   "E     - 2026-11-20T20:00:00+00:00"
+  ]
+ },
+ "R93-m-vt2-extend-cap-writes-the-new-stop-under-another-key": {
+  "exit": 1,
+  "failed": [
+   "test_r91_f4_an_extension_written_by_extend_cap_is_the_cap_the_budget_counts"
+  ],
+  "errors": 0,
+  "where": [
+   "runkit/stage1-78b/tests/test_gated_78b.py:2374: in test_r91_f4_an_extension_written_by_extend_cap_is_the_cap_the_budget_counts"
+  ],
+  "E": [
+   "E   AssertionError: assert ({'added_hours...:57:20+00:00'} == {'added_hours...:57:20+00:00'}",
+   "E",
+   "E     Omitting 4 identical items, use -vv to show"
+  ]
+ },
+ "R93-m-vt3-create-finds-its-pod-at-the-first-look-only": {
+  "exit": 1,
+  "failed": [
+   "test_r91_f4_a_pod_that_shows_only_at_a_later_look_after_a_failed_create_is_stopped[2]"
+  ],
+  "errors": 0,
+  "where": [
+   "runkit/stage1-78b/tests/test_gated_78b.py:2606: in test_r91_f4_a_pod_that_shows_only_at_a_later_look_after_a_failed_create_is_stopped"
+  ],
+  "E": [
+   "E   AssertionError: assert 'pod creation...e-result.json' == 'the create r...rphans.jsonl)'",
+   "E",
+   "E     - the create reply failed but the pod exists: it was stopped: stop confirmed for 1 of 1 (orphans.jsonl)"
+  ]
+ },
+ "R93-m-vt4-earlier-attempt-archived-before-the-listing": {
+  "exit": 1,
+  "failed": [
+   "test_r91_f4_an_earlier_attempts_records_are_renamed_only_after_a_listing_without_the_pod"
+  ],
+  "errors": 0,
+  "where": [
+   "runkit/stage1-78b/tests/test_gated_78b.py:2638: in test_r91_f4_an_earlier_attempts_records_are_renamed_only_after_a_listing_without_the_pod"
+  ],
+  "E": [
+   "E   AssertionError: assert ['create-inte...125919Z.json'] == ['create-inte...ettings.json']",
+   "E",
+   "E     At index 0 diff: 'create-intent-failed-20261128T125919Z.json' != 'create-intent.json'"
+  ]
+ }
+}

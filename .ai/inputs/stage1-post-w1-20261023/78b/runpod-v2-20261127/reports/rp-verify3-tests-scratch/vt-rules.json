@@ -1,0 +1,40 @@
+{
+ "kind": "verifier 3 mutants",
+ "mutants": [
+  {
+   "id": "VT3-m-c01-rules-price-zero-allowed",
+   "describes": "rules_78b.price_allowed allows exactly 0 (a negative price is refused)",
+   "file": "rules_78b.py",
+   "find": "        return 0 < finite(price) <= MAX_PRICE_USD\n",
+   "replace": "        return 0 <= finite(price) <= MAX_PRICE_USD\n"
+  },
+  {
+   "id": "VT3-m-c02-rules-negative-price-allowed",
+   "describes": "rules_78b.price_allowed allows a negative price (only 0 is refused)",
+   "file": "rules_78b.py",
+   "find": "        return 0 < finite(price) <= MAX_PRICE_USD\n",
+   "replace": "        return 0 != finite(price) <= MAX_PRICE_USD\n"
+  },
+  {
+   "id": "VT3-m-c03-rules-price-not-a-number-allowed",
+   "describes": "rules_78b.price_allowed allows a price that is not a finite number (None, NaN, text)",
+   "file": "rules_78b.py",
+   "find": "        return 0 < finite(price) <= MAX_PRICE_USD\n    except Refused:\n        return False\n",
+   "replace": "        return 0 < finite(price) <= MAX_PRICE_USD\n    except Refused:\n        return True\n"
+  },
+  {
+   "id": "VT3-m-c04-rules-price-at-the-limit-refused",
+   "describes": "rules_78b.price_allowed refuses exactly $10.00/h",
+   "file": "rules_78b.py",
+   "find": "        return 0 < finite(price) <= MAX_PRICE_USD\n",
+   "replace": "        return 0 < finite(price) < MAX_PRICE_USD\n"
+  },
+  {
+   "id": "VT3-m-c05-rules-price-above-the-limit-allowed",
+   "describes": "rules_78b.price_allowed has no upper limit",
+   "file": "rules_78b.py",
+   "find": "        return 0 < finite(price) <= MAX_PRICE_USD\n",
+   "replace": "        return 0 < finite(price)\n"
+  }
+ ]
+}

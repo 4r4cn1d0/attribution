@@ -1,0 +1,71 @@
+{
+ "verdict": "VERIFIED_WITH_MINOR",
+ "findings": [
+  {
+   "id": "VM-1",
+   "severity": "nit",
+   "where": "runkit/stage1-78b/rules_78b.py:717-721 and :970-976; runkit/stage1-78b/RULES-78B.md:169",
+   "what": "The three price rules are not one rule for an integer too large for a float. rules_78b.price_allowed(10**400) raises OverflowError, while host.price_allowed gives False and budget.counted_price gives $10. RULES-78B.md (the line R-92 rewrote) says 'never raises'. finite() lets math.isfinite's OverflowError through, so launch_allowed(10**400, 1) raises it too, against its docstring. No kit code calls rules_78b.price_allowed (M: grep), so no pod is affected today.",
+   "evidence": "M: scratch out/probe-price.json (4 failed cases of 286: +10**400 and -10**400); direct calls of finite, price_allowed and launch_allowed all raise OverflowError, not Refused. On the other 31 of 33 values the three rules agree.",
+   "fix": "In finite(), catch OverflowError and raise Refused; add `not R.price_allowed(10 ** 400)` to test_10_zero_hold_guard. Or correct the two documents."
+  },
+  {
+   "id": "VM-2",
+   "severity": "nit",
+   "where": "runkit/stage1-78b/host.py:377-378; runkit/stage1-78b/budget.py:132 and :160; runkit/stage1-78b/rules_78b.py:974",
+   "what": "A positive price under about $0.00034/h is 'a price' for all three rules: the create-time guard keeps the pod, and a 15 h pod at that price adds 0.00 USD to the committed spend. The three rules agree, so it is not a disagreement; it is the only kind of value that counts a listed pod at $0. None, booleans, text, NaN, +inf, -inf, 10**400, 0, 0.0, -0.0 and negative numbers all count at $10/h and all stop a new pod at once. Not a real reply form.",
+   "evidence": "M: out/probe-price.json (3 failed cases: 5e-324, 1e-12, 0.0003 give committed 0.0; 0.00034 gives 0.01). End to end: of 33 reply costs, the 14 allowed prices are kept and the 19 others are stopped at once with price-guard-stop.json.",
+   "fix": "The lead's decision: leave it, or take a price under $0.01/h as no price in the three rules (the tests' 0.01 stays allowed)."
+  },
+  {
+   "id": "VM-3",
+   "severity": "minor",
+   "where": "runkit/stage1-78b/rules_78b.py:82-83 and :114; used at runkit/stage1-78b/launch.py:292, host.py:110 and :616, budget.py:38 and :106",
+   "what": "Outside the diff (the fixer's open point 1, now with a third source); needs the lead's and the user's decision before block 0 launches. The live price of the kit's GPU is $2.19/h. The guard's planning price is $1.85/h and the plan's 'measured' price is $1.79/h. So the launch check's need for a new pod, each pending intent, each extend-cap check and the funding rule count 18.4% (against 1.85) or 22.3% (against 1.79) too little, until the pod is in the listing, where it counts at 2.19. At the check's margin the last pod launched can take the balance left after full caps from $6.00 down to about $3.11 (8.5 h cap) or $1.75 (12.5 h cap). The funding rule's spent terms use $1.79, so the 1.25 contingency is partly used by the price alone.",
+   "evidence": "M: three sources for 2.19: the v2 listing's cost and the v2 catalog's secure price (the lead, 28 Nov), and the canary's own create-result.json written over REST v1 on 24 Nov (status 201, costPerHr 2.19; my read-only look in the main checkout, record keys only). So v2's cost equals v1's costPerHr for the same pod, which supports R-91's mapping. M: out/probe-live.json L10: the check's need 15.73 against 18.61 USD (8.5 h) and 23.12 against 27.38 USD (12.5 h).",
+   "fix": "A planning price (and plan rate) at or above the live price, or a recorded acceptance by the user. No R-91/R-92 code needs to change."
+  },
+  {
+   "id": "VM-4",
+   "severity": "minor",
+   "where": "runkit/stage1-78b/tests/test_gated_78b.py:750-786, :2154, :2302 (code: runkit/stage1-78b/host.py:342 and :431-433)",
+   "what": "Three of my mutants survive all 848 kit tests: no test holds what a stop that is asked but NOT confirmed gives. (a) Price guard: every test ends with a confirmed stop, so an exit text that always says 'stop confirmed: True' (VH1), or a price-guard-stop.json that is missing when the stop is not confirmed (VH2), passes. That text and file are what tell the operator that a pod without an allowed price is still up. (b) Orphan exits: RX-7's test has only the 409 case (a pod in ERROR); a stop whose action v2 accepts (200) while the pod never reads EXITED is not tested, so counting accepted actions as confirmed stops (VH30) passes. v2's status is the observed state, so this is the likely live form of an unconfirmed stop. The code itself is right.",
+   "evidence": "M: out/mut-g0.json, mut-g1.json, mut-g4.json (the gated runner's command; baselines exit 0, 372 passed) and out/mut-k1.json to mut-k3.json (the whole test folder: 848 passed under each mutant; baselines 848 passed). The code is right: probe_create P2 (56 runs, 4 stop outcomes) and probe_orphan R8 (8 cases) hold the rule and fail under the three mutants (out/teeth-a.json, teeth-b.json).",
+   "fix": "In section 4d: (a) a create with cost 0 and with 12 whose fake leaves the pod PROVISIONING after the stop: the exit text ends 'stop confirmed: False', price-guard-stop.json has confirmed false, pod.json stays, the budget counts the pod. (b) a reconcile and a failed-reply create with after_stop='RUNNING': 'NOT every stop is confirmed: stop confirmed for 0 of 1'. Add the three mutants."
+  },
+  {
+   "id": "VM-5",
+   "severity": "nit",
+   "where": "runkit/stage1-78b/host.py:326-330",
+   "what": "orphans.jsonl is written when the last stop ends, not after each stop: the handle is not flushed inside the loop. With v2 a stop that cannot be confirmed takes up to 255 s of sleeps a pod (135 s when the pod is stopped already), so a process killed during a later pod's stop loses the earlier pods' lines and the suffix move. No money is lost: the next reconcile finds the pods again. The buffering is older than R-91; v2's 409 made the window longer.",
+   "evidence": "M: probe_orphan R5: 0 lines on disk at each of 6 stop actions of a two-pod orphan call; the second pod's stop slept 255 s.",
+   "fix": "handle.flush() after each line, or open the file for each line."
+  },
+  {
+   "id": "VM-6",
+   "severity": "minor",
+   "where": "experiments/durability/pod_timer/pod_timer.py:178, :349-356, :358-384; experiments/durability/shutdown_timer.py:342-344; runkit/stage1-78b/orchestrate.py:210-219",
+   "what": "Outside the diff; the earlier verifier's 'not provable' point 5, made more exact. Not measured here (I): no pod. The in-pod stop timer is the money backstop when the Mac is away. Its routes are runpodctl (two spellings), REST v1 (the host name is gone) and GraphQL podStop; its status read after an accepted stop is REST v1 too, so it now always reads 'unknown'. The start script's fallback loop (when the timer is not running) has runpodctl and REST v1 only, no GraphQL. orchestrate.check() holds that the pod id, the runpodctl program and the key are PRESENT, not that a route works. So the backstop works only if the image's runpodctl does not itself need the removed host, or GraphQL podStop takes the pod-scoped key of a v2-created pod.",
+   "evidence": "R: the lines named. M: the canary's in-pod-stop-proof.json of 24 Nov says exited_by_in_pod_timer true, but for a pod created over v1 while v1 still resolved, and it does not name the route (my read-only look).",
+   "fix": "Before a long cap: repeat the canary's in-pod stop proof on the first v2-created pod with a short cap, and read the timer log's stop-attempt lines (method, accepted). The lead decides whether the timer gets a v2 route (POST /v2/pods/ID/action)."
+  },
+  {
+   "id": "VM-7",
+   "severity": "nit",
+   "where": "runkit/stage1-78b/host.py:373-375; runkit/stage1-78b/README.md:193-194",
+   "what": "Both texts say 'Measured on 28 Nov: v2's cost is the pod's hourly price in every status ... so a pod that has a price never shows 0'. What was measured is one pod in one status (EXITED, 2.19). 'In every status' is the v2 file's sentence and 'never shows 0' is an inference. Not a money risk: a 0 stops the pod at once.",
+   "evidence": "R: the two texts; the lead's live-read-v2-ws.out (one pod, EXITED). M (more support, v1 only): the canary's create reply of 24 Nov had costPerHr 2.19 with desiredStatus RUNNING.",
+   "fix": "Reword: measured for one EXITED pod; the v2 file says every status; the first live 201 reply shows the create-time value."
+  },
+  {
+   "id": "VM-8",
+   "severity": "nit",
+   "where": "runkit/stage1-78b/budget.py:76-91",
+   "what": "Older than R-91 (the function is the stage-1 kit's, unchanged), but budget.py is this kit's own file now. 'The later of its recorded cap and its override, over every kit' holds inside one host folder only. When the same pod id is recorded in two kit folders, the folder that sorts last wins, not the later cap: a 9 h cap is counted as 2 h (it counts 15 h again once that earlier cap has passed). It needs a second copy of a hosts folder under a family-probe-*, gate-b-olmo* or stage1-olmo* name.",
+   "evidence": "M: out/probe-misc.json: 9.0 h and 2.0 h counted for the two folder orders of the same pod id.",
+   "fix": "Keep the later of the two: compare with the cap already in `out` before the assignment at budget.py:90. One test."
+  }
+ ],
+ "checks": "All under the network-deny sandbox, in my own copy (WS unchanged: HEAD 5469c6a, same tree hash before and after; main checkout only read): 6 probes with my own fake API, 4,510 cases, 4,503 pass, 7 fail (VM-1: 4, VM-2: 3) = price rule 286 (33 values x 3 functions, budget and create end to end), host.create exit paths 612 (108 runs: records, order, no env value, exit texts), reconcile/orphan 2,087 (227 listings over pages of 1/2/3/100), budget projection with the clock held 1,225 (21 statuses, caps to 100 h, 14 override forms, 10 folders beside the kit), real script exits 258 (35 listing faults x budget.py check / budget.py / account.py / host.py create: exit 1 each, never 0 or 3; 9 GraphQL faults), live shapes of 28 Nov replayed 42; 7-8B suite 848 passed; 21 own mutants: 18 killed, 3 survived (also on the whole test folder), 0 invalid, every baseline exit 0 with the same command; the lead's R92 rules mutant killed with the kit's runner; 20 teeth runs of my probes against broken rules: 19 exit 1, 1 exit 0 at first (my boundary case was a cent off; corrected, then exit 1). Not run by me: the fixer's 15 mutants, the full gated/runner/scorer specs, the stage-1 suite, the scanner.",
+ "report_path": "/private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-verify3-money.md"
+}

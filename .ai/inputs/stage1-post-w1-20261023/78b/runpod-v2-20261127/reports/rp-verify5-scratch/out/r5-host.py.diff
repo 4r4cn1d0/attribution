@@ -1,0 +1,32 @@
+--- /private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-fix5-scratch/before/host.py	2026-11-28 17:22:33
++++ /private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-verify5-scratch/C/runkit/stage1-78b/host.py	2026-11-28 18:57:25
+@@ -58,11 +58,12 @@
+     portMappings        status is RUNNING, ssh.direct's host. portMappings is {"22": that item's public port} (or
+                         ssh.direct's port), else None (then connection() refuses: no SSH address yet). The v2
+                         file says a pod starts as PROVISIONING, then STARTING, and that ssh.direct can stay on a
+-                        stopped pod (so ssh.direct is read only while RUNNING). A live trace of 24 Nov 2026 (R-93,
+-                        VR-4) showed more: the 201 reply said RUNNING at once, port 22 came about 33 s later, and
+-                        an EXITED pod still listed its runtime port for some seconds. runtime.ports is read in
+-                        EVERY status, so a stopped pod's record can keep its last address, as the v1 records did;
+-                        host.py ssh to it then ends in ssh's 15 s connection timeout, not in a refusal.
++                        stopped pod (so ssh.direct is read only while RUNNING). The account's last create (24 Nov
++                        2026, over REST v2) showed more (R-93, VR-4): the 201 reply said RUNNING at once, port 22
++                        came about 33 s later, and an EXITED pod still listed its runtime port for some seconds.
++                        runtime.ports is read in EVERY status, so a stopped pod's record can keep its last address,
++                        as the v1 records did; host.py ssh to it then ends in ssh's 15 s connection timeout, not in
++                        a refusal.
+     volumeInGb          mounts.persistent.size
+     containerDiskInGb   disk
+     lastStartedAt       startedAt
+@@ -386,8 +387,9 @@
+     key: v2's cost), or one above the limit, is refused; so is an integer too large for a float (math.isfinite raises
+     OverflowError: the OLMo 3 kit's fix). R-92 (28 Nov 2026, RW-5 choice A): 0 and a negative number are refused too,
+     so this guard and budget.counted_price() share one rule for what a price is. Measured: ``cost`` 2.19 on a stopped
+-    pod (28 Nov) and in a 201 create reply and RUNNING reads (24 Nov); 2.19 is the catalog's secure price of this
+-    GPU. The v2 file says ``cost`` is returned in every status; PROVISIONING, STARTING and ERROR are not measured."""
++    pod (28 Nov) and in the 201 reply and the RUNNING reads of the account's last create (24 Nov 2026, over REST v2);
++    2.19 is the catalog's secure price of this GPU. The v2 file says ``cost`` is returned in every status;
++    PROVISIONING, STARTING and ERROR are not measured."""
+     try:
+         return (isinstance(price, (int, float)) and not isinstance(price, bool) and math.isfinite(price)
+                 and price > 0 and price <= MAX_PRICE)

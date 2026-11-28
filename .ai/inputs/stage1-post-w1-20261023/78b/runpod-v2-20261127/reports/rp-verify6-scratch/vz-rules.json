@@ -1,0 +1,47 @@
+{
+ "kind": "the round-6 re-verifier's own mutants (rules command)",
+ "mutants": [
+  {
+   "id": "VZ-m-r1-a-too-large-cap-x-price-answers-false",
+   "file": "rules_78b.py",
+   "describes": "a cap x price too large for the cents answers False (not allowed) and does not raise Refused; a too-large balance still raises Refused",
+   "find": "        need = Decimal(repr(cents(finite(cap_h) * finite(price))))\n",
+   "replace": "        try:\n            need = Decimal(repr(cents(finite(cap_h) * finite(price))))\n        except InvalidOperation:\n            return False\n"
+  },
+  {
+   "id": "VZ-m-r2-the-cents-hold-one-digit-more-so-1e26-answers",
+   "file": "rules_78b.py",
+   "describes": "the two cent lines run under a decimal context of 29 digits, so the too-large refusal starts at 1e27 and 1e26 answers",
+   "find": "    try:\n        free = Decimal(repr(cents(finite(free_after_commitments_usd))))\n        need = Decimal(repr(cents(finite(cap_h) * finite(price))))\n    except InvalidOperation:                 # R-94 (VX-8): a finite number too large for the guard's cents\n",
+   "replace": "    from decimal import localcontext\n    try:\n        with localcontext() as wider:\n            wider.prec = 29\n            free = Decimal(repr(cents(finite(free_after_commitments_usd))))\n            need = Decimal(repr(cents(finite(cap_h) * finite(price))))\n    except InvalidOperation:                 # R-94 (VX-8): a finite number too large for the guard's cents\n"
+  },
+  {
+   "id": "VZ-m-r3-an-infinite-cap-x-price-answers-false",
+   "file": "rules_78b.py",
+   "describes": "a cap x price that is infinite as a float answers False before the cent arithmetic (the docstring says it raises Refused)",
+   "find": "    from decimal import InvalidOperation     # R-94: imported here, so that the ruling changes this function only\n",
+   "replace": "    from decimal import InvalidOperation     # R-94: imported here, so that the ruling changes this function only\n    if math.isinf(finite(cap_h) * finite(price)):\n        return False\n"
+  },
+  {
+   "id": "VZ-m-r5-a-too-large-balance-is-taken-without-its-cents",
+   "file": "rules_78b.py",
+   "describes": "the unsafe side: a balance too large for the cents is taken as it is (no rounding), so the guard answers True for it and does not refuse",
+   "find": "        free = Decimal(repr(cents(finite(free_after_commitments_usd))))\n",
+   "replace": "        try:\n            free = Decimal(repr(cents(finite(free_after_commitments_usd))))\n        except InvalidOperation:\n            free = Decimal(repr(finite(free_after_commitments_usd)))\n"
+  },
+  {
+   "id": "VZ-m-r7-the-too-large-refusal-has-the-not-finite-text",
+   "file": "rules_78b.py",
+   "describes": "the too-large refusal is raised with finite()'s text (a required field is missing or not finite), so the caller cannot tell the two refusals apart",
+   "find": "        raise Refused(\"a balance, cap or price is too large for the guard's cent arithmetic\") from None\n",
+   "replace": "        raise Refused(\"a required field is missing or not finite\") from None\n"
+  },
+  {
+   "id": "VZ-m-r8-a-too-large-negative-cap-x-price-answers-true",
+   "file": "rules_78b.py",
+   "describes": "the unsafe side: a cap x price too large for the cents and below 0 answers True (allowed) and does not refuse",
+   "find": "        need = Decimal(repr(cents(finite(cap_h) * finite(price))))\n",
+   "replace": "        try:\n            need = Decimal(repr(cents(finite(cap_h) * finite(price))))\n        except InvalidOperation:\n            if finite(cap_h) * finite(price) < 0:\n                return True\n            raise\n"
+  }
+ ]
+}

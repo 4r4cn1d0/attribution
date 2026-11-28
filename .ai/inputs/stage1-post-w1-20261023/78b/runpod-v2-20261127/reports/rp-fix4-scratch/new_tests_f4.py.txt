@@ -1,0 +1,464 @@
+# ----- 4d, continued. R-91 fix round 4 (the lead's ruling R-93, 28 Nov 2026: the round-3 verifiers' VM-*, VT-*, VR-*) ---
+EMPTY_PAGE = {"nextCursor": None, "hasNextPage": False}
+NO_PODS = (200, {"pods": [], "pagination": EMPTY_PAGE})
+PRICE_TEXT = "price {!r}/h is missing, not finite, not above $0 or above $10.00/h; stop confirmed: {}"
+
+
+def test_r91_f3_a_recorded_cap_more_than_fifteen_hours_ahead_counts_in_full_and_so_does_a_later_override(wo, monkeypatch,
+                                                                                                       capsys):
+    """RX-3 (its own test since R-93, VT-11: it ran inside the four cases of the passed-cap test): CAP_FALLBACK_H is
+    what a pod WITHOUT a cap that holds counts for; it is no upper limit. A recorded cap more than 15 h ahead (an
+    extended cap can be) counts in full, with a price and without one; so does a later override."""
+    w = wo
+    host, budget, fake, asked = _budget_world(w, monkeypatch, [], balance=1000.5)
+    instant = _fixed_clock(monkeypatch, budget)
+    hour = budget.dt.timedelta(hours=1)
+    for ahead in (15.5, 20, 40, 100):
+        assert budget.hours_left((instant + ahead * hour).isoformat(timespec="seconds"), instant) == ahead > budget.CAP_FALLBACK_H
+    _pod_record(w, host, "pod-long", cap_stop_utc=(instant + 20 * hour).isoformat(timespec="seconds"))
+    for hours in (20.0, 40.0):
+        for cost, price in ((2.0, 2.0), (None, 10.0)):
+            fake.pods[:] = [v2_pod("pod-long", "a-long-cap", "RUNNING", cost=cost)]
+            proj = budget.projection()
+            assert proj["running"] == [{"name": "a-long-cap", "costPerHr": price, "hours_left_upper": hours,
+                                        "committed_usd": hours * price}], (hours, cost)
+            _guard_decides_at(budget, monkeypatch, capsys, 1000.5, hours * price, (hours, cost))
+        write_json(w.root / "hosts" / host_of(w) / "cap-override.json",
+                   {"stop_at_utc": (instant + 40 * hour).isoformat(timespec="seconds")})
+
+
+@pytest.mark.parametrize("cost", [0, 12, None])
+@pytest.mark.parametrize("after_stop", ["PROVISIONING", "RUNNING"])
+def test_r91_f4_a_price_guard_stop_that_is_not_confirmed_says_so_is_recorded_and_the_pod_stays_counted(
+        wo, monkeypatch, capsys, cost, after_stop):
+    """VM-4 (a) (money safety): the price guard's stop is ASKED, and v2 accepts it (200), but the pod never reads
+    EXITED (v2's status is the observed state; here it stays PROVISIONING or goes to RUNNING). The exit text then
+    ends "stop confirmed: False", price-guard-stop.json is written all the same with ``confirmed`` false, pod.json
+    stays, and the budget goes on counting the pod: this text and this file are what tell the operator that a pod
+    without an allowed price may still be up."""
+    w = wo
+    host, budget, fake, asked = _budget_world(w, monkeypatch, [], balance=1000.5)
+    _fixed_clock(monkeypatch, budget)
+    fake.price, fake.after_stop = cost, after_stop
+    name = host_of(w)
+    _timer_settings(w, monkeypatch, host, {})                 # its cap_stop_utc has passed at the held clock: 15 h
+    folder = w.root / "hosts" / name
+    with pytest.raises(SystemExit) as done:
+        host.create(name)
+    assert str(done.value) == PRICE_TEXT.format(cost, False)
+    assert fake.kinds == ["list", "create", "action"] + ["read"] * 12 and fake.slept == [10] * 12
+    assert fake.sent("action") == [("POST", "/pods/pod-synthetic/action", {"action": "stop"})]
+    guard = json.loads((folder / "price-guard-stop.json").read_text())
+    assert set(guard) == {"utc", "costPerHr", "stop"} and guard["costPerHr"] == cost
+    assert {k: guard["stop"][k] for k in ("status", "attempts", "desiredStatus", "confirmed")} == \
+        {"status": 200, "attempts": 1, "desiredStatus": after_stop, "confirmed": False}
+    record = json.loads((folder / "pod.json").read_text())
+    assert (record["id"], record["costPerHr"], record["host"]) == ("pod-synthetic", cost, name)
+    assert fake.find("pod-synthetic")["status"] == after_stop
+    assert not any(m == "DELETE" or (body or {}).get("action") == "terminate" for m, _, body in fake.calls)
+    price = cost if cost == 12 else 10.0                      # no price: the pod counts at the $10/h limit
+    proj = budget.projection()
+    assert proj["running"] == [{"name": host.name_of(name), "costPerHr": price, "hours_left_upper": 15.0,
+                                "committed_usd": 15.0 * price}]
+    _guard_decides_at(budget, monkeypatch, capsys, 1000.5, 15.0 * price, (cost, after_stop))
+
+
+def test_r91_f4_an_orphan_stop_that_v2_accepts_but_never_confirms_is_not_counted_as_confirmed(wo, monkeypatch):
+    """VM-4 (b): RX-7's test has the 409 case (a pod in ERROR). The likely live form of an unconfirmed stop is another
+    one: the stop action answers 200 and the pod never reads EXITED. Both orphan exits count CONFIRMED stops (the
+    status EXITED was read), never accepted actions: "0 of 1" for reconcile and for a create whose reply failed, and
+    "1 of 2" when one of two pods stops."""
+    w = wo
+    host = importlib.import_module("host")
+    name = host_of(w)
+    pod_name = host.name_of(name)
+    folder = w.root / "hosts" / name
+    fake = FakeRunpod([v2_pod("pod-stays", pod_name, "RUNNING")], after_stop="RUNNING").install(monkeypatch, host)
+    with pytest.raises(SystemExit) as done:
+        host.reconcile(name)
+    assert str(done.value) == ("a pod with this host's name existed without pod.json: NOT every stop is confirmed: "
+                               "stop confirmed for 0 of 1 (orphans.jsonl)")
+    line = json.loads((folder / "orphans.jsonl").read_text())
+    assert (line["id"], line["stop"]["status"], line["stop"]["attempts"], line["stop"]["desiredStatus"],
+            line["stop"]["confirmed"]) == ("pod-stays", 200, 1, "RUNNING", False)
+    assert len(fake.sent("action")) == 1 and len(fake.sent("read")) == 12 and fake.slept == [10] * 12
+    # Two pods of the (next) name: v2 accepts both stop actions; one pod reads EXITED, the other stays STARTING.
+    (folder / "orphans.jsonl").unlink()
+    next_name = host.name_of(name)
+    assert next_name == pod_name + "-r2"
+    fake = FakeRunpod([v2_pod("pod-stops", next_name, "RUNNING"), v2_pod("pod-stays", next_name, "STARTING")])
+    fake.install(monkeypatch, host)
+    fake.at_action = lambda pod_id: setattr(fake, "after_stop", "EXITED" if pod_id == "pod-stops" else "STARTING")
+    with pytest.raises(SystemExit) as done:
+        host.reconcile(name)
+    assert str(done.value) == ("a pod with this host's name existed without pod.json: NOT every stop is confirmed: "
+                               "stop confirmed for 1 of 2 (orphans.jsonl)")
+    lines = [json.loads(text) for text in (folder / "orphans.jsonl").read_text().splitlines()]
+    assert [(entry["id"], entry["stop"]["status"], entry["stop"]["confirmed"]) for entry in lines] == \
+        [("pod-stops", 200, True), ("pod-stays", 200, False)]
+    assert [p["status"] for p in fake.pods] == ["EXITED", "STARTING"]
+    # create: the reply fails, the pod exists, its stop action is accepted and the pod stays RUNNING.
+    (folder / "orphans.jsonl").unlink()
+    host, fake, name = _host_with(w, monkeypatch, answers={"create": [(500, None)]}, after_stop="RUNNING")
+    _timer_settings(w, monkeypatch, host, {})
+    fake.at_create = lambda body: fake.pods.append(v2_pod("pod-made", body["name"], "RUNNING"))
+    with pytest.raises(SystemExit) as done:
+        host.create(name)
+    assert str(done.value) == ("the create reply failed but the pod exists: NOT every stop is confirmed: "
+                               "stop confirmed for 0 of 1 (orphans.jsonl)")
+    line = json.loads((folder / "orphans.jsonl").read_text())
+    assert (line["id"], line["name"], line["stop"]["status"], line["stop"]["confirmed"]) == \
+        ("pod-made", pod_name + "-r3", 200, False)
+    assert fake.find("pod-made")["status"] == "RUNNING" and not (folder / "pod.json").exists()
+    assert not any(m == "DELETE" or (body or {}).get("action") == "terminate" for m, _, body in fake.calls)
+
+
+def test_r91_f4_each_orphans_line_is_on_disk_before_the_next_pods_stop_starts(wo, monkeypatch):
+    """VM-5: orphans.jsonl is flushed after each line. When the stop action of the second (the third) pod reaches the
+    API, the file already holds the first (the first two) pods' whole lines: a process that ends during a later pod's
+    stop (a stop that v2 does not confirm takes up to 255 s of sleeps) loses no earlier line. The file's content and
+    the order of its lines are as before."""
+    w = wo
+    host = importlib.import_module("host")
+    name = host_of(w)
+    pod_name = host.name_of(name)
+    path = w.root / "hosts" / name / "orphans.jsonl"
+    ids = ("pod-a", "pod-b", "pod-c")
+    fake = FakeRunpod([v2_pod(pod_id, pod_name, "RUNNING") for pod_id in ids]).install(monkeypatch, host)
+    on_disk = []
+    fake.at_action = lambda pod_id: on_disk.append((pod_id, path.read_text() if path.exists() else None))
+    with pytest.raises(SystemExit, match=r"it was stopped: stop confirmed for 3 of 3 \(orphans\.jsonl\)$"):
+        host.reconcile(name)
+    assert [pod_id for pod_id, _ in on_disk] == list(ids)
+    seen = [None if text is None else [(json.loads(entry)["id"], json.loads(entry)["stop"]["confirmed"])
+                                       for entry in text.splitlines()] for _, text in on_disk]
+    assert seen == [[], [("pod-a", True)], [("pod-a", True), ("pod-b", True)]]
+    assert all(text == "" or text.endswith("\n") for _, text in on_disk)          # whole lines only
+    final = path.read_text()
+    assert final.startswith(on_disk[-1][1]) and final.count("\n") == 3
+    entries = [json.loads(entry) for entry in final.splitlines()]
+    assert [(e["id"], e["name"], e["why"], e["stop"]["confirmed"]) for e in entries] == \
+        [(pod_id, pod_name, "a pod with this host's name exists without pod.json", True) for pod_id in ids]
+    assert all(list(e) == ["utc", "id", "name", "why", "stop"] for e in entries)
+
+
+def test_r91_f4_a_pod_id_recorded_in_two_kit_folders_keeps_the_later_cap(wo, monkeypatch, capsys):
+    """VM-8 (money safety): "the later of its recorded cap and its override, over every kit" also holds when ONE pod
+    id is recorded in two kit folders (a copied hosts folder): the pod counts until the LATEST of those caps,
+    whichever folder sorts first or last, never until the cap of the folder that happens to be read last (a 9 h cap
+    counted as 2 h)."""
+    w = wo
+    host, budget, fake, asked = _budget_world(w, monkeypatch, [], balance=1000.5)
+    instant = _fixed_clock(monkeypatch, budget)
+    hour = budget.dt.timedelta(hours=1)
+    here, beside = w.root, w.root.parent
+    first, last = beside / "family-probe-a", beside / "stage1-olmo"
+
+    def ahead(hours) -> str:
+        return (instant + hours * hour).isoformat(timespec="seconds")
+
+    def record(kit_root: Path, folder: str, pod_id: str, cap_hours, override=ABSENT) -> None:
+        write_json(kit_root / "hosts" / folder / "pod.json", {"id": pod_id, "name": folder, "cap_stop_utc": ahead(cap_hours)})
+        if override is not ABSENT:
+            write_json(kit_root / "hosts" / folder / "cap-override.json", {"stop_at_utc": override})
+    record(here, "h1", "pod-later-first", 9)
+    record(last, "h1", "pod-later-first", 2)
+    record(here, "h2", "pod-later-last", 2)
+    record(last, "h2", "pod-later-last", 9)
+    record(first, "h3", "pod-three", 4)
+    record(here, "h3", "pod-three", 7)
+    record(last, "h3", "pod-three", 5)
+    record(here, "h4", "pod-override-first", 2, ahead(8))
+    record(last, "h4", "pod-override-first", 6)
+    record(here, "h5", "pod-override-last", 6)
+    record(last, "h5", "pod-override-last", 2, _z(instant + 8 * hour))
+    record(here, "h6", "pod-equal", 3)
+    record(last, "h6", "pod-equal", 3)
+    record(here, "h7", "pod-once", 4)
+    order = [p.name for p in budget.kit_folders()]
+    assert order.index("family-probe-a") < order.index(here.name) < order.index("stage1-olmo")
+    expected = {"pod-later-first": 9.0, "pod-later-last": 9.0, "pod-three": 7.0, "pod-override-first": 8.0,
+                "pod-override-last": 8.0, "pod-equal": 3.0, "pod-once": 4.0}
+    assert budget.caps_by_pod_id() == {pod_id: ahead(int(hours)) for pod_id, hours in expected.items()}
+    fake.pods[:] = [v2_pod(pod_id, "name-of-" + pod_id, "RUNNING", cost=2.0) for pod_id in expected]
+    proj = budget.projection()
+    assert proj["running"] == [{"name": "name-of-" + pod_id, "costPerHr": 2.0, "hours_left_upper": hours,
+                                "committed_usd": hours * 2.0} for pod_id, hours in expected.items()]
+    assert sum(expected.values()) == 48.0 and proj["committed_upper_usd"] == 96.0
+    _guard_decides_at(budget, monkeypatch, capsys, 1000.5, 96.0, "one pod id in two kit folders")
+
+
+def test_r91_f4_the_budget_lock_is_exclusive_and_is_released(wo, monkeypatch, tmp_path):
+    """VR-9 (before R-91 the stage-1 kit's hash pin held these lines; now only a test can): budget.lock() takes an
+    EXCLUSIVE lock on the one lock file beside the kits, so two launches can never both pass on the same free
+    balance. While it is held, a second open of the file can take neither an exclusive nor a shared lock; after the
+    block (also one that raised) it can. The file is under this test's own temporary folder, never the repository's
+    tmp/. flock locks belong to the open file, so a second open in this process stands for a second launch."""
+    import fcntl
+    w = wo
+    budget = importlib.import_module("budget")
+    path = w.root.parent / budget.LOCK_NAME
+    assert Path(budget.__file__).resolve().parent == w.root.resolve() and budget.HERE.parent / budget.LOCK_NAME == path
+    assert path.resolve().is_relative_to(tmp_path.resolve()) and path.name == "family-probe-budget.lock"
+    assert path.resolve() != (KIT.resolve().parents[1] / "tmp" / budget.LOCK_NAME).resolve()      # not the real lock file
+
+    def can_lock(kind: int) -> bool:
+        with open(path, "a") as other:                       # another open file: another holder
+            try:
+                fcntl.flock(other, kind | fcntl.LOCK_NB)
+            except BlockingIOError:
+                return False
+            fcntl.flock(other, fcntl.LOCK_UN)
+            return True
+    with budget.lock():
+        assert path.exists()
+        assert can_lock(fcntl.LOCK_EX) is False              # no second launch holds it (the mutant: no lock at all)
+        assert can_lock(fcntl.LOCK_SH) is False              # exclusive, not shared (the mutant: a shared lock)
+    assert can_lock(fcntl.LOCK_EX) is True and can_lock(fcntl.LOCK_SH) is True      # released
+    with pytest.raises(RuntimeError, match="inside the lock"):
+        with budget.lock():
+            raise RuntimeError("inside the lock")
+    assert can_lock(fcntl.LOCK_EX) is True                   # released after an error too
+    with budget.lock():                                      # and it can be taken again
+        assert can_lock(fcntl.LOCK_EX) is False
+
+
+@pytest.mark.parametrize("look", [2, 3])
+def test_r91_f4_a_pod_that_shows_only_at_a_later_look_after_a_failed_create_is_stopped(wo, monkeypatch, look):
+    """VT-3 (the verifier's test): a create whose reply fails looks for its pod three times, 20 s apart. A pod that is
+    not in the listing at the first look and shows at the second or third is found and stopped as an orphan (it would
+    else run untracked: no pod.json, nothing to stop it before the next reconcile)."""
+    w = wo
+    host, fake, name = _host_with(w, monkeypatch, answers={"create": [(500, None)], "list": [NO_PODS] * look})
+    _timer_settings(w, monkeypatch, host, {})
+    fake.pods[:] = [v2_pod("pod-late", host.name_of(name), "RUNNING")]   # hidden by the forced listings before `look`
+    with pytest.raises(SystemExit) as done:
+        host.create(name)
+    assert str(done.value) == ("the create reply failed but the pod exists: it was stopped: stop confirmed for 1 of 1 "
+                               "(orphans.jsonl)")
+    assert fake.slept == [20] * look and len(fake.sent("list")) == 1 + look
+    assert fake.sent("action") == [("POST", "/pods/pod-late/action", {"action": "stop"})]
+    line = json.loads((w.root / "hosts" / name / "orphans.jsonl").read_text())
+    assert (line["id"], line["why"], line["stop"]["confirmed"]) == \
+        ("pod-late", "created although the create reply failed (500)", True)
+    assert not (w.root / "hosts" / name / "pod.json").exists()
+
+
+def test_r91_f4_an_earlier_attempts_records_are_renamed_only_after_a_listing_without_the_pod(wo, monkeypatch):
+    """VT-4 (the verifier's test; host.py's own rule, held by no test before): reconcile leaves an earlier attempt's
+    create-intent.json where it is (so the budget goes on counting it) while the listing fails and while an untracked
+    pod of this name is found. It renames the three records, never deletes them, only when the whole listing shows
+    no pod of this host's name."""
+    w = wo
+    host, fake, name = _host_with(w, monkeypatch)
+    budget = importlib.import_module("budget")
+    folder = w.root / "hosts" / name
+    stale = {"utc": "2026-11-20T10:00:00+00:00", "cap_stop_utc": "2026-11-20T20:00:00+00:00", "cap_hours": 8.5}
+    write_json(folder / "create-intent.json", stale)
+    write_json(folder / "create-result.json", {"status": 0})
+    write_json(folder / "timer-settings.json", {"env": {}})
+    at = budget.dt.datetime.fromisoformat("2026-11-20T18:00:00+00:00")
+
+    def mine() -> list:
+        return [r for r in budget.pending_intents(at) if r["name"] == f"intent:{w.root.name}/{name}"]
+    counted = [{"name": f"intent:{w.root.name}/{name}", "costPerHr": 1.85, "hours_left_upper": 2.0, "committed_usd": 3.7}]
+    assert mine() == counted
+    fake.answers["list"] = [(500, None)]                         # (a) the listing fails: nothing is renamed
+    with pytest.raises(SystemExit, match=r"cannot list pods \(500\)"):
+        host.reconcile(name)
+    assert sorted(p.name for p in folder.iterdir()) == ["create-intent.json", "create-result.json", "timer-settings.json"]
+    assert mine() == counted
+    fake.pods[:] = [v2_pod("pod-x", host.name_of(name), "RUNNING")]      # (b) an untracked pod: stopped, nothing renamed
+    with pytest.raises(SystemExit, match=r"existed without pod\.json: it was stopped"):
+        host.reconcile(name)
+    assert (folder / "create-intent.json").exists() and mine() == counted
+    fake.pods.clear()                                            # (c) no pod of this name: renamed, never deleted
+    host.reconcile(name)
+    names = sorted(p.name for p in folder.iterdir())
+    assert mine() == [] and not any(n in names for n in ("create-intent.json", "create-result.json", "timer-settings.json"))
+    for stem in ("create-intent", "create-result", "timer-settings"):
+        assert len([n for n in names if re.fullmatch(stem + r"-failed-\d{8}T\d{6}Z\.json", n)]) == 1, (stem, names)
+    kept = next(n for n in names if n.startswith("create-intent-failed-"))
+    assert json.loads((folder / kept).read_text()) == stale
+    assert not any(m == "DELETE" for m, _, _ in fake.calls)
+
+
+def test_r91_f4_a_host_that_has_a_pod_record_is_refused_before_any_call(wo, monkeypatch):
+    """VT-5 (the verifier's test; "host.py create ... refuses a second"): create and reconcile refuse a host that has
+    pod.json, before any call: no listing, no stop, no second pod. Without the refusal the host's own running pod
+    would be taken for an untracked one and STOPPED."""
+    w = wo
+    host, fake, name = _host_with(w, monkeypatch)
+    _timer_settings(w, monkeypatch, host, {})
+    assert host.create(name)["id"] == "pod-synthetic"
+    fake.pods[0].update(v2_pod("pod-synthetic", host.name_of(name), "RUNNING"))
+    calls, record = len(fake.calls), (w.root / "hosts" / name / "pod.json").read_bytes()
+    for again in (host.reconcile, host.create):
+        with pytest.raises(SystemExit) as done:
+            again(name)
+        assert str(done.value) == "a pod was already created for this host; reconcile before creating another"
+    assert len(fake.calls) == calls and len(fake.sent("create")) == 1 and fake.sent("action") == []
+    assert [p["status"] for p in fake.pods] == ["RUNNING"]
+    assert (w.root / "hosts" / name / "pod.json").read_bytes() == record
+    assert not (w.root / "hosts" / name / "orphans.jsonl").exists() and not (w.root / "hosts" / name / "attempt.txt").exists()
+
+
+def test_r91_f4_an_extension_written_by_extend_cap_is_the_cap_the_budget_counts(wo, monkeypatch):
+    """VT-2 (the verifier's test; the WRITER side of RX-1): host.py extend-cap writes cap-override.json with the pod
+    timer's new stop under ``stop_at_utc``, the key budget.py reads: after an extension the budget's cap of that pod
+    is the new stop."""
+    w = wo
+    host, ran, runner = _extend(w, monkeypatch, 0)
+    budget = importlib.import_module("budget")
+    assert budget.caps_by_pod_id() == {"pod-x": "2026-11-20T12:00:00+00:00"}
+    out = host.extend_cap(host_of(w), 400 * 24 * 3600, runner=runner)
+    saved = json.loads((w.root / "hosts" / host_of(w) / "cap-override.json").read_text())
+    assert saved == out and set(saved) == {"utc", "lease", "stop_at_utc", "added_hours"}
+    assert (saved["stop_at_utc"], saved["lease"]) == ("2026-11-21T00:00:00+00:00", "l1") and saved["added_hours"] > 0
+    assert budget.caps_by_pod_id() == {"pod-x": "2026-11-21T00:00:00+00:00"}
+    before = budget.dt.datetime.fromisoformat("2026-11-20T06:00:00+00:00")
+    assert budget.hours_left(budget.caps_by_pod_id()["pod-x"], before) == 18.0
+
+
+def test_r91_f4_a_created_pods_record_holds_the_stop_timers_cap_and_the_budget_counts_to_it(wo, monkeypatch):
+    """VT-2 (the verifier's test; the WRITER side of the recorded cap): host.py create writes the stop timer's cap (the
+    settings' cap_stop_utc) to pod.json, not another time, and budget.py counts the listed pod until that cap."""
+    w = wo
+    host, budget, fake, asked = _budget_world(w, monkeypatch, [], balance=1000.0)
+    name = host_of(w)
+    _timer_settings(w, monkeypatch, host, {})                 # its cap_stop_utc: 2026-11-20T20:00:00+00:00
+    record = host.create(name)
+    saved = json.loads((w.root / "hosts" / name / "pod.json").read_text())
+    assert record["cap_stop_utc"] == saved["cap_stop_utc"] == "2026-11-20T20:00:00+00:00"
+    assert saved["created_utc"] != saved["cap_stop_utc"]
+    intent = json.loads((w.root / "hosts" / name / "create-intent.json").read_text())
+    assert intent["cap_stop_utc"] == saved["cap_stop_utc"]
+    assert budget.caps_by_pod_id() == {"pod-synthetic": "2026-11-20T20:00:00+00:00"}
+    before = budget.dt.datetime.fromisoformat("2026-11-20T01:00:00+00:00")
+    assert budget.hours_left(budget.caps_by_pod_id()["pod-synthetic"], before) == 19.0
+
+
+def test_r91_f4_a_create_intent_counts_until_its_cap_also_above_fifteen_hours(wo, monkeypatch, capsys):
+    """VT-6 (the verifier's test): an intent counts until its recorded cap. CAP_FALLBACK_H is for an intent WITHOUT a
+    cap; it is no upper limit (the plans have caps of 16.5 h and 21 h)."""
+    w = wo
+    host, budget, fake, asked = _budget_world(w, monkeypatch, [], balance=1000.5)
+    instant = _fixed_clock(monkeypatch, budget)
+    for folder, hours in (("long-20", 20), ("long-21", 21)):
+        cap = (instant + hours * budget.dt.timedelta(hours=1)).isoformat(timespec="seconds")
+        write_json(w.root / "hosts" / folder / "create-intent.json", {"utc": "x", "cap_stop_utc": cap, "cap_hours": hours})
+    kit = w.root.name
+    assert sorted(budget.pending_intents(instant), key=lambda r: r["name"]) == [
+        {"name": f"intent:{kit}/long-20", "costPerHr": 1.85, "hours_left_upper": 20.0, "committed_usd": 37.0},
+        {"name": f"intent:{kit}/long-21", "costPerHr": 1.85, "hours_left_upper": 21.0, "committed_usd": 38.85}]
+    assert budget.projection()["committed_upper_usd"] == 75.85
+    _guard_decides_at(budget, monkeypatch, capsys, 1000.5, 75.85, "two intents with caps above 15 h")
+
+
+@pytest.mark.parametrize("price, free, code", [(3.70, 43.0, 0), (3.70, 42.99, 3), (1.0, 16.0, 0), (1.0, 15.99, 3),
+                                               (10.0, 106.0, 0), (10.0, 105.99, 3)])
+def test_r91_f4_the_check_counts_the_new_pod_at_the_price_it_is_given(wo, monkeypatch, capsys, price, free, code):
+    """VT-7 (the verifier's test): budget.py check HOURS PRICE counts the new pod at HOURS x PRICE, also for a PRICE
+    that is not the planning price (every other check in these tests passes 1.85)."""
+    budget = importlib.import_module("budget")
+    assert price != budget.PLANNING_PRICE
+    monkeypatch.setattr(budget, "projection", lambda: {"balance": free, "committed_upper_usd": 0.0,
+                                                       "free_after_commitments_usd": free, "reserve_usd": 6.0})
+    monkeypatch.setattr(sys, "argv", ["budget.py", "check", "10", str(price)])
+    assert budget.main() == code
+    assert json.loads(capsys.readouterr().out)["new_pod_upper_usd"] == round(10 * price, 2)
+
+
+def test_r91_f4_accounts_running_list_is_the_budgets_rule_for_every_status(wo, monkeypatch, capsys):
+    """VT-8 (the verifier's test): account.py's "running" is budget.counts_as_running. A TERMINATED pod is not shown
+    as running (nor an EXITED one); a pod in ERROR, of an unknown status or without a status is."""
+    w = wo
+    host = importlib.import_module("host")
+    pods = [v2_pod("pod-1", "deleted-pod", "TERMINATED"), v2_pod("pod-2", "stopped-pod", "EXITED"),
+            v2_pod("pod-3", "failed-pod", "ERROR", cost=2.0), v2_pod("pod-4", "new-status", "SOMETHING_NEW", cost=3.0),
+            v2_pod("pod-5", "no-status", None, cost=None), v2_pod("pod-6", "starting", "PROVISIONING", cost=1.79)]
+    FakeRunpod(pods).install(monkeypatch, host)
+    done, saved = _run_account(w, monkeypatch)
+    assert done == "no exit" and [p["status"] for p in saved["pods"]] == ["TERMINATED", "EXITED", "ERROR", "SOMETHING_NEW",
+                                                                        None, "PROVISIONING"]
+    printed = json.loads(capsys.readouterr().out)
+    assert printed["pods"] == 6
+    assert printed["running"] == [["failed-pod", 2.0], ["new-status", 3.0], ["no-status", None], ["starting", 1.79]]
+
+
+def test_r91_f4_a_kit_folder_whose_name_matches_no_pattern_still_reads_its_own_hosts(tmp_path):
+    """VT-9 (the verifier's test): kit_folders() is THIS kit's folder and every folder beside it that matches
+    KITS_GLOB. Run from a folder whose own name matches no pattern (runkit/stage1-78b itself), budget.py still reads
+    its own pods' caps and intents."""
+    import fnmatch
+    kit, other = tmp_path / "runkit" / "stage1-78b", tmp_path / "runkit" / "stage1-olmo"
+    write_json(kit / "hosts" / "h1" / "pod.json", {"id": "pod-own", "cap_stop_utc": "2026-11-06T14:00:00+00:00"})
+    write_json(kit / "hosts" / "h2" / "create-intent.json", {"utc": "x", "cap_stop_utc": "2026-11-06T14:00:00+00:00"})
+    write_json(other / "hosts" / "s1" / "pod.json", {"id": "pod-stage1", "cap_stop_utc": "2026-11-06T13:00:00+00:00"})
+    for file in ("budget.py", "stage1_rules.py", "rules_78b.py"):
+        (kit / file).write_bytes((KIT / file).read_bytes())
+    held = {name: sys.modules.pop(name, None) for name in ("stage1_rules", "rules_78b")}
+    path_before = list(sys.path)
+    try:
+        b = load_by_path("budget_f4_no_pattern", kit / "budget.py")
+        assert not any(fnmatch.fnmatch(kit.name, p) for p in b.KITS_GLOB)
+        assert {p.name for p in b.kit_folders()} == {"stage1-78b", "stage1-olmo"}
+        assert b.caps_by_pod_id() == {"pod-own": "2026-11-06T14:00:00+00:00", "pod-stage1": "2026-11-06T13:00:00+00:00"}
+        at = b.dt.datetime.fromisoformat("2026-11-06T12:00:00+00:00")
+        assert b.pending_intents(at) == [{"name": "intent:stage1-78b/h2", "costPerHr": 1.85, "hours_left_upper": 2.0,
+                                          "committed_usd": 3.7}]
+    finally:
+        for name in ("stage1_rules", "rules_78b", "budget_f4_no_pattern"):
+            sys.modules.pop(name, None)
+        sys.modules.update({name: module for name, module in held.items() if module is not None})
+        sys.path[:] = path_before
+
+
+def test_r91_f4_the_documents_say_what_the_code_and_the_measurements_say():
+    """R-93 (VR-1, VR-6, VR-7, VR-8): statements the round-3 verifiers found false or out of date, each held to the
+    code. VR-1: REST v2 HAS a balance route (the lead measured it on 28 Nov 2026), so no file says it has none; the
+    kit keeps the GraphQL balance (R-91) and no code string names the two v2 routes: they are in comments and
+    docstrings only. VR-7: the manifest's note names the test file that holds the byte check and the four files that
+    are no longer byte-identical outside the adapted_by_* lists. VR-8: the README names every R-91 to R-93 mutant
+    family of the gated spec, and no longer calls the money rules unchanged. VR-6: test 11's sentence."""
+    import ast
+    text = {name: (KIT / name).read_text() for name in ("host.py", "budget.py", "account.py", "README.md", "RULES-78B.md")}
+    reason = "GraphQL balance kept by R-91; REST v2's /billing/balance measured 28 Nov 2026 as the fallback"
+    for name, body in text.items():
+        assert not re.search(r"(?i)no balance", body), name
+    for name in ("host.py", "budget.py", "account.py", "README.md"):
+        assert "/billing/balance" in text[name], name
+    assert "`GET /v2/billing/balance`" in text["README.md"] and "`GET /v2/account/limits`" in text["README.md"]
+    for name, count in (("budget.py", 2), ("account.py", 1)):
+        assert re.findall(r"rp-migrate: keep-v1(?: start)? \(([^)]*)\)", text[name]) == [reason] * count, name
+    for name in ("host.py", "budget.py", "account.py"):
+        tree = ast.parse(text[name])
+        docs = {ast.get_docstring(node, clean=False) for node in ast.walk(tree)
+                if isinstance(node, (ast.Module, ast.FunctionDef, ast.ClassDef))}
+        strings = [node.value for node in ast.walk(tree) if isinstance(node, ast.Constant) and isinstance(node.value, str)
+                   and node.value not in docs]
+        assert not [s for s in strings if "billing" in s or "account/limits" in s], name
+        urls = sorted({s for s in strings if "runpod.io" in s})
+        assert urls == {"host.py": ["https://api.runpod.io/v2"], "budget.py": ["https://api.runpod.io/graphql"],
+                        "account.py": ["https://api.runpod.io/graphql"]}[name], name
+    note = json.loads((KIT / "COPY-MANIFEST.json").read_text())["note"]
+    assert "tests/test_stage1_runkit.py checks" in note and "test_kit_78b_shell.py checks" not in note
+    assert rk.ADAPTED_BY_R2_K2 == {"judge_units_stage1.py", "seal.py"} and rk.ADAPTED_BY_R91 == {"account.py", "budget.py"}
+    for name in sorted(rk.ADAPTED_BY_R2_K2 | rk.ADAPTED_BY_R91):
+        assert name in note, name
+    assert "ADAPTED_BY_R2_K2" in note and "ADAPTED_BY_R91" in note
+    readme = text["README.md"]
+    spec = json.loads((KIT / "tests" / "mutation_spec_gated_78b.json").read_text())
+    families = {m["id"].split("-m-")[0] for m in spec["mutants"] if re.match(r"R9\d", m["id"])}
+    assert families == {"R91", "R91F1", "R91F2", "R91F3", "R93"}
+    for family in sorted(families):
+        assert f"`{family}-m-*`" in readme, family
+    rules_spec = json.loads((KIT / "tests" / "mutation_spec_rules_78b.json").read_text())
+    for family in sorted({m["id"].split("-m-")[0] for m in rules_spec["mutants"] if re.match(r"R9\d", m["id"])}):
+        assert f"`{family}-m-" in readme, family
+    assert "## Money (unchanged from the stage-1 kit)" not in readme and "sections 4b to 4d" in readme
+    assert "host.pods_listing()" in text["account.py"] and "account.py calls it directly" in text["host.py"]
+    assert "test 11 runs this kit's `budget.py`" in text["RULES-78B.md"]
+    assert "exercises the stage-1 `budget.py` unchanged" not in text["RULES-78B.md"]
+
+

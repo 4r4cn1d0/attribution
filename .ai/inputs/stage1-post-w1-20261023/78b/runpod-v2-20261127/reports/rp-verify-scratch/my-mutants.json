@@ -1,0 +1,131 @@
+{
+ "kind": "rp-verify: the verifier's own mutants of the R-91 code",
+ "mutants": [
+  {
+   "id": "V01-record-status-falls-back-to-v1-key",
+   "file": "host.py",
+   "describes": "a pod without status takes v1's desiredStatus (EXITED there: left out of the budget, a stop confirmed)",
+   "find": "\"desiredStatus\": pod.get(\"status\"),\n",
+   "replace": "\"desiredStatus\": pod.get(\"status\") or pod.get(\"desiredStatus\"),\n"
+  },
+  {
+   "id": "V02-record-cost-falls-back-to-v1-key",
+   "file": "host.py",
+   "describes": "a pod without cost takes v1's costPerHr (the price guard reads a v1 price)",
+   "find": "\"costPerHr\": pod.get(\"cost\"), \"machineId\": None,",
+   "replace": "\"costPerHr\": pod.get(\"cost\") or pod.get(\"costPerHr\"), \"machineId\": None,"
+  },
+  {
+   "id": "V03-stop-read-any-2xx",
+   "file": "host.py",
+   "describes": "the stop confirmation reads a pod under any 2xx status, not only 200",
+   "find": "seen = record_of(pod)[\"desiredStatus\"] if code == 200 and isinstance(pod, dict) else seen\n",
+   "replace": "seen = record_of(pod)[\"desiredStatus\"] if 200 <= code < 300 and isinstance(pod, dict) else seen\n"
+  },
+  {
+   "id": "V04-stop-read-status-unchecked",
+   "file": "host.py",
+   "describes": "the stop confirmation reads any object, whatever the status code",
+   "find": "seen = record_of(pod)[\"desiredStatus\"] if code == 200 and isinstance(pod, dict) else seen\n",
+   "replace": "seen = record_of(pod)[\"desiredStatus\"] if isinstance(pod, dict) else seen\n"
+  },
+  {
+   "id": "V05-stop-confirms-case-folded",
+   "file": "host.py",
+   "describes": "a status that is EXITED only after case folding confirms the stop",
+   "find": "\"desiredStatus\": seen, \"confirmed\": seen == \"EXITED\"}\n",
+   "replace": "\"desiredStatus\": seen, \"confirmed\": str(seen).upper() == \"EXITED\"}\n"
+  },
+  {
+   "id": "V06-create-reply-without-id-is-created",
+   "file": "host.py",
+   "describes": "a 201 reply whose object has no id is taken as a created pod",
+   "find": "if status not in (200, 201) or not isinstance(pod, dict) or not created[\"id\"]:\n",
+   "replace": "if status not in (200, 201) or not isinstance(pod, dict):\n"
+  },
+  {
+   "id": "V07-list-repeated-cursor-accepted",
+   "file": "host.py",
+   "describes": "a cursor the listing already used is followed again",
+   "find": "if not isinstance(cursor, str) or not cursor or cursor in used:\n",
+   "replace": "if not isinstance(cursor, str) or not cursor:\n"
+  },
+  {
+   "id": "V08-list-empty-page-ends-listing",
+   "file": "host.py",
+   "describes": "an empty page with hasNextPage true ends the listing with the pods read so far",
+   "find": "        if not page[\"hasNextPage\"]:\n            return 200, records\n",
+   "replace": "        if not page[\"hasNextPage\"] or not pods:\n            return 200, records\n"
+  },
+  {
+   "id": "V09-budget-not-running-at-zero-hours",
+   "file": "budget.py",
+   "describes": "a counted pod that is not RUNNING is counted for zero hours",
+   "find": "        hours = hours_left(caps.get(p.get(\"id\")), now)\n",
+   "replace": "        hours = hours_left(caps.get(p.get(\"id\")), now) if p.get(\"desiredStatus\") == \"RUNNING\" else 0.0\n"
+  },
+  {
+   "id": "V10-list-incomplete-under-200-is-empty",
+   "file": "host.py",
+   "describes": "a listing that is not complete under status 200 gives an empty list",
+   "find": "    if records is None:\n        raise SystemExit(f\"cannot list pods ({status})\")\n    return records\n",
+   "replace": "    if records is None and status != 200:\n        raise SystemExit(f\"cannot list pods ({status})\")\n    return records or []\n"
+  },
+  {
+   "id": "V11-get-any-2xx",
+   "file": "host.py",
+   "describes": "host.py get accepts a pod under any 2xx status",
+   "find": "    if status != 200 or not isinstance(pod, dict) or isinstance(pod, Failure):\n",
+   "replace": "    if not 200 <= status < 300 or not isinstance(pod, dict) or isinstance(pod, Failure):\n"
+  },
+  {
+   "id": "V12-api-status-always-200",
+   "file": "host.py",
+   "describes": "api() reports every reply that did not raise as status 200",
+   "find": "            return response.status, (json.loads(body) if body else None)\n",
+   "replace": "            return 200, (json.loads(body) if body else None)\n"
+  },
+  {
+   "id": "V13-intent-saves-the-public-key",
+   "file": "host.py",
+   "describes": "create-intent.json holds one value of the request's env (PUBLIC_KEY)",
+   "find": "\"request_without_env\": {k: v for k, v in request.items() if k != \"env\"},",
+   "replace": "\"request_without_env\": {k: v for k, v in request.items() if k != \"env\"}, \"public_key\": env[\"PUBLIC_KEY\"],"
+  },
+  {
+   "id": "V14-orphan-check-running-only",
+   "file": "host.py",
+   "describes": "the orphan check sees only RUNNING pods of this host's name",
+   "find": "    return [p for p in list_pods() if p.get(\"name\") == name_of(host)]\n",
+   "replace": "    return [p for p in list_pods() if p.get(\"name\") == name_of(host) and p.get(\"desiredStatus\") == \"RUNNING\"]\n"
+  },
+  {
+   "id": "V15-list-cluster-pods-first-page-only",
+   "file": "host.py",
+   "describes": "includeClusterPods=true is sent on the first page only",
+   "find": "        query = \"?includeClusterPods=true\" + (\"\" if cursor is None else \"&cursor=\" + urllib.parse.quote(cursor, safe=\"\"))\n",
+   "replace": "        query = \"?includeClusterPods=true\" if cursor is None else \"?cursor=\" + urllib.parse.quote(cursor, safe=\"\")\n"
+  },
+  {
+   "id": "V16-missing-price-is-zero",
+   "file": "host.py",
+   "describes": "a created pod without a price is priced at 0.0 (allowed)",
+   "find": "    price = created[\"costPerHr\"]\n",
+   "replace": "    price = created[\"costPerHr\"] or 0.0\n"
+  },
+  {
+   "id": "V17-budget-status-stripped",
+   "file": "budget.py",
+   "describes": "a status with spaces around EXITED is not counted",
+   "find": "    return not (isinstance(status, str) and status in NOT_RUNNING)\n",
+   "replace": "    return not (isinstance(status, str) and status.strip() in NOT_RUNNING)\n"
+  },
+  {
+   "id": "V18-budget-skips-a-pod-without-id",
+   "file": "budget.py",
+   "describes": "a listed pod without an id is left out of the committed spend",
+   "find": "        if not counts_as_running(p.get(\"desiredStatus\")):\n",
+   "replace": "        if not counts_as_running(p.get(\"desiredStatus\")) or not p.get(\"id\"):\n"
+  }
+ ]
+}

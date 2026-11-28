@@ -1,0 +1,436 @@
+--- round6/runkit/stage1-78b/README.md
++++ round7/runkit/stage1-78b/README.md
+@@ -128,9 +128,10 @@
+ Two of the three changed rules are in "The RunPod API" below: which pods the budget guard counts and at what price
+ (R-91: by v2's status; a counted pod without a price counts at $10/h), and the create-time price guard (R-92: a
+ price that is not above 0 is refused too). R-93: a pod id recorded in two kit folders counts to the later of its
+-caps; if one of those caps is not a time with a zone, the guard refuses. (Fix round 6: two caps that BOTH have no
+-zone compare as written; the guard then refuses only when that pod is counted, not when it is stopped.) Everything
+-else in this section is the stage-1 kit's.
++caps; if one of those caps is not a time with a zone, the guard refuses. (For a counted pod: always. For a stopped
++pod: whenever a comparison in `budget.caps_by_pod_id()` raises; none does for two caps that both have no zone and
++have no `cap-override.json` beside them. That function's docstring has the cases.) Everything else in this section
++is the stage-1 kit's.
+ 
+ Planning price $1.85/h at the guard, spend rate $1.79/h, create refused above $10.00/h, $6 reserve, contingency 1.25;
+ `GATE_B_HOLD_USD = 0` ("Gate B closed 23 Oct (FOCUS 'GATE B CLOSED', recorded 2026-10-23T05:26 UTC); its last judge
+@@ -232,7 +233,8 @@
+ exit is non-zero. `"pods": []` and `"pods": 0` mean the whole listing was read and holds no pod.
+ 
+ Tests: `tests/test_gated_78b.py` sections 4b, 4c and 4d (the `test_r91_*` tests; 4c holds fix round 1's and 4d fix
+-rounds 2's to 6's, the `test_r91_f3_*`, `test_r91_f4_*`, `test_r91_f5_*` and `test_r91_f6_*` tests), against `tests/fixtures/runpod_v2_pods_openapi_extract.json` (RunPod's v2 OpenAPI file, structure only,
++rounds 2's to 7's, the `test_r91_f2_*`, `test_r91_f3_*`, `test_r91_f4_*`, `test_r91_f5_*`, `test_r91_f6_*` and
++`test_r91_f7_*` tests), against `tests/fixtures/runpod_v2_pods_openapi_extract.json` (RunPod's v2 OpenAPI file, structure only,
+ with the source file's SHA-256). Not tested without a live pod: a real create, stop and SSH.
+ 
+ ## Launching block 0 (K3: the launch path; T4 step 2)
+@@ -424,8 +426,8 @@
+ `R93-m-rules-*` and R-94's `R94-m-rules-*` for `price_allowed`, `finite` and `launch_allowed`),
+ `tests/run_mutants_runner_78b.py`
+ (K2), `tests/run_mutants_gated_78b.py` (K3's 34 mutants, fix-K-gated's 15 `FG-m-*` and 11 `FX-m-*`, R-91's
+-`R91-m-*`, its fix rounds 1 to 3's `R91F1-m-*`, `R91F2-m-*` and `R91F3-m-*`, fix round 4's `R93-m-*` and fix
+-rounds 5's and 6's `R94-m-*`).
++`R91-m-*`, its fix rounds 1 to 3's `R91F1-m-*`, `R91F2-m-*` and `R91F3-m-*`, fix round 4's `R93-m-*`, fix
++rounds 5's and 6's `R94-m-*` and fix round 7's `R95-m-*`).
+ 
+ ## Tests never reach the network or a real process (PP10)
+ 
+--- round6/runkit/stage1-78b/RULES-78B.md
++++ round7/runkit/stage1-78b/RULES-78B.md
+@@ -19,8 +19,8 @@
+ | `rules_78b.py` | The one constants block and the rule: `upper_m_s`, `requirement_s`, `speed_factor` (s_pod), `sanity_floor_s` (F_pre), `s_obs_from_progress` (KD11), `cap_hours`, `pod_sizes`, `guard_usd`, `launch_allowed`, `pod_spend_usd`, `funding_need_usd`, the key check (`check_keys`), the recipe-S_78 pins (`RECIPE_S`, `recipe_s_or_refuse`), the kinds rule (`check_kind`, `E_KINDS`, `e_upper_s`, `e_cap_hours`; PP8: `a1_pass` and `rep_pass`), the sealed-set readers for both committed MANIFEST forms (`sealed_edit_entry`, `block0_r_edits`; D1), KD5's idle storage (`idle_storage`; D2), the job runner's gate (`preflight_fields`, `job_decision`, `pod_dry_run`), block 0's money (`block0_report`). Commands: `golden`, `block0`, `e-caps`, `kit`. |
+ | `measured-basis-78b.json` | The text-free timing record of the 17 measured units (nine OLMo-2-7B, eight Llama-3.1-8B; KCR:9): per unit the outer job, pod overhead, preflight speed fields, ledger stage seconds, every generation batch's seconds / rows / capped count, memory peaks, hashes; per family the maxima the constants equal; at the top the evaluation bank the units ran (cap 2,048 tokens, 468 greedy prompts, 600 harm samples, batch 32, 34 batches). SHA-256 pinned in `rules_78b.py` (`BASIS_SHA256`). |
+ | `derive_78b_basis.py` | Writes the basis from the kits under `--root` (read-only, absolute path). Opens only nine file names, each in its one place: `hosts/<host>/{verification.json, finished.json, create-intent.json, create-result.json}`, `retrieved/<host>/tree/{BOOTSTRAP-READY.json, PREFLIGHT-DONE.json, JOB-DONE.json}`, `retrieved/<host>/tree/round1/<unit>/{ledger.jsonl, progress.jsonl}`; refuses every other name (no `create-*` wildcard), an allowed name in any other folder, and any path with `eval`, `generations`, `samples`, `prompts`, `ssh`, `hidden`, `selector.jsonl`, `states`, `judges`, `seals`, `units` in it (A-V6). Output: numbers, hashes, names, UTC stamps; no string longer than a hash. Deterministic (no clock inside), so the hash can be pinned. `--extra-unit FAMILY:KIT_FOLDER` adds units (KD9). |
+-| `tests/test_rules_78b.py` | KCR §10 tests 1-15 with the brief's adaptations; the fix round's tests 05c, 05d, 07b, 10b, 12b and the A-V6 cases of test 15; K1's 07c, 08b, 08c; fix-K-core's 17, 17b (PP8), 18, 18b (D1: both MANIFEST forms; the committed sets by pin), 19 (D2); K4a's 20 (PP16: `X_ONLY_KINDS`), 21 (DK-3: the kit's stage1_rules kind sets), 22 (PP14: the idle-storage pods and lines); a last no-bytecode check. 36 tests. |
+-| `tests/mutation_spec_rules_78b.json` | KCR test 13 and KCR:226's mutants plus the fix round's (A-V1..A-V6, the RECIPE_S refusal, the job_decision missing-field refusal), K1's 13, fix-K-core's 16 (ids `FK-m-*`: D1, D2, PP7, PP8) and K4a's 23 (ids `K4-m-*`: PP16, DK-3, PP14): 103, in the stage-1 kit's spec form. |
++| `tests/test_rules_78b.py` | KCR §10 tests 1-15 with the brief's adaptations; the fix round's tests 05c, 05d, 07b, 10b, 12b and the A-V6 cases of test 15; K1's 07c, 08b, 08c; fix-K-core's 17, 17b (PP8), 18, 18b (D1: both MANIFEST forms; the committed sets by pin), 19 (D2); K4a's 20 (PP16: `X_ONLY_KINDS`), 21 (DK-3: the kit's stage1_rules kind sets), 22 (PP14: the idle-storage pods and lines); a last no-bytecode check. 36 tests; with the later rounds' tests 23 to 46 (36 more) the file holds 72 (counted 28 Nov 2026). |
++| `tests/mutation_spec_rules_78b.json` | KCR test 13 and KCR:226's mutants plus the fix round's (A-V1..A-V6, the RECIPE_S refusal, the job_decision missing-field refusal), K1's 13, fix-K-core's 16 (ids `FK-m-*`: D1, D2, PP7, PP8) and K4a's 23 (ids `K4-m-*`: PP16, DK-3, PP14): 103; with the later rounds' 154 the spec holds 257 (counted 28 Nov 2026), in the stage-1 kit's spec form. |
+ | `tests/conftest.py` | PP10, two layers. K4a's process-wide layer (DK-1), installed at import and never removed: an audit hook that refuses, at collection, in every fixture scope and in C-level calls, a subprocess whose executable is not one `local_processes` allowed for the running test (exact path), `os.system`, `os.exec*`, `os.posix_spawn*`, `os.spawn*`, `os.fork*`, a socket connect / sendto / sendmsg to a non-loopback address, a non-loopback name lookup (getaddrinfo, gethostbyname*, gethostbyaddr, getnameinfo), every urllib open and http.client's connect to a non-loopback host; multiprocessing's spawn (`_posixsubprocess.fork_exec`, no audit event) and a host name given to `socket.socket`'s connect / sendto / sendmsg (resolved before the event) are refused beside it. The per-test autouse fixture (PP10's first form) refuses the same calls at the Python level with a message naming each, checks Popen's `executable=` and replaces getnameinfo. Not covered: ctypes or another C extension; a direct call of subprocess's private `_fork_exec`; a host name given to a bare `_socket.socket`. `tests/test_pp10_guard.py` proves the fixture on the K3 incident's path (host.gated_download's default runner); `tests/test_pp10_process_wide.py` proves the process-wide layer (fail-closed probes: events raised by hand, missing program paths, numeric or loopback addresses). |
+ | `tests/run_mutants_78b.py` | The mutation runner (the stage-1 kit's `run_mutants_b15.py` form: baseline first, killed only by a real failure, errors invalid). |
+ 
+--- round6/runkit/stage1-78b/budget.py
++++ round7/runkit/stage1-78b/budget.py
+@@ -39,7 +39,7 @@
+ import stage1_rules as rules  # noqa: E402  (the one constants block)
+ 
+ RESERVE_USD = rules.RESERVE_USD
+-CAP_FALLBACK_H = 15.0              # the largest probe cap: a running pod with no known cap counts at 15 h
++CAP_FALLBACK_H = 15.0              # a counted pod with no known cap counts at 15 h
+ PLANNING_PRICE = rules.PLANNING_PRICE_USD   # [D20]: an intent without a pod counts at the planning price
+ LOCK_NAME = "family-probe-budget.lock"
+ GRAPHQL = "https://api.runpod.io/graphql"   # rp-migrate: keep-v1 (GraphQL balance kept by R-91; REST v2's /billing/balance measured 28 Nov 2026 as the fallback)
+@@ -49,7 +49,8 @@
+ 
+ @contextlib.contextmanager
+ def lock():
+-    """An exclusive lock shared by every family-probe kit beside this one (blocks until it is free)."""
++    """An exclusive lock on the one lock file beside the kits (LOCK_NAME): every kit folder that KITS_GLOB matches
++    takes the same file (blocks until it is free)."""
+     path = HERE.parent / LOCK_NAME
+     with open(path, "a") as handle:
+         fcntl.flock(handle, fcntl.LOCK_EX)
+@@ -82,11 +83,23 @@
+ def caps_by_pod_id() -> dict:
+     """pod id -> the later of its recorded cap and its host's cap-override.json, over every kit. A pod id that is
+     recorded in more than one kit folder (a copied hosts folder) keeps the LATEST of those caps, whichever folder
+-    sorts last (R-93, VM-8). The caps are compared as times. If exactly one of the two has no zone, or one is not a
+-    time, the comparison raises (TypeError or ValueError): budget.py then ends non-zero (not the guard's own exit 3),
+-    which every caller takes as a refusal, for a stopped pod too (R-94, VX-4: the safe side, kept on purpose). Two
+-    caps that both have no zone compare as written, with no error here (fix round 6, VY-4): the guard then refuses
+-    only for a counted pod (hours_left() raises TypeError for a cap without a zone), not for a stopped one."""
++    sorts last (R-93, VM-8). The caps are compared as times, in two places: a recorded cap with the stop time of the
++    cap-override.json in its host folder, and the caps of one pod id in two kit folders (each after its override).
++    A comparison raises TypeError when exactly one of its two times has a zone, and ValueError when one of them is
++    a text that is not a time: budget.py then ends non-zero (not the guard's own exit 3), which every caller takes
++    as a refusal, for a stopped pod too, because the records are compared before any pod's status is looked at
++    (R-94, VX-4: the safe side, kept on purpose). Two times that both have no zone compare as written, with no
++    error. So, for a cap without a zone (fix round 6, VY-4; fix round 7, VZ-5):
++    (a) exactly one of the two caps of one pod id has no zone, or one of them is not a time: this function raises,
++        and the guard refuses for a counted pod and for a stopped one;
++    (b) both caps of one pod id have no zone, and no cap-override.json with a zone lies beside either: they compare
++        as written, the later one is kept, and the guard refuses only for a counted pod (hours_left() raises
++        TypeError for a cap without a zone), not for a stopped one;
++    (c) a cap without a zone in a host folder that also holds a cap-override.json (host.py extend-cap saves the pod
++        timer's stop time there; the timer writes it with a zone): the override's comparison raises, with one record
++        of the pod id or with two, and the guard refuses for a stopped pod too.
++    A cap that meets no comparison (one record, no override) is not read as a time here: hours_left() reads it, for
++    a counted pod only."""
+     out = {}
+     for kit in kit_folders():
+         for p in (kit / "hosts").glob("*/pod.json"):
+--- round6/runkit/stage1-78b/host.py
++++ round7/runkit/stage1-78b/host.py
+@@ -147,8 +147,10 @@
+ 
+ 
+ class Failure(dict):
+-    """What api() returns in place of a reply's body when a call fails. It is built in api() only and holds no text of
+-    a reply: {"error": {"fields": [...]}} for an HTTP error, {"error": "<exception class>"} without a reply."""
++    """What api() returns in place of a reply's body when a call fails. It holds no text of a reply, and it is built in
++    three places: twice in api(), {"error": {"fields": [...]}} for an HTTP error and {"error": "<exception class>"}
++    without a reply; and once in create(), {"error": "not a created pod"} (a fixed text), for create-result.json when
++    the create's status is not 200 or 201 and its reply's body is not a Failure."""
+ 
+ 
+ def key() -> str:
+--- round6/runkit/stage1-78b/tests/test_gated_78b.py
++++ round7/runkit/stage1-78b/tests/test_gated_78b.py
+@@ -2588,7 +2588,85 @@
+     assert [p["status"] for p in fake.pods] == ["ERROR", "EXITED"]
+     assert not any(m == "DELETE" or (body or {}).get("action") == "terminate" for m, _, body in fake.calls)
+ 
++
++STOP_KINDS = ("no usable reply", "refused with 409", "accepted, never confirmed", "confirmed")
++
++
++@pytest.mark.parametrize("first", range(len(STOP_KINDS)), ids=["listed first: " + kind for kind in STOP_KINDS])
++def test_r91_f7_the_line_of_every_kind_of_stop_is_on_disk_before_each_later_pods_stop_starts(wo, monkeypatch, first):
++    """Fix round 7 (R-95 item 1; VZ-1, from the round-6 re-verifier's probe): the test that ends the series of flush
++    tests. Rounds 4, 5 and 6 each held the flush for the one kind of stop that was named; a change that flushes a line
++    only when the pod's status was read passed them all. Here four pods of the host's name stand in ONE listing, one
++    per kind of stop_id() result:
++      - no usable reply: the stop action answers 503 five times and every read answers 503 (the API is down), so
++        the result has status 503, 5 attempts and desiredStatus None (255 s of sleeps);
++      - refused with 409: a pod in ERROR, five 409 replies, 12 reads of ERROR (255 s);
++      - accepted, never confirmed: the action is taken (200) and the pod reads RUNNING 12 times (120 s);
++      - confirmed: the action is taken and the first read is EXITED (no sleep).
++    At EVERY stop action of a later pod (each of its tries), orphans.jsonl holds every earlier pod's whole line and
++    nothing else: the flush depends on nothing that the stop gave. The four cases turn the listing, so each kind
++    stands in each place and is followed by a later pod in three of them. The file's lines and their order are as
++    before, no error text reaches a line, and nothing is deleted or terminated."""
++    w = wo
++    host = importlib.import_module("host")
++    name = host_of(w)
++    pod_name = host.name_of(name)
++    path = w.root / "hosts" / name / "orphans.jsonl"
++    conflict = (409, {"title": "Conflict", "status": 409, "detail": "not valid for ERROR " + ENV_CANARY})
++    down = (503, {"title": "Service Unavailable", "status": 503, "detail": "down " + ENV_CANARY})
++    tries = [5, 10, 20, 40, 60]                            # the sleeps after five stop actions that were not taken
++    # kind -> the pod's id; its status in the listing; its status after a stop action that v2 takes; the forced
++    # replies to its stop actions and to its reads (None: the fake's usual reply); the sleeps of its stop; and its
++    # line's stop result (status, attempts, desiredStatus, confirmed).
++    kinds = {
++        "no usable reply": ("pod-unseen", "RUNNING", None, [down] * 5, [down] * 12, tries + [10] * 12,
++                            (503, 5, None, False)),
++        "refused with 409": ("pod-failed", "ERROR", None, [conflict] * 5, [None] * 12, tries + [10] * 12,
++                             (409, 5, "ERROR", False)),
++        "accepted, never confirmed": ("pod-stays", "RUNNING", "RUNNING", [None], [None] * 12, [10] * 12,
++                                      (200, 1, "RUNNING", False)),
++        "confirmed": ("pod-ok", "RUNNING", "EXITED", [None], [None], [], (200, 1, "EXITED", True)),
++    }
++    assert tuple(kinds) == STOP_KINDS
++    order = [kinds[kind] for kind in STOP_KINDS[first:] + STOP_KINDS[:first]]
++    ids = [pod_id for pod_id, *_ in order]
++    pods = [v2_pod(pod_id, pod_name, listed, **({"actions": ["start", "terminate"]} if listed == "ERROR" else {}))
++            for pod_id, listed, *_ in order]
++    answers = {"action": [reply for *_, actions, _, _, _ in order for reply in actions],
++               "read": [reply for *_, reads, _, _ in order for reply in reads]}
++    fake = FakeRunpod(pods, answers=answers).install(monkeypatch, host)
++    after = {pod_id: status for pod_id, _, status, *_ in order}
++    on_disk = []
+ 
++    def at_action(pod_id):
++        on_disk.append((pod_id, path.read_text() if path.exists() else None))
++        if after[pod_id] is not None:
++            fake.after_stop = after[pod_id]
++    fake.at_action = at_action
++    with pytest.raises(SystemExit, match=r"NOT every stop is confirmed: stop confirmed for 1 of 4 \(orphans\.jsonl\)$"):
++        host.reconcile(name)
++    assert [pod_id for pod_id, _ in on_disk] == [pod_id for pod_id, *_, actions, _, _, _ in order for _ in actions]
++    assert len(fake.sent("action")) == 12 and len(fake.sent("read")) == 37 and not fake.answers["action"]
++    assert not fake.answers["read"] and fake.slept == [seconds for *_, slept, _ in order for seconds in slept]
++    assert sum(fake.slept) == 255 + 255 + 120
++    final = path.read_text()
++    assert final.count("\n") == 4 and final.endswith("\n") and ENV_CANARY not in final
++    entries = [json.loads(entry) for entry in final.splitlines()]
++    assert [(e["id"], e["stop"]["status"], e["stop"]["attempts"], e["stop"]["desiredStatus"], e["stop"]["confirmed"])
++            for e in entries] == [(pod_id, *stop) for pod_id, *_, stop in order]
++    assert all(list(e) == ["utc", "id", "name", "why", "stop"] and e["name"] == pod_name for e in entries)
++    # What each stop action found on disk: the whole lines of the pods before its own pod, and no other byte.
++    lines = final.splitlines(keepends=True)
++    assert [text for _, text in on_disk] == ["".join(lines[:ids.index(pod_id)]) for pod_id, _ in on_disk]
++    found = {}
++    for pod_id, text in on_disk:                              # the first action of each pod: the ids of the lines
++        found.setdefault(pod_id, [json.loads(entry)["id"] for entry in (text or "").splitlines()])
++    assert found == {pod_id: ids[:place] for place, pod_id in enumerate(ids)}
++    assert {p["id"]: p["status"] for p in fake.pods} == {"pod-unseen": "RUNNING", "pod-failed": "ERROR",
++                                                        "pod-stays": "RUNNING", "pod-ok": "EXITED"}
++    assert not any(m == "DELETE" or (body or {}).get("action") == "terminate" for m, _, body in fake.calls)
++
++
+ def test_r91_f4_a_pod_id_recorded_in_two_kit_folders_keeps_the_later_cap(wo, monkeypatch, capsys):
+     """VM-8 (money safety): "the later of its recorded cap and its override, over every kit" also holds when ONE pod
+     id is recorded in two kit folders (a copied hosts folder): the pod counts until the LATEST of those caps,
+@@ -2704,7 +2782,9 @@
+     answers. A single record whose cap has no zone gives the same two outcomes. So "for a stopped pod too" (R-94,
+     VX-4) holds when exactly one of two caps has no zone, not when both have none. No money effect: a stopped pod
+     is not counted, and a counted pod refuses. With the zone written into the same records the counted pod counts
+-    to its later cap and the check answers: the refusal comes from the missing zone alone."""
++    to its later cap and the check answers: the refusal comes from the missing zone alone. Fix round 7 (VZ-5): all
++    of this is for host folders WITHOUT a cap-override.json, as these are. With one, the override's comparison
++    raises for a stopped pod too (case (c) of caps_by_pod_id()'s docstring; the test below holds it)."""
+     w = wo
+     host, budget, fake, asked = _budget_world(w, monkeypatch, [v2_pod("pod-twice", "recorded-twice", status, cost=2.0)],
+                                               balance=1000.5)
+@@ -2737,6 +2817,64 @@
+     # The same records with their zone written: the later cap is 10 h ahead, so a counted pod counts 10 h at $2.
+     write("+00:00")
+     assert budget.caps_by_pod_id() == {"pod-twice": later + "+00:00"} and budget.hours_left(later + "+00:00", clock) == 10.0
++    assert budget.main() == 0
++    answer = json.loads(capsys.readouterr().out)
++    assert answer["allowed"] is True and answer["committed_upper_usd"] == (20.0 if status == "RUNNING" else 0.0)
++    assert fake.sent("action") == [] and fake.sent("create") == []
++
++
++@pytest.mark.parametrize("override", ["2026-11-27T22:00:00.000+00:00", "2026-11-27T22:00:00Z"], ids=["+00:00", "Z"])
++@pytest.mark.parametrize("records", ["one folder", "two folders"])
++@pytest.mark.parametrize("status", ["RUNNING", "EXITED"])
++def test_r91_f7_a_cap_without_a_zone_beside_a_cap_override_makes_the_guard_refuse_for_a_stopped_pod_too(
++        wo, monkeypatch, capsys, status, records, override):
++    """Fix round 7 (R-95 item 5; VZ-5, from the round-6 re-verifier's probe): case (c) of caps_by_pod_id()'s
++    docstring, held as R-94's test holds case (a). The lead's decision: no code change, the refusal is the safe side.
++    A recorded cap WITHOUT a zone lies in a host folder that also holds a cap-override.json whose stop time has a
++    zone (the pod timer writes +00:00; the kit also reads a Z). The comparison of the recorded cap with the override
++    raises TypeError in caps_by_pod_id(), with one record of the pod id or with two (the second record's cap has no
++    zone either, so without the override the two would compare: case (b)). So ``budget.py check`` gives no answer
++    for a RUNNING pod AND for an EXITED one: the error leaves main() (never 0, never the guard's own 3), nothing is
++    printed and no budget-checks.jsonl line is written. Two controls show that the override's comparison alone
++    does it: without the override file the same records give case (b) (only the counted pod refuses), and with the
++    zone written into the recorded caps the check answers and the counted pod counts to the override's time."""
++    w = wo
++    host, budget, fake, asked = _budget_world(w, monkeypatch, [v2_pod("pod-twice", "recorded-twice", status, cost=2.0)],
++                                              balance=1000.5)
++    _fixed_clock(monkeypatch, budget)                         # 12:00 UTC: the override's stop is 10 h after it
++    here, last = w.root, w.root.parent / "stage1-olmo"
++    recorded, other = "2026-11-27T21:00:00", "2026-11-27T20:00:00"
++    override_file = here / "hosts" / "h1" / "cap-override.json"
++
++    def write(zone: str) -> None:
++        write_json(here / "hosts" / "h1" / "pod.json", {"id": "pod-twice", "name": "recorded-twice",
++                                                        "cap_stop_utc": recorded + zone})
++        if records == "two folders":
++            write_json(last / "hosts" / "h1" / "pod.json", {"id": "pod-twice", "name": "recorded-twice",
++                                                            "cap_stop_utc": other + zone})
++    write("")
++    write_json(override_file, {"stop_at_utc": override})
++    order = [p.name for p in budget.kit_folders()]
++    assert here.name in order and (records == "one folder" or order.index(here.name) < order.index("stage1-olmo"))
++    assert budget.dt.datetime.fromisoformat(override.replace("Z", "+00:00")).tzinfo is not None
++    assert budget.rules.GUARD_REFUSED_EXIT == 3
++    assert _or_raised(budget.caps_by_pod_id, (TypeError, ValueError)) == {"raised": "TypeError"}
++    monkeypatch.setattr(sys, "argv", ["budget.py", "check", "1", "1.85"])    # $1.85 of $1000.50: allowed, but for the cap
++    assert _or_raised(budget.main, (TypeError, ValueError)) == {"raised": "TypeError"}       # never 0, never 3
++    assert capsys.readouterr().out == "" and not (w.root / "budget-checks.jsonl").exists()
++    # Control 1: the same records without the override file are case (b): no error here, only a counted pod refuses.
++    override_file.unlink()
++    assert _or_raised(budget.caps_by_pod_id, (TypeError, ValueError)) == {"pod-twice": recorded}
++    done = _or_raised(budget.main, (TypeError, ValueError))
++    assert done == ({"raised": "TypeError"} if status == "RUNNING" else 0)
++    printed = capsys.readouterr().out
++    assert (printed == "") == (status == "RUNNING")
++    assert (w.root / "budget-checks.jsonl").exists() == (status == "EXITED")
++    # Control 2: the override again, and the zone written into the recorded caps: the override is the later cap (10 h
++    # ahead), the check answers, and a counted pod counts 10 h at $2.
++    write_json(override_file, {"stop_at_utc": override})
++    write("+00:00")
++    assert budget.caps_by_pod_id() == {"pod-twice": override.replace("Z", "+00:00")}
+     assert budget.main() == 0
+     answer = json.loads(capsys.readouterr().out)
+     assert answer["allowed"] is True and answer["committed_upper_usd"] == (20.0 if status == "RUNNING" else 0.0)
+@@ -2970,7 +3108,7 @@
+     readme = text["README.md"]
+     spec = json.loads((KIT / "tests" / "mutation_spec_gated_78b.json").read_text())
+     families = {m["id"].split("-m-")[0] for m in spec["mutants"] if re.match(r"R9\d", m["id"])}
+-    assert families == {"R91", "R91F1", "R91F2", "R91F3", "R93", "R94"}
++    assert families == {"R91", "R91F1", "R91F2", "R91F3", "R93", "R94", "R95"}
+     for family in sorted(families):
+         assert f"`{family}-m-*`" in readme, family
+     rules_spec = json.loads((KIT / "tests" / "mutation_spec_rules_78b.json").read_text())
+@@ -3055,7 +3193,8 @@
+     has no gateb_rules.py; the constants come from stage1_rules), kit_folders() (KITS_GLOB has three patterns, not
+     one) and hours_left() (since R-91 it is called for every counted pod, not for a RUNNING one only). VY-4:
+     caps_by_pod_id()'s docstring and the README's "Money" lines say what holds for two caps without a zone. The
+-    README names this round's tests."""
++    README names this round's tests. Fix round 7 (VZ-5) wrote those two texts again, with the case of a
++    cap-override.json: this test keeps what is common to both wordings, and round 7's documents test holds the rest."""
+     import ast
+     source = (KIT / "budget.py").read_text()
+     tree = ast.parse(source)
+@@ -3076,13 +3215,96 @@
+     assert all(status in left for status in ("RUNNING", "PROVISIONING", "STARTING", "ERROR")) and "TypeError" in left
+     assert "hours = hours_left(caps.get(p.get(\"id\")), now)" in source          # the one call: after counts_as_running
+     caps = docs["caps_by_pod_id"]
+-    assert "If exactly one of the two has no zone, or one is not a time, the comparison raises" in caps
+-    assert "Two caps that both have no zone compare as written" in caps and "only for a counted pod" in caps
++    assert "both have no zone compare as written" in caps and "the guard refuses only for a counted pod" in caps
++    assert "hours_left() raises TypeError for a cap without a zone" in caps and "not for a stopped one" in caps
+     readme = " ".join((KIT / "README.md").read_text().split())
+-    assert ("if one of those caps is not a time with a zone, the guard refuses. (Fix round 6: two caps that BOTH have "
+-            "no zone compare as written; the guard then refuses only when that pod is counted, not when it is "
+-            "stopped.)") in readme
+-    assert "`test_r91_f6_*`" in readme and "rounds 2's to 6's" in readme and "rounds 5's and 6's `R94-m-*`" in readme
++    assert "if one of those caps is not a time with a zone, the guard refuses. (For a counted pod: always." in readme
++    assert "`test_r91_f6_*`" in readme and "rounds 5's and 6's `R94-m-*`" in readme
++
++
++def test_r91_f7_the_documents_say_what_the_code_does_for_a_cap_without_a_zone_a_failure_and_the_lock():
++    """Fix round 7 (R-95 items 2 to 5; VZ-2 to VZ-5): sentences only, no code line changed.
++    VZ-5: caps_by_pod_id()'s docstring states the three cases of a cap without a zone, (a) to (c), and where the
++    comparisons are; the README keeps R-94's sentence word for word, and the bracket after it is true in all three
++    (round 6's bracket, true only without a cap-override.json, is gone). The three tests in ``held_by`` hold what
++    the cases say. VZ-2: Failure's docstring names the three places it is built, and host.py builds it in three.
++    VZ-3: lock()'s docstring names the one lock file, and the budget.py of every kit whose working copies
++    KITS_GLOB matches takes a file of that one name beside the kits; CAP_FALLBACK_H's comment says a counted pod.
++    VZ-4: the README names the tests of section 4d by all their patterns, this round's among them, and every test
++    of a round lies in the section the README gives it."""
++    import ast
++    text = {name: (KIT / name).read_text() for name in ("host.py", "budget.py", "README.md")}
++    docs = {name: {node.name: " ".join((ast.get_docstring(node) or "").split()) for node in ast.parse(text[name]).body
++                   if isinstance(node, (ast.FunctionDef, ast.ClassDef))} for name in ("host.py", "budget.py")}
++    readme = " ".join(text["README.md"].split())
++    # VZ-5
++    caps = docs["budget.py"]["caps_by_pod_id"]
++    for part in (
++            "The caps are compared as times, in two places: a recorded cap with the stop time of the cap-override.json "
++            "in its host folder, and the caps of one pod id in two kit folders",
++            "A comparison raises TypeError when exactly one of its two times has a zone, and ValueError when one of them "
++            "is a text that is not a time",
++            "for a stopped pod too, because the records are compared before any pod's status is looked at",
++            "(a) exactly one of the two caps of one pod id has no zone, or one of them is not a time: this function "
++            "raises, and the guard refuses for a counted pod and for a stopped one;",
++            "(b) both caps of one pod id have no zone, and no cap-override.json with a zone lies beside either: they "
++            "compare as written, the later one is kept, and the guard refuses only for a counted pod",
++            "(c) a cap without a zone in a host folder that also holds a cap-override.json",
++            "the override's comparison raises, with one record of the pod id or with two, and the guard refuses for a "
++            "stopped pod too.",
++            "A cap that meets no comparison (one record, no override) is not read as a time here"):
++        assert part in caps, part
++    assert caps.index("(a) exactly one") < caps.index("(b) both caps") < caps.index("(c) a cap without a zone")
++    assert "with no error here (fix round 6, VY-4): the guard then refuses only for a counted pod" not in caps
++    assert ("R-93: a pod id recorded in two kit folders counts to the later of its caps; if one of those caps is not a "
++            "time with a zone, the guard refuses. (For a counted pod: always. For a stopped pod: whenever a comparison "
++            "in `budget.caps_by_pod_id()` raises; none does for two caps that both have no zone and have no "
++            "`cap-override.json` beside them. That function's docstring has the cases.) Everything else in this "
++            "section is the stage-1 kit's.") in readme
++    assert "Fix round 6: two caps that BOTH have no zone" not in readme
++    held_by = ("test_r91_f5_one_pod_id_in_two_kit_folders_with_a_cap_that_is_no_time_with_a_zone_makes_the_guard_refuse",
++               "test_r91_f6_caps_without_a_zone_compare_and_the_guard_refuses_only_for_a_counted_pod",
++               "test_r91_f7_a_cap_without_a_zone_beside_a_cap_override_makes_the_guard_refuse_for_a_stopped_pod_too")
++    assert all(callable(globals().get(test)) for test in held_by)            # the tests of (a), (b) and (c)
++    # VZ-2
++    failure = docs["host.py"]["Failure"]
++    assert "It holds no text of a reply, and it is built in three places: twice in api()" in failure
++    assert 'once in create(), {"error": "not a created pod"} (a fixed text)' in failure
++    assert "built in api() only" not in failure and text["host.py"].count("Failure(error=") == 3
++    assert text["host.py"].count('Failure(error="not a created pod")') == 1
++    # VZ-3
++    assert docs["budget.py"]["lock"] == ("An exclusive lock on the one lock file beside the kits (LOCK_NAME): every kit "
++                                         "folder that KITS_GLOB matches takes the same file (blocks until it is free).")
++    assert 'KITS_GLOB = ("family-probe-*", "gate-b-olmo*", "stage1-olmo*")' in text["budget.py"]
++    # The kits whose working copies those patterns match: this kit (its copies are family-probe-s78-*) and every
++    # kit folder beside it whose name starts as a pattern does. Each one's budget.py takes the file of ONE name
++    # beside the kits.
++    budgets = [path for path in sorted(KIT.parent.glob("*/budget.py")) if path.parent.name == KIT.name
++               or path.parent.name.startswith(("family-probe", "gate-b-olmo", "stage1-olmo"))]
++    assert {KIT.name, "stage1-olmo", "gate-b-olmo"} <= {path.parent.name for path in budgets}
++    assert '\nWORKING_COPY_PREFIX = "family-probe-s78-"' in (KIT / "rules_78b.py").read_text()
++    for path in budgets:
++        body = path.read_text()
++        assert 'LOCK_NAME = "family-probe-budget.lock"\n' in body, str(path)
++        assert "    path = HERE.parent / LOCK_NAME\n" in body and "fcntl.flock(handle, fcntl.LOCK_EX)" in body, str(path)
++    flat = " ".join(text["budget.py"].split())
++    assert "CAP_FALLBACK_H = 15.0 # a counted pod with no known cap counts at 15 h PLANNING_PRICE = " in flat
++    assert "the largest probe cap" not in flat and "family-probe kit beside this one" not in flat
++    # VZ-4
++    assert ("4c holds fix round 1's and 4d fix rounds 2's to 7's, the `test_r91_f2_*`, `test_r91_f3_*`, `test_r91_f4_*`, "
++            "`test_r91_f5_*`, `test_r91_f6_*` and `test_r91_f7_*` tests)") in readme
++    assert "fix rounds 5's and 6's `R94-m-*` and fix round 7's `R95-m-*`)." in readme
++    source = Path(__file__).read_text()
++    start, end = source.index("\n# ===== 4d. R-91 fix round 2 "), source.index("\n# ===== 5. orchestrate.py")
++    one, section = source.index("\n# ===== 4c. R-91 fix round 1 "), source[start:end]
++    assert one < start < end
++    for fix_round in range(1, 8):                             # every test of a round lies in the section the README says
++        pattern = rf"^def test_r91_f{fix_round}_\w+"
++        tests = re.findall(pattern, source, flags=re.M)
++        inside = re.findall(pattern, section if fix_round > 1 else source[one:start], flags=re.M)
++        assert tests and tests == inside, fix_round
++    rounds = set(re.findall(r"^def test_r91_f(\d+)_", source, flags=re.M))
++    assert rounds == {str(n) for n in range(1, 8)}, "a new round: name its tests' pattern in README.md's Tests line"
+ 
+ 
+ # ===== 5. orchestrate.py: the gated step and the stdin hand-over =======================================================
+--- round6/runkit/stage1-78b/tests/mutation_spec_gated_78b.json
++++ round7/runkit/stage1-78b/tests/mutation_spec_gated_78b.json
+@@ -1,6 +1,6 @@
+ {
+  "kind": "stage1-78b gated-path mutants (K3)",
+- "note": "Mutants for K3's changes (launch.py's gated precheck: whoami, the Range check, the record, the scrubbed children, the detached orchestrate child, the scrub after the loop, the redirect handler, the family check; orchestrate.py's gated step and stdin hand-over; host.py's gated-download, pull-states, the price and pod-name fixes; setup/download_models_stage1.py's gated run), in the stage-1 kit's spec form. Run with tests/run_mutants_gated_78b.py (tests/test_gated_78b.py, -x): the baseline first with the same command; a mutant is killed only by a real test failure (pytest exit 1, FAILED lines, no ERROR line); an error, a timeout or a find text not exactly once is INVALID, never a kill. fix-K-gated (verify-K-gated D1, D2, D4, D5, D6) added the FG-m-* mutants and re-targeted K3-m-redirect-keeps-auth to the moved clause. fix-K-gated's second attempt added the FX-m-* mutants (F1: a token value a header cannot carry; http_get's ValueError branch; failure_text's two scrubs, the re-verifier's two survivors). K4a (6 Nov) added the K4-m-* mutants: RV2-1 (TLS verification), RV2-2 (no token fragment), RV2-3 (every redirect code), RV2-4, RV2-5, RV2-9 (the D6 paths by hand), and conftest.py's process-wide layer and fixture (DK-1, DK-2, RV2-6, RV2-7). The runner now also runs tests/test_pp10_guard.py and tests/test_pp10_process_wide.py and refuses a Python without huggingface_hub; run the whole spec under sandbox-exec with outbound IP denied (RV2-6). Round 4b (6 Nov): K4bf-m-* for the security verifier's D1 (the wrapper's sendto, sendmsg and AF_INET6 checks), D2 (the hook under the flag, in a non-main thread, bytes hosts) and D3 (the redirect handler's own https_open); run under sandbox-exec with outbound IP denied. K5 (round 5) added 8 mutants (K5-H-d1-wrapper-skips-dgram ... K5-H-d3-global-unverified-at-call). R-91 (27 Nov 2026; the lead's ruling: RunPod REST v1's host name no longer resolves): the R91-m-* mutants for host.py's REST v2 transport, the one record mapping (record_of, ssh_address), create_body, the stop action and its confirmation, the paged listing, budget.py's count by status and account.py; the K3 host.py mutants' find texts did not change (none re-targeted). For RunPod's inventory scanner: rp-migrate: ignore file (the mutants' replace texts hold REST v1 forms on purpose; no kit code reads them). R-91 fix round 1 (27 Nov 2026; the verifier's RV-1 to RV-9): the R91F1-m-* mutants for budget.py's counted_price (a counted pod without a price counts at MAX_PRICE), account.py (a listing that is not complete is null and a non-zero exit, never 'no pods'), host.py's IncompleteRead handling and the listing's limit, and the verifier's nine surviving mutants (V01, V03, V04, V05, V06, V11, V13, V17, V18). Re-targeted with the same mutation, because the fixes changed the line: R91-m-list-no-cluster-pods (the query now holds limit) and R91-m-account-running-only (the line now ends 'if listed else None'). R-91 fix round 2 (27 Nov 2026; the re-verifier's RW-1 to RW-4): the R91F2-m-* mutants for the price rule on every counted status and on a pod with a recorded cap (the survivors X03 and X04), a counted pod whose recorded cap has passed (Y07), http.client's errors beside IncompleteRead (Y03), and a stop that v2 refuses for a pod in ERROR (exit 1, never terminate); and for the builder's own finding BW-1 (a create-intent.json without a pod.json is in the committed spend: no test of this kit held it). No kit code changed in this round and no earlier mutant was re-targeted. R-91 fix round 3 (28 Nov 2026; the lead's ruling R-92 on the re-verifier's RX-1 to RX-7 and RW-5): the R91F3-m-* mutants. The verifier's survivors, with its own mutations: Z01, Z02, Z03 (rx1), Z04 (rx2), Z06 (rx3), H09 (rx4), H27 (rx5), H45 (rx6). New rules of this round: the orphan exits' text (rx7: orphan() gives its stop results and stops_text() says for how many pods the stop was confirmed) and RW-5 choice A (rw5: host.price_allowed refuses a price that is not above 0). H09's find text is this round's loop line (the same mutation: pods[:1]). No earlier mutant was re-targeted: every earlier find text still occurs exactly once (R91-m-price-guard-off's line kept its first words; its comment changed). R-91 fix round 4 (28 Nov 2026; the lead's ruling R-93 on the round-3 verifiers' VM-*, VT-* and VR-* findings): the R93-m-* mutants. The verifiers' survivors, with their own mutations: VH1, VH2, VH30 (vm4; the tests verifier's a03 and a26 are VH1 and VH2), VB02, VB03, VA01 (vr9; a15 is VB02), b04 (vt1), a21, a19 (vt2), a09 (vt3), a10, a11 (vt4), x01 (vt5), a12 (vt6), a14 (vt7), b14 (vt8), b15 (vt9), and b01 (vt10: killed before by one line of another rule's test). New rules of this round: orphans.jsonl is flushed after each line (vm5) and a pod id recorded in two kit folders keeps the later cap (vm8, two mutants). vr4 is the change R-93 decided AGAINST (runtime.ports read only while RUNNING). No earlier mutant was re-targeted: every earlier find text still occurs exactly once. VT-11: five earlier entries have a new killed_by from a run after the tests were re-arranged (the three R91F3-m-rw5-* mutants: the one-line check left the 30-case test, so the first failing test is the create case of that price; R91F3-m-rx1-cap-override-ignored and R91F3-m-rx3-cap-above-the-fallback-counts-fifteen-hours: the RX-3 block has its own test). R-91 fix round 5 (28 Nov 2026; the lead's ruling R-94 on the re-verifier's VX-2 to VX-8): three R94-m-* mutants. vx2 and vx3 are the re-verifier's two survivors (VX-m-h2, VX-m-b2), now killed: the flush of an orphan's line does not depend on its stop (a new test with a stop that is not confirmed), and the two caps of one pod id are compared as times (VM-8's test has two pods with a cap of another UTC offset). vx4 is the change R-94 decided AGAINST (a cap that cannot be compared is skipped): the guard refuses for it, and a new test holds that. VX-5: R93-m-vm4-price-guard-stop-recorded-only-when-confirmed is now killed on an assert (the file exists), not on a FileNotFoundError. No earlier mutant was re-targeted: every earlier find text still occurs exactly once. R-91 fix round 6 (28 Nov 2026; on the round-5 re-verifier's VY-1 to VY-7; R-94 still binds, so the ids stay R94-m-*): four mutants, R94-m-vy2 to R94-m-vy5. vy2 and vy5 are two of the re-verifier's survivors (VY-m-h2, VY-m-d2), now killed: a new test has a pod in ERROR FIRST (five 409 replies to its stop action) and finds its line on disk when the next pod's stop action arrives; the round-5 documents test now holds the no-digit rule for the three docstring sentences on REST v2's two routes too. vy3 is the re-verifier's VY-m-h3: it was killed by a FileNotFoundError through a test body, and is now killed on an assert that price-guard-stop.json exists (the same assert stands before every read of that file). vy4 holds what a new test says about a cap without a zone: two such caps of one pod id compare, and only a counted pod then makes the guard refuse (hours_left). The re-verifier's fourth gated survivor (VY-m-d3: the words R-94's point 7 removed come back in the README) is killed by the documents test too, and is NOT in this spec: its text would be those words in a kit file. No earlier mutant was re-targeted: every earlier find text still occurs exactly once.",
++ "note": "Mutants for K3's changes (launch.py's gated precheck: whoami, the Range check, the record, the scrubbed children, the detached orchestrate child, the scrub after the loop, the redirect handler, the family check; orchestrate.py's gated step and stdin hand-over; host.py's gated-download, pull-states, the price and pod-name fixes; setup/download_models_stage1.py's gated run), in the stage-1 kit's spec form. Run with tests/run_mutants_gated_78b.py (tests/test_gated_78b.py, -x): the baseline first with the same command; a mutant is killed only by a real test failure (pytest exit 1, FAILED lines, no ERROR line); an error, a timeout or a find text not exactly once is INVALID, never a kill. fix-K-gated (verify-K-gated D1, D2, D4, D5, D6) added the FG-m-* mutants and re-targeted K3-m-redirect-keeps-auth to the moved clause. fix-K-gated's second attempt added the FX-m-* mutants (F1: a token value a header cannot carry; http_get's ValueError branch; failure_text's two scrubs, the re-verifier's two survivors). K4a (6 Nov) added the K4-m-* mutants: RV2-1 (TLS verification), RV2-2 (no token fragment), RV2-3 (every redirect code), RV2-4, RV2-5, RV2-9 (the D6 paths by hand), and conftest.py's process-wide layer and fixture (DK-1, DK-2, RV2-6, RV2-7). The runner now also runs tests/test_pp10_guard.py and tests/test_pp10_process_wide.py and refuses a Python without huggingface_hub; run the whole spec under sandbox-exec with outbound IP denied (RV2-6). Round 4b (6 Nov): K4bf-m-* for the security verifier's D1 (the wrapper's sendto, sendmsg and AF_INET6 checks), D2 (the hook under the flag, in a non-main thread, bytes hosts) and D3 (the redirect handler's own https_open); run under sandbox-exec with outbound IP denied. K5 (round 5) added 8 mutants (K5-H-d1-wrapper-skips-dgram ... K5-H-d3-global-unverified-at-call). R-91 (27 Nov 2026; the lead's ruling: RunPod REST v1's host name no longer resolves): the R91-m-* mutants for host.py's REST v2 transport, the one record mapping (record_of, ssh_address), create_body, the stop action and its confirmation, the paged listing, budget.py's count by status and account.py; the K3 host.py mutants' find texts did not change (none re-targeted). For RunPod's inventory scanner: rp-migrate: ignore file (the mutants' replace texts hold REST v1 forms on purpose; no kit code reads them). R-91 fix round 1 (27 Nov 2026; the verifier's RV-1 to RV-9): the R91F1-m-* mutants for budget.py's counted_price (a counted pod without a price counts at MAX_PRICE), account.py (a listing that is not complete is null and a non-zero exit, never 'no pods'), host.py's IncompleteRead handling and the listing's limit, and the verifier's nine surviving mutants (V01, V03, V04, V05, V06, V11, V13, V17, V18). Re-targeted with the same mutation, because the fixes changed the line: R91-m-list-no-cluster-pods (the query now holds limit) and R91-m-account-running-only (the line now ends 'if listed else None'). R-91 fix round 2 (27 Nov 2026; the re-verifier's RW-1 to RW-4): the R91F2-m-* mutants for the price rule on every counted status and on a pod with a recorded cap (the survivors X03 and X04), a counted pod whose recorded cap has passed (Y07), http.client's errors beside IncompleteRead (Y03), and a stop that v2 refuses for a pod in ERROR (exit 1, never terminate); and for the builder's own finding BW-1 (a create-intent.json without a pod.json is in the committed spend: no test of this kit held it). No kit code changed in this round and no earlier mutant was re-targeted. R-91 fix round 3 (28 Nov 2026; the lead's ruling R-92 on the re-verifier's RX-1 to RX-7 and RW-5): the R91F3-m-* mutants. The verifier's survivors, with its own mutations: Z01, Z02, Z03 (rx1), Z04 (rx2), Z06 (rx3), H09 (rx4), H27 (rx5), H45 (rx6). New rules of this round: the orphan exits' text (rx7: orphan() gives its stop results and stops_text() says for how many pods the stop was confirmed) and RW-5 choice A (rw5: host.price_allowed refuses a price that is not above 0). H09's find text is this round's loop line (the same mutation: pods[:1]). No earlier mutant was re-targeted: every earlier find text still occurs exactly once (R91-m-price-guard-off's line kept its first words; its comment changed). R-91 fix round 4 (28 Nov 2026; the lead's ruling R-93 on the round-3 verifiers' VM-*, VT-* and VR-* findings): the R93-m-* mutants. The verifiers' survivors, with their own mutations: VH1, VH2, VH30 (vm4; the tests verifier's a03 and a26 are VH1 and VH2), VB02, VB03, VA01 (vr9; a15 is VB02), b04 (vt1), a21, a19 (vt2), a09 (vt3), a10, a11 (vt4), x01 (vt5), a12 (vt6), a14 (vt7), b14 (vt8), b15 (vt9), and b01 (vt10: killed before by one line of another rule's test). New rules of this round: orphans.jsonl is flushed after each line (vm5) and a pod id recorded in two kit folders keeps the later cap (vm8, two mutants). vr4 is the change R-93 decided AGAINST (runtime.ports read only while RUNNING). No earlier mutant was re-targeted: every earlier find text still occurs exactly once. VT-11: five earlier entries have a new killed_by from a run after the tests were re-arranged (the three R91F3-m-rw5-* mutants: the one-line check left the 30-case test, so the first failing test is the create case of that price; R91F3-m-rx1-cap-override-ignored and R91F3-m-rx3-cap-above-the-fallback-counts-fifteen-hours: the RX-3 block has its own test). R-91 fix round 5 (28 Nov 2026; the lead's ruling R-94 on the re-verifier's VX-2 to VX-8): three R94-m-* mutants. vx2 and vx3 are the re-verifier's two survivors (VX-m-h2, VX-m-b2), now killed: the flush of an orphan's line does not depend on its stop (a new test with a stop that is not confirmed), and the two caps of one pod id are compared as times (VM-8's test has two pods with a cap of another UTC offset). vx4 is the change R-94 decided AGAINST (a cap that cannot be compared is skipped): the guard refuses for it, and a new test holds that. VX-5: R93-m-vm4-price-guard-stop-recorded-only-when-confirmed is now killed on an assert (the file exists), not on a FileNotFoundError. No earlier mutant was re-targeted: every earlier find text still occurs exactly once. R-91 fix round 6 (28 Nov 2026; on the round-5 re-verifier's VY-1 to VY-7; R-94 still binds, so the ids stay R94-m-*): four mutants, R94-m-vy2 to R94-m-vy5. vy2 and vy5 are two of the re-verifier's survivors (VY-m-h2, VY-m-d2), now killed: a new test has a pod in ERROR FIRST (five 409 replies to its stop action) and finds its line on disk when the next pod's stop action arrives; the round-5 documents test now holds the no-digit rule for the three docstring sentences on REST v2's two routes too. vy3 is the re-verifier's VY-m-h3: it was killed by a FileNotFoundError through a test body, and is now killed on an assert that price-guard-stop.json exists (the same assert stands before every read of that file). vy4 holds what a new test says about a cap without a zone: two such caps of one pod id compare, and only a counted pod then makes the guard refuse (hours_left). The re-verifier's fourth gated survivor (VY-m-d3: the words R-94's point 7 removed come back in the README) is killed by the documents test too, and is NOT in this spec: its text would be those words in a kit file. No earlier mutant was re-targeted: every earlier find text still occurs exactly once. R-91 fix round 7 (28 Nov 2026; ruling R-95, on the round-6 re-verifier's VZ-1 to VZ-5; the round changed no code line): two mutants, R95-m-vz1 and R95-m-vz5. vz1 is the re-verifier's survivor VZ-m-h1 (a line is flushed only when the pod's status was read), now killed by the test that ends the series of flush tests: four pods of the host's name in one listing, one per kind of stop (no usable reply, refused with 409, accepted and never confirmed, confirmed), in four orders, and at every stop action of a later pod the file holds every earlier pod's whole line. Four mutants now share the flush line as their find text (R93-m-vm5, R94-m-vx2, R94-m-vy2 and R95-m-vz1), each with another mutation. vz5 holds case (c) of caps_by_pod_id()'s docstring: a recorded cap without a zone beside a cap-override.json raises at the override's comparison, so the guard refuses for a stopped pod too. No earlier mutant was re-targeted: every earlier find text still occurs exactly once.",
+  "mutants": [
+   {
+    "id": "K3-m-whoami-status-unchecked",
+@@ -2741,6 +2741,24 @@
+    "find": "on 28 Nov 2026 (the lead's read-only calls). They are the fallback if GraphQL stops working; this file does not call\n",
+    "replace": "on 28 Nov 2026 (the lead's read-only calls; the account held 12.34 USD then). They are the fallback if GraphQL stops working; this file does not call\n",
+    "killed_by": "tests/test_gated_78b.py::test_r91_f5_the_kit_holds_no_figure_of_the_account_and_names_the_accounts_last_create_one_way"
++  },
++  {
++   "id": "R95-m-vz1-orphans-line-flushed-only-when-the-pods-status-was-read",
++   "part": "R-91 fix round 7, R-95 (host.py: VZ-1, the flush of an orphan's line depends on nothing that its stop gave)",
++   "describes": "VZ-1 (the round-6 re-verifier's survivor VZ-m-h1, the same texts): a line is flushed only when its stop read the pod's status at least once; the line of a stop that got no usable reply to its action or to any read (desiredStatus None: 5 tries and 12 reads, 255 s of sleeps) waits for the end",
++   "file": "host.py",
++   "find": "            handle.flush()                       # R-93 (VM-5): this pod's line is on disk before the next pod's stop\n",
++   "replace": "            if stops[-1][\"desiredStatus\"] is not None:\n                handle.flush()\n",
++   "killed_by": "tests/test_gated_78b.py::test_r91_f7_the_line_of_every_kind_of_stop_is_on_disk_before_each_later_pods_stop_starts[listed first: no usable reply]"
++  },
++  {
++   "id": "R95-m-vz5-the-overrides-comparison-skips-a-recorded-cap-without-a-zone",
++   "part": "R-91 fix round 7, R-95 (budget.py: VZ-5, a cap without a zone beside a cap-override.json makes the guard refuse, for a stopped pod too)",
++   "describes": "VZ-5, case (c) of caps_by_pod_id()'s docstring: the comparison of a recorded cap with its host folder's cap-override.json is skipped when the recorded cap has no zone (no TypeError there), so a stopped pod with such a record gets an answer; the refusal R-95 keeps as the safe side is gone",
++   "file": "budget.py",
++   "find": "                if later and dt.datetime.fromisoformat(later.replace(\"Z\", \"+00:00\")) > dt.datetime.fromisoformat(cap):\n",
++   "replace": "                if later and dt.datetime.fromisoformat(cap).tzinfo is not None and dt.datetime.fromisoformat(later.replace(\"Z\", \"+00:00\")) > dt.datetime.fromisoformat(cap):\n",
++   "killed_by": "tests/test_gated_78b.py::test_r91_f7_a_cap_without_a_zone_beside_a_cap_override_makes_the_guard_refuse_for_a_stopped_pod_too[RUNNING-one folder-+00:00]"
+   }
+  ]
+ }

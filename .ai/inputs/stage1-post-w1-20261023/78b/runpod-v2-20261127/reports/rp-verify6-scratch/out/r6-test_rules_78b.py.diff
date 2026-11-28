@@ -1,0 +1,16 @@
+--- /private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-fix6-scratch/before/tests/test_rules_78b.py	2026-11-28 19:02:11
++++ /private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-verify6-scratch/C/runkit/stage1-78b/tests/test_rules_78b.py	2026-11-28 20:13:46
+@@ -819,7 +819,12 @@
+         assert outcome(44.85, big) == too_large, big                     # the cap
+         assert outcome(44.85, 21.0, price=big) == too_large, big         # the price
+         assert outcome(big, big, price=big) == too_large, big
+-    assert outcome(1e25, 1) is True and outcome(-1e25, 1) is False       # the largest size the cents hold still answers
++    assert outcome(1e25, 1) is True and outcome(-1e25, 1) is False       # a size the cents hold still answers
++    # Fix round 6 (VY-6): the edge is 1e26 itself, not a size some way under it (a rule that refuses from 5e25 fails
++    # here). Just under 1e26 answers, as the balance (both signs) and as cap x price; 1e26 is refused (above).
++    assert outcome(9.99e25, 1) is True and outcome(-9.99e25, 1) is False
++    assert outcome(1.0, 9.99e25, price=1.0) is False and outcome(1.0, 1.0, price=9.99e25) is False
++    assert outcome(9.999999999999999e25, 1) is True and outcome(1.0, 9.999999999999999e25, price=1.0) is False
+     assert outcome(44.85, 1e24) is False and outcome(44.85, 21.0, price=1e24) is False
+     assert outcome(109.34, 10.5) is True and outcome(109.33, 10.5) is False      # the hold set above: $83.91
+ 

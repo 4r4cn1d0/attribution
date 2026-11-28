@@ -1,0 +1,217 @@
+{
+ "probe": "probe_live",
+ "cases": 42,
+ "failed": 0,
+ "rows": [
+  {
+   "case": "L1 [ssh.direct null] pods_listing() gives the lead's record, to the key",
+   "ok": true,
+   "detail": "[{'id': 'csspb8hk30nsx9', 'name': 'attribution-probe-sp-ho-canary', 'desiredStatus': 'EXITED', 'costPerHr': 2.19, 'machineId': None, 'lastStartedAt': '2026-11-24T11:54:34.337Z', 'lastStatusChange': None, 'publicIp': None, 'portMappings': None, 'gpu': {'id': 'NVIDIA A100-SXM4-80GB', 'count': 1, 'vcpuCount': 16, 'memory': 250}, 'volumeInGb': 20, 'containerDiskInGb': 60}]"
+  },
+  {
+   "case": "L1 [ssh.direct null] one request: includeClusterPods=true&limit=100, no cursor",
+   "ok": true,
+   "detail": "[('GET', '/pods?includeClusterPods=true&limit=100', None)]"
+  },
+  {
+   "case": "L1b [ssh.direct null] the reply's own bytes (pagination first)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "L2 [ssh.direct null] limit=1: 200, the same block",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "L3 [ssh.direct null] the read's record",
+   "ok": true,
+   "detail": "{'id': 'csspb8hk30nsx9', 'name': 'attribution-probe-sp-ho-canary', 'desiredStatus': 'EXITED', 'costPerHr': 2.19, 'machineId': None, 'lastStartedAt': '2026-11-24T11:54:34.337Z', 'lastStatusChange': None, 'publicIp': None, 'portMappings': None, 'gpu': {'id': 'NVIDIA A100-SXM4-80GB', 'count': 1, 'vcpuCount': 16, 'memory': 250}, 'volumeInGb': 20, 'containerDiskInGb': 60}"
+  },
+  {
+   "case": "L3 [ssh.direct null] not counted as running; 2.19 is an allowed price and counts as 2.19",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "L4 [ssh.direct null] the 404 keeps the three field names only",
+   "ok": true,
+   "detail": "{'error': {'fields': ['title', 'status', 'detail']}}"
+  },
+  {
+   "case": "L5 [ssh.direct null] budget.projection() as measured",
+   "ok": true,
+   "detail": "{'balance': 9.41, 'spend_per_hr': 0.021, 'running': [], 'committed_upper_usd': 0, 'free_after_commitments_usd': 9.41, 'reserve_usd': 6.0}"
+  },
+  {
+   "case": "L6 [ssh.direct null] budget.py check 8.5 1.85 at balance 9.41: exit 3",
+   "ok": true,
+   "detail": "exit 3: {\"balance\": 9.41, \"committed_upper_usd\": 0, \"new_pod_upper_usd\": 15.73, \"reserve_usd\": 6.0, \"allowed\": false}"
+  },
+  {
+   "case": "L6 [ssh.direct null] budget.py check 12.5 1.85 at balance 9.41: exit 3",
+   "ok": true,
+   "detail": "exit 3: {\"balance\": 9.41, \"committed_upper_usd\": 0, \"new_pod_upper_usd\": 23.12, \"reserve_usd\": 6.0, \"allowed\": false}"
+  },
+  {
+   "case": "L6 [ssh.direct null] budget.py check 1.84 1.85 at balance 9.41: exit 0",
+   "ok": true,
+   "detail": "exit 0: {\"balance\": 9.41, \"committed_upper_usd\": 0, \"new_pod_upper_usd\": 3.4, \"reserve_usd\": 6.0, \"allowed\": true}"
+  },
+  {
+   "case": "L6 [ssh.direct null] budget.py check 1.85 1.85 at balance 9.41: exit 3",
+   "ok": true,
+   "detail": "exit 3: {\"balance\": 9.41, \"committed_upper_usd\": 0, \"new_pod_upper_usd\": 3.42, \"reserve_usd\": 6.0, \"allowed\": false}"
+  },
+  {
+   "case": "L7 [ssh.direct null] reconcile leaves the canary alone",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "case": "L8 [ssh.direct null] get: the record; no SSH address for the stopped pod",
+   "ok": true,
+   "detail": "{'id': 'csspb8hk30nsx9', 'name': 'attribution-probe-sp-ho-canary', 'desiredStatus': 'EXITED', 'costPerHr': 2.19, 'machineId': None, 'lastStartedAt': '2026-11-24T11:54:34.337Z', 'lastStatusChange': None, 'publicIp': None, 'portMappings': None, 'gpu': {'id': 'NVIDIA A100-SXM4-80GB', 'count': 1, 'vcpuCount': 16, 'memory': 250}, 'volumeInGb': 20, 'containerDiskInGb': 60}"
+  },
+  {
+   "case": "L8 [ssh.direct null] connection() refuses for the stopped pod",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "L8 [ssh.direct null] stop of the pod that is EXITED already: v2 answers 409 to each action; the read confirms",
+   "ok": true,
+   "detail": "{'utc': '2026-11-28T10:03:50+00:00', 'status': 409, 'attempts': 5, 'desiredStatus': 'EXITED', 'confirmed': True}; slept [5, 10, 20, 40, 60]"
+  },
+  {
+   "case": "L9 [ssh.direct null] stop of an id that answers 404: not confirmed, no status seen",
+   "ok": true,
+   "detail": "{'utc': '2026-11-28T10:03:50+00:00', 'status': 404, 'attempts': 5, 'desiredStatus': None, 'confirmed': False}"
+  },
+  {
+   "case": "L [ssh.direct null]: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "L1 [ssh.direct left on the stopped pod] pods_listing() gives the lead's record, to the key",
+   "ok": true,
+   "detail": "[{'id': 'csspb8hk30nsx9', 'name': 'attribution-probe-sp-ho-canary', 'desiredStatus': 'EXITED', 'costPerHr': 2.19, 'machineId': None, 'lastStartedAt': '2026-11-24T11:54:34.337Z', 'lastStatusChange': None, 'publicIp': None, 'portMappings': None, 'gpu': {'id': 'NVIDIA A100-SXM4-80GB', 'count': 1, 'vcpuCount': 16, 'memory': 250}, 'volumeInGb': 20, 'containerDiskInGb': 60}]"
+  },
+  {
+   "case": "L1 [ssh.direct left on the stopped pod] one request: includeClusterPods=true&limit=100, no cursor",
+   "ok": true,
+   "detail": "[('GET', '/pods?includeClusterPods=true&limit=100', None)]"
+  },
+  {
+   "case": "L1b [ssh.direct left on the stopped pod] the reply's own bytes (pagination first)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "L2 [ssh.direct left on the stopped pod] limit=1: 200, the same block",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "L3 [ssh.direct left on the stopped pod] the read's record",
+   "ok": true,
+   "detail": "{'id': 'csspb8hk30nsx9', 'name': 'attribution-probe-sp-ho-canary', 'desiredStatus': 'EXITED', 'costPerHr': 2.19, 'machineId': None, 'lastStartedAt': '2026-11-24T11:54:34.337Z', 'lastStatusChange': None, 'publicIp': None, 'portMappings': None, 'gpu': {'id': 'NVIDIA A100-SXM4-80GB', 'count': 1, 'vcpuCount': 16, 'memory': 250}, 'volumeInGb': 20, 'containerDiskInGb': 60}"
+  },
+  {
+   "case": "L3 [ssh.direct left on the stopped pod] not counted as running; 2.19 is an allowed price and counts as 2.19",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "L4 [ssh.direct left on the stopped pod] the 404 keeps the three field names only",
+   "ok": true,
+   "detail": "{'error': {'fields': ['title', 'status', 'detail']}}"
+  },
+  {
+   "case": "L5 [ssh.direct left on the stopped pod] budget.projection() as measured",
+   "ok": true,
+   "detail": "{'balance': 9.41, 'spend_per_hr': 0.021, 'running': [], 'committed_upper_usd': 0, 'free_after_commitments_usd': 9.41, 'reserve_usd': 6.0}"
+  },
+  {
+   "case": "L6 [ssh.direct left on the stopped pod] budget.py check 8.5 1.85 at balance 9.41: exit 3",
+   "ok": true,
+   "detail": "exit 3: {\"balance\": 9.41, \"committed_upper_usd\": 0, \"new_pod_upper_usd\": 15.73, \"reserve_usd\": 6.0, \"allowed\": false}"
+  },
+  {
+   "case": "L6 [ssh.direct left on the stopped pod] budget.py check 12.5 1.85 at balance 9.41: exit 3",
+   "ok": true,
+   "detail": "exit 3: {\"balance\": 9.41, \"committed_upper_usd\": 0, \"new_pod_upper_usd\": 23.12, \"reserve_usd\": 6.0, \"allowed\": false}"
+  },
+  {
+   "case": "L6 [ssh.direct left on the stopped pod] budget.py check 1.84 1.85 at balance 9.41: exit 0",
+   "ok": true,
+   "detail": "exit 0: {\"balance\": 9.41, \"committed_upper_usd\": 0, \"new_pod_upper_usd\": 3.4, \"reserve_usd\": 6.0, \"allowed\": true}"
+  },
+  {
+   "case": "L6 [ssh.direct left on the stopped pod] budget.py check 1.85 1.85 at balance 9.41: exit 3",
+   "ok": true,
+   "detail": "exit 3: {\"balance\": 9.41, \"committed_upper_usd\": 0, \"new_pod_upper_usd\": 3.42, \"reserve_usd\": 6.0, \"allowed\": false}"
+  },
+  {
+   "case": "L7 [ssh.direct left on the stopped pod] reconcile leaves the canary alone",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "case": "L8 [ssh.direct left on the stopped pod] get: the record; no SSH address for the stopped pod",
+   "ok": true,
+   "detail": "{'id': 'csspb8hk30nsx9', 'name': 'attribution-probe-sp-ho-canary', 'desiredStatus': 'EXITED', 'costPerHr': 2.19, 'machineId': None, 'lastStartedAt': '2026-11-24T11:54:34.337Z', 'lastStatusChange': None, 'publicIp': None, 'portMappings': None, 'gpu': {'id': 'NVIDIA A100-SXM4-80GB', 'count': 1, 'vcpuCount': 16, 'memory': 250}, 'volumeInGb': 20, 'containerDiskInGb': 60}"
+  },
+  {
+   "case": "L8 [ssh.direct left on the stopped pod] connection() refuses for the stopped pod",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "L8 [ssh.direct left on the stopped pod] stop of the pod that is EXITED already: v2 answers 409 to each action; the read confirms",
+   "ok": true,
+   "detail": "{'utc': '2026-11-28T10:03:50+00:00', 'status': 409, 'attempts': 5, 'desiredStatus': 'EXITED', 'confirmed': True}; slept [5, 10, 20, 40, 60]"
+  },
+  {
+   "case": "L9 [ssh.direct left on the stopped pod] stop of an id that answers 404: not confirmed, no status seen",
+   "ok": true,
+   "detail": "{'utc': '2026-11-28T10:03:50+00:00', 'status': 404, 'attempts': 5, 'desiredStatus': None, 'confirmed': False}"
+  },
+  {
+   "case": "L [ssh.direct left on the stopped pod]: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "L10 cap 8.5: the create is kept (2.19 is at most $10), no stop",
+   "ok": true,
+   "detail": "{'id': 'newpod0000001', 'name': 'attribution-s78-olmo2-7b-0-1', 'desiredStatus': 'PROVISIONING', 'costPerHr': 2.19, 'machineId': None, 'lastStartedAt': None, 'lastStatusChange': None, 'publicIp': None, 'portMappings': None, 'gpu': {'id': 'NVIDIA A100-SXM4-80GB', 'count': 1, 'vcpuCount': 16, 'memory': 250}, 'volumeInGb': 50, 'containerDiskInGb': 60, 'host': 'olmo2-7b-0-1', 'created_utc': '2026-11-28T10:03:50+00:00', 'cap_stop_utc': '2099-01-01T00:00:00+00:00'}"
+  },
+  {
+   "case": "L10 cap 8.5: once listed, the pod counts at 2.19/h",
+   "ok": true,
+   "detail": "{'name': 'attribution-s78-olmo2-7b-0-1', 'costPerHr': 2.19, 'hours_left_upper': 8.5, 'committed_usd': 18.61}"
+  },
+  {
+   "case": "L10 cap 8.5 (observation): the live price is above the planning price",
+   "ok": true,
+   "detail": "planned 15.73, at 2.19: 18.61, difference 2.88"
+  },
+  {
+   "case": "L10 cap 12.5: the create is kept (2.19 is at most $10), no stop",
+   "ok": true,
+   "detail": "{'id': 'newpod0000001', 'name': 'attribution-s78-olmo2-7b-0-1', 'desiredStatus': 'PROVISIONING', 'costPerHr': 2.19, 'machineId': None, 'lastStartedAt': None, 'lastStatusChange': None, 'publicIp': None, 'portMappings': None, 'gpu': {'id': 'NVIDIA A100-SXM4-80GB', 'count': 1, 'vcpuCount': 16, 'memory': 250}, 'volumeInGb': 50, 'containerDiskInGb': 60, 'host': 'olmo2-7b-0-1', 'created_utc': '2026-11-28T10:03:50+00:00', 'cap_stop_utc': '2099-01-01T00:00:00+00:00'}"
+  },
+  {
+   "case": "L10 cap 12.5: once listed, the pod counts at 2.19/h",
+   "ok": true,
+   "detail": "{'name': 'attribution-s78-olmo2-7b-0-1', 'costPerHr': 2.19, 'hours_left_upper': 12.5, 'committed_usd': 27.37}"
+  },
+  {
+   "case": "L10 cap 12.5 (observation): the live price is above the planning price",
+   "ok": true,
+   "detail": "planned 23.12, at 2.19: 27.38, difference 4.26"
+  }
+ ]
+}

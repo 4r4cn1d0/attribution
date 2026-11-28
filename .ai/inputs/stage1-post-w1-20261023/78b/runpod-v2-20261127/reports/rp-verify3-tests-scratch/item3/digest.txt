@@ -1,0 +1,197 @@
+==============================================================================================================
+R91F3-m-rx1-cap-override-ignored
+  -- test_gated_78b.py:1876 test_r91_f2_a_counted_pod_whose_recorded_cap_has_passed_counts_for_the_fallback_fifteen_hours
+       src: assert proj["running"] == [{"name": "a-long-cap", "costPerHr": price, "hours_left_upper": hours,
+       E   AssertionError: (40.0, 2.0)
+       E   assert [{'committed_...'a-long-cap'}] == [{'committed_...'a-long-cap'}]
+       E     
+       E     At index 0 diff: {'name': 'a-long-cap', 'costPerHr': 2.0, 'hours_left_upper': 20.0, 'committed_usd': 40.0} != {'name': 'a-long-cap', 'costPerHr': 2.0, 'hours_left_upper': 40.0, 'committed_usd': 80.0}
+       E     Use -v to get more diff
+  -- test_gated_78b.py:2109 test_r91_f3_a_pods_cap_is_the_later_of_its_record_and_its_override_over_every_kit_beside_this_one
+       src: assert caps == {pod_id: ahead(int(hours)) for pod_id, hours in expected.items()
+       E   AssertionError: assert {'pod-earlier...0+00:00', ...} == {'pod-earlier...0+00:00', ...}
+       E     
+       E     Omitting 6 identical items, use -vv to show
+       E     Differing items:
+       E     {'pod-later-offset': '2026-11-27T14:00:00+00:00'} != {'pod-later-offset': '2026-11-27T18:00:00+00:00'}
+       E     {'pod-probe-x': '2026-11-27T15:00:00+00:00'} != {'pod-probe-x': '2026-11-27T21:00:00+00:00'}
+  (the same assertion at line 1876 fails in 4 cases)
+==============================================================================================================
+R91F3-m-rx1-earlier-override-replaces-the-cap
+  -- test_gated_78b.py:2109 test_r91_f3_a_pods_cap_is_the_later_of_its_record_and_its_override_over_every_kit_beside_this_one
+       src: assert caps == {pod_id: ahead(int(hours)) for pod_id, hours in expected.items()
+       E   AssertionError: assert {'pod-earlier...0+00:00', ...} == {'pod-earlier...0+00:00', ...}
+       E     
+       E     Omitting 9 identical items, use -vv to show
+       E     Differing items:
+       E     {'pod-earlier': '2026-11-27T13:00:00+00:00'} != {'pod-earlier': '2026-11-27T14:00:00+00:00'}
+       E     Use -v to get more diff
+==============================================================================================================
+R91F3-m-rx1-caps-of-this-kit-only
+  -- test_gated_78b.py:2109 test_r91_f3_a_pods_cap_is_the_later_of_its_record_and_its_override_over_every_kit_beside_this_one
+       src: assert caps == {pod_id: ahead(int(hours)) for pod_id, hours in expected.items()
+       E   AssertionError: assert {'pod-earlier...0+00:00', ...} == {'pod-earlier...0+00:00', ...}
+       E     
+       E     Omitting 7 identical items, use -vv to show
+       E     Right contains 3 more items:
+       E     {'pod-gateb': '2026-11-27T16:00:00+00:00',
+       E      'pod-probe-x': '2026-11-27T21:00:00+00:00',
+==============================================================================================================
+R91F3-m-rx2-intents-of-this-kit-only
+  -- test_gated_78b.py:2043 test_r91_f2_a_create_intent_without_a_pod_record_is_in_the_committed_spend_until_its_cap
+       src: assert by_name(budget.pending_intents(instant)) == by_name(others + [rows["no-cap"], rows["past"]])
+       E   AssertionError: assert [{'committed_...ast-its-cap'}] == [{'committed_...ge1-olmo/s1'}]
+       E     
+       E     At index 0 diff: {'name': 'intent:family-probe-s78-olmo2-7b-0/no-cap', 'costPerHr': 1.85, 'hours_left_upper': 15.0, 'committed_usd': 27.75} != {'name': 'intent:family-probe-s78-llama31-8b-0/llama31-8b-0-1', 'costPerHr': 1.85, 'hours_left_upper': 15.0, 'committed_usd': 27.75}
+       E     Right contains 3 more items, first extra item: {'committed_usd': 0.0, 'costPerHr': 1.85, 'hours_left_upper': 0.0, 'name': 'intent:family-probe-s78-olmo2-7b-0/past-its-cap'}
+       E     Use -v to get more diff
+==============================================================================================================
+R91F3-m-rx3-cap-above-the-fallback-counts-fifteen-hours
+  -- test_gated_78b.py:1870 test_r91_f2_a_counted_pod_whose_recorded_cap_has_passed_counts_for_the_fallback_fifteen_hours
+       src: assert budget.hours_left((instant + ahead * hour).isoformat(timespec="seconds"), instant) == ahead > budget.CAP_FALLBACK_H
+       E   AssertionError: assert 15.0 == 15.5
+       E    +  where 15.0 = <function hours_left at 0x10b7d58a0>('2026-11-28T03:30:00+00:00', datetime.datetime(2026, 11, 27, 12, 0, tzinfo=datetime.timezone.utc))
+       E    +    where <function hours_left at 0x10b7d58a0> = <module 'budget' from '/private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-1...erify3-tests-scratch/runs/i3-0.scratch/pt-5/test_r91_f2_a_counted_pod_whos0/tmp/family-probe-s78-olmo2-7b-0/budget.py'>.hours_left
+       E    +    and   '2026-11-28T03:30:00+00:00' = <built-in method isoformat of datetime.datetime object at 0x10b88f000>(timespec='seconds')
+       E    +      where <built-in method isoformat of datetime.datetime object at 0x10b88f000> = (datetime.datetime(2026, 11, 27, 12, 0, tzinfo=datetime.timezone.utc) + (15.5 * datetime.timedelta(seconds=3600))).isoformat
+  -- test_gated_78b.py:2115 test_r91_f3_a_pods_cap_is_the_later_of_its_record_and_its_override_over_every_kit_beside_this_one
+       src: assert proj["running"] == [{"name": "name-of-" + pod_id, "costPerHr": price, "hours_left_upper": hours,
+       E   AssertionError: RUNNING
+       E   assert [{'committed_...top-at'}, ...] == [{'committed_...top-at'}, ...]
+       E     
+       E     At index 6 diff: {'name': 'name-of-pod-far', 'costPerHr': 1.0, 'hours_left_upper': 15.0, 'committed_usd': 15.0} != {'name': 'name-of-pod-far', 'costPerHr': 1.0, 'hours_left_upper': 40.0, 'committed_usd': 40.0}
+       E     Use -v to get more diff
+  (the same assertion at line 1870 fails in 4 cases)
+==============================================================================================================
+R91F3-m-rx4-only-the-first-orphan-is-stopped
+  -- test_gated_78b.py:2142 test_r91_f3_every_untracked_pod_of_the_hosts_name_is_stopped_on_whichever_page_it_is
+       src: host.reconcile(name)
+       E   SystemExit: a pod with this host's name existed without pod.json: it was stopped: stop confirmed for 1 of 1 (orphans.jsonl)
+  -- test_gated_78b.py:2140 test_r91_f3_every_untracked_pod_of_the_hosts_name_is_stopped_on_whichever_page_it_is
+       src: with pytest.raises(SystemExit, match=r"existed without pod\.json: it was stopped: stop confirmed for 3 of 3 "
+       E   AssertionError: Regex pattern did not match.
+       E    Regex: 'existed without pod\\.json: it was stopped: stop confirmed for 3 of 3 \\(orphans\\.jsonl\\)$'
+       E    Input: "a pod with this host's name existed without pod.json: it was stopped: stop confirmed for 1 of 1 (orphans.jsonl)"
+  -- test_gated_78b.py:2179 test_r91_f3_an_orphan_exit_says_for_how_many_pods_the_stop_was_confirmed
+       src: assert str(done.value) == ("a pod with this host's name existed without pod.json: NOT every stop is confirmed: "
+       E   AssertionError: assert 'a pod with t...rphans.jsonl)' == 'a pod with t...rphans.jsonl)'
+       E     
+       E     Skipping 44 identical leading characters in diff, use -v to show
+       E     - pod.json: NOT every stop is confirmed: stop confirmed for 1 of 2 (orphans.jsonl)
+       E     + pod.json: it was stopped: stop confirmed for 1 of 1 (orphans.jsonl)
+==============================================================================================================
+R91F3-m-rx5-intent-written-after-the-create-call
+  -- test_gated_78b.py:1049 test_r91_the_create_body_is_the_specifications_create_pod_request_with_todays_values
+       src: assert in_flight == {"intent": intent, "others": [], "counted": [f"intent:{w.root.name}/{name}"]}
+       E   assert {'counted': [... 'others': []} == {'counted': [... 'others': []}
+       E     
+       E     Omitting 1 identical items, use -vv to show
+       E     Differing items:
+       E     {'counted': []} != {'counted': ['intent:family-probe-s78-olmo2-7b-0/olmo2-7b-0-1']}
+       E     {'intent': None} != {'intent': {'cap_hours': 8.5, 'cap_stop_utc': '2026-11-20T20:00:00+00:00', 'env_names': ['CUBLAS_WORKSPACE_CONFIG', 'P...'-c', "set -o pipefail; echo 'two words'"], 'disk': 60, 'gpu': {'count': 1, 'id': 'NVIDIA A100-SXM4-80GB'}, ...}, ...}}
+  (the same assertion at line 1049 fails in 2 cases)
+==============================================================================================================
+R91F3-m-rx6-a-200-reply-that-is-not-json-is-a-traceback
+  -- test_gated_78b.py:2240 test_r91_f3_a_200_reply_whose_body_is_not_json_is_no_reply_for_the_read_the_stop_the_listing_and_the
+       src: reply = host.api("GET", "/pods/pod-synthetic")
+       E   json.decoder.JSONDecodeError: Unterminated string starting at: line 1 column 35 (char 34)
+  (the same assertion at line 2240 fails in 4 cases)
+==============================================================================================================
+R91F3-m-rx7-every-stop-counts-as-confirmed
+  -- test_gated_78b.py:2172 test_r91_f3_an_orphan_exit_says_for_how_many_pods_the_stop_was_confirmed
+       src: assert host.stops_text(stops) == f"NOT every stop is confirmed: stop confirmed for {said} (orphans.jsonl)", stops
+       E   AssertionError: [{'confirmed': False}]
+       E   assert 'it was stopp...rphans.jsonl)' == 'NOT every st...rphans.jsonl)'
+       E     
+       E     - NOT every stop is confirmed: stop confirmed for 0 of 1 (orphans.jsonl)
+       E     + it was stopped: stop confirmed for 1 of 1 (orphans.jsonl)
+==============================================================================================================
+R91F3-m-rx7-it-was-stopped-whatever-was-confirmed
+  -- test_gated_78b.py:2172 test_r91_f3_an_orphan_exit_says_for_how_many_pods_the_stop_was_confirmed
+       src: assert host.stops_text(stops) == f"NOT every stop is confirmed: stop confirmed for {said} (orphans.jsonl)", stops
+       E   AssertionError: [{'confirmed': False}]
+       E   assert 'it was stopp...rphans.jsonl)' == 'NOT every st...rphans.jsonl)'
+       E     
+       E     - NOT every stop is confirmed: stop confirmed for 0 of 1 (orphans.jsonl)
+       E     + it was stopped: stop confirmed for 0 of 1 (orphans.jsonl)
+==============================================================================================================
+R91F3-m-rx7-reconcile-exit-ignores-its-stops
+  -- test_gated_78b.py:2179 test_r91_f3_an_orphan_exit_says_for_how_many_pods_the_stop_was_confirmed
+       src: assert str(done.value) == ("a pod with this host's name existed without pod.json: NOT every stop is confirmed: "
+       E   AssertionError: assert 'a pod with t...rphans.jsonl)' == 'a pod with t...rphans.jsonl)'
+       E     
+       E     Skipping 44 identical leading characters in diff, use -v to show
+       E     - pod.json: NOT every stop is confirmed: stop confirmed for 1 of 2 (orphans.jsonl)
+       E     + pod.json: it was stopped: stop confirmed for 2 of 2 (orphans.jsonl)
+==============================================================================================================
+R91F3-m-rx7-create-exit-ignores-its-stops
+  -- test_gated_78b.py:2194 test_r91_f3_an_orphan_exit_says_for_how_many_pods_the_stop_was_confirmed
+       src: assert str(done.value) == ("the create reply failed but the pod exists: NOT every stop is confirmed: "
+       E   AssertionError: assert 'the create r...rphans.jsonl)' == 'the create r...rphans.jsonl)'
+       E     
+       E     Skipping 34 identical leading characters in diff, use -v to show
+       E     - d exists: NOT every stop is confirmed: stop confirmed for 0 of 1 (orphans.jsonl)
+       E     + d exists: it was stopped: stop confirmed for 1 of 1 (orphans.jsonl)
+==============================================================================================================
+R91F3-m-rw5-a-price-not-above-zero-is-allowed
+  -- test_gated_78b.py:765 test_create_refuses_a_missing_non_finite_or_over_ten_dollar_price_and_names_the_78b_pod
+       src: assert host.price_allowed(0) is False and host.price_allowed(-0.01) is False and host.price_allowed(0.01) is True
+       E   AssertionError: assert (True is False)
+       E    +  where True = <function price_allowed at 0x10b61e160>(0)
+       E    +    where <function price_allowed at 0x10b61e160> = <module 'host' from '/private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12a...-verify3-tests-scratch/runs/i3-2.scratch/pt-3/test_create_refuses_a_missing_0/tmp/family-probe-s78-olmo2-7b-0/host.py'>.price_allowed
+  -- test_gated_78b.py:2295 test_r91_f3_the_price_guard_and_the_budget_share_one_rule_for_what_a_price_is
+       src: assert host.price_allowed(value) is (a_price and value <= host.MAX_PRICE), repr(value)
+       E   AssertionError: 0
+       E   assert True is ((False))
+       E    +  where True = <function price_allowed at 0x10b5faac0>(0)
+       E    +    where <function price_allowed at 0x10b5faac0> = <module 'host' from '/private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12a...-verify3-tests-scratch/runs/i3-2.scratch/pt-3/test_r91_f3_the_price_guard_an0/tmp/family-probe-s78-olmo2-7b-0/host.py'>.price_allowed
+  -- test_gated_78b.py:2311 test_r91_f3_a_create_whose_reply_has_a_price_that_is_not_above_zero_stops_the_pod_at_once
+       src: with pytest.raises(SystemExit) as done:
+       E   Failed: DID NOT RAISE <class 'SystemExit'>
+  (the same assertion at line 765 fails in 30 cases)
+  (the same assertion at line 2311 fails in 5 cases)
+==============================================================================================================
+R91F3-m-rw5-a-price-of-zero-is-allowed
+  -- test_gated_78b.py:765 test_create_refuses_a_missing_non_finite_or_over_ten_dollar_price_and_names_the_78b_pod
+       src: assert host.price_allowed(0) is False and host.price_allowed(-0.01) is False and host.price_allowed(0.01) is True
+       E   AssertionError: assert (True is False)
+       E    +  where True = <function price_allowed at 0x106a120c0>(0)
+       E    +    where <function price_allowed at 0x106a120c0> = <module 'host' from '/private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12a...-verify3-tests-scratch/runs/i3-2.scratch/pt-4/test_create_refuses_a_missing_0/tmp/family-probe-s78-olmo2-7b-0/host.py'>.price_allowed
+  -- test_gated_78b.py:2295 test_r91_f3_the_price_guard_and_the_budget_share_one_rule_for_what_a_price_is
+       src: assert host.price_allowed(value) is (a_price and value <= host.MAX_PRICE), repr(value)
+       E   AssertionError: 0
+       E   assert True is ((False))
+       E    +  where True = <function price_allowed at 0x108c477e0>(0)
+       E    +    where <function price_allowed at 0x108c477e0> = <module 'host' from '/private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12a...-verify3-tests-scratch/runs/i3-2.scratch/pt-4/test_r91_f3_the_price_guard_an0/tmp/family-probe-s78-olmo2-7b-0/host.py'>.price_allowed
+  -- test_gated_78b.py:2311 test_r91_f3_a_create_whose_reply_has_a_price_that_is_not_above_zero_stops_the_pod_at_once
+       src: with pytest.raises(SystemExit) as done:
+       E   Failed: DID NOT RAISE <class 'SystemExit'>
+  (the same assertion at line 765 fails in 30 cases)
+  (the same assertion at line 2311 fails in 3 cases)
+==============================================================================================================
+R91F3-m-rw5-a-negative-price-is-allowed
+  -- test_gated_78b.py:765 test_create_refuses_a_missing_non_finite_or_over_ten_dollar_price_and_names_the_78b_pod
+       src: assert host.price_allowed(0) is False and host.price_allowed(-0.01) is False and host.price_allowed(0.01) is True
+       E   AssertionError: assert (False is False and True is False)
+       E    +  where False = <function price_allowed at 0x10b5960c0>(0)
+       E    +    where <function price_allowed at 0x10b5960c0> = <module 'host' from '/private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12a...-verify3-tests-scratch/runs/i3-2.scratch/pt-5/test_create_refuses_a_missing_0/tmp/family-probe-s78-olmo2-7b-0/host.py'>.price_allowed
+       E    +  and   True = <function price_allowed at 0x10b5960c0>(-0.01)
+       E    +    where <function price_allowed at 0x10b5960c0> = <module 'host' from '/private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12a...-verify3-tests-scratch/runs/i3-2.scratch/pt-5/test_create_refuses_a_missing_0/tmp/family-probe-s78-olmo2-7b-0/host.py'>.price_allowed
+  -- test_gated_78b.py:2295 test_r91_f3_the_price_guard_and_the_budget_share_one_rule_for_what_a_price_is
+       src: assert host.price_allowed(value) is (a_price and value <= host.MAX_PRICE), repr(value)
+       E   AssertionError: -5
+       E   assert True is ((False))
+       E    +  where True = <function price_allowed at 0x10b19f7e0>(-5)
+       E    +    where <function price_allowed at 0x10b19f7e0> = <module 'host' from '/private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12a...-verify3-tests-scratch/runs/i3-2.scratch/pt-5/test_r91_f3_the_price_guard_an0/tmp/family-probe-s78-olmo2-7b-0/host.py'>.price_allowed
+  -- test_gated_78b.py:2311 test_r91_f3_a_create_whose_reply_has_a_price_that_is_not_above_zero_stops_the_pod_at_once
+       src: with pytest.raises(SystemExit) as done:
+       E   Failed: DID NOT RAISE <class 'SystemExit'>
+  (the same assertion at line 765 fails in 30 cases)
+  (the same assertion at line 2311 fails in 2 cases)
+==============================================================================================================
+R92-m-rules-price-not-above-zero-allowed
+  -- test_rules_78b.py:784 test_10_zero_hold_guard
+       src: assert not R.price_allowed(0) and not R.price_allowed(0.0) and not R.price_allowed(-0.01) and R.price_allowed(0.01)
+       E   assert (not True)
+       E    +  where True = <function price_allowed at 0x106b3f420>(0)
+       E    +    where <function price_allowed at 0x106b3f420> = R.price_allowed

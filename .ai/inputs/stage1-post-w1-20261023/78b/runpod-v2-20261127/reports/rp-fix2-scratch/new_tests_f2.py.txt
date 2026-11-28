@@ -1,0 +1,260 @@
+# ===== 4d. R-91 fix round 2 (the re-verifier's findings RW-1 to RW-4, 27 Nov 2026) =====================================
+def _fixed_clock(monkeypatch, budget):
+    """budget.py's clock held at one instant, so a recorded cap gives an exact number of hours. Returns the instant."""
+    real = budget.dt
+    instant = real.datetime(2026, 11, 27, 12, 0, 0, tzinfo=real.timezone.utc)
+
+    class Clock(real.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return instant.astimezone(tz) if tz else instant.replace(tzinfo=None)
+    monkeypatch.setattr(budget, "dt", types.SimpleNamespace(datetime=Clock, timezone=real.timezone,
+                                                            timedelta=real.timedelta))
+    return instant
+
+
+def _guard_decides_at(budget, monkeypatch, capsys, balance: float, committed: float, where) -> None:
+    """The guard allows the last whole hour of a new $1.85 pod that keeps the $6 reserve and refuses (exit 3) the
+    next one: a pod left out, or counted at a lower price or for fewer hours, moves this boundary."""
+    hours = int((balance - committed - 6.0) / 1.85)
+    for asked_hours, code in ((hours, 0), (hours + 1, 3)):
+        monkeypatch.setattr(sys, "argv", ["budget.py", "check", str(asked_hours), "1.85"])
+        assert budget.main() == code, (where, asked_hours)
+        assert json.loads(capsys.readouterr().out)["committed_upper_usd"] == committed, where
+
+
+COUNTED_STATUSES = {"PROVISIONING": "PROVISIONING", "STARTING": "STARTING", "RUNNING": "RUNNING", "ERROR": "ERROR",
+                    "an unknown name": "SOMETHING_NEW", "null": None, "no status": ABSENT}
+
+
+@pytest.mark.parametrize("status_case", sorted(COUNTED_STATUSES))
+def test_r91_f2_the_price_rule_holds_for_every_counted_status_with_a_recorded_cap_and_without_one(wo, monkeypatch, capsys,
+                                                                                                  status_case):
+    """RW-1 (money safety): RV-1's rule is not only for a PROVISIONING pod without a recorded cap. For EVERY counted
+    status (RUNNING too), a pod with a recorded cap in a kit's pod.json (the kit's own pod: the usual case in block 0;
+    here 3 h ahead) and a pod without one (15 h) each add their hours at v2's cost when that is a finite number above
+    0, and at MAX_PRICE ($10/h) when it is not: never $0. The EXITED and the TERMINATED pod of the same listing are
+    not counted. The clock is held, so the hours and the guard's decision are exact."""
+    w = wo
+    status = COUNTED_STATUSES[status_case]
+    host, budget, fake, asked = _budget_world(w, monkeypatch, [], balance=1000.5)
+    instant = _fixed_clock(monkeypatch, budget)
+    _pod_record(w, host, "pod-capped", cap_stop_utc=(instant + budget.dt.timedelta(hours=3)).isoformat(timespec="seconds"))
+    assert budget.counts_as_running(None if status is ABSENT else status) is True
+    assert budget.MAX_PRICE == 10.0 and budget.CAP_FALLBACK_H == 15.0 and budget.caps_by_pod_id().keys() == {"pod-capped"}
+    for case, cost in {**NO_PRICE, **A_PRICE}.items():
+        price = A_PRICE.get(case, 10.0)
+        fake.pods[:] = [v2_pod("pod-capped", "the-kits-own-pod", status, cost=cost),
+                        v2_pod("pod-free", "without-a-cap", status, cost=cost),
+                        v2_pod("pod-old", "stopped-pod", "EXITED", cost=cost),
+                        v2_pod("pod-gone", "deleted-pod", "TERMINATED", cost=cost)]
+        with_cap, without_cap = round(3.0 * price, 2), round(15.0 * price, 2)
+        proj = budget.projection()
+        assert proj["running"] == [
+            {"name": "the-kits-own-pod", "costPerHr": price, "hours_left_upper": 3.0, "committed_usd": with_cap},
+            {"name": "without-a-cap", "costPerHr": price, "hours_left_upper": 15.0, "committed_usd": without_cap}], case
+        committed = round(with_cap + without_cap, 2)
+        assert proj["committed_upper_usd"] == committed and committed > 0, case
+        assert proj["free_after_commitments_usd"] == round(1000.5 - (with_cap + without_cap), 2), case
+        if case in NO_PRICE:
+            assert (with_cap, without_cap, committed) == (30.0, 150.0, 180.0), case     # in the list, so in the money
+        _guard_decides_at(budget, monkeypatch, capsys, 1000.5, committed, case)
+    log = (w.root / "budget-checks.jsonl").read_text()
+    logged = [json.loads(line) for line in log.splitlines()]
+    assert [entry["allowed"] for entry in logged] == [True, False] * 20 and ENV_CANARY not in log
+    assert all([r["name"] for r in entry["running"]] == ["the-kits-own-pod", "without-a-cap"] for entry in logged)
+
+
+CAP_PASSED = {"one second ago": 1, "one hour ago": 3600, "four days ago": 4 * 24 * 3600, "at this very second": 0}
+
+
+@pytest.mark.parametrize("passed", sorted(CAP_PASSED))
+def test_r91_f2_a_counted_pod_whose_recorded_cap_has_passed_counts_for_the_fallback_fifteen_hours(wo, monkeypatch, capsys,
+                                                                                                  passed):
+    """RW-2 (money safety): a counted pod that is still listed after its recorded cap (its stop timer failed) counts
+    for CAP_FALLBACK_H (15 h), with a price and without one ($10/h): never 0 h and never a negative number of hours.
+    A cap that is the present second has passed too. One second before the cap the pod counts for that second."""
+    w = wo
+    host, budget, fake, asked = _budget_world(w, monkeypatch, [], balance=1000.5)
+    instant = _fixed_clock(monkeypatch, budget)
+    second = budget.dt.timedelta(seconds=1)
+    cap = (instant - CAP_PASSED[passed] * second).isoformat(timespec="seconds")
+    _pod_record(w, host, "pod-late", cap_stop_utc=cap)
+    assert budget.caps_by_pod_id() == {"pod-late": cap}
+    assert budget.hours_left(cap, instant) == 15.0 == budget.CAP_FALLBACK_H and budget.hours_left(None, instant) == 15.0
+    assert budget.hours_left((instant + second).isoformat(timespec="seconds"), instant) == 1 / 3600
+    for status in ("RUNNING", "ERROR", "PROVISIONING", None):
+        for cost, price in ((2.0, 2.0), (None, 10.0), (0, 10.0), (25.0, 25.0)):
+            fake.pods[:] = [v2_pod("pod-late", "past-its-cap", status, cost=cost),
+                            v2_pod("pod-old", "stopped-pod", "EXITED", cost=cost)]
+            proj = budget.projection()
+            committed = 15.0 * price
+            assert proj["running"] == [{"name": "past-its-cap", "costPerHr": price, "hours_left_upper": 15.0,
+                                        "committed_usd": committed}], (status, cost)
+            assert proj["committed_upper_usd"] == committed
+            assert proj["free_after_commitments_usd"] == 1000.5 - committed
+            _guard_decides_at(budget, monkeypatch, capsys, 1000.5, committed, (status, cost))
+
+
+HTTP_CLIENT_ERRORS = {      # http.client raises these from getresponse(): urlopen itself raises, no response is read
+    "a status line that is not HTTP": lambda: http.client.BadStatusLine("garbage " + ENV_CANARY),
+    "a header line that is too long": lambda: http.client.LineTooLong("header line"),
+    "an unknown protocol version": lambda: http.client.UnknownProtocol("HTTP/9.9 " + ENV_CANARY),
+    "a connection in the wrong state": lambda: http.client.ResponseNotReady(ENV_CANARY)}
+
+
+def _broken_replies(monkeypatch, host, fake, broken: dict, make) -> None:
+    """The fake still takes each call (a stop is done, a pod is made), but for the first ``broken[kind]`` calls of a
+    kind ("list", "create", "read", "action") urlopen raises make() in place of returning a response."""
+    whole = fake.urlopen
+
+    def urlopen(request, timeout=None):
+        response = whole(request, timeout)
+        kind = fake.kinds[-1]
+        if broken.get(kind, 0):
+            broken[kind] -= 1
+            raise make()
+        return response
+    monkeypatch.setattr(host.urllib.request, "urlopen", urlopen)
+
+
+@pytest.mark.parametrize("kind", sorted(HTTP_CLIENT_ERRORS))
+def test_r91_f2_every_http_client_error_is_no_reply_for_the_read_the_stop_the_listing_and_the_create(wo, monkeypatch,
+                                                                                                     capsys, kind):
+    """RW-3: not only a reply cut short (IncompleteRead, RV-8). A status line that is not HTTP (BadStatusLine) and
+    http.client's other errors, none of them an OSError or a ValueError, are "no reply" too: status 0 and the error's
+    class name only, never its text. So a read refuses, a stop's tries go on with the same sleeps and the read
+    confirms it, a listing refuses, and a create looks for its pod in the listing and stops it as an orphan."""
+    w = wo
+    make = HTTP_CLIENT_ERRORS[kind]
+    error = type(make()).__name__
+    assert isinstance(make(), http.client.HTTPException)
+    assert not isinstance(make(), (OSError, ValueError, http.client.IncompleteRead))
+    host, fake, name = _host_with(w, monkeypatch, pods=[v2_pod("pod-synthetic")])
+    _pod_record(w, host)
+    folder = w.root / "hosts" / name
+    broken = {"read": 1}
+    _broken_replies(monkeypatch, host, fake, broken, make)
+    reply = _or_raised(lambda: host.api("GET", "/pods/pod-synthetic"))
+    assert reply == (0, {"error": error}) and isinstance(reply[1], host.Failure)
+    broken.update(read=1)
+    with pytest.raises(SystemExit, match=r"pod read failed \(0\)"):
+        _or_raised(lambda: host.get(name))
+    assert not (folder / "pod-latest.json").exists()
+    broken.update(action=2, read=2)                              # the stop: two action replies and two reads are broken
+    result = _or_raised(lambda: host.stop(name))
+    assert {k: result.get(k) for k in ("status", "attempts", "desiredStatus", "confirmed")} == \
+        {"status": 200, "attempts": 3, "desiredStatus": "EXITED", "confirmed": True}
+    assert fake.slept == [5, 10, 10, 10] and len(fake.sent("read")) == 2 + 3
+    assert fake.sent("action") == [("POST", "/pods/pod-synthetic/action", {"action": "stop"})] * 3
+    assert json.loads((folder / "stops.jsonl").read_text()) == result
+    broken.update(list=1)
+    with pytest.raises(SystemExit, match=r"cannot list pods \(0\)"):
+        _or_raised(host.list_pods)
+    assert broken == {"read": 0, "action": 0, "list": 0}
+    # A create whose 201 reply is broken: the pod exists (the fake made it), so it is found and stopped.
+    for record in ("pod.json", "stops.jsonl"):
+        (folder / record).unlink()
+    fake.pods.clear()
+    fake.slept.clear()
+    _timer_settings(w, monkeypatch, host, {})
+    broken.update(create=1)
+    with pytest.raises(SystemExit, match="the create reply failed but the pod exists: it was stopped"):
+        _or_raised(lambda: host.create(name))
+    assert json.loads((folder / "create-result.json").read_text())["pod"] == {"error": error}
+    assert json.loads((folder / "create-result.json").read_text())["status"] == 0 and not (folder / "pod.json").exists()
+    orphan = json.loads((folder / "orphans.jsonl").read_text())
+    assert (orphan["id"], orphan["why"], orphan["stop"]["confirmed"]) == \
+        ("pod-synthetic", "created although the create reply failed (0)", True)
+    assert not any(m == "DELETE" or (body or {}).get("action") == "terminate" for m, _, body in fake.calls)
+    printed = capsys.readouterr()
+    assert files_holding(w.root / "hosts", ENV_CANARY) == [] and ENV_CANARY not in printed.out + printed.err
+
+
+def test_r91_f2_a_pod_in_error_is_never_stopped_over_rest_v2_the_stop_exits_1_and_nothing_terminates_it(wo, monkeypatch,
+                                                                                                        capsys):
+    """RW-4 (the README's "Statuses" paragraph): v2 takes ``stop`` for a RUNNING, PROVISIONING or STARTING pod only;
+    a pod in ERROR allows start and terminate, and a stop answers 409. So host.py stop makes its 5 tries (sleeps 5,
+    10, 20, 40, 60 s), reads 12 times, confirms nothing and exits 1. It sends no other action (never terminate, never
+    start, never a DELETE), and the budget goes on counting the pod: the user decides on a delete by pod name."""
+    w = wo
+    conflict = (409, {"title": "Conflict", "status": 409, "detail": "not valid for ERROR " + ENV_CANARY})
+    host, budget, fake, asked = _budget_world(w, monkeypatch, [], balance=100.0)
+    name = host_of(w)
+    failed = v2_pod("pod-synthetic", host.name_of(name), "ERROR", cost=1.79, actions=["start", "terminate"])
+    assert spec_errors(failed, V2_SCHEMAS["Pod"]) == [] and "stop" not in failed["actions"]
+    fake.pods[:] = [failed]
+    fake.answers["action"] = [conflict] * 5
+    _pod_record(w, host)
+    monkeypatch.setattr(sys, "argv", ["host.py", "stop", name])
+    assert host.main() == 1
+    result = json.loads((w.root / "hosts" / name / "stops.jsonl").read_text())
+    assert {k: result[k] for k in ("status", "attempts", "desiredStatus", "confirmed")} == \
+        {"status": 409, "attempts": 5, "desiredStatus": "ERROR", "confirmed": False}
+    assert fake.sent("action") == [("POST", "/pods/pod-synthetic/action", {"action": "stop"})] * 5
+    assert fake.sent("read") == [("GET", "/pods/pod-synthetic", None)] * 12
+    assert fake.slept == [5, 10, 20, 40, 60] + [10] * 12 and sum(fake.slept[:5]) == 135
+    assert {method for method, _, _ in fake.calls} == {"POST", "GET"} and fake.find("pod-synthetic")["status"] == "ERROR"
+    printed = capsys.readouterr()
+    assert json.loads(printed.out) == result and ENV_CANARY not in printed.out + printed.err + json.dumps(result)
+    proj = budget.projection()                                   # still a pod of the account: 15 h at its price
+    assert proj["running"] == [{"name": failed["name"], "costPerHr": 1.79, "hours_left_upper": 15.0, "committed_usd": 26.85}]
+
+def test_r91_f2_a_create_intent_without_a_pod_record_is_in_the_committed_spend_until_its_cap(wo, monkeypatch, capsys):
+    """BW-1 (the builder's own finding in fix round 2, money safety; "review fix 12", held by no test of this kit
+    before): a create-intent.json without a pod.json beside it is a pod whose create may be in flight, or whose reply
+    never came (R-91: a create whose reply is broken and that finds no pod leaves its intent). It counts at
+    PLANNING_PRICE ($1.85/h) until its recorded cap, for CAP_FALLBACK_H without one, and for 0 h (never a negative
+    number) after it; with a pod.json beside it, it is no intent: that pod is counted from the listing, at its own
+    price and cap. The intents come after the listed pods, and the guard's decision moves with them."""
+    w = wo
+    host, budget, fake, asked = _budget_world(w, monkeypatch, [], balance=1000.5)
+    instant = _fixed_clock(monkeypatch, budget)
+    hosts, kit = w.root / "hosts", w.root.name
+    assert budget.PLANNING_PRICE == 1.85 and budget.pending_intents(instant) == [] and budget.projection()["running"] == []
+
+    def cap(hours: int) -> str:
+        return (instant + hours * budget.dt.timedelta(hours=1)).isoformat(timespec="seconds")
+
+    def intent(folder: str, **record) -> None:
+        (hosts / folder).mkdir(parents=True, exist_ok=True)
+        write_json(hosts / folder / "create-intent.json", {"utc": cap(0), **record})
+    intent("in-flight", cap_stop_utc=cap(4), cap_hours=4)
+    intent("no-cap")
+    intent("past-its-cap", cap_stop_utc=cap(-1), cap_hours=3)
+    intent("created", cap_stop_utc=cap(4), cap_hours=4)
+    write_json(hosts / "created" / "pod.json", {"id": "pod-made", "name": "made", "cap_stop_utc": cap(4)})
+    rows = {"in-flight": {"name": f"intent:{kit}/in-flight", "costPerHr": 1.85, "hours_left_upper": 4.0, "committed_usd": 7.4},
+            "no-cap": {"name": f"intent:{kit}/no-cap", "costPerHr": 1.85, "hours_left_upper": 15.0, "committed_usd": 27.75},
+            "past": {"name": f"intent:{kit}/past-its-cap", "costPerHr": 1.85, "hours_left_upper": 0.0, "committed_usd": 0.0}}
+    by_name = lambda found: sorted(found, key=lambda r: r["name"])
+    assert by_name(budget.pending_intents(instant)) == [rows["in-flight"], rows["no-cap"], rows["past"]]
+    listed = {"name": "listed-pod", "costPerHr": 2.0, "hours_left_upper": 15.0, "committed_usd": 30.0}
+    fake.pods[:] = [v2_pod("pod-run", "listed-pod", "RUNNING", cost=2.0), v2_pod("pod-old", "stopped-pod", "EXITED")]
+    proj = budget.projection()
+    assert proj["running"][0] == listed and by_name(proj["running"][1:]) == [rows["in-flight"], rows["no-cap"], rows["past"]]
+    assert proj["committed_upper_usd"] == 65.15 and proj["free_after_commitments_usd"] == 935.35   # 30 + 7.40 + 27.75 + 0
+    _guard_decides_at(budget, monkeypatch, capsys, 1000.5, 65.15, "three intents and a listed pod")
+    # The create answers: pod.json is written beside the intent. It is no intent now; the listing's pod is counted.
+    write_json(hosts / "in-flight" / "pod.json", {"id": "pod-new", "name": "new", "cap_stop_utc": cap(4)})
+    fake.pods.append(v2_pod("pod-new", "new", "PROVISIONING", cost=None))
+    proj = budget.projection()
+    assert proj["running"][:2] == [listed, {"name": "new", "costPerHr": 10.0, "hours_left_upper": 4.0, "committed_usd": 40.0}]
+    assert by_name(proj["running"][2:]) == [rows["no-cap"], rows["past"]] and proj["committed_upper_usd"] == 97.75
+    _guard_decides_at(budget, monkeypatch, capsys, 1000.5, 97.75, "the pod of one intent is listed")
+    # host.py create itself leaves this state when the create is refused and no pod shows: the intent, no pod.json.
+    name = host_of(w)
+    _timer_settings(w, monkeypatch, host, {})                    # its cap_stop_utc: 2026-11-20T20:00:00+00:00
+    fake.pods.clear()                                            # a forced reply: the fake makes no pod
+    fake.answers["create"] = [(500, {"title": "Internal Server Error", "status": 500, "detail": ENV_CANARY})]
+    with pytest.raises(SystemExit, match=r"pod creation failed \(500\); see create-result.json"):
+        host.create(name)
+    assert (hosts / name / "create-intent.json").exists() and not (hosts / name / "pod.json").exists()
+    assert fake.pods == [] and len(fake.sent("create")) == 1 and fake.slept == [20, 20, 20]      # three looks, no pod
+    two_hours_before = budget.dt.datetime.fromisoformat("2026-11-20T18:00:00+00:00")
+    mine = [r for r in budget.pending_intents(two_hours_before) if r["name"] == f"intent:{kit}/{name}"]
+    assert mine == [{"name": f"intent:{kit}/{name}", "costPerHr": 1.85, "hours_left_upper": 2.0, "committed_usd": 3.7}]
+    log = (w.root / "budget-checks.jsonl").read_text()
+    assert [json.loads(line)["allowed"] for line in log.splitlines()] == [True, False] * 2 and ENV_CANARY not in log
+
+

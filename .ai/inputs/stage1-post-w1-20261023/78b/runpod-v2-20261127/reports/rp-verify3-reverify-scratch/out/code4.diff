@@ -1,0 +1,186 @@
+--- /private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/lead/round3-snapshot/runkit/stage1-78b/host.py	2026-11-28 14:35:27
++++ /private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-verify3-reverify-scratch/C/runkit/stage1-78b/host.py	2026-11-28 17:22:33
+@@ -44,7 +44,9 @@
+ Adapted from tmp/study-v2-20261004/host.py (4 October run).
+ 
+ RunPod REST v2 (the lead's ruling R-91, 27 Nov 2026: REST v1's host name no longer resolves). Every call goes to
+-https://api.runpod.io/v2 through api(); the account balance stays on GraphQL (budget.py; v2 has no balance field).
++https://api.runpod.io/v2 through api(); the account balance stays on GraphQL (budget.py; R-91: it works, and it is the
++guard's tested path). REST v2 has a balance route too (GET /billing/balance and GET /account/limits, measured on
++28 Nov 2026): it is the fallback if GraphQL stops working, and the kit does not call it.
+ The kit's records (pod.json, pod-latest.json, create-result.json, orphans.jsonl, stops.jsonl) keep their keys: SAFE
+ names THE KIT'S RECORD FIELDS, not RunPod's field names. record_of() is the one place a v2 pod object is read:
+ 
+@@ -54,7 +56,13 @@
+     costPerHr           cost (the hourly compute price in USD; the price guard and the budget read this key)
+     publicIp            the ip of the runtime.ports[] item with private 22 and type tcp; without one, and only while the
+     portMappings        status is RUNNING, ssh.direct's host. portMappings is {"22": that item's public port} (or
+-                        ssh.direct's port), else None. Both are None while the pod starts or after it stops.
++                        ssh.direct's port), else None (then connection() refuses: no SSH address yet). The v2
++                        file says a pod starts as PROVISIONING, then STARTING, and that ssh.direct can stay on a
++                        stopped pod (so ssh.direct is read only while RUNNING). A live trace of 24 Nov 2026 (R-93,
++                        VR-4) showed more: the 201 reply said RUNNING at once, port 22 came about 33 s later, and
++                        an EXITED pod still listed its runtime port for some seconds. runtime.ports is read in
++                        EVERY status, so a stopped pod's record can keep its last address, as the v1 records did;
++                        host.py ssh to it then ends in ssh's 15 s connection timeout, not in a refusal.
+     volumeInGb          mounts.persistent.size
+     containerDiskInGb   disk
+     lastStartedAt       startedAt
+@@ -66,7 +74,8 @@
+ error fields only (title, status, detail, errors, code), never their text. Calls: create is POST /pods (create_body()),
+ read is GET /pods/ID, stop is POST /pods/ID/action {"action": "stop"} (then reads until EXITED; never terminate, never
+ DELETE), the listing is GET /pods with includeClusterPods=true and limit=100 (LIST_PAGE_SIZE), followed over
+-pagination.nextCursor to the last page (list_pods(): the orphan check here, budget.py and account.py all use it). A
++pagination.nextCursor to the last page (pods_listing(): the orphan check here and budget.py read it through
++list_pods(), account.py calls it directly). A
+ reply that is cut short (http.client's IncompleteRead) counts as no reply (status 0), as a timeout does.
+ 
+ RunPod's inventory scanner (rp_api_inventory.py) reads a bare "/pods" path and the kit's record keys as REST v1. The
+@@ -183,7 +192,10 @@
+     """(ip, public port) of the pod's own port 22 over TCP, or (None, None). First v2's live mapping
+     (runtime.ports[]: private 22, type tcp, with an ip and a public port); without one, ssh.direct (the same mapping
+     as the API reports it), but only while the status is RUNNING: the v2 specification says ssh.direct can stay on a
+-    stopped pod. A pod that is starting or stopped has neither, so connection() refuses."""
++    stopped pod. A pod object with neither (the usual form while a pod starts and after it stops) makes
++    connection() refuse. runtime.ports is read in every status (R-93, VR-4: no status condition here): a stopped
++    pod that still lists its port keeps its last address in the record, as the v1 records did, and ssh to it ends
++    in its 15 s connection timeout."""
+     runtime = pod.get("runtime")
+     ports = runtime.get("ports") if isinstance(runtime, dict) else None
+     for item in ports if isinstance(ports, list) else []:
+@@ -320,7 +332,9 @@
+ 
+ def orphan(host: str, pods: list[dict], why: str) -> list[dict]:
+     """Stop every pod of this host's name that has no pod.json, record it, and move the host to a new name suffix.
+-    Returns each pod's stop result (stop_id()), in the order of orphans.jsonl's new lines."""
++    Returns each pod's stop result (stop_id()), in the order of orphans.jsonl's new lines. Each line is flushed to
++    the file when its pod's stop ends (R-93, VM-5): a stop that v2 does not confirm takes up to 255 s of sleeps, and
++    a process that ends during a later pod's stop must not lose the earlier pods' lines."""
+     root = folder(host)
+     stops = []
+     with open(root / "orphans.jsonl", "a") as handle:
+@@ -328,6 +342,7 @@
+             stops.append(stop_id(pod["id"]))
+             handle.write(json.dumps({"utc": now(), "id": pod.get("id"), "name": pod.get("name"), "why": why,
+                                      "stop": stops[-1]}) + "\n")
++            handle.flush()                       # R-93 (VM-5): this pod's line is on disk before the next pod's stop
+     suffix_file = root / "attempt.txt"
+     previous = suffix_file.read_text().strip() if suffix_file.exists() else ""
+     number = int(previous[2:]) + 1 if previous.startswith("-r") else 2
+@@ -370,9 +385,9 @@
+     0 and at most MAX_PRICE ($10.00/h); a missing (None), non-numeric, boolean, NaN or infinite costPerHr (the record's
+     key: v2's cost), or one above the limit, is refused; so is an integer too large for a float (math.isfinite raises
+     OverflowError: the OLMo 3 kit's fix). R-92 (28 Nov 2026, RW-5 choice A): 0 and a negative number are refused too,
+-    so this guard and budget.counted_price() share one rule for what a price is. Measured on that day: v2's ``cost``
+-    is the pod's hourly price in every status (2.19 on a stopped A100 pod, the catalog's secure price), never 0 for a
+-    pod that has a price."""
++    so this guard and budget.counted_price() share one rule for what a price is. Measured: ``cost`` 2.19 on a stopped
++    pod (28 Nov) and in a 201 create reply and RUNNING reads (24 Nov); 2.19 is the catalog's secure price of this
++    GPU. The v2 file says ``cost`` is returned in every status; PROVISIONING, STARTING and ERROR are not measured."""
+     try:
+         return (isinstance(price, (int, float)) and not isinstance(price, bool) and math.isfinite(price)
+                 and price > 0 and price <= MAX_PRICE)
+--- /private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/lead/round3-snapshot/runkit/stage1-78b/budget.py	2026-11-27 22:47:09
++++ /private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-verify3-reverify-scratch/C/runkit/stage1-78b/budget.py	2026-11-28 17:06:02
+@@ -13,7 +13,10 @@
+ running unless its status is one of NOT_RUNNING: EXITED (stopped) or TERMINATED (deleted), the two statuses the v2
+ specification defines as not running. PROVISIONING, STARTING, RUNNING, ERROR, a status this kit does not know and a
+ missing status all count, at the full remaining cap (or CAP_FALLBACK_H): a pod that is starting is never left out of
+-the committed spend. The balance stays on GraphQL (v2 has no balance field).
++the committed spend. The balance stays on GraphQL (R-91: it works, and it is this guard's tested path). REST v2 has a
++balance route too: GET /v2/billing/balance (balanceAmount) and GET /v2/account/limits (spendRate.current) answered 200
++on 28 Nov 2026 (the lead's read-only calls; README.md, "The RunPod API", has the values). They are the fallback if
++GraphQL stops working; this file does not call them.
+ 
+ A counted pod's price (counted_price(); R-91 fix round 1, RV-1): its record's costPerHr when that is a finite number
+ above 0. A pod without one (no cost, null, 0, a negative number, a boolean, text, NaN, an infinite or too large number)
+@@ -37,7 +40,7 @@
+ CAP_FALLBACK_H = 15.0              # the largest probe cap: a running pod with no known cap counts at 15 h
+ PLANNING_PRICE = rules.PLANNING_PRICE_USD   # [D20]: an intent without a pod counts at the planning price
+ LOCK_NAME = "family-probe-budget.lock"
+-GRAPHQL = "https://api.runpod.io/graphql"   # rp-migrate: keep-v1 (GraphQL, the balance only: REST v2 has no balance)
++GRAPHQL = "https://api.runpod.io/graphql"   # rp-migrate: keep-v1 (GraphQL balance kept by R-91; REST v2's /billing/balance measured 28 Nov 2026 as the fallback)
+ NOT_RUNNING = ("EXITED", "TERMINATED")      # v2 statuses that are not running; every other value counts (R-91 point 6)
+ MAX_PRICE = rules.MAX_PRICE_USD             # $10/h, the create-time limit: what a counted pod WITHOUT a price counts at
+ 
+@@ -74,7 +77,9 @@
+ 
+ 
+ def caps_by_pod_id() -> dict:
+-    """pod id -> the later of its recorded cap and its host's cap-override.json, over every kit."""
++    """pod id -> the later of its recorded cap and its host's cap-override.json, over every kit. A pod id that is
++    recorded in more than one kit folder (a copied hosts folder) keeps the LATEST of those caps, whichever folder
++    sorts last (R-93, VM-8)."""
+     out = {}
+     for kit in kit_folders():
+         for p in (kit / "hosts").glob("*/pod.json"):
+@@ -87,7 +92,9 @@
+                 later = json.loads(override.read_text()).get("stop_at_utc")
+                 if later and dt.datetime.fromisoformat(later.replace("Z", "+00:00")) > dt.datetime.fromisoformat(cap):
+                     cap = later.replace("Z", "+00:00")
+-            out[rec["id"]] = cap
++            earlier = out.get(rec["id"])                # R-93 (VM-8): the same pod id in another kit folder
++            if earlier is None or dt.datetime.fromisoformat(cap) > dt.datetime.fromisoformat(earlier):
++                out[rec["id"]] = cap
+     return out
+ 
+ 
+@@ -145,7 +152,7 @@
+ 
+ 
+ def projection() -> dict:
+-    # rp-migrate: keep-v1 start (GraphQL, the balance only: REST v2 has no balance)
++    # rp-migrate: keep-v1 start (GraphQL balance kept by R-91; REST v2's /billing/balance measured 28 Nov 2026 as the fallback)
+     me = call("POST", GRAPHQL, {"query": "query { myself { clientBalance currentSpendPerHr } }"})["data"]["myself"]
+     # rp-migrate: keep-v1 end
+     pods = list_pods()
+--- /private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/lead/round3-snapshot/runkit/stage1-78b/account.py	2026-11-27 22:47:09
++++ /private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-verify3-reverify-scratch/C/runkit/stage1-78b/account.py	2026-11-28 17:05:23
+@@ -6,7 +6,8 @@
+ account-latest.json (no secrets) and prints a short summary.
+ 
+ RunPod REST v2 (the lead's ruling R-91, 27 Nov 2026; this file is no longer the stage-1 kit's byte for byte). The
+-balance stays on GraphQL. The pods come from host.pods_listing(), as budget.py's do: GET https://api.runpod.io/v2/pods
++balance stays on GraphQL (R-91; REST v2's GET /v2/billing/balance, measured on 28 Nov 2026, is the fallback and is
++not called). The pods come from host.pods_listing(), as budget.py's do: GET https://api.runpod.io/v2/pods
+ over every page, each pod as the kit's record (status is v2's status, costPerHr is v2's cost, volumeInGb is
+ mounts.persistent.size). "running" in the summary is the budget guard's rule (budget.counts_as_running: every status
+ but EXITED and TERMINATED), so a pod that is starting is shown.
+@@ -38,7 +39,7 @@
+         return exc.code, {"error": exc.read().decode("utf-8", "replace")[:300]}
+ 
+ 
+-# rp-migrate: keep-v1 start (GraphQL, the balance only: REST v2 has no balance)
++# rp-migrate: keep-v1 start (GraphQL balance kept by R-91; REST v2's /billing/balance measured 28 Nov 2026 as the fallback)
+ s1, me = call("POST", "https://api.runpod.io/graphql", {"query": "query { myself { clientBalance currentSpendPerHr spendLimit } }"})
+ # rp-migrate: keep-v1 end
+ s2, pods = host.pods_listing()
+--- /private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/lead/round3-snapshot/runkit/stage1-78b/rules_78b.py	2026-11-28 15:07:53
++++ /private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-verify3-reverify-scratch/C/runkit/stage1-78b/rules_78b.py	2026-11-28 17:05:23
+@@ -715,8 +715,14 @@
+ 
+ # ===== the M-cap rule =====
+ def finite(value) -> float:
+-    """A finite number, else Refused (Gate B's 'none never fits': a missing or bad field refuses)."""
+-    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
++    """A finite number, else Refused (Gate B's 'none never fits': a missing or bad field refuses). An integer too
++    large for a float (math.isfinite raises OverflowError for it) is Refused too (R-93: VM-1, VR-10), as in
++    host.price_allowed and budget.counted_price."""
++    try:
++        bad = isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value)
++    except OverflowError:                # R-93: an integer too large for a float is not a finite number
++        raise Refused("a required field is an integer too large for a float") from None
++    if bad:
+         raise Refused(f"a required field is missing or not finite: {value!r}")
+     return float(value)
+ 
+@@ -969,7 +975,8 @@
+ 
+ def price_allowed(price) -> bool:
+     """The create-time limit: a finite price above 0 and at or below $10/h. R-92 (28 Nov 2026): 0 or a negative number
+-    is not a price, as in host.price_allowed and budget.counted_price (one rule for what a price is)."""
++    is not a price, as in host.price_allowed and budget.counted_price (one rule for what a price is). R-93: nor is
++    an integer too large for a float (finite() refuses it), so this function never raises."""
+     try:
+         return 0 < finite(price) <= MAX_PRICE_USD
+     except Refused:

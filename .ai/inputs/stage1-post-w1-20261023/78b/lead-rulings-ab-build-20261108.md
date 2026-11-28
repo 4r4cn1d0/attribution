@@ -536,3 +536,156 @@ K1 merges with round 1 as it stands. These are K2's acceptance items:
   passed there. Both helper sites now use `shutil.copyfile` (bytes only), as line 1607 of the same file already did,
   in the main checkout and in K3's worktree. No assertion changed. After the fix the merged suite passed (675). The full
   check run was stopped and started again on the fixed file, so every count comes from one run on the final code.
+
+## Thirtieth set (recorded 2026-11-28T18:10 UTC by GI XII): the 7-8B kit's move to RunPod REST v2 (`runpod-v2-20261127/`)
+
+- **R-91. Translate at the boundary; keep the behavior (27 Nov 2026; brief `runpod-v2-20261127/lead/rp-build-brief.md`).**
+  RunPod's REST v1 host `rest.runpod.io` is NXDOMAIN (M: `dig @1.1.1.1`, `dig @8.8.8.8`, 27 Nov). So every REST v1
+  call of `runkit/stage1-78b/` failed: the budget check, and the pod list, create, read and stop. The kit moves to REST
+  v2 (`https://api.runpod.io/v2`) through one transport and one mapping.
+  - **The mapping.** Every v2 pod object goes through `host.record_of()`. It gives the kit's existing `SAFE` record
+    keys with their old meanings:
+    - `desiredStatus` from `status`;
+    - `costPerHr` from `cost`;
+    - `publicIp` and `portMappings` from v2's SSH and port fields;
+    - `volumeInGb` from the persistent mount;
+    - `containerDiskInGb` from `disk`;
+    - `machineId` is None (v2 has no host identity).
+    So `pod.json`, `pod-latest.json`, `create-result.json` and every reader of them are unchanged.
+  - **The calls.**
+    - Create is `POST /v2/pods` with the same values as before, checked against the spec's `CreatePodRequest`.
+    - Read is `GET /v2/pods/{id}`.
+    - Stop is `POST /v2/pods/{id}/action` with `{"action": "stop"}`. A stop counts as confirmed only on EXITED. The kit
+      never deletes a pod.
+    - The list follows every page.
+  - **The budget.** Every pod whose status is not EXITED or TERMINATED counts at its full remaining cap. That includes
+    PROVISIONING, STARTING, ERROR and any unknown status.
+  - **What stays.** The balance stays on GraphQL `myself`, because it works. There is no rollback flag, because v1 is
+    gone. The frozen 1B kit `runkit/stage1-olmo/` keeps its REST v1 calls.
+- **R-92. The closing decisions (28 Nov 2026; brief `runpod-v2-20261127/lead/rp-fix3-brief.md`).** After two fix rounds
+  the verifier gave VERIFIED_WITH_MINOR. The lead decided as follows.
+  - **RV-10.** The hash pin of `budget.py` and `account.py` is replaced by `ADAPTED_BY_R91`. The out-of-date statements
+    about it are corrected.
+  - **RX-1 to RX-6.** The 7-8B copy in `test_11_cross_kit_counting` loads this kit's `budget.py` (RX-1). RX-2 to RX-6
+    are fixed as the verifier wrote them.
+  - **RX-7.** The two orphan exits say how many stops were confirmed. The README says to read `confirmed` in
+    `orphans.jsonl`.
+  - **RW-5, choice A: one rule for what a price is.** A price is a finite number above 0 and at most $10/h. The rule is
+    the same in `host.price_allowed`, `budget.counted_price` and `rules_78b.price_allowed`; the last is the lead's own
+    edit after round 3. `counted_price` gives $10/h when there is no price. The reason is a live fact: v2's `cost` is
+    the hourly price, not the billing rate. A stopped pod showed 2.19 (M: 28 Nov).
+  - **Open point 2.** It is closed by measurement: `includeClusterPods=true` gives 200.
+  - **Known limits.**
+    - A pod in ERROR counts at the 15 h fallback.
+    - v2's error texts are dropped.
+    - A second stop gets 409, then 5 tries (135 s).
+    - There is no `startSsh`: the kit sets `PUBLIC_KEY` itself.
+    - BW-1.
+- **R-93. Round 4 (28 Nov 2026 11:03 UTC; the round-3 brief's section "Round 4").** Three verifiers checked round 3 on
+  three subjects. Each gave VERIFIED_WITH_MINOR: money and correctness 8 findings (VM-1 to VM-8; 3 minor), the tests
+  12 (VT-1 to VT-12; 5 minor), regressions and documents 11 (VR-1 to VR-11; 3 minor): 31 in all, none major.
+  - **Fixed:**
+    - VR-1: the documents said REST v2 has no balance. `GET /v2/billing/balance` gave 200 (M: 28 Nov 11:02 UTC,
+      `balanceAmount` 9.367, `billingMode` PREPAID; GraphQL gave 9.37 at the same time). The kit keeps GraphQL, and the
+      v2 route is the measured fallback.
+    - VR-4: reworded only. A stopped pod keeps its last address in the records, as the v1 records did.
+    - VR-5 to VR-10, VM-1, VM-4, VM-5, VM-7, VM-8 and VT-1 to VT-12: 25 findings in all. Three are code changes:
+      `rules_78b.finite()` refuses an integer too large for a float (VM-1, VR-10); `host.orphan()` flushes each
+      `orphans.jsonl` line (VM-5); `budget.caps_by_pod_id()` keeps the later cap of a pod id recorded in two kit
+      folders (VM-8). The rest are tests, mutants and documents.
+    - The fixer (`reports/rp-fix3.md`, "Fix round 4"): the 7-8B suite 890 passed (848 before), the stage-1 suite 762;
+      the 23 new mutants (22 `R93-m-*` in the gated spec, 1 in the rules spec) and 17 earlier mutants on changed lines
+      killed; 0 survived, 0 invalid (M).
+    - The re-verifier (`reports/rp-verify3-reverify.md`): VERIFIED_WITH_MINOR. VX-1 (minor) is the lead's merge step;
+      VX-2 to VX-8 are nits. Its own 18 mutants: 16 killed, 2 survived (VX-2, VX-3).
+  - **Not in this round** (each kept as a known limit and put to the user):
+    - VR-2 and VM-3, the planning price. The guard plans at $1.85/h and the plan rate is $1.79/h, against the live
+      $2.19/h. These are money rules the user set.
+    - VR-3 and VM-6, the in-pod stop timer's routes. R-91 point 3 holds; a v2 route for the timer is the next round.
+    - VR-11, `launch.py`'s create-failed log line.
+    - VM-2, a price under about $0.00034/h.
+- **R-94. Round 5 (28 Nov 2026 13:20 UTC; the round-3 brief's section "Round 5").**
+  - **VX-1.** The check run started at 09:48 UTC was on round 3's bytes; the lead stopped it at 13:17 UTC (after the
+    four suites and the rules, runner and scorer specs) and runs every check again on the final bytes.
+  - **VX-2, VX-3, VX-5.** Tests as the re-verifier wrote them (an unconfirmed stop's line flushed; caps compared as
+    times; a file asserted before it is read), with `R94-m-*` mutants.
+  - **VX-4: the refusal stays.** A pod id recorded in two kit folders with a cap that is not a time with a zone makes
+    `budget.py` refuse. It is the safe side, and no record of today has that form (the re-verifier's count: 0 pod ids
+    in two folders over 64 `pod.json` files). Held by a test and documented.
+  - **VX-8.** `rules_78b.launch_allowed` raises `Refused`, not `decimal.InvalidOperation`, for a finite number of
+    1e26 or more; `cents()` is unchanged.
+  - **VX-6, VX-7.** README.md names R-93's budget rule, and holds no figure of the account (the figures stay in the
+    lead's records: `lead/live-billing-v2.out`).
+  - **The 24 Nov create.** Kit files call it "the account's last create (24 Nov 2026, over REST v2)".
+  - **Round 5's results** (`reports/rp-fix3.md`, "Fix round 5"; `reports/rp-verify5.md`). The fixer: the 7-8B suite
+    900 passed (890 before), the stage-1 suite 762; 4 new mutants and 11 earlier ones killed, 0 survived, 0 invalid
+    (M). The re-verifier: VERIFIED_WITH_MINOR, 7 findings, none major. VY-1 (minor): the tests' fake GraphQL reply
+    held a spend limit equal to the account's. VY-2 to VY-7 (nits): two more kinds of stop whose flush no test held,
+    two more reads of a file with no assert before them, and docstring and README sentences that said more than the
+    code does. Its own 16 mutants: 12 killed, 4 survived.
+  - **Round 6** (the brief's R-94 binds it; `reports/rp-fix3.md`, "Fix round 6"; `reports/rp-verify6.md`). All seven
+    fixed, and no code line changed (M: syntax trees without docstrings and comments). The fake reply's limit is a
+    made-up 55. The 7-8B suite 908 passed, the stage-1 suite 762; 5 new mutants and 31 earlier ones killed, 0
+    survived, 0 invalid; the round-5 re-verifier's 5 mutants killed on asserts (M). The round-6 re-verifier:
+    VERIFIED_WITH_MINOR, 5 nits (VZ-1 to VZ-5), no code defect; its own 13 mutants: 12 killed, 1 survived (VZ-1).
+- **R-95. Round 7, and the end of the adversarial loop (28 Nov 2026 15:44 UTC; the round-3 brief's section "Round
+  7").**
+  - **Fixed in round 7, with no code line changed:**
+    - VZ-1: one test holds the flush of an orphan's line for the four kinds of stop (confirmed; accepted and never
+      confirmed; refused with 409; no usable reply), with an `R95-m-` mutant.
+    - VZ-2 and VZ-3: `host.py`'s `Failure` docstring, and `budget.py`'s `lock()` docstring and `CAP_FALLBACK_H`
+      comment.
+    - VZ-4: the README names every test family.
+    - VZ-5: the sentences on a cap without a zone hold in all three cases: one bad cap of two; two caps without a
+      zone; a cap without a zone beside a `cap-override.json`. The third case refuses for a stopped pod too, which
+      is the safe side, as R-94 decided for VX-4. A test holds it.
+    - The stale counts of tests and mutants in `RULES-78B.md`.
+  - **The loop ends here.** There is no re-verifier of round 7. Round 7 is held by the lead's review of its whole diff
+    and by the full check run on the merged bytes. The reason: the last two re-verifiers found no code defect, and
+    each finding was a test that could hold more or a sentence that could say more. That tail does not end; the full
+    check run holds every test and every mutant.
+  - **The fixers' points, answered with no change:**
+    - When both caps have no zone and the pod is stopped, the guard answers. That is right: a stopped pod's cap does
+      not enter the projection.
+    - The test values "12.34 USD" and `limit=1` are not figures of the account.
+    - `InvalidOperation` stays imported inside `launch_allowed`.
+  - **Round 7's results** (`reports/rp-fix3.md`, "Fix round 7"; `reports/rp-fix7-scratch/round7.diff`). All six
+    items done, none rejected. The 7-8B suite 921 passed (908 before), the stage-1 suite 762. Mutants: 34 run, 34
+    killed on asserts or `pytest.raises`, 0 survived, 0 invalid; the baselines exit 0 with the same command. Two are
+    new: `R95-m-vz1` (the re-verifier's VZ-m-h1) and `R95-m-vz5`, which holds case (c). The specs hold 306 gated and
+    257 rules mutants; every find text occurs once and no id twice. Greps: no figure of the account and no pointer
+    to the 24 Nov create (M). `budget.py` and `host.py` have the same code tokens as in round 6 (1,190 and 4,611);
+    only `CAP_FALLBACK_H`'s comment differs (M).
+  - **The lead's review of round 7's whole diff (28 Nov 2026, before the merge at 16:20 UTC):**
+    - The diff touches the six owned files only, and its base equals round 6's bytes (M: SHA-256).
+    - Every new sentence matches the code it describes: the three cases of a cap without a zone, the three places
+      `Failure` is built, the one lock file, and the test and mutant families.
+    - The new counts are right (M): 72 rules tests, 257 rules mutants, and 306 gated mutants with 306 distinct ids.
+    - The fixer went beyond the letter of R-95 in five places, each listed in its F7.2: a second mutant, the
+      counts' wording, two more test edits, a wider documents test, and a longer docstring. The lead keeps all
+      five.
+- **Merge checks** (`runpod-v2-20261127/checks-merge/` and `checks-final/`).
+  - Run 1 was refused: its output folder lay inside the repository (the lead's error).
+  - A stray `experiments/safety_selection/__pycache__` (24 Nov, not from this work) failed `test_16`. It was moved out
+    of the checkout.
+  - Run 2 began at 09:48 UTC on round 3's bytes. Its four suites passed (848, 762, 790 with 2 skipped, 95), and so did
+    the kit's rules, runner and scorer specs (254, 151 and 292 killed). The lead stopped it at 13:17 UTC, because round
+    4 had changed merged files (VX-1). Its summary and logs are in `checks-merge/run-2-round3-stopped/`.
+  - Run 3 is the final run. `checks-final/merge2.sh` merged the 14 files at 16:20 UTC: 11 with new bytes and 3 equal
+    to the first merge (`merge-list-2.txt`), each one compared with `cmp`. Then `checks2.sh` ran, from 16:21 to
+    18:08 UTC. The four suites passed: the 7-8B kit 921, the stage-1 kit 762, scale78b 790 with 2 skipped, and the
+    engine family 95. The nine specs, in three lanes at once, killed all 1,428 mutants: the kit's rules 257, runner
+    151, scorer 292 and gated 306; scale78b's C 71, P 59, O-ext 117, refs 88 and SR2 87. 0 survived, 0 invalid; every
+    baseline exited 0 with the same command (M). The frozen folders (`experiments/`, `scripts/stage1/`,
+    `scripts/stage1_s1/`, `runkit/stage1-olmo/`) are unchanged, except for the untracked
+    `runkit/stage1-olmo/budget-checks.jsonl` of 6 Nov, which is not committed. No `__pycache__` (M).
+- **Live, read-only calls through the merged code** (M: 28 Nov 2026 16:20 UTC, in a copy of the kit with no tests, so
+  that `account-latest.json` and `budget-checks.jsonl` stay out of the checkout; `lead/live-final/`, script
+  `checks-final/live-final.sh`). Every call answered:
+  - the paged listing (one page, one pod: the stopped pod, `EXITED`, `cost` 2.19), a pod read, and a 404 read
+    (only the field names `title`, `status` and `detail` are kept);
+  - the GPU catalog (A100-SXM4-80GB: secure $2.19/h, community $1.39/h);
+  - `GET /v2/billing/balance` and `GET /v2/account/limits` (both 200), and GraphQL `myself`: the same balance, $9.25;
+  - `account.py` (exit 0) and `budget.py`: the projection (exit 0), a 1 h block at $2.19/h allowed (exit 0), and a
+    4.5 h block at $2.19/h refused (exit 3), because $9.25 less $9.86 is under the $6 reserve.
+  No file in the main checkout was written during the calls (M).

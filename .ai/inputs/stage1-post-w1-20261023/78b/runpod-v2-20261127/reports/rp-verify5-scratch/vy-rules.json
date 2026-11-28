@@ -1,0 +1,47 @@
+{
+ "note": "the round-5 re-verifier's own mutants (rules runner)",
+ "mutants": [
+  {
+   "id": "VY-m-r1-only-the-balance-is-inside-the-catch",
+   "file": "rules_78b.py",
+   "describes": "the cap x price line is outside the try: a too-large cap or price raises InvalidOperation again",
+   "find": "    try:\n        free = Decimal(repr(cents(finite(free_after_commitments_usd))))\n        need = Decimal(repr(cents(finite(cap_h) * finite(price))))\n    except InvalidOperation:                 # R-94 (VX-8): a finite number too large for the guard's cents\n        raise Refused(\"a balance, cap or price is too large for the guard's cent arithmetic\") from None\n",
+   "replace": "    try:\n        free = Decimal(repr(cents(finite(free_after_commitments_usd))))\n    except InvalidOperation:                 # R-94 (VX-8): a finite number too large for the guard's cents\n        raise Refused(\"a balance, cap or price is too large for the guard's cent arithmetic\") from None\n    need = Decimal(repr(cents(finite(cap_h) * finite(price))))\n"
+  },
+  {
+   "id": "VY-m-r2-only-cap-x-price-is-inside-the-catch",
+   "file": "rules_78b.py",
+   "describes": "the balance line is outside the try: a too-large balance raises InvalidOperation again",
+   "find": "    try:\n        free = Decimal(repr(cents(finite(free_after_commitments_usd))))\n        need = Decimal(repr(cents(finite(cap_h) * finite(price))))\n    except InvalidOperation:                 # R-94 (VX-8): a finite number too large for the guard's cents\n        raise Refused(\"a balance, cap or price is too large for the guard's cent arithmetic\") from None\n",
+   "replace": "    free = Decimal(repr(cents(finite(free_after_commitments_usd))))\n    try:\n        need = Decimal(repr(cents(finite(cap_h) * finite(price))))\n    except InvalidOperation:                 # R-94 (VX-8): a finite number too large for the guard's cents\n        raise Refused(\"a balance, cap or price is too large for the guard's cent arithmetic\") from None\n"
+  },
+  {
+   "id": "VY-m-r3-a-too-large-number-answers-false",
+   "file": "rules_78b.py",
+   "describes": "the catch answers False (not allowed) and raises no Refused",
+   "find": "        raise Refused(\"a balance, cap or price is too large for the guard's cent arithmetic\") from None\n",
+   "replace": "        return False\n"
+  },
+  {
+   "id": "VY-m-r4-a-too-large-negative-balance-answers-false",
+   "file": "rules_78b.py",
+   "describes": "only a positive too-large number is Refused; a negative too-large balance answers False",
+   "find": "        raise Refused(\"a balance, cap or price is too large for the guard's cent arithmetic\") from None\n",
+   "replace": "        if finite(free_after_commitments_usd) <= -1e26:\n            return False\n        raise Refused(\"a balance, cap or price is too large for the guard's cent arithmetic\") from None\n"
+  },
+  {
+   "id": "VY-m-r5-every-refusal-gets-the-too-large-text",
+   "file": "rules_78b.py",
+   "describes": "the catch also takes finite()'s own Refused: a NaN, a text or 10**400 is refused as 'too large for the cent arithmetic'",
+   "find": "    except InvalidOperation:                 # R-94 (VX-8): a finite number too large for the guard's cents\n",
+   "replace": "    except (InvalidOperation, Refused):\n"
+  },
+  {
+   "id": "VY-m-r6-refused-from-5e25-not-from-1e26",
+   "file": "rules_78b.py",
+   "describes": "a balance or a cap x price of 5e25 or more in size is refused as too large (the cents hold up to 1e26; the docstring and RULES-78B.md say 1e26)",
+   "find": "    try:\n        free = Decimal(repr(cents(finite(free_after_commitments_usd))))\n        need = Decimal(repr(cents(finite(cap_h) * finite(price))))\n    except InvalidOperation:                 # R-94 (VX-8): a finite number too large for the guard's cents\n        raise Refused(\"a balance, cap or price is too large for the guard's cent arithmetic\") from None\n",
+   "replace": "    if abs(finite(free_after_commitments_usd)) >= 5e25 or abs(finite(cap_h) * finite(price)) >= 5e25:\n        raise Refused(\"a balance, cap or price is too large for the guard's cent arithmetic\")\n    try:\n        free = Decimal(repr(cents(finite(free_after_commitments_usd))))\n        need = Decimal(repr(cents(finite(cap_h) * finite(price))))\n    except InvalidOperation:                 # R-94 (VX-8): a finite number too large for the guard's cents\n        raise Refused(\"a balance, cap or price is too large for the guard's cent arithmetic\") from None\n"
+  }
+ ]
+}

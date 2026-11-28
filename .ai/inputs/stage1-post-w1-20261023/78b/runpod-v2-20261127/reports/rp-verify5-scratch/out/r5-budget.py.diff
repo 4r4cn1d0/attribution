@@ -1,0 +1,24 @@
+--- /private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-fix5-scratch/before/budget.py	2026-11-28 17:06:02
++++ /private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-verify5-scratch/C/runkit/stage1-78b/budget.py	2026-11-28 18:57:25
+@@ -15,8 +15,8 @@
+ missing status all count, at the full remaining cap (or CAP_FALLBACK_H): a pod that is starting is never left out of
+ the committed spend. The balance stays on GraphQL (R-91: it works, and it is this guard's tested path). REST v2 has a
+ balance route too: GET /v2/billing/balance (balanceAmount) and GET /v2/account/limits (spendRate.current) answered 200
+-on 28 Nov 2026 (the lead's read-only calls; README.md, "The RunPod API", has the values). They are the fallback if
+-GraphQL stops working; this file does not call them.
++on 28 Nov 2026 (the lead's read-only calls). They are the fallback if GraphQL stops working; this file does not call
++them.
+ 
+ A counted pod's price (counted_price(); R-91 fix round 1, RV-1): its record's costPerHr when that is a finite number
+ above 0. A pod without one (no cost, null, 0, a negative number, a boolean, text, NaN, an infinite or too large number)
+@@ -79,7 +79,9 @@
+ def caps_by_pod_id() -> dict:
+     """pod id -> the later of its recorded cap and its host's cap-override.json, over every kit. A pod id that is
+     recorded in more than one kit folder (a copied hosts folder) keeps the LATEST of those caps, whichever folder
+-    sorts last (R-93, VM-8)."""
++    sorts last (R-93, VM-8). The caps are compared as times, and if one of them cannot be read as a time with a zone
++    the comparison raises (TypeError or ValueError): budget.py then ends non-zero (not the guard's own exit 3), which
++    every caller takes as a refusal, for a stopped pod too (R-94, VX-4: the safe side, kept on purpose)."""
+     out = {}
+     for kit in kit_folders():
+         for p in (kit / "hosts").glob("*/pod.json"):

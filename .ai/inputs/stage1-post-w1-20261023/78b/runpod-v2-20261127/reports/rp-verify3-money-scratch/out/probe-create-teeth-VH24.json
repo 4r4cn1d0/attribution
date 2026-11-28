@@ -1,0 +1,1667 @@
+{
+ "probe": "probe_create",
+ "cases": 332,
+ "failed": 56,
+ "rows": [
+  {
+   "case": "P1 exit 0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "case": "P1 order",
+   "ok": true,
+   "detail": "['api:list', 'create-intent.json', 'api:create', 'create-result.json', 'pod.json']"
+  },
+  {
+   "case": "P1 at POST /pods: the intent is on disk, the result and pod.json are not",
+   "ok": true,
+   "detail": "{'files': ['create-intent.json', 'timer-settings.json'], 'orphan_lines_on_disk': 0}"
+  },
+  {
+   "case": "P1 intent keys",
+   "ok": true,
+   "detail": "['cap_hours', 'cap_stop_utc', 'env_names', 'request_without_env', 'utc']"
+  },
+  {
+   "case": "P1 result keys",
+   "ok": true,
+   "detail": "{'pod': {'containerDiskInGb': 60, 'costPerHr': 2.19, 'desiredStatus': 'PROVISIONING', 'gpu': {'count': 1, 'id': 'NVIDIA A100-SXM4-80GB', 'memory': 250, 'vcpuCount': 16}, 'id': 'pod-new', 'lastStartedAt': '2026-11-24T11:54:34.337Z', 'lastStatusChange': None, 'machineId': None, 'name': 'attribution-s78-olmo2-7b-0-1', 'portMappings': None, 'publicIp': None, 'volumeInGb': 20}, 'status': 201, 'utc': '2026-11-28T10:29:52+00:00'}"
+  },
+  {
+   "case": "P1 pod.json keys",
+   "ok": true,
+   "detail": "['cap_stop_utc', 'containerDiskInGb', 'costPerHr', 'created_utc', 'desiredStatus', 'gpu', 'host', 'id', 'lastStartedAt', 'lastStatusChange', 'machineId', 'name', 'portMappings', 'publicIp', 'volumeInGb']"
+  },
+  {
+   "case": "P1 files",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "P1 the body sent",
+   "ok": true,
+   "detail": "{'name': 'attribution-s78-olmo2-7b-0-1', 'image': 'runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404', 'gpu': {'id': 'NVIDIA A100-SXM4-80GB', 'count': 1}, 'cloud': 'SECURE', 'disk': 60, 'mounts': {'persistent': {'size': 50, 'path': '/workspace'}}, 'ports': ['22/tcp'], 'cmd': ['bash', '-c', 'exec sleep infinity']}"
+  },
+  {
+   "case": "P1 no stop, no delete",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "P1: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P1b a second create refuses with no API call",
+   "ok": true,
+   "detail": "'a pod was already created for this host; reconcile before creating another'"
+  },
+  {
+   "case": "P2 cost 0, confirmed: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost 0, the action is taken but the pod stays PROVISIONING: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost 0, every action is refused 409 and the pod stays: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost 0, every action fails 500 but the pod reads EXITED: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost 0.0, confirmed: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost 0.0, the action is taken but the pod stays PROVISIONING: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost 0.0, every action is refused 409 and the pod stays: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost 0.0, every action fails 500 but the pod reads EXITED: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost -0.0, confirmed: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost -0.0, the action is taken but the pod stays PROVISIONING: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost -0.0, every action is refused 409 and the pod stays: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost -0.0, every action fails 500 but the pod reads EXITED: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost -1, confirmed: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost -1, the action is taken but the pod stays PROVISIONING: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost -1, every action is refused 409 and the pod stays: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost -1, every action fails 500 but the pod reads EXITED: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost -0.01, confirmed: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost -0.01, the action is taken but the pod stays PROVISIONING: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost -0.01, every action is refused 409 and the pod stays: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost -0.01, every action fails 500 but the pod reads EXITED: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost None, confirmed: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost None, the action is taken but the pod stays PROVISIONING: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost None, every action is refused 409 and the pod stays: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost None, every action fails 500 but the pod reads EXITED: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost absent, confirmed: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost absent, the action is taken but the pod stays PROVISIONING: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost absent, every action is refused 409 and the pod stays: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost absent, every action fails 500 but the pod reads EXITED: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost 10.01, confirmed: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost 10.01, the action is taken but the pod stays PROVISIONING: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost 10.01, every action is refused 409 and the pod stays: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost 10.01, every action fails 500 but the pod reads EXITED: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost 12, confirmed: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost 12, the action is taken but the pod stays PROVISIONING: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost 12, every action is refused 409 and the pod stays: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost 12, every action fails 500 but the pod reads EXITED: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost NaN, confirmed: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost NaN, the action is taken but the pod stays PROVISIONING: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost NaN, every action is refused 409 and the pod stays: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost NaN, every action fails 500 but the pod reads EXITED: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost inf, confirmed: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost inf, the action is taken but the pod stays PROVISIONING: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost inf, every action is refused 409 and the pod stays: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost inf, every action fails 500 but the pod reads EXITED: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost True, confirmed: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost True, the action is taken but the pod stays PROVISIONING: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost True, every action is refused 409 and the pod stays: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost True, every action fails 500 but the pod reads EXITED: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost '2.19', confirmed: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost '2.19', the action is taken but the pod stays PROVISIONING: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost '2.19', every action is refused 409 and the pod stays: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost '2.19', every action fails 500 but the pod reads EXITED: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost 10**400, confirmed: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost 10**400, the action is taken but the pod stays PROVISIONING: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost 10**400, every action is refused 409 and the pod stays: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P2 cost 10**400, every action fails 500 but the pod reads EXITED: price-guard-stop.json",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "case": "P3 400: exit text",
+   "ok": true,
+   "detail": "'pod creation failed (400); see create-result.json'"
+  },
+  {
+   "case": "P3 400: three looks 20 s apart, then no more",
+   "ok": true,
+   "detail": "[20, 20, 20] ['api:list', 'create-intent.json', 'api:create', 'create-result.json', 'api:list', 'api:list', 'api:list']"
+  },
+  {
+   "case": "P3 400: create-result.json holds the status and no reply text",
+   "ok": true,
+   "detail": "{'pod': {'error': {'fields': ['title', 'status', 'detail', 'errors']}}, 'status': 400, 'utc': '2026-11-28T10:30:00+00:00'}"
+  },
+  {
+   "case": "P3 400: no pod.json, the intent stays, no stop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "P3 400: the budget counts the intent at $1.85/h until its cap",
+   "ok": true,
+   "detail": "[{'name': 'intent:family-probe-s78-olmo2-7b-0/olmo2-7b-0-1', 'costPerHr': 1.85, 'hours_left_upper': 33.5, 'committed_usd': 61.97}]"
+  },
+  {
+   "case": "P3 400: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P3 402: exit text",
+   "ok": true,
+   "detail": "'pod creation failed (402); see create-result.json'"
+  },
+  {
+   "case": "P3 402: three looks 20 s apart, then no more",
+   "ok": true,
+   "detail": "[20, 20, 20] ['api:list', 'create-intent.json', 'api:create', 'create-result.json', 'api:list', 'api:list', 'api:list']"
+  },
+  {
+   "case": "P3 402: create-result.json holds the status and no reply text",
+   "ok": true,
+   "detail": "{'pod': {'error': {'fields': ['title', 'status', 'detail', 'errors']}}, 'status': 402, 'utc': '2026-11-28T10:30:00+00:00'}"
+  },
+  {
+   "case": "P3 402: no pod.json, the intent stays, no stop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "P3 402: the budget counts the intent at $1.85/h until its cap",
+   "ok": true,
+   "detail": "[{'name': 'intent:family-probe-s78-olmo2-7b-0/olmo2-7b-0-1', 'costPerHr': 1.85, 'hours_left_upper': 33.5, 'committed_usd': 61.97}]"
+  },
+  {
+   "case": "P3 402: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P3 403: exit text",
+   "ok": true,
+   "detail": "'pod creation failed (403); see create-result.json'"
+  },
+  {
+   "case": "P3 403: three looks 20 s apart, then no more",
+   "ok": true,
+   "detail": "[20, 20, 20] ['api:list', 'create-intent.json', 'api:create', 'create-result.json', 'api:list', 'api:list', 'api:list']"
+  },
+  {
+   "case": "P3 403: create-result.json holds the status and no reply text",
+   "ok": true,
+   "detail": "{'pod': {'error': {'fields': ['title', 'status', 'detail', 'errors']}}, 'status': 403, 'utc': '2026-11-28T10:30:00+00:00'}"
+  },
+  {
+   "case": "P3 403: no pod.json, the intent stays, no stop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "P3 403: the budget counts the intent at $1.85/h until its cap",
+   "ok": true,
+   "detail": "[{'name': 'intent:family-probe-s78-olmo2-7b-0/olmo2-7b-0-1', 'costPerHr': 1.85, 'hours_left_upper': 33.5, 'committed_usd': 61.97}]"
+  },
+  {
+   "case": "P3 403: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P3 409: exit text",
+   "ok": true,
+   "detail": "'pod creation failed (409); see create-result.json'"
+  },
+  {
+   "case": "P3 409: three looks 20 s apart, then no more",
+   "ok": true,
+   "detail": "[20, 20, 20] ['api:list', 'create-intent.json', 'api:create', 'create-result.json', 'api:list', 'api:list', 'api:list']"
+  },
+  {
+   "case": "P3 409: create-result.json holds the status and no reply text",
+   "ok": true,
+   "detail": "{'pod': {'error': {'fields': ['title', 'status', 'detail', 'errors']}}, 'status': 409, 'utc': '2026-11-28T10:30:00+00:00'}"
+  },
+  {
+   "case": "P3 409: no pod.json, the intent stays, no stop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "P3 409: the budget counts the intent at $1.85/h until its cap",
+   "ok": true,
+   "detail": "[{'name': 'intent:family-probe-s78-olmo2-7b-0/olmo2-7b-0-1', 'costPerHr': 1.85, 'hours_left_upper': 33.5, 'committed_usd': 61.97}]"
+  },
+  {
+   "case": "P3 409: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P3 413: exit text",
+   "ok": true,
+   "detail": "'pod creation failed (413); see create-result.json'"
+  },
+  {
+   "case": "P3 413: three looks 20 s apart, then no more",
+   "ok": true,
+   "detail": "[20, 20, 20] ['api:list', 'create-intent.json', 'api:create', 'create-result.json', 'api:list', 'api:list', 'api:list']"
+  },
+  {
+   "case": "P3 413: create-result.json holds the status and no reply text",
+   "ok": true,
+   "detail": "{'pod': {'error': {'fields': ['title', 'status', 'detail', 'errors']}}, 'status': 413, 'utc': '2026-11-28T10:30:00+00:00'}"
+  },
+  {
+   "case": "P3 413: no pod.json, the intent stays, no stop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "P3 413: the budget counts the intent at $1.85/h until its cap",
+   "ok": true,
+   "detail": "[{'name': 'intent:family-probe-s78-olmo2-7b-0/olmo2-7b-0-1', 'costPerHr': 1.85, 'hours_left_upper': 33.5, 'committed_usd': 61.97}]"
+  },
+  {
+   "case": "P3 413: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P3 422: exit text",
+   "ok": true,
+   "detail": "'pod creation failed (422); see create-result.json'"
+  },
+  {
+   "case": "P3 422: three looks 20 s apart, then no more",
+   "ok": true,
+   "detail": "[20, 20, 20] ['api:list', 'create-intent.json', 'api:create', 'create-result.json', 'api:list', 'api:list', 'api:list']"
+  },
+  {
+   "case": "P3 422: create-result.json holds the status and no reply text",
+   "ok": true,
+   "detail": "{'pod': {'error': {'fields': ['title', 'status', 'detail', 'errors']}}, 'status': 422, 'utc': '2026-11-28T10:30:01+00:00'}"
+  },
+  {
+   "case": "P3 422: no pod.json, the intent stays, no stop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "P3 422: the budget counts the intent at $1.85/h until its cap",
+   "ok": true,
+   "detail": "[{'name': 'intent:family-probe-s78-olmo2-7b-0/olmo2-7b-0-1', 'costPerHr': 1.85, 'hours_left_upper': 33.5, 'committed_usd': 61.97}]"
+  },
+  {
+   "case": "P3 422: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P3 429: exit text",
+   "ok": true,
+   "detail": "'pod creation failed (429); see create-result.json'"
+  },
+  {
+   "case": "P3 429: three looks 20 s apart, then no more",
+   "ok": true,
+   "detail": "[20, 20, 20] ['api:list', 'create-intent.json', 'api:create', 'create-result.json', 'api:list', 'api:list', 'api:list']"
+  },
+  {
+   "case": "P3 429: create-result.json holds the status and no reply text",
+   "ok": true,
+   "detail": "{'pod': {'error': {'fields': ['title', 'status', 'detail', 'errors']}}, 'status': 429, 'utc': '2026-11-28T10:30:01+00:00'}"
+  },
+  {
+   "case": "P3 429: no pod.json, the intent stays, no stop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "P3 429: the budget counts the intent at $1.85/h until its cap",
+   "ok": true,
+   "detail": "[{'name': 'intent:family-probe-s78-olmo2-7b-0/olmo2-7b-0-1', 'costPerHr': 1.85, 'hours_left_upper': 33.5, 'committed_usd': 61.97}]"
+  },
+  {
+   "case": "P3 429: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P3 500: exit text",
+   "ok": true,
+   "detail": "'pod creation failed (500); see create-result.json'"
+  },
+  {
+   "case": "P3 500: three looks 20 s apart, then no more",
+   "ok": true,
+   "detail": "[20, 20, 20] ['api:list', 'create-intent.json', 'api:create', 'create-result.json', 'api:list', 'api:list', 'api:list']"
+  },
+  {
+   "case": "P3 500: create-result.json holds the status and no reply text",
+   "ok": true,
+   "detail": "{'pod': {'error': {'fields': ['title', 'status', 'detail', 'errors']}}, 'status': 500, 'utc': '2026-11-28T10:30:01+00:00'}"
+  },
+  {
+   "case": "P3 500: no pod.json, the intent stays, no stop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "P3 500: the budget counts the intent at $1.85/h until its cap",
+   "ok": true,
+   "detail": "[{'name': 'intent:family-probe-s78-olmo2-7b-0/olmo2-7b-0-1', 'costPerHr': 1.85, 'hours_left_upper': 33.5, 'committed_usd': 61.97}]"
+  },
+  {
+   "case": "P3 500: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P3 503: exit text",
+   "ok": true,
+   "detail": "'pod creation failed (503); see create-result.json'"
+  },
+  {
+   "case": "P3 503: three looks 20 s apart, then no more",
+   "ok": true,
+   "detail": "[20, 20, 20] ['api:list', 'create-intent.json', 'api:create', 'create-result.json', 'api:list', 'api:list', 'api:list']"
+  },
+  {
+   "case": "P3 503: create-result.json holds the status and no reply text",
+   "ok": true,
+   "detail": "{'pod': {'error': {'fields': []}}, 'status': 503, 'utc': '2026-11-28T10:30:01+00:00'}"
+  },
+  {
+   "case": "P3 503: no pod.json, the intent stays, no stop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "P3 503: the budget counts the intent at $1.85/h until its cap",
+   "ok": true,
+   "detail": "[{'name': 'intent:family-probe-s78-olmo2-7b-0/olmo2-7b-0-1', 'costPerHr': 1.85, 'hours_left_upper': 33.5, 'committed_usd': 61.97}]"
+  },
+  {
+   "case": "P3 503: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P3 202 queued: exit text",
+   "ok": true,
+   "detail": "'pod creation failed (202); see create-result.json'"
+  },
+  {
+   "case": "P3 202 queued: three looks 20 s apart, then no more",
+   "ok": true,
+   "detail": "[20, 20, 20] ['api:list', 'create-intent.json', 'api:create', 'create-result.json', 'api:list', 'api:list', 'api:list']"
+  },
+  {
+   "case": "P3 202 queued: create-result.json holds the status and no reply text",
+   "ok": true,
+   "detail": "{'pod': {'error': 'not a created pod'}, 'status': 202, 'utc': '2026-11-28T10:30:01+00:00'}"
+  },
+  {
+   "case": "P3 202 queued: no pod.json, the intent stays, no stop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "P3 202 queued: the budget counts the intent at $1.85/h until its cap",
+   "ok": true,
+   "detail": "[{'name': 'intent:family-probe-s78-olmo2-7b-0/olmo2-7b-0-1', 'costPerHr': 1.85, 'hours_left_upper': 33.5, 'committed_usd': 61.97}]"
+  },
+  {
+   "case": "P3 202 queued: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P3 200 a list: exit text",
+   "ok": true,
+   "detail": "'pod creation failed (200); see create-result.json'"
+  },
+  {
+   "case": "P3 200 a list: three looks 20 s apart, then no more",
+   "ok": true,
+   "detail": "[20, 20, 20] ['api:list', 'create-intent.json', 'api:create', 'create-result.json', 'api:list', 'api:list', 'api:list']"
+  },
+  {
+   "case": "P3 200 a list: create-result.json holds the status and no reply text",
+   "ok": true,
+   "detail": "{'pod': {'containerDiskInGb': None, 'costPerHr': None, 'desiredStatus': None, 'gpu': None, 'id': None, 'lastStartedAt': None, 'lastStatusChange': None, 'machineId': None, 'name': None, 'portMappings': None, 'publicIp': None, 'volumeInGb': None}, 'status': 200, 'utc': '2026-11-28T10:30:01+00:00'}"
+  },
+  {
+   "case": "P3 200 a list: no pod.json, the intent stays, no stop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "P3 200 a list: the budget counts the intent at $1.85/h until its cap",
+   "ok": true,
+   "detail": "[{'name': 'intent:family-probe-s78-olmo2-7b-0/olmo2-7b-0-1', 'costPerHr': 1.85, 'hours_left_upper': 33.5, 'committed_usd': 61.97}]"
+  },
+  {
+   "case": "P3 200 a list: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P3 200 no body: exit text",
+   "ok": true,
+   "detail": "'pod creation failed (200); see create-result.json'"
+  },
+  {
+   "case": "P3 200 no body: three looks 20 s apart, then no more",
+   "ok": true,
+   "detail": "[20, 20, 20] ['api:list', 'create-intent.json', 'api:create', 'create-result.json', 'api:list', 'api:list', 'api:list']"
+  },
+  {
+   "case": "P3 200 no body: create-result.json holds the status and no reply text",
+   "ok": true,
+   "detail": "{'pod': {'containerDiskInGb': None, 'costPerHr': None, 'desiredStatus': None, 'gpu': None, 'id': None, 'lastStartedAt': None, 'lastStatusChange': None, 'machineId': None, 'name': None, 'portMappings': None, 'publicIp': None, 'volumeInGb': None}, 'status': 200, 'utc': '2026-11-28T10:30:01+00:00'}"
+  },
+  {
+   "case": "P3 200 no body: no pod.json, the intent stays, no stop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "P3 200 no body: the budget counts the intent at $1.85/h until its cap",
+   "ok": true,
+   "detail": "[{'name': 'intent:family-probe-s78-olmo2-7b-0/olmo2-7b-0-1', 'costPerHr': 1.85, 'hours_left_upper': 33.5, 'committed_usd': 61.97}]"
+  },
+  {
+   "case": "P3 200 no body: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P3 200 text: exit text",
+   "ok": true,
+   "detail": "'pod creation failed (0); see create-result.json'"
+  },
+  {
+   "case": "P3 200 text: three looks 20 s apart, then no more",
+   "ok": true,
+   "detail": "[20, 20, 20] ['api:list', 'create-intent.json', 'api:create', 'create-result.json', 'api:list', 'api:list', 'api:list']"
+  },
+  {
+   "case": "P3 200 text: create-result.json holds the status and no reply text",
+   "ok": true,
+   "detail": "{'pod': {'error': 'JSONDecodeError'}, 'status': 0, 'utc': '2026-11-28T10:30:02+00:00'}"
+  },
+  {
+   "case": "P3 200 text: no pod.json, the intent stays, no stop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "P3 200 text: the budget counts the intent at $1.85/h until its cap",
+   "ok": true,
+   "detail": "[{'name': 'intent:family-probe-s78-olmo2-7b-0/olmo2-7b-0-1', 'costPerHr': 1.85, 'hours_left_upper': 33.5, 'committed_usd': 61.97}]"
+  },
+  {
+   "case": "P3 200 text: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P3 201 an empty object: exit text",
+   "ok": true,
+   "detail": "'pod creation failed (201); see create-result.json'"
+  },
+  {
+   "case": "P3 201 an empty object: three looks 20 s apart, then no more",
+   "ok": true,
+   "detail": "[20, 20, 20] ['api:list', 'create-intent.json', 'api:create', 'create-result.json', 'api:list', 'api:list', 'api:list']"
+  },
+  {
+   "case": "P3 201 an empty object: create-result.json holds the status and no reply text",
+   "ok": true,
+   "detail": "{'pod': {'containerDiskInGb': None, 'costPerHr': None, 'desiredStatus': None, 'gpu': None, 'id': None, 'lastStartedAt': None, 'lastStatusChange': None, 'machineId': None, 'name': None, 'portMappings': None, 'publicIp': None, 'volumeInGb': None}, 'status': 201, 'utc': '2026-11-28T10:30:02+00:00'}"
+  },
+  {
+   "case": "P3 201 an empty object: no pod.json, the intent stays, no stop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "P3 201 an empty object: the budget counts the intent at $1.85/h until its cap",
+   "ok": true,
+   "detail": "[{'name': 'intent:family-probe-s78-olmo2-7b-0/olmo2-7b-0-1', 'costPerHr': 1.85, 'hours_left_upper': 33.5, 'committed_usd': 61.97}]"
+  },
+  {
+   "case": "P3 201 an empty object: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P3 201 id null: exit text",
+   "ok": true,
+   "detail": "'pod creation failed (201); see create-result.json'"
+  },
+  {
+   "case": "P3 201 id null: three looks 20 s apart, then no more",
+   "ok": true,
+   "detail": "[20, 20, 20] ['api:list', 'create-intent.json', 'api:create', 'create-result.json', 'api:list', 'api:list', 'api:list']"
+  },
+  {
+   "case": "P3 201 id null: create-result.json holds the status and no reply text",
+   "ok": true,
+   "detail": "{'pod': {'containerDiskInGb': 60, 'costPerHr': 2.19, 'desiredStatus': 'PROVISIONING', 'gpu': {'count': 1, 'id': 'NVIDIA A100-SXM4-80GB', 'memory': 250, 'vcpuCount': 16}, 'id': None, 'lastStartedAt': '2026-11-24T11:54:34.337Z', 'lastStatusChange': None, 'machineId': None, 'name': 'attribution-s78-olmo2-7b-0-1', 'portMappings': None, 'publicIp': None, 'volumeInGb': 20}, 'status': 201, 'utc': '2026-11-28T10:30:02+00:00'}"
+  },
+  {
+   "case": "P3 201 id null: no pod.json, the intent stays, no stop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "P3 201 id null: the budget counts the intent at $1.85/h until its cap",
+   "ok": true,
+   "detail": "[{'name': 'intent:family-probe-s78-olmo2-7b-0/olmo2-7b-0-1', 'costPerHr': 1.85, 'hours_left_upper': 33.5, 'committed_usd': 61.97}]"
+  },
+  {
+   "case": "P3 201 id null: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P3 201 id empty: exit text",
+   "ok": true,
+   "detail": "'pod creation failed (201); see create-result.json'"
+  },
+  {
+   "case": "P3 201 id empty: three looks 20 s apart, then no more",
+   "ok": true,
+   "detail": "[20, 20, 20] ['api:list', 'create-intent.json', 'api:create', 'create-result.json', 'api:list', 'api:list', 'api:list']"
+  },
+  {
+   "case": "P3 201 id empty: create-result.json holds the status and no reply text",
+   "ok": true,
+   "detail": "{'pod': {'containerDiskInGb': 60, 'costPerHr': 2.19, 'desiredStatus': 'PROVISIONING', 'gpu': {'count': 1, 'id': 'NVIDIA A100-SXM4-80GB', 'memory': 250, 'vcpuCount': 16}, 'id': '', 'lastStartedAt': '2026-11-24T11:54:34.337Z', 'lastStatusChange': None, 'machineId': None, 'name': 'attribution-s78-olmo2-7b-0-1', 'portMappings': None, 'publicIp': None, 'volumeInGb': 20}, 'status': 201, 'utc': '2026-11-28T10:30:02+00:00'}"
+  },
+  {
+   "case": "P3 201 id empty: no pod.json, the intent stays, no stop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "P3 201 id empty: the budget counts the intent at $1.85/h until its cap",
+   "ok": true,
+   "detail": "[{'name': 'intent:family-probe-s78-olmo2-7b-0/olmo2-7b-0-1', 'costPerHr': 1.85, 'hours_left_upper': 33.5, 'committed_usd': 61.97}]"
+  },
+  {
+   "case": "P3 201 id empty: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P3 no reply (URLError): exit text",
+   "ok": true,
+   "detail": "'pod creation failed (0); see create-result.json'"
+  },
+  {
+   "case": "P3 no reply (URLError): three looks 20 s apart, then no more",
+   "ok": true,
+   "detail": "[20, 20, 20] ['api:list', 'create-intent.json', 'api:create', 'create-result.json', 'api:list', 'api:list', 'api:list']"
+  },
+  {
+   "case": "P3 no reply (URLError): create-result.json holds the status and no reply text",
+   "ok": true,
+   "detail": "{'pod': {'error': 'URLError'}, 'status': 0, 'utc': '2026-11-28T10:30:02+00:00'}"
+  },
+  {
+   "case": "P3 no reply (URLError): no pod.json, the intent stays, no stop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "P3 no reply (URLError): the budget counts the intent at $1.85/h until its cap",
+   "ok": true,
+   "detail": "[{'name': 'intent:family-probe-s78-olmo2-7b-0/olmo2-7b-0-1', 'costPerHr': 1.85, 'hours_left_upper': 33.5, 'committed_usd': 61.97}]"
+  },
+  {
+   "case": "P3 no reply (URLError): no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P3 no reply (timeout): exit text",
+   "ok": true,
+   "detail": "'pod creation failed (0); see create-result.json'"
+  },
+  {
+   "case": "P3 no reply (timeout): three looks 20 s apart, then no more",
+   "ok": true,
+   "detail": "[20, 20, 20] ['api:list', 'create-intent.json', 'api:create', 'create-result.json', 'api:list', 'api:list', 'api:list']"
+  },
+  {
+   "case": "P3 no reply (timeout): create-result.json holds the status and no reply text",
+   "ok": true,
+   "detail": "{'pod': {'error': 'TimeoutError'}, 'status': 0, 'utc': '2026-11-28T10:30:02+00:00'}"
+  },
+  {
+   "case": "P3 no reply (timeout): no pod.json, the intent stays, no stop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "P3 no reply (timeout): the budget counts the intent at $1.85/h until its cap",
+   "ok": true,
+   "detail": "[{'name': 'intent:family-probe-s78-olmo2-7b-0/olmo2-7b-0-1', 'costPerHr': 1.85, 'hours_left_upper': 33.5, 'committed_usd': 61.97}]"
+  },
+  {
+   "case": "P3 no reply (timeout): no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P3 no reply (reset): exit text",
+   "ok": true,
+   "detail": "'pod creation failed (0); see create-result.json'"
+  },
+  {
+   "case": "P3 no reply (reset): three looks 20 s apart, then no more",
+   "ok": true,
+   "detail": "[20, 20, 20] ['api:list', 'create-intent.json', 'api:create', 'create-result.json', 'api:list', 'api:list', 'api:list']"
+  },
+  {
+   "case": "P3 no reply (reset): create-result.json holds the status and no reply text",
+   "ok": true,
+   "detail": "{'pod': {'error': 'ConnectionResetError'}, 'status': 0, 'utc': '2026-11-28T10:30:03+00:00'}"
+  },
+  {
+   "case": "P3 no reply (reset): no pod.json, the intent stays, no stop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "P3 no reply (reset): the budget counts the intent at $1.85/h until its cap",
+   "ok": true,
+   "detail": "[{'name': 'intent:family-probe-s78-olmo2-7b-0/olmo2-7b-0-1', 'costPerHr': 1.85, 'hours_left_upper': 33.5, 'committed_usd': 61.97}]"
+  },
+  {
+   "case": "P3 no reply (reset): no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P4 found at look 1, one pod, stopped: the exit text is true to the pods' states",
+   "ok": true,
+   "detail": "got 'the create reply failed but the pod exists: it was stopped: stop confirmed for 1 of 1 (orphans.jsonl)', want 'the create reply failed but the pod exists: it was stopped: stop confirmed for 1 of 1 (orphans.jsonl)'"
+  },
+  {
+   "case": "P4 found at look 1, one pod, stopped: one orphans.jsonl line a pod, with its stop",
+   "ok": true,
+   "detail": "[{'utc': '2026-11-28T10:30:03+00:00', 'id': 'pod-n0', 'name': 'attribution-s78-olmo2-7b-0-1', 'why': 'created although the create reply failed (500)', 'stop': {'utc': '2026-11-28T10:30:03+00:00', 'status': 200, 'attempts': 1, 'desiredStatus': 'EXITED', 'confirmed': True}}]"
+  },
+  {
+   "case": "P4 found at look 1, one pod, stopped: one stop action sequence a pod",
+   "ok": true,
+   "detail": "[('POST', '/pods/pod-n0/action', {'action': 'stop'})]"
+  },
+  {
+   "case": "P4 found at look 1, one pod, stopped: the suffix moves once; no pod.json; the intent stays",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "P4 found at look 1, one pod, stopped: 1 look(s)",
+   "ok": true,
+   "detail": "[20]"
+  },
+  {
+   "case": "P4 found at look 1, one pod, stopped: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P4 found at look 1, one pod in ERROR: the exit text is true to the pods' states",
+   "ok": true,
+   "detail": "got 'the create reply failed but the pod exists: NOT every stop is confirmed: stop confirmed for 0 of 1 (orphans.jsonl)', want 'the create reply failed but the pod exists: NOT every stop is confirmed: stop confirmed for 0 of 1 (orphans.jsonl)'"
+  },
+  {
+   "case": "P4 found at look 1, one pod in ERROR: one orphans.jsonl line a pod, with its stop",
+   "ok": true,
+   "detail": "[{'utc': '2026-11-28T10:30:03+00:00', 'id': 'pod-n0', 'name': 'attribution-s78-olmo2-7b-0-1', 'why': 'created although the create reply failed (500)', 'stop': {'utc': '2026-11-28T10:30:03+00:00', 'status': 409, 'attempts': 5, 'desiredStatus': 'ERROR', 'confirmed': False}}]"
+  },
+  {
+   "case": "P4 found at look 1, one pod in ERROR: one stop action sequence a pod",
+   "ok": true,
+   "detail": "[('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'})]"
+  },
+  {
+   "case": "P4 found at look 1, one pod in ERROR: the suffix moves once; no pod.json; the intent stays",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "P4 found at look 1, one pod in ERROR: 1 look(s)",
+   "ok": true,
+   "detail": "[20, 5, 10, 20]"
+  },
+  {
+   "case": "P4 found at look 1, one pod in ERROR: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P4 found at look 1, two pods, both stopped: the exit text is true to the pods' states",
+   "ok": true,
+   "detail": "got 'the create reply failed but the pod exists: it was stopped: stop confirmed for 2 of 2 (orphans.jsonl)', want 'the create reply failed but the pod exists: it was stopped: stop confirmed for 2 of 2 (orphans.jsonl)'"
+  },
+  {
+   "case": "P4 found at look 1, two pods, both stopped: one orphans.jsonl line a pod, with its stop",
+   "ok": true,
+   "detail": "[{'utc': '2026-11-28T10:30:03+00:00', 'id': 'pod-n0', 'name': 'attribution-s78-olmo2-7b-0-1', 'why': 'created although the create reply failed (500)', 'stop': {'utc': '2026-11-28T10:30:03+00:00', 'status': 200, 'attempts': 1, 'desiredStatus': 'EXITED', 'confirmed': True}}, {'utc': '2026-11-28T10:30:03+00:00', 'id': 'pod-n1', 'name': 'attribution-s78-olmo2-7b-0-1', 'why': 'created although the create reply failed (500)', 'stop': {'utc': '2026-11-28T10:30:03+00:00', 'status': 200, 'attempts': 1, 'desiredStatus': 'EXITED', 'confirmed': True}}]"
+  },
+  {
+   "case": "P4 found at look 1, two pods, both stopped: one stop action sequence a pod",
+   "ok": true,
+   "detail": "[('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n1/action', {'action': 'stop'})]"
+  },
+  {
+   "case": "P4 found at look 1, two pods, both stopped: the suffix moves once; no pod.json; the intent stays",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "P4 found at look 1, two pods, both stopped: 1 look(s)",
+   "ok": true,
+   "detail": "[20]"
+  },
+  {
+   "case": "P4 found at look 1, two pods, both stopped: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P4 found at look 1, two pods, one in ERROR: the exit text is true to the pods' states",
+   "ok": true,
+   "detail": "got 'the create reply failed but the pod exists: NOT every stop is confirmed: stop confirmed for 1 of 2 (orphans.jsonl)', want 'the create reply failed but the pod exists: NOT every stop is confirmed: stop confirmed for 1 of 2 (orphans.jsonl)'"
+  },
+  {
+   "case": "P4 found at look 1, two pods, one in ERROR: one orphans.jsonl line a pod, with its stop",
+   "ok": true,
+   "detail": "[{'utc': '2026-11-28T10:30:03+00:00', 'id': 'pod-n0', 'name': 'attribution-s78-olmo2-7b-0-1', 'why': 'created although the create reply failed (500)', 'stop': {'utc': '2026-11-28T10:30:03+00:00', 'status': 200, 'attempts': 1, 'desiredStatus': 'EXITED', 'confirmed': True}}, {'utc': '2026-11-28T10:30:03+00:00', 'id': 'pod-n1', 'name': 'attribution-s78-olmo2-7b-0-1', 'why': 'created although the create reply failed (500)', 'stop': {'utc': '2026-11-28T10:30:03+00:00', 'status': 409, 'attempts': 5, 'desiredStatus': 'ERROR', 'confirmed': False}}]"
+  },
+  {
+   "case": "P4 found at look 1, two pods, one in ERROR: one stop action sequence a pod",
+   "ok": true,
+   "detail": "[('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n1/action', {'action': 'stop'}), ('POST', '/pods/pod-n1/action', {'action': 'stop'}), ('POST', '/pods/pod-n1/action', {'action': 'stop'}), ('POST', '/pods/pod-n1/action', {'action': 'stop'}), ('POST', '/pods/pod-n1/action', {'action': 'stop'})]"
+  },
+  {
+   "case": "P4 found at look 1, two pods, one in ERROR: the suffix moves once; no pod.json; the intent stays",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "P4 found at look 1, two pods, one in ERROR: 1 look(s)",
+   "ok": true,
+   "detail": "[20, 5, 10, 20]"
+  },
+  {
+   "case": "P4 found at look 1, two pods, one in ERROR: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P4 found at look 1, two pods in ERROR: the exit text is true to the pods' states",
+   "ok": true,
+   "detail": "got 'the create reply failed but the pod exists: NOT every stop is confirmed: stop confirmed for 0 of 2 (orphans.jsonl)', want 'the create reply failed but the pod exists: NOT every stop is confirmed: stop confirmed for 0 of 2 (orphans.jsonl)'"
+  },
+  {
+   "case": "P4 found at look 1, two pods in ERROR: one orphans.jsonl line a pod, with its stop",
+   "ok": true,
+   "detail": "[{'utc': '2026-11-28T10:30:03+00:00', 'id': 'pod-n0', 'name': 'attribution-s78-olmo2-7b-0-1', 'why': 'created although the create reply failed (500)', 'stop': {'utc': '2026-11-28T10:30:03+00:00', 'status': 409, 'attempts': 5, 'desiredStatus': 'ERROR', 'confirmed': False}}, {'utc': '2026-11-28T10:30:03+00:00', 'id': 'pod-n1', 'name': 'attribution-s78-olmo2-7b-0-1', 'why': 'created although the create reply failed (500)', 'stop': {'utc': '2026-11-28T10:30:03+00:00', 'status': 409, 'attempts': 5, 'desiredStatus': 'ERROR', 'confirmed': False}}]"
+  },
+  {
+   "case": "P4 found at look 1, two pods in ERROR: one stop action sequence a pod",
+   "ok": true,
+   "detail": "[('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n1/action', {'action': 'stop'}), ('POST', '/pods/pod-n1/action', {'action': 'stop'}), ('POST', '/pods/pod-n1/action', {'action': 'stop'}), ('POST', '/pods/pod-n1/action', {'action': 'stop'}), ('POST', '/pods/pod-n1/action', {'action': 'stop'})]"
+  },
+  {
+   "case": "P4 found at look 1, two pods in ERROR: the suffix moves once; no pod.json; the intent stays",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "P4 found at look 1, two pods in ERROR: 1 look(s)",
+   "ok": true,
+   "detail": "[20, 5, 10, 20]"
+  },
+  {
+   "case": "P4 found at look 1, two pods in ERROR: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P4 found at look 1, one pod that reads EXITED already: the exit text is true to the pods' states",
+   "ok": true,
+   "detail": "got 'the create reply failed but the pod exists: it was stopped: stop confirmed for 1 of 1 (orphans.jsonl)', want 'the create reply failed but the pod exists: it was stopped: stop confirmed for 1 of 1 (orphans.jsonl)'"
+  },
+  {
+   "case": "P4 found at look 1, one pod that reads EXITED already: one orphans.jsonl line a pod, with its stop",
+   "ok": true,
+   "detail": "[{'utc': '2026-11-28T10:30:04+00:00', 'id': 'pod-n0', 'name': 'attribution-s78-olmo2-7b-0-1', 'why': 'created although the create reply failed (500)', 'stop': {'utc': '2026-11-28T10:30:04+00:00', 'status': 409, 'attempts': 5, 'desiredStatus': 'EXITED', 'confirmed': True}}]"
+  },
+  {
+   "case": "P4 found at look 1, one pod that reads EXITED already: one stop action sequence a pod",
+   "ok": true,
+   "detail": "[('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'})]"
+  },
+  {
+   "case": "P4 found at look 1, one pod that reads EXITED already: the suffix moves once; no pod.json; the intent stays",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "P4 found at look 1, one pod that reads EXITED already: 1 look(s)",
+   "ok": true,
+   "detail": "[20, 5, 10, 20]"
+  },
+  {
+   "case": "P4 found at look 1, one pod that reads EXITED already: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P4 found at look 1, one pod TERMINATED: the exit text is true to the pods' states",
+   "ok": true,
+   "detail": "got 'the create reply failed but the pod exists: NOT every stop is confirmed: stop confirmed for 0 of 1 (orphans.jsonl)', want 'the create reply failed but the pod exists: NOT every stop is confirmed: stop confirmed for 0 of 1 (orphans.jsonl)'"
+  },
+  {
+   "case": "P4 found at look 1, one pod TERMINATED: one orphans.jsonl line a pod, with its stop",
+   "ok": true,
+   "detail": "[{'utc': '2026-11-28T10:30:04+00:00', 'id': 'pod-n0', 'name': 'attribution-s78-olmo2-7b-0-1', 'why': 'created although the create reply failed (500)', 'stop': {'utc': '2026-11-28T10:30:04+00:00', 'status': 409, 'attempts': 5, 'desiredStatus': 'TERMINATED', 'confirmed': False}}]"
+  },
+  {
+   "case": "P4 found at look 1, one pod TERMINATED: one stop action sequence a pod",
+   "ok": true,
+   "detail": "[('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'})]"
+  },
+  {
+   "case": "P4 found at look 1, one pod TERMINATED: the suffix moves once; no pod.json; the intent stays",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "P4 found at look 1, one pod TERMINATED: 1 look(s)",
+   "ok": true,
+   "detail": "[20, 5, 10, 20]"
+  },
+  {
+   "case": "P4 found at look 1, one pod TERMINATED: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P4 found at look 2, one pod, stopped: the exit text is true to the pods' states",
+   "ok": true,
+   "detail": "got 'the create reply failed but the pod exists: it was stopped: stop confirmed for 1 of 1 (orphans.jsonl)', want 'the create reply failed but the pod exists: it was stopped: stop confirmed for 1 of 1 (orphans.jsonl)'"
+  },
+  {
+   "case": "P4 found at look 2, one pod, stopped: one orphans.jsonl line a pod, with its stop",
+   "ok": true,
+   "detail": "[{'utc': '2026-11-28T10:30:04+00:00', 'id': 'pod-n0', 'name': 'attribution-s78-olmo2-7b-0-1', 'why': 'created although the create reply failed (500)', 'stop': {'utc': '2026-11-28T10:30:04+00:00', 'status': 200, 'attempts': 1, 'desiredStatus': 'EXITED', 'confirmed': True}}]"
+  },
+  {
+   "case": "P4 found at look 2, one pod, stopped: one stop action sequence a pod",
+   "ok": true,
+   "detail": "[('POST', '/pods/pod-n0/action', {'action': 'stop'})]"
+  },
+  {
+   "case": "P4 found at look 2, one pod, stopped: the suffix moves once; no pod.json; the intent stays",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "P4 found at look 2, one pod, stopped: 2 look(s)",
+   "ok": true,
+   "detail": "[20, 20]"
+  },
+  {
+   "case": "P4 found at look 2, one pod, stopped: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P4 found at look 2, one pod in ERROR: the exit text is true to the pods' states",
+   "ok": true,
+   "detail": "got 'the create reply failed but the pod exists: NOT every stop is confirmed: stop confirmed for 0 of 1 (orphans.jsonl)', want 'the create reply failed but the pod exists: NOT every stop is confirmed: stop confirmed for 0 of 1 (orphans.jsonl)'"
+  },
+  {
+   "case": "P4 found at look 2, one pod in ERROR: one orphans.jsonl line a pod, with its stop",
+   "ok": true,
+   "detail": "[{'utc': '2026-11-28T10:30:04+00:00', 'id': 'pod-n0', 'name': 'attribution-s78-olmo2-7b-0-1', 'why': 'created although the create reply failed (500)', 'stop': {'utc': '2026-11-28T10:30:04+00:00', 'status': 409, 'attempts': 5, 'desiredStatus': 'ERROR', 'confirmed': False}}]"
+  },
+  {
+   "case": "P4 found at look 2, one pod in ERROR: one stop action sequence a pod",
+   "ok": true,
+   "detail": "[('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'})]"
+  },
+  {
+   "case": "P4 found at look 2, one pod in ERROR: the suffix moves once; no pod.json; the intent stays",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "P4 found at look 2, one pod in ERROR: 2 look(s)",
+   "ok": true,
+   "detail": "[20, 20, 5, 10]"
+  },
+  {
+   "case": "P4 found at look 2, one pod in ERROR: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P4 found at look 2, two pods, both stopped: the exit text is true to the pods' states",
+   "ok": true,
+   "detail": "got 'the create reply failed but the pod exists: it was stopped: stop confirmed for 2 of 2 (orphans.jsonl)', want 'the create reply failed but the pod exists: it was stopped: stop confirmed for 2 of 2 (orphans.jsonl)'"
+  },
+  {
+   "case": "P4 found at look 2, two pods, both stopped: one orphans.jsonl line a pod, with its stop",
+   "ok": true,
+   "detail": "[{'utc': '2026-11-28T10:30:04+00:00', 'id': 'pod-n0', 'name': 'attribution-s78-olmo2-7b-0-1', 'why': 'created although the create reply failed (500)', 'stop': {'utc': '2026-11-28T10:30:04+00:00', 'status': 200, 'attempts': 1, 'desiredStatus': 'EXITED', 'confirmed': True}}, {'utc': '2026-11-28T10:30:04+00:00', 'id': 'pod-n1', 'name': 'attribution-s78-olmo2-7b-0-1', 'why': 'created although the create reply failed (500)', 'stop': {'utc': '2026-11-28T10:30:04+00:00', 'status': 200, 'attempts': 1, 'desiredStatus': 'EXITED', 'confirmed': True}}]"
+  },
+  {
+   "case": "P4 found at look 2, two pods, both stopped: one stop action sequence a pod",
+   "ok": true,
+   "detail": "[('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n1/action', {'action': 'stop'})]"
+  },
+  {
+   "case": "P4 found at look 2, two pods, both stopped: the suffix moves once; no pod.json; the intent stays",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "P4 found at look 2, two pods, both stopped: 2 look(s)",
+   "ok": true,
+   "detail": "[20, 20]"
+  },
+  {
+   "case": "P4 found at look 2, two pods, both stopped: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P4 found at look 2, two pods, one in ERROR: the exit text is true to the pods' states",
+   "ok": true,
+   "detail": "got 'the create reply failed but the pod exists: NOT every stop is confirmed: stop confirmed for 1 of 2 (orphans.jsonl)', want 'the create reply failed but the pod exists: NOT every stop is confirmed: stop confirmed for 1 of 2 (orphans.jsonl)'"
+  },
+  {
+   "case": "P4 found at look 2, two pods, one in ERROR: one orphans.jsonl line a pod, with its stop",
+   "ok": true,
+   "detail": "[{'utc': '2026-11-28T10:30:04+00:00', 'id': 'pod-n0', 'name': 'attribution-s78-olmo2-7b-0-1', 'why': 'created although the create reply failed (500)', 'stop': {'utc': '2026-11-28T10:30:04+00:00', 'status': 200, 'attempts': 1, 'desiredStatus': 'EXITED', 'confirmed': True}}, {'utc': '2026-11-28T10:30:04+00:00', 'id': 'pod-n1', 'name': 'attribution-s78-olmo2-7b-0-1', 'why': 'created although the create reply failed (500)', 'stop': {'utc': '2026-11-28T10:30:04+00:00', 'status': 409, 'attempts': 5, 'desiredStatus': 'ERROR', 'confirmed': False}}]"
+  },
+  {
+   "case": "P4 found at look 2, two pods, one in ERROR: one stop action sequence a pod",
+   "ok": true,
+   "detail": "[('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n1/action', {'action': 'stop'}), ('POST', '/pods/pod-n1/action', {'action': 'stop'}), ('POST', '/pods/pod-n1/action', {'action': 'stop'}), ('POST', '/pods/pod-n1/action', {'action': 'stop'}), ('POST', '/pods/pod-n1/action', {'action': 'stop'})]"
+  },
+  {
+   "case": "P4 found at look 2, two pods, one in ERROR: the suffix moves once; no pod.json; the intent stays",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "P4 found at look 2, two pods, one in ERROR: 2 look(s)",
+   "ok": true,
+   "detail": "[20, 20, 5, 10]"
+  },
+  {
+   "case": "P4 found at look 2, two pods, one in ERROR: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P4 found at look 2, two pods in ERROR: the exit text is true to the pods' states",
+   "ok": true,
+   "detail": "got 'the create reply failed but the pod exists: NOT every stop is confirmed: stop confirmed for 0 of 2 (orphans.jsonl)', want 'the create reply failed but the pod exists: NOT every stop is confirmed: stop confirmed for 0 of 2 (orphans.jsonl)'"
+  },
+  {
+   "case": "P4 found at look 2, two pods in ERROR: one orphans.jsonl line a pod, with its stop",
+   "ok": true,
+   "detail": "[{'utc': '2026-11-28T10:30:04+00:00', 'id': 'pod-n0', 'name': 'attribution-s78-olmo2-7b-0-1', 'why': 'created although the create reply failed (500)', 'stop': {'utc': '2026-11-28T10:30:04+00:00', 'status': 409, 'attempts': 5, 'desiredStatus': 'ERROR', 'confirmed': False}}, {'utc': '2026-11-28T10:30:04+00:00', 'id': 'pod-n1', 'name': 'attribution-s78-olmo2-7b-0-1', 'why': 'created although the create reply failed (500)', 'stop': {'utc': '2026-11-28T10:30:04+00:00', 'status': 409, 'attempts': 5, 'desiredStatus': 'ERROR', 'confirmed': False}}]"
+  },
+  {
+   "case": "P4 found at look 2, two pods in ERROR: one stop action sequence a pod",
+   "ok": true,
+   "detail": "[('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n1/action', {'action': 'stop'}), ('POST', '/pods/pod-n1/action', {'action': 'stop'}), ('POST', '/pods/pod-n1/action', {'action': 'stop'}), ('POST', '/pods/pod-n1/action', {'action': 'stop'}), ('POST', '/pods/pod-n1/action', {'action': 'stop'})]"
+  },
+  {
+   "case": "P4 found at look 2, two pods in ERROR: the suffix moves once; no pod.json; the intent stays",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "P4 found at look 2, two pods in ERROR: 2 look(s)",
+   "ok": true,
+   "detail": "[20, 20, 5, 10]"
+  },
+  {
+   "case": "P4 found at look 2, two pods in ERROR: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P4 found at look 2, one pod that reads EXITED already: the exit text is true to the pods' states",
+   "ok": true,
+   "detail": "got 'the create reply failed but the pod exists: it was stopped: stop confirmed for 1 of 1 (orphans.jsonl)', want 'the create reply failed but the pod exists: it was stopped: stop confirmed for 1 of 1 (orphans.jsonl)'"
+  },
+  {
+   "case": "P4 found at look 2, one pod that reads EXITED already: one orphans.jsonl line a pod, with its stop",
+   "ok": true,
+   "detail": "[{'utc': '2026-11-28T10:30:05+00:00', 'id': 'pod-n0', 'name': 'attribution-s78-olmo2-7b-0-1', 'why': 'created although the create reply failed (500)', 'stop': {'utc': '2026-11-28T10:30:05+00:00', 'status': 409, 'attempts': 5, 'desiredStatus': 'EXITED', 'confirmed': True}}]"
+  },
+  {
+   "case": "P4 found at look 2, one pod that reads EXITED already: one stop action sequence a pod",
+   "ok": true,
+   "detail": "[('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'})]"
+  },
+  {
+   "case": "P4 found at look 2, one pod that reads EXITED already: the suffix moves once; no pod.json; the intent stays",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "P4 found at look 2, one pod that reads EXITED already: 2 look(s)",
+   "ok": true,
+   "detail": "[20, 20, 5, 10]"
+  },
+  {
+   "case": "P4 found at look 2, one pod that reads EXITED already: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P4 found at look 2, one pod TERMINATED: the exit text is true to the pods' states",
+   "ok": true,
+   "detail": "got 'the create reply failed but the pod exists: NOT every stop is confirmed: stop confirmed for 0 of 1 (orphans.jsonl)', want 'the create reply failed but the pod exists: NOT every stop is confirmed: stop confirmed for 0 of 1 (orphans.jsonl)'"
+  },
+  {
+   "case": "P4 found at look 2, one pod TERMINATED: one orphans.jsonl line a pod, with its stop",
+   "ok": true,
+   "detail": "[{'utc': '2026-11-28T10:30:05+00:00', 'id': 'pod-n0', 'name': 'attribution-s78-olmo2-7b-0-1', 'why': 'created although the create reply failed (500)', 'stop': {'utc': '2026-11-28T10:30:05+00:00', 'status': 409, 'attempts': 5, 'desiredStatus': 'TERMINATED', 'confirmed': False}}]"
+  },
+  {
+   "case": "P4 found at look 2, one pod TERMINATED: one stop action sequence a pod",
+   "ok": true,
+   "detail": "[('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'})]"
+  },
+  {
+   "case": "P4 found at look 2, one pod TERMINATED: the suffix moves once; no pod.json; the intent stays",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "P4 found at look 2, one pod TERMINATED: 2 look(s)",
+   "ok": true,
+   "detail": "[20, 20, 5, 10]"
+  },
+  {
+   "case": "P4 found at look 2, one pod TERMINATED: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P4 found at look 3, one pod, stopped: the exit text is true to the pods' states",
+   "ok": true,
+   "detail": "got 'the create reply failed but the pod exists: it was stopped: stop confirmed for 1 of 1 (orphans.jsonl)', want 'the create reply failed but the pod exists: it was stopped: stop confirmed for 1 of 1 (orphans.jsonl)'"
+  },
+  {
+   "case": "P4 found at look 3, one pod, stopped: one orphans.jsonl line a pod, with its stop",
+   "ok": true,
+   "detail": "[{'utc': '2026-11-28T10:30:05+00:00', 'id': 'pod-n0', 'name': 'attribution-s78-olmo2-7b-0-1', 'why': 'created although the create reply failed (500)', 'stop': {'utc': '2026-11-28T10:30:05+00:00', 'status': 200, 'attempts': 1, 'desiredStatus': 'EXITED', 'confirmed': True}}]"
+  },
+  {
+   "case": "P4 found at look 3, one pod, stopped: one stop action sequence a pod",
+   "ok": true,
+   "detail": "[('POST', '/pods/pod-n0/action', {'action': 'stop'})]"
+  },
+  {
+   "case": "P4 found at look 3, one pod, stopped: the suffix moves once; no pod.json; the intent stays",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "P4 found at look 3, one pod, stopped: 3 look(s)",
+   "ok": true,
+   "detail": "[20, 20, 20]"
+  },
+  {
+   "case": "P4 found at look 3, one pod, stopped: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P4 found at look 3, one pod in ERROR: the exit text is true to the pods' states",
+   "ok": true,
+   "detail": "got 'the create reply failed but the pod exists: NOT every stop is confirmed: stop confirmed for 0 of 1 (orphans.jsonl)', want 'the create reply failed but the pod exists: NOT every stop is confirmed: stop confirmed for 0 of 1 (orphans.jsonl)'"
+  },
+  {
+   "case": "P4 found at look 3, one pod in ERROR: one orphans.jsonl line a pod, with its stop",
+   "ok": true,
+   "detail": "[{'utc': '2026-11-28T10:30:05+00:00', 'id': 'pod-n0', 'name': 'attribution-s78-olmo2-7b-0-1', 'why': 'created although the create reply failed (500)', 'stop': {'utc': '2026-11-28T10:30:05+00:00', 'status': 409, 'attempts': 5, 'desiredStatus': 'ERROR', 'confirmed': False}}]"
+  },
+  {
+   "case": "P4 found at look 3, one pod in ERROR: one stop action sequence a pod",
+   "ok": true,
+   "detail": "[('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'})]"
+  },
+  {
+   "case": "P4 found at look 3, one pod in ERROR: the suffix moves once; no pod.json; the intent stays",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "P4 found at look 3, one pod in ERROR: 3 look(s)",
+   "ok": true,
+   "detail": "[20, 20, 20, 5]"
+  },
+  {
+   "case": "P4 found at look 3, one pod in ERROR: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P4 found at look 3, two pods, both stopped: the exit text is true to the pods' states",
+   "ok": true,
+   "detail": "got 'the create reply failed but the pod exists: it was stopped: stop confirmed for 2 of 2 (orphans.jsonl)', want 'the create reply failed but the pod exists: it was stopped: stop confirmed for 2 of 2 (orphans.jsonl)'"
+  },
+  {
+   "case": "P4 found at look 3, two pods, both stopped: one orphans.jsonl line a pod, with its stop",
+   "ok": true,
+   "detail": "[{'utc': '2026-11-28T10:30:05+00:00', 'id': 'pod-n0', 'name': 'attribution-s78-olmo2-7b-0-1', 'why': 'created although the create reply failed (500)', 'stop': {'utc': '2026-11-28T10:30:05+00:00', 'status': 200, 'attempts': 1, 'desiredStatus': 'EXITED', 'confirmed': True}}, {'utc': '2026-11-28T10:30:05+00:00', 'id': 'pod-n1', 'name': 'attribution-s78-olmo2-7b-0-1', 'why': 'created although the create reply failed (500)', 'stop': {'utc': '2026-11-28T10:30:05+00:00', 'status': 200, 'attempts': 1, 'desiredStatus': 'EXITED', 'confirmed': True}}]"
+  },
+  {
+   "case": "P4 found at look 3, two pods, both stopped: one stop action sequence a pod",
+   "ok": true,
+   "detail": "[('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n1/action', {'action': 'stop'})]"
+  },
+  {
+   "case": "P4 found at look 3, two pods, both stopped: the suffix moves once; no pod.json; the intent stays",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "P4 found at look 3, two pods, both stopped: 3 look(s)",
+   "ok": true,
+   "detail": "[20, 20, 20]"
+  },
+  {
+   "case": "P4 found at look 3, two pods, both stopped: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P4 found at look 3, two pods, one in ERROR: the exit text is true to the pods' states",
+   "ok": true,
+   "detail": "got 'the create reply failed but the pod exists: NOT every stop is confirmed: stop confirmed for 1 of 2 (orphans.jsonl)', want 'the create reply failed but the pod exists: NOT every stop is confirmed: stop confirmed for 1 of 2 (orphans.jsonl)'"
+  },
+  {
+   "case": "P4 found at look 3, two pods, one in ERROR: one orphans.jsonl line a pod, with its stop",
+   "ok": true,
+   "detail": "[{'utc': '2026-11-28T10:30:05+00:00', 'id': 'pod-n0', 'name': 'attribution-s78-olmo2-7b-0-1', 'why': 'created although the create reply failed (500)', 'stop': {'utc': '2026-11-28T10:30:05+00:00', 'status': 200, 'attempts': 1, 'desiredStatus': 'EXITED', 'confirmed': True}}, {'utc': '2026-11-28T10:30:05+00:00', 'id': 'pod-n1', 'name': 'attribution-s78-olmo2-7b-0-1', 'why': 'created although the create reply failed (500)', 'stop': {'utc': '2026-11-28T10:30:05+00:00', 'status': 409, 'attempts': 5, 'desiredStatus': 'ERROR', 'confirmed': False}}]"
+  },
+  {
+   "case": "P4 found at look 3, two pods, one in ERROR: one stop action sequence a pod",
+   "ok": true,
+   "detail": "[('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n1/action', {'action': 'stop'}), ('POST', '/pods/pod-n1/action', {'action': 'stop'}), ('POST', '/pods/pod-n1/action', {'action': 'stop'}), ('POST', '/pods/pod-n1/action', {'action': 'stop'}), ('POST', '/pods/pod-n1/action', {'action': 'stop'})]"
+  },
+  {
+   "case": "P4 found at look 3, two pods, one in ERROR: the suffix moves once; no pod.json; the intent stays",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "P4 found at look 3, two pods, one in ERROR: 3 look(s)",
+   "ok": true,
+   "detail": "[20, 20, 20, 5]"
+  },
+  {
+   "case": "P4 found at look 3, two pods, one in ERROR: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P4 found at look 3, two pods in ERROR: the exit text is true to the pods' states",
+   "ok": true,
+   "detail": "got 'the create reply failed but the pod exists: NOT every stop is confirmed: stop confirmed for 0 of 2 (orphans.jsonl)', want 'the create reply failed but the pod exists: NOT every stop is confirmed: stop confirmed for 0 of 2 (orphans.jsonl)'"
+  },
+  {
+   "case": "P4 found at look 3, two pods in ERROR: one orphans.jsonl line a pod, with its stop",
+   "ok": true,
+   "detail": "[{'utc': '2026-11-28T10:30:05+00:00', 'id': 'pod-n0', 'name': 'attribution-s78-olmo2-7b-0-1', 'why': 'created although the create reply failed (500)', 'stop': {'utc': '2026-11-28T10:30:05+00:00', 'status': 409, 'attempts': 5, 'desiredStatus': 'ERROR', 'confirmed': False}}, {'utc': '2026-11-28T10:30:05+00:00', 'id': 'pod-n1', 'name': 'attribution-s78-olmo2-7b-0-1', 'why': 'created although the create reply failed (500)', 'stop': {'utc': '2026-11-28T10:30:05+00:00', 'status': 409, 'attempts': 5, 'desiredStatus': 'ERROR', 'confirmed': False}}]"
+  },
+  {
+   "case": "P4 found at look 3, two pods in ERROR: one stop action sequence a pod",
+   "ok": true,
+   "detail": "[('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n1/action', {'action': 'stop'}), ('POST', '/pods/pod-n1/action', {'action': 'stop'}), ('POST', '/pods/pod-n1/action', {'action': 'stop'}), ('POST', '/pods/pod-n1/action', {'action': 'stop'}), ('POST', '/pods/pod-n1/action', {'action': 'stop'})]"
+  },
+  {
+   "case": "P4 found at look 3, two pods in ERROR: the suffix moves once; no pod.json; the intent stays",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "P4 found at look 3, two pods in ERROR: 3 look(s)",
+   "ok": true,
+   "detail": "[20, 20, 20, 5]"
+  },
+  {
+   "case": "P4 found at look 3, two pods in ERROR: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P4 found at look 3, one pod that reads EXITED already: the exit text is true to the pods' states",
+   "ok": true,
+   "detail": "got 'the create reply failed but the pod exists: it was stopped: stop confirmed for 1 of 1 (orphans.jsonl)', want 'the create reply failed but the pod exists: it was stopped: stop confirmed for 1 of 1 (orphans.jsonl)'"
+  },
+  {
+   "case": "P4 found at look 3, one pod that reads EXITED already: one orphans.jsonl line a pod, with its stop",
+   "ok": true,
+   "detail": "[{'utc': '2026-11-28T10:30:06+00:00', 'id': 'pod-n0', 'name': 'attribution-s78-olmo2-7b-0-1', 'why': 'created although the create reply failed (500)', 'stop': {'utc': '2026-11-28T10:30:06+00:00', 'status': 409, 'attempts': 5, 'desiredStatus': 'EXITED', 'confirmed': True}}]"
+  },
+  {
+   "case": "P4 found at look 3, one pod that reads EXITED already: one stop action sequence a pod",
+   "ok": true,
+   "detail": "[('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'})]"
+  },
+  {
+   "case": "P4 found at look 3, one pod that reads EXITED already: the suffix moves once; no pod.json; the intent stays",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "P4 found at look 3, one pod that reads EXITED already: 3 look(s)",
+   "ok": true,
+   "detail": "[20, 20, 20, 5]"
+  },
+  {
+   "case": "P4 found at look 3, one pod that reads EXITED already: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P4 found at look 3, one pod TERMINATED: the exit text is true to the pods' states",
+   "ok": true,
+   "detail": "got 'the create reply failed but the pod exists: NOT every stop is confirmed: stop confirmed for 0 of 1 (orphans.jsonl)', want 'the create reply failed but the pod exists: NOT every stop is confirmed: stop confirmed for 0 of 1 (orphans.jsonl)'"
+  },
+  {
+   "case": "P4 found at look 3, one pod TERMINATED: one orphans.jsonl line a pod, with its stop",
+   "ok": true,
+   "detail": "[{'utc': '2026-11-28T10:30:06+00:00', 'id': 'pod-n0', 'name': 'attribution-s78-olmo2-7b-0-1', 'why': 'created although the create reply failed (500)', 'stop': {'utc': '2026-11-28T10:30:06+00:00', 'status': 409, 'attempts': 5, 'desiredStatus': 'TERMINATED', 'confirmed': False}}]"
+  },
+  {
+   "case": "P4 found at look 3, one pod TERMINATED: one stop action sequence a pod",
+   "ok": true,
+   "detail": "[('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'}), ('POST', '/pods/pod-n0/action', {'action': 'stop'})]"
+  },
+  {
+   "case": "P4 found at look 3, one pod TERMINATED: the suffix moves once; no pod.json; the intent stays",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "P4 found at look 3, one pod TERMINATED: 3 look(s)",
+   "ok": true,
+   "detail": "[20, 20, 20, 5]"
+  },
+  {
+   "case": "P4 found at look 3, one pod TERMINATED: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P5a pod.json exists: refused with no call and no write",
+   "ok": true,
+   "detail": "'a pod was already created for this host; reconcile before creating another'"
+  },
+  {
+   "case": "P5b the listing fails 500: refused before the intent and the create",
+   "ok": true,
+   "detail": "('cannot list pods (500)', ['api:list'])"
+  },
+  {
+   "case": "P5b the listing fails 500: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P5b the listing fails 429: refused before the intent and the create",
+   "ok": true,
+   "detail": "('cannot list pods (429)', ['api:list'])"
+  },
+  {
+   "case": "P5b the listing fails 429: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P5b no reply: refused before the intent and the create",
+   "ok": true,
+   "detail": "('cannot list pods (0)', ['api:list'])"
+  },
+  {
+   "case": "P5b no reply: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P5b a bare list under 200: refused before the intent and the create",
+   "ok": true,
+   "detail": "('cannot list pods (200)', ['api:list'])"
+  },
+  {
+   "case": "P5b a bare list under 200: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P5b no pagination block: refused before the intent and the create",
+   "ok": true,
+   "detail": "('cannot list pods (200)', ['api:list'])"
+  },
+  {
+   "case": "P5b no pagination block: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P5b hasNextPage true without a cursor: refused before the intent and the create",
+   "ok": true,
+   "detail": "('cannot list pods (200)', ['api:list'])"
+  },
+  {
+   "case": "P5b hasNextPage true without a cursor: no env value in a file or a printout",
+   "ok": true,
+   "detail": "reply canary in [], request canary in [], printed 0"
+  },
+  {
+   "case": "P6 exit text names the listing only",
+   "ok": true,
+   "detail": "'cannot list pods (503)'"
+  },
+  {
+   "case": "P6 the intent and the result stay; no pod.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "P7 no intent and no create call",
+   "ok": true,
+   "detail": "\"RAISES CalledProcessError: Command '['/private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-verify3-money-scratch/w/createVH24/tmp/minimal-experiment-20261002/venv/bin/python', '-m', 'experiments.durability', 'pod-timer-settings', '--state-dir', '/workspace/.pod-timer', '--cap-minutes', '510', '--out', '/private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-verify3-money-scratch/w/createVH24/tmp/family-probe-s78-olmo2-7b-0/hosts/olmo2-7b-0-1/timer-settings.json']' returned non-zero exit status 2.\""
+  },
+  {
+   "case": "P8 no key: refused before any call",
+   "ok": true,
+   "detail": "'RUNPOD_OPERATOR_API_KEY is not set (source the secrets file)'"
+  },
+  {
+   "case": "stops_text([])",
+   "ok": true,
+   "detail": "'NOT every stop is confirmed: stop confirmed for 0 of 0 (orphans.jsonl)'"
+  },
+  {
+   "case": "stops_text([{'confirmed': True}])",
+   "ok": true,
+   "detail": "'it was stopped: stop confirmed for 1 of 1 (orphans.jsonl)'"
+  },
+  {
+   "case": "stops_text([{'confirmed': True}, {'confirmed': True}, {'confirmed': True}])",
+   "ok": true,
+   "detail": "'it was stopped: stop confirmed for 3 of 3 (orphans.jsonl)'"
+  },
+  {
+   "case": "stops_text([{'confirmed': True}, {'confirmed': False}])",
+   "ok": true,
+   "detail": "'NOT every stop is confirmed: stop confirmed for 1 of 2 (orphans.jsonl)'"
+  },
+  {
+   "case": "stops_text([{'confirmed': False}])",
+   "ok": true,
+   "detail": "'NOT every stop is confirmed: stop confirmed for 0 of 1 (orphans.jsonl)'"
+  },
+  {
+   "case": "stops_text([{'confirmed': 1}])",
+   "ok": true,
+   "detail": "'NOT every stop is confirmed: stop confirmed for 0 of 1 (orphans.jsonl)'"
+  },
+  {
+   "case": "stops_text([{'confirmed': 'True'}])",
+   "ok": true,
+   "detail": "'NOT every stop is confirmed: stop confirmed for 0 of 1 (orphans.jsonl)'"
+  },
+  {
+   "case": "stops_text([{}])",
+   "ok": true,
+   "detail": "'NOT every stop is confirmed: stop confirmed for 0 of 1 (orphans.jsonl)'"
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "H09-only-the-first-orphan-is-stopped": {
+  "cases": 95,
+  "failed": 3,
+  "first_failed": [
+   "M6 2 untracked pods of this host's name on different pages",
+   "M6 3 untracked pods of this host's name on different pages"
+  ]
+ },
+ "H27-intent-written-after-the-create-call": {
+  "cases": 95,
+  "failed": 2,
+  "first_failed": [
+   "M7 the intent is on disk, without env, when POST /pods is sent (a create that answers 201)",
+   "M7 the same, with a create that answers 500: the intent stays and is counted"
+  ]
+ },
+ "H45-a-200-reply-that-is-not-json-is-a-traceback": {
+  "cases": 95,
+  "failed": 4,
+  "first_failed": [
+   "M8 a 200 reply that is not JSON (text)",
+   "M8 a 200 reply that is not JSON (cut JSON)"
+  ]
+ },
+ "Z01-cap-override-ignored": {
+  "cases": 95,
+  "failed": 23,
+  "first_failed": [
+   "M1 override later, +00:00 form; status RUNNING",
+   "M1 override later, +00:00 form; status PROVISIONING"
+  ]
+ },
+ "Z02-earlier-override-replaces-the-cap": {
+  "cases": 95,
+  "failed": 14,
+  "first_failed": [
+   "M1 override earlier; status RUNNING",
+   "M1 override earlier; status PROVISIONING"
+  ]
+ },
+ "Z03-caps-of-this-kit-only": {
+  "cases": 95,
+  "failed": 30,
+  "first_failed": [
+   "M2/M3 caps, an override and intents of the kits beside this one",
+   "M4 a cap 15.5 h ahead; status RUNNING"
+  ]
+ },
+ "Z04-intents-of-this-kit-only": {
+  "cases": 95,
+  "failed": 1,
+  "first_failed": [
+   "M2/M3 caps, an override and intents of the kits beside this one"
+  ]
+ },
+ "Z06-cap-above-the-fallback-counts-fifteen-hours": {
+  "cases": 95,
+  "failed": 35,
+  "first_failed": [
+   "M1 override far later (40 h); status RUNNING",
+   "M1 override far later (40 h); status PROVISIONING"
+  ]
+ }
+}

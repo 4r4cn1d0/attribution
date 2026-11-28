@@ -1,0 +1,71 @@
+{
+ "verdict": "VERIFIED_WITH_MINOR",
+ "findings": [
+  {
+   "id": "VX-1",
+   "severity": "minor",
+   "where": "/private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/lead/checks-merge/summary.txt:1 (and the 11 round-4 files under /Users/spiderishi/Coding/attribution/runkit/stage1-78b/)",
+   "what": "Not a defect of the code; the lead's step. The task text says the same bytes are merged into the main checkout, where the full check run is running. That is not so for round 4: the 11 files that round 4 changed are round 3's bytes in the main checkout. The check run started at 09:48 UTC, before round 4 (11:28-12:12 UTC), so its results are for round 3 (suite 848, rules spec 254, runner 151, scorer 292, gated spec of 275 still running at 13:04 UTC). On round 4's bytes only 30 of 297 gated and 10 of 255 rules mutants have run (the fixer, and again by me); no runner or scorer mutant has run against the new rules_78b.py (5 and 41 mutants of those specs are in that file); 56 tests of scripts/scale78b/tests cannot run outside the main checkout.",
+   "evidence": "M (13:04 UTC, read only): for the 11 files the SHA-256 in the main checkout equals B/lead/round3-snapshot and differs from WS (host.py 29bf1fe8... against 6b73f3f3...; rules_78b.py 6ab50f5a... against 1ac58e7a...); the other 3 changed files are equal. M: summary.txt line 1 'start 09:48:04 456e991 (+ the R-91/R-92 working-tree copies)'; the three finished mutation reports' tree holds rules_78b.py 6ab50f5a... and host.py 29bf1fe8...; the process list showed run_mutants_gated_78b.py MAIN ... ALL.",
+   "fix": "After the running check ends: copy WS's 11 files into the main checkout (hashes in rp-fix3.md F4.6), then run checks.sh again: at least the four suites and the rules, runner, scorer and gated specs. Do not record the 09:48 run as the check of round 4."
+  },
+  {
+   "id": "VX-2",
+   "severity": "nit",
+   "where": "runkit/stage1-78b/tests/test_gated_78b.py:2485 (code: runkit/stage1-78b/host.py:345)",
+   "what": "VM-5's test holds the flush only for stops that ARE confirmed (its three pods all read EXITED). A change that flushes only a confirmed stop's line passes all 890 tests. The docstring's own reason is the other case: a stop that v2 does not confirm is the slow one (up to 255 s), and its line (confirmed false) is the one the operator needs. The kit's code is right.",
+   "evidence": "M: my mutant VX-m-h2-flush-only-a-confirmed-stops-line survived the gated command (414 passed) and the kit's whole tests folder (890 passed); baselines exit 0. M: my probe test passes on the kit's code and fails under the mutant (S/out/probe-x.json).",
+   "fix": "In that test make the first pod's stop not confirmed (the at_action hook can set after_stop) and assert that its line with confirmed false is in the file when the second action arrives; or take test_vx_h2_... from S/probe/test_vx_probe.py. Add the mutant (S/vx-gated.json)."
+  },
+  {
+   "id": "VX-3",
+   "severity": "nit",
+   "where": "runkit/stage1-78b/tests/test_gated_78b.py:2514 (code: runkit/stage1-78b/budget.py:96)",
+   "what": "VM-8's test does not hold that the two caps of one pod id are compared as TIMES. All its caps have the +00:00 form, so a comparison of the two texts passes all 890 tests. For the caps the kits write, text order and time order agree; they differ for a cap with another UTC offset. The kit's code is right.",
+   "evidence": "M: my mutant VX-m-b2-caps-compared-as-text survived 414 and 890; baselines exit 0. M: my probe test (one pod id with ...T09:00:00+00:00 and ...T10:30:00+05:00, in both folder orders) passes on the kit's code and fails under the mutant.",
+   "fix": "One more pod in the test with a cap of another UTC offset, or test_vx_b2_... from S/probe/test_vx_probe.py; mutant VX-m-b2. Or leave it and say so in the spec's note."
+  },
+  {
+   "id": "VX-4",
+   "severity": "nit",
+   "where": "runkit/stage1-78b/budget.py:95",
+   "what": "The new later-cap comparison adds one refusal (the fixer said it in F4.1's note and open point 3; no test and no document sentence holds it). When one pod id is recorded in two kit folders and one of the two caps has no time zone or is not a time, caps_by_pod_id() raises (TypeError, ValueError); budget.py then exits 1 with a traceback, which every caller takes as a refusal, for every launch and extend-cap, also when that pod is EXITED. Before round 4 such records of a stopped pod did nothing. It is the safe side and not reachable with today's records.",
+   "evidence": "M: S/out/probe-caps.json (round 3's and round 4's budget.py on synthetic kit folders: round 3 no error, round 4 TypeError / ValueError, for an EXITED pod too). M (read only, counts only): 64 real pod.json in 39 kit folders of the main checkout's tmp/: 0 pod ids in two folders, 0 caps without a zone, 0 not ISO (3 of 42 folders not read: stage1-olmo and two 'heldout' ones).",
+   "fix": "The lead decides: keep the refusal and hold it (one test, one docstring sentence in caps_by_pod_id()), or catch the two errors and keep the cap that can be read."
+  },
+  {
+   "id": "VX-5",
+   "severity": "nit",
+   "where": "runkit/stage1-78b/tests/test_gated_78b.py:2420",
+   "what": "R93-m-vm4-price-guard-stop-recorded-only-when-confirmed is killed because read_text() raises FileNotFoundError through the test body, not because an assert fails. It is a FAILED test without an ERROR line, so the runner's rule counts it; it is VT-12's kind, which this round corrected for rx6. The other 29 gated kills and the 2 rules kills I read fail on an assert or on pytest.raises.",
+   "evidence": "M: S/out/teeth-0.json: where test_gated_78b.py:2420, 'E   FileNotFoundError: [Errno 2] No such file or directory'.",
+   "fix": "Add assert (folder / \"price-guard-stop.json\").exists() on the line before the read."
+  },
+  {
+   "id": "VX-6",
+   "severity": "nit",
+   "where": "runkit/stage1-78b/README.md:126",
+   "what": "The new heading and its three lines say two money rules changed (R-91, R-92) and 'Everything else in this section is the stage-1 kit's'. This same round changed a third rule of the budget: one pod id recorded in two kit folders counts to the LATER cap (R-93, VM-8); the stage-1 kit's budget.py takes the folder read last. The README names that rule in no place; only budget.py's docstring does. The documents test holds that the old heading is gone, not what the new one says.",
+   "evidence": "M: grep -n 'VM-8|two kit folders|later cap|LATEST' README.md RULES-78B.md gives no line. R: runkit/stage1-78b/budget.py:80-82, :95-97.",
+   "fix": "Say 'three changed by R-91, R-92 and R-93' and add one clause: 'R-93: a pod id recorded in two kit folders counts to the later of its caps'."
+  },
+  {
+   "id": "VX-7",
+   "severity": "nit",
+   "where": "runkit/stage1-78b/README.md:162",
+   "what": "The lead's decision (the fixer's open point 1). The README now holds figures of the account of 28 Nov: the balance (twice), the billing mode, the spend rate and the spend limit. The repository is public. R-93 point 1 says '(the values above)', which can be read as a pointer to the brief, not as text for the file. No test holds the figures: the documents test holds the two route names only (tests/test_gated_78b.py:2765).",
+   "evidence": "R: README.md:162-164. M: the figures equal B/lead/live-billing-v2.out; grep finds them in no other file of the kit.",
+   "fix": "Keep the two route names, the 200 and the date; drop the figures (they stay in B/lead/live-billing-v2.out and the lead's records)."
+  },
+  {
+   "id": "VX-8",
+   "severity": "nit",
+   "where": "runkit/stage1-78b/rules_78b.py:966",
+   "what": "Older than round 4 and not on a changed line, but next to VM-1's fix. launch_allowed still raises decimal.InvalidOperation for a FINITE number of 1e26 or more as the balance, the cap or the price. Its docstring (:969) and test 10b's (tests/test_rules_78b.py:807-808) say 'never a decimal or type error'. Round 4 closed this for an integer too large for a float (now Refused), not for a large number a float can hold (10**308, 1e30). No kit code calls launch_allowed, so nothing fails at run time.",
+   "evidence": "M: launch_allowed(1e26, 1), launch_allowed(100.0, 1e26) and launch_allowed(10**308, 1) raise InvalidOperation (from cents(), :421-423); 1e25 and below answer; the same on round 3's file. M: grep finds no caller outside tests.",
+   "fix": "In launch_allowed (or cents()), catch decimal.InvalidOperation and raise Refused; add 1e26 and 10**308 to test 10's new lines. Or correct the two docstrings."
+  }
+ ],
+ "checks": "All M, in my own copy under the network-deny sandbox: 7-8B suite 890 passed; stage-1 suite 762 passed; scale-78b suite 734 passed / 58 skipped and engine-family tests 95 passed; the fixer's mutants run again with the kit's runners: 30 gated (22 R93 + 8 earlier) and 10 rules = 40 killed, 0 survived, 0 invalid, 7 baselines exit 0; my own 18 mutants (14 on the fixer's changed lines, 4 on rules the new tests hold): 16 killed, 2 survived (also against the whole folder, 890), 0 invalid; probe file 2 tests pass on the kit and fail under each survivor; 32 kills read for assert-or-exception; 27 new test cases each pass alone; 31 findings of the three reports re-checked: 25 fixed, 6 unchanged by R-93's decision, 0 rejected; specs 297/255/151/292 with every find text once; scanner 0 REST v1 call sites in live code; WS unchanged (HEAD 5469c6a, 14 status lines, hashes equal F4.6).",
+ "report_path": "/private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-verify3-reverify.md"
+}

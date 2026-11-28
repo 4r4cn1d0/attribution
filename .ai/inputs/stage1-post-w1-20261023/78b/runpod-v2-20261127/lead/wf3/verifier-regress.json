@@ -1,0 +1,95 @@
+{
+ "verdict": "VERIFIED_WITH_MINOR",
+ "findings": [
+  {
+   "id": "VR-1",
+   "severity": "minor",
+   "where": "runkit/stage1-78b/README.md:157 (also host.py:47; budget.py:16, :40, :148; account.py:41)",
+   "what": "Six places say REST v2 has no balance (\"v2 has no balance field\" / \"REST v2 has no balance\"). The lead's own v2 file has a balance route and a spend-rate route. The sentence is also the reason text of the three keep-v1 markers and the premise of R-91's \"has no v2 equivalent\". Keeping GraphQL is right (it works); the stated reason is false.",
+   "evidence": "R: B/lead/rp-v2-openapi.json (sha256 61739e73, M) paths./v2/billing/balance.get = getBalance, 200 -> Balance {balanceAmount: \"Account balance in USD\", billingMode}; /v2/account/limits -> spendRate.current (\"Current spend rate in USD per hour\"). R: the claim comes from the migration tables of 5 Oct (reference/graphql-to-v2.md:48, breaking-changes.md:201) and the scanner's text; the first brief ranks the spec above the tables. Not measured live by anyone.",
+   "fix": "Reword the six lines: the balance stays on GraphQL (R-91; it works); RunPod's v2 file of 27 Nov defines GET /v2/billing/balance (balanceAmount) and GET /v2/account/limits (spendRate.current), which the kit does not use and nobody has measured. Lead: one read-only GET /v2/billing/balance in the next live step, so the fallback is known if GraphQL goes the way of REST v1."
+  },
+  {
+   "id": "VR-2",
+   "severity": "minor",
+   "where": "runkit/stage1-78b/rules_78b.py:82-83 (README.md:128)",
+   "what": "Not a regression of this change; the lead's decision. The guard plans a NEW pod at $1.85/h and the kit records $1.79/h as the measured price, but the account's price is $2.19/h. Each launch check counts the pod being launched 0.34 $/h too low for its whole cap (a pod already in the listing is counted at 2.19 by budget.counted_price).",
+   "evidence": "M: the account's last create, 24 Nov, HTTP 201, costPerHr/cost 2.19 (/Users/spiderishi/Coding/attribution/tmp/family-probe-sp-heldout-canary-20261124/hosts/sp-ho-canary/create-result.json; api-trace.jsonl line 3). M: the lead's 28 Nov read and catalog secure price 2.19. M: 58 create results under tmp/family-probe-*: 4 at 1.59 (7-8 Oct), 53 at 1.79 (8-31 Oct), 1 at 2.19 (24 Nov): a real price rise seen at create, not a v2 mapping effect. E: the end balance can be under the $6 reserve by 0.34 x cap: $2.89 (8.5 h), $4.25 (12.5 h), $5.61 (16.5 h, A1_PASS_CAP_H_MAX); the need printout is low by the same ratio. rp-fix3.md section 7 point 1 raised it; this adds the 24 Nov evidence and the bound.",
+   "fix": "Lead's decision on [D20]'s constants: set PLANNING_PRICE_USD to at least the listed price (2.19), RATE_USD and README.md:128 with it, and print the need again; or record the bound as a known limit before block 0."
+  },
+  {
+   "id": "VR-3",
+   "severity": "minor",
+   "where": "runkit/stage1-78b/host.py:405-408",
+   "what": "Known limit by the brief (the in-pod timer's REST v1 route), with new evidence and a remedy inside host.py; the lead's decision. The create passes the stop timer's env and start command unchanged, so in a 7-8B pod the timer's stop tries are runpodctl (two spellings), REST v1 (dead) and GraphQL podStop. The project's own REST v2 port of 24 Nov set POD_TIMER_STOP_COMMANDS (the two runpodctl spellings plus a curl of POST /v2/pods/$RUNPOD_POD_ID/action {\"action\":\"stop\"} with the pod's key) and replaced the dead v1 curl in the start command's last-resort loop; with that an in-pod stop was proved live. R-91 point 3 (\"the same env\", \"the same command\") leaves both out, so the builder followed the ruling; the first in-pod stop of a 7-8B pod would be the first without a v2 route.",
+   "evidence": "R: experiments/durability/pod_timer/pod_timer.py:185-190 (reads POD_TIMER_STOP_COMMANDS; default the two runpodctl commands), :370 (v1 stop), :373-384 (GraphQL); shutdown_timer.py:342-344. M: tmp/family-probe-sp-heldout-canary-20261124/host.py:86-92, :176-182; hosts/sp-ho-canary/in-pod-stop-proof.json (exited_by_in_pod_timer true, 24 Nov); orchestrate.jsonl line 2 (inside the pod: REST v1 URLError, REST v2 own-pod read 200, GraphQL 200, runpodctl at /usr/bin/runpodctl). Which of the three commands stopped that pod is not recorded. Port source: .claude/worktrees/peaceful-jepsen-8b8eee/tmp/sp-heldout-20261124/code/port_runpod_v2.py (it also holds a podhost port for the judge launcher). Neither brief nor the earlier reports name this kit.",
+   "fix": "Lead decides: (a) in host.create add POD_TIMER_STOP_COMMANDS with the v2 stop as a third command and replace the v1 curl in the start command, with a test on the built env and command and mutants (no file of experiments/durability changes); or (b) keep R-91 and prove the in-pod stop in the first live step as the canary did (shorten the cap, see EXITED before any stop from the Mac)."
+  },
+  {
+   "id": "VR-4",
+   "severity": "nit",
+   "where": "runkit/stage1-78b/README.md:187, :176; host.py:55-57 (code: host.py:182-199)",
+   "what": "Two sentences taken from the v2 file disagree with the project's own live trace of 24 Nov: \"A created pod starts as PROVISIONING, then STARTING, then RUNNING\" (the 201 reply already said RUNNING) and \"Both are None while the pod starts or after it stops\" (a stopped pod still showed its runtime port). ssh_address() asks for RUNNING only when it reads ssh.direct, not runtime.ports, so record_of() can give a stopped pod's old address and connection() then does not refuse. No money or data effect (ssh ends in its 15 s timeout).",
+   "evidence": "M: canary api-trace.jsonl: POST /pods 201 with status RUNNING; runtime ports empty until 33 s later; at 12:09:00-12:09:04 status EXITED with {private 22, tcp, public set}; its pod-latest.json is EXITED with a text publicIp. M (probe): with a runtime.ports item record_of() gives publicIp and portMappings for all six statuses. I: whether the item's ip was still set is not in the trace. M: the lead's read 4 days later shows runtime null.",
+   "fix": "Reword both sentences (the v2 file says ...; live on 24 Nov ...). Better: require status RUNNING for runtime.ports too in ssh_address(), add one case to the test at tests/test_gated_78b.py:960 and one mutant."
+  },
+  {
+   "id": "VR-5",
+   "severity": "nit",
+   "where": "runkit/stage1-78b/README.md:193-194; host.py:373-375",
+   "what": "\"Measured on 28 Nov 2026 ...: v2's cost is the pod's hourly price in every status ..., so a pod that has a price never shows 0\" says more than was measured: the call saw one pod in one status.",
+   "evidence": "M: B/lead/live-read-v2-ws.out: one pod, EXITED, cost 2.19. R: \"returned in every status\" is the v2 file's own sentence (Pod.cost). M (canary trace, 24 Nov): cost 2.19 in the 201 create reply and in RUNNING reads. PROVISIONING, STARTING and ERROR are not measured; \"never shows 0\" is an inference.",
+   "fix": "\"Measured: cost 2.19 on a stopped pod (28 Nov) and in a 201 create reply and RUNNING reads (24 Nov). The v2 file says it is returned in every status.\""
+  },
+  {
+   "id": "VR-6",
+   "severity": "nit",
+   "where": "runkit/stage1-78b/RULES-78B.md:89",
+   "what": "\"(test 11 exercises the stage-1 budget.py unchanged inside such a copy)\" is stale since R-92 decision 2a: the 7-8B copy now holds this kit's budget.py.",
+   "evidence": "R: runkit/stage1-78b/tests/test_rules_78b.py:815-818, :834-836.",
+   "fix": "\"(test 11 runs this kit's budget.py inside such a copy and the stage-1 kit's, unchanged, in its own folder: each finds the other's pods)\"."
+  },
+  {
+   "id": "VR-7",
+   "severity": "nit",
+   "where": "runkit/stage1-78b/COPY-MANIFEST.json:7",
+   "what": "The corrected note is still false in two points: it names budget.py and account.py as the only files that are not byte-identical (judge_units_stage1.py and seal.py differ too and are in no adapted_by_* list), and it says tests/test_kit_78b_shell.py checks the byte identity (that file has no such check).",
+   "evidence": "M: the four files differ from the manifest's hashes and from runkit/stage1-olmo/. R: tests/test_stage1_runkit.py:359 (ADAPTED_BY_R2_K2). M: with one line added to compare_c1.py or secret_scan.py, tests/test_kit_78b_shell.py gives 27 passed while tests/test_stage1_runkit.py::test_the_kit_compiles_holds_no_secret_and_keeps_the_copied_files_byte_for_byte fails.",
+   "fix": "\"...the rest stay byte-identical (tests/test_stage1_runkit.py checks), except judge_units_stage1.py and seal.py (R2 K2: ADAPTED_BY_R2_K2 there) and budget.py and account.py (R-91: ADAPTED_BY_R91 there).\""
+  },
+  {
+   "id": "VR-8",
+   "severity": "nit",
+   "where": "runkit/stage1-78b/README.md:406-407, :402-403, :126; host.py:69",
+   "what": "Four stale sentences: the gated runner's mutant list stops at fix round 1 (R91F2-m-* and R91F3-m-* are missing); \"section 4b\" for all R-91 tests; the heading \"Money (unchanged from the stage-1 kit)\" although R-91 and R-92 changed two money rules; \"(list_pods(): ... account.py all use it)\" although account.py calls pods_listing().",
+   "evidence": "M: gated spec ids: R91 86, R91F1 30, R91F2 16, R91F3 15. R: tests/test_gated_78b.py:516, :1477, :1770 (sections 4b, 4c, 4d); account.py:44.",
+   "fix": "Add R91F2-m-* and R91F3-m-* (and the rules spec's R92-m-*); \"sections 4b to 4d\"; a half sentence under the heading that points to \"The RunPod API\" for the two changed rules; \"pods_listing()\" for account.py."
+  },
+  {
+   "id": "VR-9",
+   "severity": "nit",
+   "where": "runkit/stage1-78b/budget.py:46-54; account.py:42",
+   "what": "Loss of test cover that R-91 caused: a hash pin held every line of these two files before; now only tests do. Of 16 mutants on the two files (14 on lines R-91 did not change), 3 survive the kit's whole test folder: lock() takes a shared lock, lock() takes no lock, and account.py's GraphQL query without spendLimit. The lock keeps two launches from passing on the same free balance. The code is right.",
+   "evidence": "M: scratch mut/vr-k1.json to -k3.json (each baseline 848 passed, each mutant 848 passed); 12 killed (mut/vr-a.json to -d.json); one more (kit_folders() without its own folder) changes nothing in a working copy. M (probe): while one process holds budget.lock() a second cannot take the lock, after the release it can, and the file is beside the kits. R: the stage-1 kit's test holds only that the file exists (runkit/stage1-olmo/tests/test_stage1_runkit.py:692-693).",
+   "fix": "One test in section 4: a child process holds budget.lock(); flock(LOCK_EX|LOCK_NB) on tmp/family-probe-budget.lock raises BlockingIOError and succeeds after the release. Two mutants (shared lock; no lock). Optional: the query's three field names in the account.py test."
+  },
+  {
+   "id": "VR-10",
+   "severity": "nit",
+   "where": "runkit/stage1-78b/rules_78b.py:970-976 (RULES-78B.md:169-170)",
+   "what": "rules_78b.price_allowed raises OverflowError for an integer too large for a float. The document says \"never raises\" and the lead's new sentence says the rule is that of host.price_allowed and budget.counted_price, which both handle this input. No kit code calls the function, so nothing fails at run time; the raise is older than R-92.",
+   "evidence": "M: price_allowed(10**400) -> OverflowError (from finite(), rules_78b.py:719); host.price_allowed -> False; budget.counted_price -> 10.0; the three agree on the other 24 values tried. M: grep finds no caller outside tests.",
+   "fix": "except (Refused, OverflowError): return False; add 10**400 to test_10's new line."
+  },
+  {
+   "id": "VR-11",
+   "severity": "nit",
+   "where": "runkit/stage1-78b/launch.py:309-311",
+   "what": "Outside the owned sets; the lead's decision. RX-7's new exit text does not reach the launch log on the create path: when create-result.json exists, launch.py logs its first 160 characters and drops host.py create's stderr, so \"NOT every stop is confirmed: stop confirmed for 0 of 1\" is seen only when host.py is run by hand. The reconcile path logs it. The behavior is older than R-91, and orphans.jsonl holds the fact.",
+   "evidence": "R: launch.py:289-290 (reconcile: the last 200 characters of stdout and stderr), :301-311 (create); host.py:413-423 (create-result.json is saved before the orphan exit).",
+   "fix": "Lead decides: add result.stderr[-200:] to the create-failed log line, or leave it (README.md:204 already says to read orphans.jsonl)."
+  }
+ ],
+ "checks": "7-8B kit suite 848 passed and stage-1 kit suite 762 passed under the network-deny sandbox (M); runkit/stage1-olmo no diff against 5469c6a; my copy byte-equal to WS over 100 files before and after; 20 own mutants on budget.py/account.py unchanged lines and the changed tests (16 killed, 4 survived, 0 invalid; 3 survivors re-run on the whole kit folder, 3 baselines 848 passed, 3 survived); 13 teeth cases on test_stage1_runkit, test_11, test_pp10_guard and test_kit_78b_shell; the lead's mutant R92-m-rules-price-not-above-zero-allowed killed with the kit's runner (baseline 0); find text exactly once and no duplicate id in all four specs (275, 254, 151, 292); scanner --scope rest on a copy: 0 REST v1 call sites in live code, 20 comment/doc hits, 3 kept GraphQL markers, the same 13 field-name lines in 8 files; 10 REST v1 lines in 3 files outside the kit listed as known limits (podhost.py:77, :180, :220, :347, :29; pod_timer.py:178, :351, :370, :35; shutdown_timer.py:344); 10 readers of the records checked plus 84 v1-era records' key sets (same 12 keys); grep for 14 exit-text fragments (no reader outside host.py, account.py and their tests); the v2 spec read for 9 operations and schemas and the fixture compared (40 schemas equal); 12 false or stale document sentences listed; git status: 13 modified plus 1 untracked, none outside the owned sets, the accepted test_stage1_runkit.py and the lead's four files; no run invalid, none over 10 minutes.",
+ "report_path": "/private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-verify3-regress.md"
+}

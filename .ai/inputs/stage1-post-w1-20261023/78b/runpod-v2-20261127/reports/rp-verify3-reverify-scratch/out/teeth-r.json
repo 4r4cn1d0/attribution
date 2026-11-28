@@ -1,0 +1,36 @@
+{
+ "BASELINE": {
+  "exit": 0,
+  "tail": "72 passed in 4.45s"
+ },
+ "R93-m-rules-finite-overflow-not-caught": {
+  "exit": 1,
+  "failed": [
+   "test_10_zero_hold_guard"
+  ],
+  "errors": 0,
+  "where": [
+   "runkit/stage1-78b/tests/test_rules_78b.py:793: in test_10_zero_hold_guard"
+  ],
+  "E": [
+   "E   AssertionError: assert ('OverflowError' is False)",
+   "E    +  where 'OverflowError' = <function test_10_zero_hold_guard.<locals>.answer at 0x10b34eac0>(<function price_allowed at 0x10b39b4c0>, (10 ** 400))",
+   "E    +    where <function price_allowed at 0x10b39b4c0> = R.price_allowed"
+  ]
+ },
+ "R92-m-rules-price-not-above-zero-allowed": {
+  "exit": 1,
+  "failed": [
+   "test_10_zero_hold_guard"
+  ],
+  "errors": 0,
+  "where": [
+   "runkit/stage1-78b/tests/test_rules_78b.py:784: in test_10_zero_hold_guard"
+  ],
+  "E": [
+   "E   assert (not True)",
+   "E    +  where True = <function price_allowed at 0x10b1434c0>(0)",
+   "E    +    where <function price_allowed at 0x10b1434c0> = R.price_allowed"
+  ]
+ }
+}

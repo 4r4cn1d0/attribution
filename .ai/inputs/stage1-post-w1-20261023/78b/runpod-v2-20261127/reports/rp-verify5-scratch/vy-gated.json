@@ -1,0 +1,75 @@
+{
+ "note": "the round-5 re-verifier's own mutants (gated runner)",
+ "mutants": [
+  {
+   "id": "VY-m-h1-the-line-is-flushed-without-its-newline",
+   "file": "host.py",
+   "describes": "the flush puts the line on disk without its newline; the newline comes after the flush",
+   "find": "            handle.write(json.dumps({\"utc\": now(), \"id\": pod.get(\"id\"), \"name\": pod.get(\"name\"), \"why\": why,\n                                     \"stop\": stops[-1]}) + \"\\n\")\n            handle.flush()                       # R-93 (VM-5): this pod's line is on disk before the next pod's stop\n",
+   "replace": "            handle.write(json.dumps({\"utc\": now(), \"id\": pod.get(\"id\"), \"name\": pod.get(\"name\"), \"why\": why,\n                                     \"stop\": stops[-1]}))\n            handle.flush()\n            handle.write(\"\\n\")\n"
+  },
+  {
+   "id": "VY-m-h2-flushed-only-when-the-stop-action-was-accepted",
+   "file": "host.py",
+   "describes": "a line is flushed only when its pod's stop ACTION was accepted (200, 201, 204); the line of a stop that v2 refused (409 for a pod in ERROR: 5 tries, the 255 s case of the docstring) waits for the end",
+   "find": "            handle.flush()                       # R-93 (VM-5): this pod's line is on disk before the next pod's stop\n",
+   "replace": "            if stops[-1][\"status\"] in (200, 201, 204):\n                handle.flush()\n"
+  },
+  {
+   "id": "VY-m-h3-price-guard-stop-recorded-only-for-a-numeric-price",
+   "file": "host.py",
+   "describes": "price-guard-stop.json is written only when the reply's price is not None (a missing or null cost leaves no file)",
+   "find": "        save(root / \"price-guard-stop.json\", {\"utc\": now(), \"costPerHr\": price, \"stop\": result})\n",
+   "replace": "        if price is not None:\n            save(root / \"price-guard-stop.json\", {\"utc\": now(), \"costPerHr\": price, \"stop\": result})\n"
+  },
+  {
+   "id": "VY-m-b1-two-caps-compared-as-wall-clock-times-without-their-zone",
+   "file": "budget.py",
+   "describes": "the two caps of one pod id are compared after their zone is dropped (the clock reading, not the instant)",
+   "find": "            if earlier is None or dt.datetime.fromisoformat(cap) > dt.datetime.fromisoformat(earlier):\n",
+   "replace": "            if earlier is None or dt.datetime.fromisoformat(cap).replace(tzinfo=None) > dt.datetime.fromisoformat(earlier).replace(tzinfo=None):\n"
+  },
+  {
+   "id": "VY-m-b2-a-cap-without-a-zone-is-read-as-local-time",
+   "file": "budget.py",
+   "describes": "a cap without a zone is taken as a local time (astimezone), so the comparison no longer raises TypeError; a cap that is not a time still raises",
+   "find": "            if earlier is None or dt.datetime.fromisoformat(cap) > dt.datetime.fromisoformat(earlier):\n",
+   "replace": "            if earlier is None or dt.datetime.fromisoformat(cap).astimezone(dt.timezone.utc) > dt.datetime.fromisoformat(earlier).astimezone(dt.timezone.utc):\n"
+  },
+  {
+   "id": "VY-m-b3-a-cap-that-is-not-a-time-is-skipped-a-cap-without-a-zone-still-raises",
+   "file": "budget.py",
+   "describes": "only ValueError is caught at the comparison (the cap that can be read is kept); TypeError still comes through",
+   "find": "            if earlier is None or dt.datetime.fromisoformat(cap) > dt.datetime.fromisoformat(earlier):\n                out[rec[\"id\"]] = cap\n",
+   "replace": "            try:\n                keep = earlier is None or dt.datetime.fromisoformat(cap) > dt.datetime.fromisoformat(earlier)\n            except ValueError:\n                keep = False\n            if keep:\n                out[rec[\"id\"]] = cap\n"
+  },
+  {
+   "id": "VY-m-b4-projection-takes-a-caps-error-as-no-caps",
+   "file": "budget.py",
+   "describes": "caps_by_pod_id() still raises, but projection() catches TypeError and ValueError and counts with no caps (every counted pod at the 15 h fallback): budget.py check answers instead of refusing",
+   "find": "    now = dt.datetime.now(dt.timezone.utc); caps = caps_by_pod_id(); running = []\n",
+   "replace": "    now = dt.datetime.now(dt.timezone.utc); running = []\n    try:\n        caps = caps_by_pod_id()\n    except (TypeError, ValueError):\n        caps = {}\n"
+  },
+  {
+   "id": "VY-m-d1-a-figure-next-to-a-field-name-in-the-readme",
+   "file": "README.md",
+   "describes": "a made-up figure (12.34; not the account's) is put after `balanceAmount` in the README's sentence on the two routes",
+   "find": "answered 200 with the fields `balanceAmount` and `billingMode`, and",
+   "replace": "answered 200 with the fields `balanceAmount` (12.34) and `billingMode`, and"
+  },
+  {
+   "id": "VY-m-d2-a-figure-of-the-account-in-budget-pys-docstring",
+   "file": "budget.py",
+   "describes": "a made-up balance figure (12.34 USD; not the account's) is put into budget.py's docstring, not next to a field name",
+   "find": "on 28 Nov 2026 (the lead's read-only calls). They are the fallback if GraphQL stops working; this file does not call\n",
+   "replace": "on 28 Nov 2026 (the lead's read-only calls; the account held 12.34 USD then). They are the fallback if GraphQL stops working; this file does not call\n"
+  },
+  {
+   "id": "VY-m-d3-the-readme-points-to-the-kit-that-made-the-create-again",
+   "file": "README.md",
+   "describes": "the words R-94 point 7 removed come back after the phrase (the date stays inside the phrase)",
+   "find": "account's last create (24 Nov 2026, over REST v2) answered `RUNNING` in its 201 reply",
+   "replace": "account's last create (24 Nov 2026, over REST v2), made by another kit of this project, answered `RUNNING` in its 201 reply"
+  }
+ ]
+}

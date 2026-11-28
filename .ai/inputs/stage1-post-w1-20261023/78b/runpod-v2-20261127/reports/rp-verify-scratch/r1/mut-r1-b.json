@@ -1,0 +1,172 @@
+{
+ "utc_start": "2026-11-27T18:12:30Z",
+ "source": "/private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-verify-scratch/ws-copy",
+ "tests": "gated",
+ "results": [
+  {
+   "id": "X02-no-price-rule-for-running-only",
+   "file": "budget.py",
+   "describes": "only a RUNNING pod without a price counts at $10/h; a PROVISIONING, STARTING or ERROR pod without one counts at $0",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_r91_f1_a_counted_pod_without_a_price_counts_at_the_ten_dollar_limit_never_at_zero[NaN]"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 145 passed in 8.61s",
+    "seconds": 9.2,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+   },
+   "verdict": "killed"
+  },
+  {
+   "id": "X03-no-price-rule-not-for-running",
+   "file": "budget.py",
+   "describes": "a RUNNING pod without a price counts at $0",
+   "result": {
+    "exit": 0,
+    "failed": [],
+    "errors": 0,
+    "tail": "332 passed in 14.28s",
+    "seconds": 15.2,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+   },
+   "verdict": "survived"
+  },
+  {
+   "id": "X04-no-price-rule-not-for-a-capped-pod",
+   "file": "budget.py",
+   "describes": "a pod WITH a recorded cap (a kit's own pod) and without a price counts at $0",
+   "result": {
+    "exit": 0,
+    "failed": [],
+    "errors": 0,
+    "tail": "332 passed in 14.11s",
+    "seconds": 15.0,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+   },
+   "verdict": "survived"
+  },
+  {
+   "id": "X05-no-price-rule-only-for-a-capped-pod",
+   "file": "budget.py",
+   "describes": "a pod without a recorded cap and without a price counts at $0",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_r91_f1_a_counted_pod_without_a_price_counts_at_the_ten_dollar_limit_never_at_zero[NaN]"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 145 passed in 8.93s",
+    "seconds": 9.6,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+   },
+   "verdict": "killed"
+  },
+  {
+   "id": "X06-no-price-counts-one-hour",
+   "file": "budget.py",
+   "describes": "a pod without a price is committed for one hour, not for its cap",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_r91_f1_a_counted_pod_without_a_price_counts_at_the_ten_dollar_limit_never_at_zero[false]"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 149 passed in 8.77s",
+    "seconds": 9.3,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+   },
+   "verdict": "killed"
+  },
+  {
+   "id": "X07-null-status-not-counted",
+   "file": "budget.py",
+   "describes": "a pod whose status is null or absent is not counted",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_r91_the_budget_counts_every_pod_whose_status_is_not_exited_or_terminated[None-True]"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 129 passed in 7.60s",
+    "seconds": 8.1,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+   },
+   "verdict": "killed"
+  },
+  {
+   "id": "X08-text-price-is-parsed",
+   "file": "budget.py",
+   "describes": "a price given as text is read as a number (v2's cost is a number; text is no price)",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_r91_f1_a_counted_pod_without_a_price_counts_at_the_ten_dollar_limit_never_at_zero[text]"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 155 passed in 9.09s",
+    "seconds": 9.7,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+   },
+   "verdict": "killed"
+  },
+  {
+   "id": "X09-account-exit-zero-when-incomplete-under-200",
+   "file": "account.py",
+   "describes": "a listing that is not complete under status 200 exits 0",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_r91_f1_account_never_shows_a_listing_that_is_not_complete_as_an_account_without_pods[a bare list (REST v1's form)]"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 177 passed in 10.52s",
+    "seconds": 11.2,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+   },
+   "verdict": "killed"
+  },
+  {
+   "id": "X10-account-failed-code-is-incomplete",
+   "file": "account.py",
+   "describes": "a failed listing's status code is saved as the text incomplete",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_r91_account_lists_the_pods_the_same_way_and_prints_the_same_summary_fields"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 143 passed in 8.42s",
+    "seconds": 9.0,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+   },
+   "verdict": "killed"
+  },
+  {
+   "id": "X11-account-file-not-written-when-incomplete",
+   "file": "account.py",
+   "describes": "account-latest.json is written only for a whole listing (a stale file stays)",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_r91_account_lists_the_pods_the_same_way_and_prints_the_same_summary_fields"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 143 passed in 8.82s",
+    "seconds": 9.4,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+   },
+   "verdict": "killed"
+  }
+ ],
+ "baseline": {
+  "exit": 0,
+  "failed": [],
+  "errors": 0,
+  "tail": "332 passed in 14.17s",
+  "seconds": 15.1,
+  "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+ },
+ "utc_end": "2026-11-27T18:14:31Z"
+}

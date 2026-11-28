@@ -1,0 +1,66 @@
+PASS list: 250 pods, server page cap 1000: every record, 3 pages, the cluster pod and the last pod are there -> {"n": 250, "pages": 3, "ids_in_order": true, "keys": true, "prefix": true, "auth": true}
+PASS list: 250 pods, cap 1000: each cursor came back verbatim (quoted in the query, no parameter added) -> true
+PASS list: 250 pods, cap 1000: no env text in a record -> false
+PASS list: 9 pods, server page cap 2: every record, 5 pages, the cluster pod and the last pod are there -> {"n": 9, "pages": 5, "ids_in_order": true, "keys": true, "prefix": true, "auth": true}
+PASS list: 9 pods, cap 2: each cursor came back verbatim (quoted in the query, no parameter added) -> true
+PASS list: 9 pods, cap 2: no env text in a record -> false
+PASS list: 100 pods, server page cap 1000: every record, 1 pages, the cluster pod and the last pod are there -> {"n": 100, "pages": 1, "ids_in_order": true, "keys": true, "prefix": true, "auth": true}
+PASS list: 100 pods, cap 1000: each cursor came back verbatim (quoted in the query, no parameter added) -> true
+PASS list: 100 pods, cap 1000: no env text in a record -> false
+PASS list: 0 pods, server page cap 1000: every record, 1 pages, the cluster pod and the last pod are there -> {"n": 0, "pages": 1, "ids_in_order": true, "keys": true, "prefix": true, "auth": true}
+PASS list: 0 pods, cap 1000: each cursor came back verbatim (quoted in the query, no parameter added) -> true
+PASS list: 0 pods, cap 1000: no env text in a record -> false
+PASS list: reply short-content-length: refuses -> "cannot list pods (0)"
+PASS get: reply short-content-length: refuses (0), no pod-latest.json, no env text -> {"exit": 1, "text": true, "latest": false, "canary": []}
+PASS stop: reply short-content-length twice on the action and twice on the read: the tries go on, confirmed by the third read -> {"exit": 0, "actions": 3, "reads": 3, "confirmed": true, "status": 200, "attempts": 3, "sleeps": [5, 10, 10, 10], "canary": [], "only_stop": true}
+PASS stop: every read short-content-length (the cut body says EXITED): not confirmed after 12 reads, exit 1 -> {"exit": 1, "confirmed": false, "seen": null, "reads": 12}
+PASS list: reply half-content-length: refuses -> "cannot list pods (0)"
+PASS get: reply half-content-length: refuses (0), no pod-latest.json, no env text -> {"exit": 1, "text": true, "latest": false, "canary": []}
+PASS stop: reply half-content-length twice on the action and twice on the read: the tries go on, confirmed by the third read -> {"exit": 0, "actions": 3, "reads": 3, "confirmed": true, "status": 200, "attempts": 3, "sleeps": [5, 10, 10, 10], "canary": [], "only_stop": true}
+PASS stop: every read half-content-length (the cut body says EXITED): not confirmed after 12 reads, exit 1 -> {"exit": 1, "confirmed": false, "seen": null, "reads": 12}
+PASS list: reply chunk-cut: refuses -> "cannot list pods (0)"
+PASS get: reply chunk-cut: refuses (0), no pod-latest.json, no env text -> {"exit": 1, "text": true, "latest": false, "canary": []}
+PASS stop: reply chunk-cut twice on the action and twice on the read: the tries go on, confirmed by the third read -> {"exit": 0, "actions": 3, "reads": 3, "confirmed": true, "status": 200, "attempts": 3, "sleeps": [5, 10, 10, 10], "canary": [], "only_stop": true}
+PASS stop: every read chunk-cut (the cut body says EXITED): not confirmed after 12 reads, exit 1 -> {"exit": 1, "confirmed": false, "seen": null, "reads": 12}
+PASS list: reply chunk-size-not-hex: refuses -> "cannot list pods (0)"
+PASS get: reply chunk-size-not-hex: refuses (0), no pod-latest.json, no env text -> {"exit": 1, "text": true, "latest": false, "canary": []}
+PASS stop: reply chunk-size-not-hex twice on the action and twice on the read: the tries go on, confirmed by the third read -> {"exit": 0, "actions": 3, "reads": 3, "confirmed": true, "status": 200, "attempts": 3, "sleeps": [5, 10, 10, 10], "canary": [], "only_stop": true}
+PASS stop: every read chunk-size-not-hex (the cut body says EXITED): not confirmed after 12 reads, exit 1 -> {"exit": 1, "confirmed": false, "seen": null, "reads": 12}
+PASS list: reply status-line-not-http: refuses -> "cannot list pods (0)"
+PASS get: reply status-line-not-http: refuses (0), no pod-latest.json, no env text -> {"exit": 1, "text": true, "latest": false, "canary": []}
+PASS stop: reply status-line-not-http twice on the action and twice on the read: the tries go on, confirmed by the third read -> {"exit": 0, "actions": 3, "reads": 3, "confirmed": true, "status": 200, "attempts": 3, "sleeps": [5, 10, 10, 10], "canary": [], "only_stop": true}
+PASS stop: every read status-line-not-http (the cut body says EXITED): not confirmed after 12 reads, exit 1 -> {"exit": 1, "confirmed": false, "seen": null, "reads": 12}
+PASS list: reply closed-without-a-reply: refuses -> "cannot list pods (0)"
+PASS get: reply closed-without-a-reply: refuses (0), no pod-latest.json, no env text -> {"exit": 1, "text": true, "latest": false, "canary": []}
+PASS stop: reply closed-without-a-reply twice on the action and twice on the read: the tries go on, confirmed by the third read -> {"exit": 0, "actions": 3, "reads": 3, "confirmed": true, "status": 200, "attempts": 3, "sleeps": [5, 10, 10, 10], "canary": [], "only_stop": true}
+PASS stop: every read closed-without-a-reply (the cut body says EXITED): not confirmed after 12 reads, exit 1 -> {"exit": 1, "confirmed": false, "seen": null, "reads": 12}
+PASS list: reply headers-cut: refuses -> "cannot list pods (200)"
+PASS get: reply headers-cut: refuses (200), no pod-latest.json, no env text -> {"exit": 1, "text": true, "latest": false, "canary": []}
+PASS stop: reply headers-cut twice on the action and twice on the read: the tries go on, confirmed by the third read -> {"exit": 0, "actions": 1, "reads": 3, "confirmed": true, "status": 200, "attempts": 1, "sleeps": [10, 10], "canary": [], "only_stop": true}
+PASS stop: every read headers-cut (the cut body says EXITED): not confirmed after 12 reads, exit 1 -> {"exit": 1, "confirmed": false, "seen": null, "reads": 12}
+PASS api: a 500 whose body is short-content-length: (500, no field names) -> [500, {"error": {"fields": []}}, true]
+PASS api: a 500 whose body is half-content-length: (500, no field names) -> [500, {"error": {"fields": []}}, true]
+PASS api: a 500 whose body is chunk-cut: (500, no field names) -> [500, {"error": {"fields": []}}, true]
+PASS api: a 500 whose body is chunk-size-not-hex: (500, no field names) -> [500, {"error": {"fields": []}}, true]
+PASS create: the 201 reply is short-content-length; the pod is in the listing: found on the first look and stopped as an orphan -> {"exit": 1, "pod_json": false, "result": [0, {"error": "IncompleteRead"}], "creates": 1, "looks": 2, "stops": [["/v2/pods/made1/action", {"action": "stop"}]], "orphans": [["made1", true]], "deletes": 0, "attempt": "-r2", "canary": []}
+PASS create: reply short-content-length: create-result.json is status 0 with the error's class name only -> [0, {"error": "IncompleteRead"}]
+PASS create: the 201 reply is half-content-length; the pod is in the listing: found on the first look and stopped as an orphan -> {"exit": 1, "pod_json": false, "result": [0, {"error": "IncompleteRead"}], "creates": 1, "looks": 2, "stops": [["/v2/pods/made1/action", {"action": "stop"}]], "orphans": [["made1", true]], "deletes": 0, "attempt": "-r2", "canary": []}
+PASS create: reply half-content-length: create-result.json is status 0 with the error's class name only -> [0, {"error": "IncompleteRead"}]
+PASS create: the 201 reply is chunk-cut; the pod is in the listing: found on the first look and stopped as an orphan -> {"exit": 1, "pod_json": false, "result": [0, {"error": "IncompleteRead"}], "creates": 1, "looks": 2, "stops": [["/v2/pods/made1/action", {"action": "stop"}]], "orphans": [["made1", true]], "deletes": 0, "attempt": "-r2", "canary": []}
+PASS create: reply chunk-cut: create-result.json is status 0 with the error's class name only -> [0, {"error": "IncompleteRead"}]
+PASS create: the 201 reply is chunk-size-not-hex; the pod is in the listing: found on the first look and stopped as an orphan -> {"exit": 1, "pod_json": false, "result": [0, {"error": "IncompleteRead"}], "creates": 1, "looks": 2, "stops": [["/v2/pods/made1/action", {"action": "stop"}]], "orphans": [["made1", true]], "deletes": 0, "attempt": "-r2", "canary": []}
+NOTE create: reply chunk-size-not-hex: create-result.json status and error (observe) -> [0, {"error": "IncompleteRead"}]
+PASS create: the 201 reply is status-line-not-http; the pod is in the listing: found on the first look and stopped as an orphan -> {"exit": 1, "pod_json": false, "result": [0, {"error": "BadStatusLine"}], "creates": 1, "looks": 2, "stops": [["/v2/pods/made1/action", {"action": "stop"}]], "orphans": [["made1", true]], "deletes": 0, "attempt": "-r2", "canary": []}
+PASS create: reply status-line-not-http: create-result.json is status 0 with the error's class name only -> [0, {"error": "BadStatusLine"}]
+PASS create: the 201 reply is closed-without-a-reply; the pod is in the listing: found on the first look and stopped as an orphan -> {"exit": 1, "pod_json": false, "result": [0, {"error": "RemoteDisconnected"}], "creates": 1, "looks": 2, "stops": [["/v2/pods/made1/action", {"action": "stop"}]], "orphans": [["made1", true]], "deletes": 0, "attempt": "-r2", "canary": []}
+PASS create: reply closed-without-a-reply: create-result.json is status 0 with the error's class name only -> [0, {"error": "RemoteDisconnected"}]
+PASS create: the 201 reply is headers-cut; the pod is in the listing: found on the first look and stopped as an orphan -> {"exit": 1, "pod_json": false, "result": [200, {"containerDiskInGb": null, "costPerHr": null, "desiredStatus": null, "gpu": null, "id": null, "lastStartedAt": null, "lastStatusChange": null, "machineId": null, "name": null, "portMappings": null, "publicIp": null, "volumeInGb": null}], "creates": 1, "looks": 2, "stops": [["/v2/pods/made1/action", {"action": "stop"}]], "orphans": [["made1", true]], "deletes": 0, "attempt": "-r2", "canary": []}
+NOTE create: reply headers-cut: create-result.json status and error (observe) -> [200, {"containerDiskInGb": null, "costPerHr": null, "desiredStatus": null, "gpu": null, "id": null, "lastStartedAt": null, "lastStatusChange": null, "machineId": null, "name": null, "portMappings": null, "publicIp": null, "volumeInGb": null}]
+PASS create: the 201 reply is cut and the pod never shows in three looks: refused (0), no pod.json; the intent stays for the budget -> {"exit": 1, "pod_json": false, "result": [0, {"error": "IncompleteRead"}], "creates": 1, "looks": 4, "stops": [], "orphans": [], "deletes": 0, "attempt": null, "canary": []}
+PASS create: after that, create-intent.json is still there (the budget counts it as a pending intent) -> true
+PASS create: the 201 reply is cut and the listing fails on the look (500): refused, no stop (observe: the next create's reconcile finds it) -> {"exit": 1, "pod_json": false, "result": [0, {"error": "IncompleteRead"}], "creates": 1, "looks": 2, "stops": [], "orphans": [], "deletes": 0, "attempt": null, "canary": []}
+NOTE get: a 200 body nested 200,000 deep (observe) -> {"exit": "crash:RecursionError", "printed": "RecursionError('maximum recursion depth exceeded while decoding a JSON array fro"}
+PASS get: a 200 body that is not UTF-8: refuses (0) -> {"exit": 1, "text": true}
+PASS stop: a locked pod (409 on every action, RUNNING on every read): not confirmed, exit 1, 5 actions, 12 reads -> [1, false, 409, 5, 12]
+{"cases": 64, "expected_failed": []}
+PYTHONDONTWRITEBYTECODE=1 sandbox-exec -p "$SBL" $PY -B  $K   0.10s user 0.05s system 21% cpu 0.659 total

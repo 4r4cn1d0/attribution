@@ -20,7 +20,8 @@ A working copy is `tmp/family-probe-s78-<family>-<block>/`, for example `tmp/fam
 training identity) comes from `rules_78b.KIT[family]`. A jobs file, a plan.json, an `--inputs` record or `--family`
 that names the other family refuses; the committed `runkit/stage1-78b/` itself names no family and plans, packs and
 launches nothing. The frozen stage-1 `budget.py` (`KITS_GLOB` `family-probe-*`) sees every 7-8B pod's cap (C7);
-`budget.py` here is byte-identical to the stage-1 kit's.
+`budget.py` here keeps the stage-1 kit's `KITS_GLOB` and `LOCK_NAME` lines, and since R-91 (27 Nov) it reads the pods
+over RunPod REST v2 (the section "The RunPod API" below), so it is no longer the stage-1 kit's file byte for byte.
 
 ## Block 0 = N (ruling 11)
 
@@ -122,7 +123,15 @@ side unit's COMPLETE.json `side_complete:a0:<seed>` from `rules_78b.KIT[family][
 - **Engine Y.** The Y retrain is planned (with `ENGINE_Y` filled) but released only onto a `packed-stage1-Y` stage;
   `pack_setup.py` packs engine X only (Y's pack comes with KD9).
 
-## Money (unchanged from the stage-1 kit)
+## Money (the stage-1 kit's rules; three changed by R-91, R-92 and R-93)
+
+Two of the three changed rules are in "The RunPod API" below: which pods the budget guard counts and at what price
+(R-91: by v2's status; a counted pod without a price counts at $10/h), and the create-time price guard (R-92: a
+price that is not above 0 is refused too). R-93: a pod id recorded in two kit folders counts to the later of its
+caps; if one of those caps is not a time with a zone, the guard refuses. (For a counted pod: always. For a stopped
+pod: whenever a comparison in `budget.caps_by_pod_id()` raises; none does for two caps that both have no zone and
+have no `cap-override.json` beside them. That function's docstring has the cases.) Everything else in this section
+is the stage-1 kit's.
 
 Planning price $1.85/h at the guard, spend rate $1.79/h, create refused above $10.00/h, $6 reserve, contingency 1.25;
 `GATE_B_HOLD_USD = 0` ("Gate B closed 23 Oct (FOCUS 'GATE B CLOSED', recorded 2026-10-23T05:26 UTC); its last judge
@@ -147,6 +156,86 @@ prints (M3): `a1_pass` at A1's 16.5 h cap at most, `rep_pass` at its own 4.75 h 
 1.5, until measured), plus KD5's idle-storage line (about $0.33 per day per stopped 50 GB pod) and PP14's line for
 each other block-0 pod that keeps states (the two retrain pods, the two a1_pass pods) with the block's total. PP16:
 the wrapper kinds (`rules_78b.X_ONLY_KINDS`) run on engine X only, whatever `ENGINE_Y` holds.
+
+## The RunPod API: REST v2 (the lead's ruling R-91, 27 Nov 2026)
+
+RunPod's REST v1 host name (`rest.runpod.io`) no longer resolves, so `host.py`, `budget.py` and `account.py` call
+REST v2 at `https://api.runpod.io/v2`, with the same `Authorization: Bearer` header and the same key
+(`RUNPOD_OPERATOR_API_KEY`). There is no switch back to v1. The balance (`clientBalance`, `currentSpendPerHr`) stays
+on the GraphQL call (R-91: it works, and it is the tested path of the guard). REST v2 has a balance route too, and
+the kit does not call it. Measured on 28 Nov 2026 11:02 UTC (the lead's read-only calls): `GET /v2/billing/balance`
+answered 200 with the fields `balanceAmount` and `billingMode`, and `GET /v2/account/limits` answered 200 with
+`spendRate.current` and `spendRate.limit` (R-94: no kit file holds a figure of the account). These two routes are
+the fallback if GraphQL stops working. The stage-1 kit (`runkit/stage1-olmo/`, frozen) still names REST v1.
+
+| The kit does | REST v2 call |
+|---|---|
+| create a pod (`host.py create`) | `POST /pods` with `host.create_body()`: name, image, `gpu {id: NVIDIA A100-SXM4-80GB, count: 1}`, `cloud: SECURE`, `disk`, `mounts.persistent {size, path: /workspace}`, `ports: [22/tcp]`, `env`, `cmd` (the start command as an argument list) |
+| read a pod (`host.py get`, the SSH address) | `GET /pods/ID` |
+| stop a pod (`host.py stop`, the price guard, an orphan) | `POST /pods/ID/action` with `{"action": "stop"}`, then `GET /pods/ID` until the status is `EXITED` (same tries and sleeps as before); never `terminate`, never `DELETE` |
+| list the pods (the orphan check, `budget.py`, `account.py`) | `GET /pods?includeClusterPods=true&limit=100`, followed over `pagination.nextCursor` until `hasNextPage` is false (both parameters on every page); a page that fails or is not in this form is a refusal, never a shorter list. Measured on 28 Nov 2026 (the lead's read-only calls): the live API answers 200 to `includeClusterPods=true` with `limit=100` and with `limit=1`; the whole listing came in one page, so a real second page is not seen yet |
+
+**The kit's pod record keeps its keys.** `pod.json`, `pod-latest.json` and `create-result.json` (and so
+`judge_units_stage1.py`, `plan_tool.py`, `backup_records_stage1.py`, `derive_78b_basis.py`, `seal.py`, `status.py`)
+are unchanged. These keys are THE KIT'S RECORD FIELDS, not RunPod's field names; `host.record_of()` is the one place a
+v2 pod object is read:
+
+| Record key | From the v2 pod object |
+|---|---|
+| `id`, `name`, `gpu` | the same keys (`gpu` is v2's `{id, count, vcpuCount, memory}`) |
+| `desiredStatus` | `status` (`PROVISIONING`, `STARTING`, `RUNNING`, `EXITED`, `ERROR`, `TERMINATED`) |
+| `costPerHr` | `cost` |
+| `publicIp`, `portMappings` | the `ip` and `{"22": public}` of the `runtime.ports[]` item with `private` 22 and `type` tcp; without one, and only while the status is `RUNNING`, `ssh.direct`'s `host` and `port`; else `None` (then `host.py ssh` refuses: no SSH address yet). The v2 file says `ssh.direct` can stay on a stopped pod, so it is read only while `RUNNING`; the `runtime.ports[]` item is read in every status. The account's last create (24 Nov 2026, over REST v2) showed a stopped pod (`EXITED`) that still listed its runtime port for some seconds, so a stopped pod's record can keep its last address, as the v1 records did; `host.py ssh` to it then ends in ssh's 15 s connection timeout, not in a refusal |
+| `volumeInGb` | `mounts.persistent.size` |
+| `containerDiskInGb` | `disk` |
+| `lastStartedAt` | `startedAt` |
+| `machineId`, `lastStatusChange` | `None` (v2 has no host identity and no such field) |
+
+Nothing else of a reply is kept: a pod's `env`, `args` and `cmd` never reach a file or a printout, and a call that
+fails keeps its status code and the names of the v2 error fields only (`title`, `status`, `detail`, `errors`, `code`),
+never their text (`create-result.json` shows them under `pod.error.fields`). A reply that is cut short counts as no
+reply (status 0), as a timeout does: a stop's tries go on, and a create looks for its pod in the listing.
+
+**Statuses.** The v2 file says that a created pod starts as `PROVISIONING`, then `STARTING`, then `RUNNING`; the
+account's last create (24 Nov 2026, over REST v2) answered `RUNNING` in its 201 reply, and its SSH port came about
+33 s later. So the kit reads no order of statuses into a reply. Only the exact status `EXITED`
+confirms a stop. The budget guard counts a pod at its full remaining cap (or `CAP_FALLBACK_H`) unless its status is
+`EXITED` or `TERMINATED`: a pod that is provisioning or starting, in `ERROR`, of an unknown status or without a status
+is in the committed spend. `account.py`'s `running` list follows the same rule. The create-time price guard reads
+`costPerHr` (v2's `cost`): a missing, non-finite or over-limit price stops the pod at once, and so does a price that
+is not above 0 (the lead's ruling R-92, 28 Nov 2026: `host.price_allowed` and `budget.counted_price` share one rule
+for what a price is). Measured: `cost` 2.19 on a stopped pod (28 Nov) and in the 201 reply and the `RUNNING` reads
+of the account's last create (24 Nov 2026, over REST v2); 2.19 is the catalog's secure price of this GPU. The v2
+file says it is returned in every status
+(`PROVISIONING`, `STARTING` and `ERROR` are not measured). When the price guard's stop is NOT confirmed, its exit
+text ends "stop confirmed: False" and `price-guard-stop.json` holds `"confirmed": false` under `stop`: the pod may
+still be up, `pod.json` stays, and the budget guard goes on counting the pod.
+
+**A pod in `ERROR` cannot be stopped through REST v2** (fix round 2, RW-4; from RunPod's v2 file, not measured on a
+live pod). v2 takes the `stop` action only for a pod that is `RUNNING`, `PROVISIONING` or `STARTING`; for a pod in
+`ERROR` it allows `start` and `terminate` only, and a `stop` answers 409. So `host.py stop` makes its 5 tries and
+its 12 reads, confirms nothing and exits 1. The kit never terminates a pod, and the budget guard goes on counting
+that pod at each check. The user decides on a delete, by pod name. The orphan check (`host.py reconcile`, and
+`host.py create` after a create reply that failed) cannot stop a pod in `ERROR` either: it makes the same tries,
+writes the pod to `orphans.jsonl` with `"confirmed": false`, and moves the host to its next name suffix. Its exit
+text says for how many pods the stop was confirmed ("stop confirmed for 1 of 2"; "it was stopped" only when that is
+every one). Read `confirmed` in `orphans.jsonl`, not the exit text alone. Each pod's line is on disk when its stop
+ends, before the next pod's stop starts (R-93).
+
+**A counted pod without a price** (fix round 1, RV-1). The budget guard counts a pod at its `costPerHr` when that is
+a finite number above 0. A counted pod without one (no `cost`, null, 0, a negative number, text, NaN, an infinite
+number) counts at `rules.MAX_PRICE_USD` ($10/h, the create-time limit), never at $0; its row in `budget-checks.jsonl`
+shows `costPerHr` 10.0.
+
+**`account.py` and a listing that is not complete** (fix round 1, RV-2). When the listing failed or is not complete,
+`account-latest.json` holds `"pods": null` and a `pods_status` that is not 200 (the failing status code, or
+`"incomplete"` when the replies came under 200), the summary prints `"pods": null` and `"running": null`, and the
+exit is non-zero. `"pods": []` and `"pods": 0` mean the whole listing was read and holds no pod.
+
+Tests: `tests/test_gated_78b.py` sections 4b, 4c and 4d (the `test_r91_*` tests; 4c holds fix round 1's and 4d fix
+rounds 2's to 7's, the `test_r91_f2_*`, `test_r91_f3_*`, `test_r91_f4_*`, `test_r91_f5_*`, `test_r91_f6_*` and
+`test_r91_f7_*` tests), against `tests/fixtures/runpod_v2_pods_openapi_extract.json` (RunPod's v2 OpenAPI file, structure only,
+with the source file's SHA-256). Not tested without a live pod: a real create, stop and SSH.
 
 ## Launching block 0 (K3: the launch path; T4 step 2)
 
@@ -329,11 +418,16 @@ the finisher, the backup), `tests/test_gated_78b.py` (K3: the gated path with fa
 guard-off and $10/h tests ported to block 0, K6's exit code, pull-states, the pod-side download script; fix-K-gated:
 `http_get`'s own wiring through a recorded real opener, the no-reply refusals, the after-download check, the
 library's cache and token paths against a reloaded `huggingface_hub.constants`; verify-K-gated D1, D2, D4-D6; F1, a
-token value a header cannot carry, and failure_text's two scrubs). The 1B
+token value a header cannot carry, and failure_text's two scrubs; R-91: the REST v2 transport, record mapping,
+create body, stop action, paged listing, the budget's count by status and account.py, sections 4b to 4d). The 1B
 rounds' copied files (`test_round30a/31/33/34/35.py`, `test_g1_yoext.py`) are one-test pins of what has no subject
 here; `test_stage1_judge_route.py` keeps the judge route's own tests. Mutation runs (the lead's background shell, or
-in the foreground when under 10 minutes): `tests/run_mutants_78b.py` (T2 and K1), `tests/run_mutants_runner_78b.py`
-(K2), `tests/run_mutants_gated_78b.py` (K3's 34 mutants, fix-K-gated's 15 `FG-m-*` and 11 `FX-m-*`).
+in the foreground when under 10 minutes): `tests/run_mutants_78b.py` (T2 and K1; R-92's `R92-m-*`, R-93's
+`R93-m-rules-*` and R-94's `R94-m-rules-*` for `price_allowed`, `finite` and `launch_allowed`),
+`tests/run_mutants_runner_78b.py`
+(K2), `tests/run_mutants_gated_78b.py` (K3's 34 mutants, fix-K-gated's 15 `FG-m-*` and 11 `FX-m-*`, R-91's
+`R91-m-*`, its fix rounds 1 to 3's `R91F1-m-*`, `R91F2-m-*` and `R91F3-m-*`, fix round 4's `R93-m-*`, fix
+rounds 5's and 6's `R94-m-*` and fix round 7's `R95-m-*`).
 
 ## Tests never reach the network or a real process (PP10)
 

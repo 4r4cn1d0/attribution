@@ -1,0 +1,21 @@
+REST base: https://api.runpod.io/v2
+GET /pods?includeClusterPods=true&limit=100 -> 200 dict ['pagination', 'pods']
+  pagination: {"hasNextPage": false, "nextCursor": null}
+  pods on page: 1
+  raw pod key names: ['actions', 'args', 'cloud', 'cmd', 'cost', 'createdAt', 'cudaVersion', 'dataCenterId', 'disk', 'env', 'globalNetworking', 'gpu', 'id', 'image', 'locked', 'mounts', 'name', 'ports', 'registry', 'runtime', 'ssh', 'startedAt', 'status', 'tags', 'template']
+    raw status: 'EXITED'  raw cost: 2.19  type(cost): float  runtime type: NoneType  ssh key names: ['direct', 'proxy']  mounts key names: ['persistent']
+GET /pods?includeClusterPods=true&limit=1 -> 200 {"hasNextPage": false, "nextCursor": null} pods: 1
+host.pods_listing() -> 200 1
+  record: {"containerDiskInGb": 60, "costPerHr": 2.19, "desiredStatus": "EXITED", "gpu": {"count": 1, "id": "NVIDIA A100-SXM4-80GB", "memory": 250, "vcpuCount": 16}, "id": "csspb8hk30nsx9", "lastStartedAt": "2026-11-24T11:54:34.337Z", "lastStatusChange": null, "machineId": null, "name": "attribution-probe-sp-ho-canary", "portMappings": null, "publicIp": null, "volumeInGb": 20}
+GET /pods/csspb8hk30nsx9 -> 200 record_of: {"containerDiskInGb": 60, "costPerHr": 2.19, "desiredStatus": "EXITED", "gpu": {"count": 1, "id": "NVIDIA A100-SXM4-80GB", "memory": 250, "vcpuCount": 16}, "id": "csspb8hk30nsx9", "lastStartedAt": "2026-11-24T11:54:34.337Z", "lastStatusChange": null, "machineId": null, "name": "attribution-probe-sp-ho-canary", "portMappings": null, "publicIp": null, "volumeInGb": 20}
+  counts_as_running: False  price_allowed(costPerHr): True  counted_price: 2.19
+GET /pods/doesnotexist000 -> 404 {"error": {"fields": ["title", "status", "detail"]}}
+budget.projection(): {
+ "utc": "2026-11-28T08:55:10+00:00",
+ "balance": 9.41,
+ "spend_per_hr": 0.021,
+ "running": [],
+ "committed_upper_usd": 0,
+ "free_after_commitments_usd": 9.41,
+ "reserve_usd": 6.0
+}

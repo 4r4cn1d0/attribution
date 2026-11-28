@@ -1,0 +1,54 @@
+{
+ "kind": "the round-6 re-verifier's own mutants (gated command)",
+ "mutants": [
+  {
+   "id": "VZ-m-h1-flushed-only-when-the-pods-status-was-read",
+   "file": "host.py",
+   "describes": "an orphan's line is flushed only when its stop read the pod's status at least once (a stop with no reply at all, action and reads, leaves desiredStatus None: its line waits for the end)",
+   "find": "            handle.flush()                       # R-93 (VM-5): this pod's line is on disk before the next pod's stop\n",
+   "replace": "            if stops[-1][\"desiredStatus\"] is not None:\n                handle.flush()\n"
+  },
+  {
+   "id": "VZ-m-b1-a-cap-without-a-zone-counts-at-the-fallback",
+   "file": "budget.py",
+   "describes": "hours_left() gives CAP_FALLBACK_H for a cap without a zone (no TypeError): a counted pod with such a cap is counted for 15 h and the guard answers",
+   "find": "    hours = (dt.datetime.fromisoformat(cap) - now).total_seconds() / 3600\n    return hours if hours > 0 else CAP_FALLBACK_H\n",
+   "replace": "    stop = dt.datetime.fromisoformat(cap)\n    if stop.tzinfo is None:\n        return CAP_FALLBACK_H\n    hours = (stop - now).total_seconds() / 3600\n    return hours if hours > 0 else CAP_FALLBACK_H\n"
+  },
+  {
+   "id": "VZ-m-b2-two-caps-without-a-zone-keep-the-one-read-last",
+   "file": "budget.py",
+   "describes": "when both caps of one pod id have no zone, the cap read last is kept (not the later one)",
+   "find": "            if earlier is None or dt.datetime.fromisoformat(cap) > dt.datetime.fromisoformat(earlier):\n",
+   "replace": "            naive = earlier is not None and dt.datetime.fromisoformat(cap).tzinfo is None and dt.datetime.fromisoformat(earlier).tzinfo is None\n            if earlier is None or naive or dt.datetime.fromisoformat(cap) > dt.datetime.fromisoformat(earlier):\n"
+  },
+  {
+   "id": "VZ-m-b3-two-caps-without-a-zone-raise-in-caps-by-pod-id",
+   "file": "budget.py",
+   "describes": "the stricter rule nobody chose: two caps of one pod id that both have no zone raise TypeError in caps_by_pod_id() (so a stopped pod refuses too)",
+   "find": "            if earlier is None or dt.datetime.fromisoformat(cap) > dt.datetime.fromisoformat(earlier):\n",
+   "replace": "            if earlier is not None and dt.datetime.fromisoformat(cap).tzinfo is None and dt.datetime.fromisoformat(earlier).tzinfo is None:\n                raise TypeError(\"two caps without a zone\")\n            if earlier is None or dt.datetime.fromisoformat(cap) > dt.datetime.fromisoformat(earlier):\n"
+  },
+  {
+   "id": "VZ-m-b5-a-stopped-pods-cap-is-set-against-the-clock-too",
+   "file": "budget.py",
+   "describes": "projection() calls hours_left() before it asks whether the pod counts, so a STOPPED pod whose cap has no zone raises too",
+   "find": "        if not counts_as_running(p.get(\"desiredStatus\")):\n            continue\n        hours = hours_left(caps.get(p.get(\"id\")), now)\n",
+   "replace": "        hours = hours_left(caps.get(p.get(\"id\")), now)\n        if not counts_as_running(p.get(\"desiredStatus\")):\n            continue\n"
+  },
+  {
+   "id": "VZ-m-d1-a-made-up-figure-in-host-pys-sentence-on-the-two-routes",
+   "file": "host.py",
+   "describes": "a made-up amount (12.34 USD; not a figure of the account) in host.py's docstring sentence on REST v2's two routes",
+   "find": "28 Nov 2026): it is the fallback if GraphQL stops working, and the kit does not call it.\n",
+   "replace": "28 Nov 2026, 12.34 USD then): it is the fallback if GraphQL stops working, and the kit does not call it.\n"
+  },
+  {
+   "id": "VZ-m-d2-a-made-up-figure-in-account-pys-sentence-on-the-route",
+   "file": "account.py",
+   "describes": "a made-up amount (12.34 USD; not a figure of the account) in account.py's docstring sentence on REST v2's balance route",
+   "find": "balance stays on GraphQL (R-91; REST v2's GET /v2/billing/balance, measured on 28 Nov 2026, is the fallback and is\n",
+   "replace": "balance stays on GraphQL (R-91; REST v2's GET /v2/billing/balance, measured on 28 Nov 2026 at 12.34 USD, is the fallback and is\n"
+  }
+ ]
+}

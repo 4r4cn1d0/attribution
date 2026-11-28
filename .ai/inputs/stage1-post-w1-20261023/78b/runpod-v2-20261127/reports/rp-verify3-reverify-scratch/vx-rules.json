@@ -1,0 +1,25 @@
+{
+ "mutants": [
+  {
+   "id": "VX-m-r1-too-large-integer-is-plus-infinity",
+   "file": "rules_78b.py",
+   "describes": "finite() answers +inf for an integer too large for a float (price_allowed stays False; launch_allowed no longer refuses)",
+   "find": "        raise Refused(\"a required field is an integer too large for a float\") from None\n",
+   "replace": "        return float(\"inf\")\n"
+  },
+  {
+   "id": "VX-m-r2-too-large-integer-is-zero",
+   "file": "rules_78b.py",
+   "describes": "finite() answers 0.0 for an integer too large for a float",
+   "find": "        raise Refused(\"a required field is an integer too large for a float\") from None\n",
+   "replace": "        return 0.0\n"
+  },
+  {
+   "id": "VX-m-r3-only-a-negative-too-large-integer-is-refused",
+   "file": "rules_78b.py",
+   "describes": "finite() lets OverflowError through for a POSITIVE integer too large for a float and refuses a negative one",
+   "find": "        raise Refused(\"a required field is an integer too large for a float\") from None\n",
+   "replace": "        if value > 0:\n            raise\n        raise Refused(\"a required field is an integer too large for a float\") from None\n"
+  }
+ ]
+}

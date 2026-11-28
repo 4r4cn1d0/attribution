@@ -1,0 +1,144 @@
+{
+ "mutants": [
+  {
+   "id": "VB01-lock-file-inside-the-kit",
+   "file": "budget.py",
+   "describes": "the shared lock file is inside this kit's folder, not beside the kits (no exclusion between kits)",
+   "find": "    path = HERE.parent / LOCK_NAME\n",
+   "replace": "    path = HERE / LOCK_NAME\n"
+  },
+  {
+   "id": "VB02-lock-is-shared-not-exclusive",
+   "file": "budget.py",
+   "describes": "lock() takes a shared lock: two launches hold it at the same time",
+   "find": "        fcntl.flock(handle, fcntl.LOCK_EX)\n",
+   "replace": "        fcntl.flock(handle, fcntl.LOCK_SH)\n"
+  },
+  {
+   "id": "VB03-lock-takes-no-lock",
+   "file": "budget.py",
+   "describes": "lock() opens the file and takes no lock",
+   "find": "        fcntl.flock(handle, fcntl.LOCK_EX)\n",
+   "replace": "        pass\n"
+  },
+  {
+   "id": "VB04-reserve-is-zero",
+   "file": "budget.py",
+   "describes": "the check allows a pod that leaves less than the reserve",
+   "find": "        ok = proj[\"free_after_commitments_usd\"] - need >= RESERVE_USD\n",
+   "replace": "        ok = proj[\"free_after_commitments_usd\"] - need >= 0\n"
+  },
+  {
+   "id": "VB05-refusal-exits-1",
+   "file": "budget.py",
+   "describes": "a refused check exits 1, not 3 (GUARD_REFUSED_EXIT)",
+   "find": "        return 0 if ok else 3\n",
+   "replace": "        return 0 if ok else 1\n"
+  },
+  {
+   "id": "VB06-check-writes-no-log-line",
+   "file": "budget.py",
+   "describes": "budget.py check writes no line to budget-checks.jsonl",
+   "find": "            f.write(json.dumps(proj) + \"\\n\")\n",
+   "replace": "            pass\n"
+  },
+  {
+   "id": "VB07-free-ignores-the-commitments",
+   "file": "budget.py",
+   "describes": "free_after_commitments_usd is the balance (running pods are not taken off)",
+   "find": "\"free_after_commitments_usd\": round(me[\"clientBalance\"] - committed, 2)",
+   "replace": "\"free_after_commitments_usd\": round(me[\"clientBalance\"], 2)"
+  },
+  {
+   "id": "VB08-kit-folders-without-this-kit",
+   "file": "budget.py",
+   "describes": "kit_folders() leaves out this kit's own folder when its name matches no pattern",
+   "find": "    folders = {HERE.resolve()}\n",
+   "replace": "    folders = set()\n"
+  },
+  {
+   "id": "VB09-glob-first-pattern-only",
+   "file": "budget.py",
+   "describes": "only family-probe-* folders are read (Gate B's and stage 1's caps and intents are not)",
+   "find": "for pattern in KITS_GLOB for p in HERE.parent.glob(pattern)",
+   "replace": "for pattern in KITS_GLOB[:1] for p in HERE.parent.glob(pattern)"
+  },
+  {
+   "id": "VB10-new-pod-need-is-zero",
+   "file": "budget.py",
+   "describes": "the new pod's own cost is not taken off",
+   "find": "        need = hours * price\n",
+   "replace": "        need = 0.0\n"
+  },
+  {
+   "id": "VB11-pod-record-without-cap-is-a-cap",
+   "file": "budget.py",
+   "describes": "a pod.json without cap_stop_utc is not skipped (KeyError) ",
+   "find": "            if not (rec.get(\"id\") and rec.get(\"cap_stop_utc\")):\n",
+   "replace": "            if not rec.get(\"id\"):\n"
+  },
+  {
+   "id": "VB12-balance-rounded-up-a-dollar",
+   "file": "budget.py",
+   "describes": "the projection's balance is one dollar above the account's",
+   "find": "\"balance\": round(me[\"clientBalance\"], 2)",
+   "replace": "\"balance\": round(me[\"clientBalance\"] + 1, 2)"
+  },
+  {
+   "id": "VB13-committed-sum-drops-the-intents",
+   "file": "budget.py",
+   "describes": "committed_upper_usd leaves out the last row",
+   "find": "    committed = sum(r[\"committed_usd\"] for r in running)\n",
+   "replace": "    committed = sum(r[\"committed_usd\"] for r in running[:-1])\n"
+  },
+  {
+   "id": "VA01-account-balance-query-drops-spend-limit",
+   "file": "account.py",
+   "describes": "account.py asks GraphQL for the balance without spendLimit",
+   "find": "clientBalance currentSpendPerHr spendLimit",
+   "replace": "clientBalance currentSpendPerHr"
+  },
+  {
+   "id": "VA02-account-file-keeps-no-pod-rows",
+   "file": "account.py",
+   "describes": "account-latest.json holds pods: [] for a whole listing with pods",
+   "find": "\"pods_status\": pods_status, \"pods\": rows}",
+   "replace": "\"pods_status\": pods_status, \"pods\": [] if listed else None}"
+  },
+  {
+   "id": "VA03-account-volume-key-dropped",
+   "file": "account.py",
+   "describes": "a pod row has no volumeInGb",
+   "find": "\"volumeInGb\": p.get(\"volumeInGb\")} for p in pods]",
+   "replace": "\"volumeInGb\": None} for p in pods]"
+  },
+  {
+   "id": "VT01-a-copied-file-differs",
+   "file": "compare_c1.py",
+   "describes": "a copied file that no stage adapted differs from the stage-1 kit's bytes (one comment line added)",
+   "find": "    sys.exit(main())\n",
+   "replace": "    sys.exit(main())\n# verifier 3: one line added\n"
+  },
+  {
+   "id": "VT02-kits-glob-gains-a-pattern",
+   "file": "budget.py",
+   "describes": "budget.py's KITS_GLOB line differs from the stage-1 kit's",
+   "find": "KITS_GLOB = (\"family-probe-*\", \"gate-b-olmo*\", \"stage1-olmo*\")",
+   "replace": "KITS_GLOB = (\"family-probe-*\", \"gate-b-olmo*\", \"stage1-olmo*\", \"x*\")"
+  },
+  {
+   "id": "VT03-lock-name-differs",
+   "file": "budget.py",
+   "describes": "budget.py's LOCK_NAME differs from the stage-1 kit's",
+   "find": "LOCK_NAME = \"family-probe-budget.lock\"\n",
+   "replace": "LOCK_NAME = \"family-probe-budget-78b.lock\"\n"
+  },
+  {
+   "id": "VT04-secret-scan-differs",
+   "file": "secret_scan.py",
+   "describes": "secret_scan.py (a byte-identical copy) differs from the stage-1 kit's bytes",
+   "find": "    return {\"model_text_pattern_hits\": model, \"secret_hits\": other}\n",
+   "replace": "    return {\"model_text_pattern_hits\": model, \"secret_hits\": other}\n# verifier 3: one line added\n"
+  }
+ ]
+}

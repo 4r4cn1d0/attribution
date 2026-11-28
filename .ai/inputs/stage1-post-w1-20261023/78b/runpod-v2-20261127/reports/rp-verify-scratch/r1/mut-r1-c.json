@@ -1,0 +1,176 @@
+{
+ "utc_start": "2026-11-27T18:14:44Z",
+ "source": "/private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-verify-scratch/ws-copy",
+ "tests": "gated",
+ "results": [
+  {
+   "id": "X12-list-past-the-page-limit-is-a-shorter-list",
+   "file": "host.py",
+   "describes": "past LIST_PAGES_MAX pages the listing returns the pods read so far",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_r91_a_listing_without_an_end_refuses_at_the_page_limit"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 123 passed in 7.30s",
+    "seconds": 7.8,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+   },
+   "verdict": "killed"
+  },
+  {
+   "id": "X13-list-cursor-not-quoted",
+   "file": "host.py",
+   "describes": "the cursor goes into the query as it is (a cursor with & or + changes the query)",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_r91_the_listing_follows_the_pagination_to_the_last_page"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 111 passed in 6.70s",
+    "seconds": 7.2,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+   },
+   "verdict": "killed"
+  },
+  {
+   "id": "X14-cut-reply-is-status-200",
+   "file": "host.py",
+   "describes": "a reply cut short is reported as status 200 (a stop action counts as accepted)",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_r91_f1_a_reply_cut_short_is_no_reply_so_the_stops_tries_go_on_and_a_create_looks_for_its_pod"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 191 passed in 11.18s",
+    "seconds": 11.9,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+   },
+   "verdict": "killed"
+  },
+  {
+   "id": "X15-stop-no-reply-is-accepted",
+   "file": "host.py",
+   "describes": "a stop action without any reply (status 0) is taken as accepted: no further try",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_r91_f1_a_reply_cut_short_is_no_reply_so_the_stops_tries_go_on_and_a_create_looks_for_its_pod"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 191 passed in 11.46s",
+    "seconds": 12.2,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+   },
+   "verdict": "killed"
+  },
+  {
+   "id": "X16-error-field-values-kept",
+   "file": "host.py",
+   "describes": "a failed call keeps the TEXT of the v2 error fields (an error text can repeat env)",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_r91_api_calls_rest_v2_with_the_bearer_key_and_keeps_only_the_names_of_an_errors_fields"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 62 passed in 3.86s",
+    "seconds": 4.2,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+   },
+   "verdict": "killed"
+  },
+  {
+   "id": "X17-list-skips-items-that-are-not-objects",
+   "file": "host.py",
+   "describes": "a page with an item that is not an object is read without it",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_r91_a_listing_that_is_not_complete_refuses_and_never_gives_a_shorter_list[an item that is not an object]"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 116 passed in 6.87s",
+    "seconds": 7.3,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+   },
+   "verdict": "killed"
+  },
+  {
+   "id": "X18-ssh-port-of-any-protocol",
+   "file": "host.py",
+   "describes": "a runtime port 22 that is not tcp gives the SSH address",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_r91_the_ssh_address_is_port_22_over_tcp_from_the_v2_ports_and_connection_refuses_without_one[port 22 over udp only]"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 72 passed in 4.50s",
+    "seconds": 4.8,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+   },
+   "verdict": "killed"
+  },
+  {
+   "id": "X19-create-result-saves-a-reply-that-is-no-pod",
+   "file": "host.py",
+   "describes": "create-result.json saves a reply under a status that is not 200 or 201 as it came (its env too)",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_r91_nothing_of_a_pods_env_reaches_a_saved_file_or_a_printout"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 144 passed in 8.41s",
+    "seconds": 9.0,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+   },
+   "verdict": "killed"
+  },
+  {
+   "id": "X20-list-page-size-on-the-cursor-pages-is-1000",
+   "file": "host.py",
+   "describes": "a page after the first asks for 1000 pods (a cursor is valid only with its own parameters)",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_r91_the_listing_follows_the_pagination_to_the_last_page"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 111 passed in 6.53s",
+    "seconds": 7.0,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+   },
+   "verdict": "killed"
+  },
+  {
+   "id": "X21-stop-confirmed-by-the-action-reply",
+   "file": "host.py",
+   "describes": "a stop action accepted with 200 confirms the stop when no read gives a status",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_gated_78b.py::test_r91_f1_a_pod_read_under_a_status_that_is_not_200_confirms_no_stop[201]"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 169 passed in 9.92s",
+    "seconds": 10.6,
+    "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+   },
+   "verdict": "killed"
+  }
+ ],
+ "baseline": {
+  "exit": 0,
+  "failed": [],
+  "errors": 0,
+  "tail": "332 passed in 14.11s",
+  "seconds": 15.0,
+  "command": "-B -m pytest -p no:cacheprovider -q -x ... runkit/stage1-78b/tests/test_gated_78b.py runkit/stage1-78b/tests/test_pp10_guard.py runkit/stage1-78b/tests/test_pp10_process_wide.py"
+ },
+ "utc_end": "2026-11-27T18:16:22Z"
+}

@@ -1,0 +1,40 @@
+{
+ "kind": "verifier 3 mutants, second batch",
+ "mutants": [
+  {
+   "id": "VT3-m-a19-extend-cap-writes-the-new-stop-under-another-key",
+   "describes": "host.py extend-cap writes cap-override.json without stop_at_utc (the key budget.py reads): the extension is acknowledged by the pod but the budget counts the pod to its first cap only",
+   "file": "host.py",
+   "find": "\"stop_at_utc\": line[\"stop_at_utc\"], \"added_hours\": round(added_h, 4),",
+   "replace": "\"stop_utc\": line[\"stop_at_utc\"], \"added_hours\": round(added_h, 4),"
+  },
+  {
+   "id": "VT3-m-a21-pod-json-cap-is-the-create-time",
+   "describes": "pod.json's cap_stop_utc is the time of the create, not the stop timer's cap (the budget then reads a cap that has passed: 15 h, whatever the pod's cap is)",
+   "file": "host.py",
+   "find": "\"created_utc\": now(), \"cap_stop_utc\": settings[\"cap_stop_utc\"]}",
+   "replace": "\"created_utc\": now(), \"cap_stop_utc\": now()}"
+  },
+  {
+   "id": "VT3-m-a22-intent-cap-is-the-create-time",
+   "describes": "create-intent.json's cap_stop_utc is the time of the create, not the stop timer's cap (the intent counts 0 h)",
+   "file": "host.py",
+   "find": "\"cap_stop_utc\": settings[\"cap_stop_utc\"], \"cap_hours\": cap_hours,",
+   "replace": "\"cap_stop_utc\": now(), \"cap_hours\": cap_hours,"
+  },
+  {
+   "id": "VT3-m-a26-price-guard-stop-recorded-only-when-confirmed",
+   "describes": "price-guard-stop.json is written only when the guard's stop was confirmed",
+   "file": "host.py",
+   "find": "        save(root / \"price-guard-stop.json\", {\"utc\": now(), \"costPerHr\": price, \"stop\": result})\n",
+   "replace": "        if result[\"confirmed\"]:\n            save(root / \"price-guard-stop.json\", {\"utc\": now(), \"costPerHr\": price, \"stop\": result})\n"
+  },
+  {
+   "id": "VT3-m-b06-a-stop-action-without-a-reply-ends-the-tries",
+   "describes": "a stop action that got no reply (status 0) ends the tries as if it was accepted",
+   "file": "host.py",
+   "find": "        if status in (200, 201, 204):\n            break\n        SLEEP(min(60, 5 * 2 ** attempt))\n",
+   "replace": "        if status in (200, 201, 204, 0):\n            break\n        SLEEP(min(60, 5 * 2 ** attempt))\n"
+  }
+ ]
+}

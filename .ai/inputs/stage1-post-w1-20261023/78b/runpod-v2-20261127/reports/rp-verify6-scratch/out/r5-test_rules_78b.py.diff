@@ -1,0 +1,30 @@
+--- /private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-fix5-scratch/before/tests/test_rules_78b.py	2026-11-28 17:10:54
++++ /private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-fix6-scratch/before/tests/test_rules_78b.py	2026-11-28 19:02:11
+@@ -801,6 +801,27 @@
+                 refused = "Refused: " + str(exc)
+             assert refused == "Refused: a required field is an integer too large for a float", huge
+     assert R.finite(10 ** 308) == 1e308 and R.finite(7) == 7.0 and type(R.finite(7)) is float
++    # R-94 (VX-8): a FINITE number too large for the guard's cent arithmetic (1e26 or more: a float holds it, so
++    # finite() takes it, and Decimal's quantize raises InvalidOperation for it) is refused too: launch_allowed raises
++    # Refused for it as the balance, the cap or the price, with both signs. ``outcome`` turns an arithmetic error that
++    # comes through (decimal.InvalidOperation and OverflowError are both ArithmeticError) into a value, so a rule
++    # without the catch fails on these asserts.
++    def outcome(*args, **more):
++        try:
++            return R.launch_allowed(*args, **more)
++        except R.Refused as exc:
++            return "Refused: " + str(exc)
++        except ArithmeticError as exc:
++            return type(exc).__name__
++    too_large = "Refused: a balance, cap or price is too large for the guard's cent arithmetic"
++    for big in (1e26, 1e30, 10 ** 308, -1e26, -1e30, -10 ** 308):
++        assert outcome(big, 1) == too_large, big                         # the balance
++        assert outcome(44.85, big) == too_large, big                     # the cap
++        assert outcome(44.85, 21.0, price=big) == too_large, big         # the price
++        assert outcome(big, big, price=big) == too_large, big
++    assert outcome(1e25, 1) is True and outcome(-1e25, 1) is False       # the largest size the cents hold still answers
++    assert outcome(44.85, 1e24) is False and outcome(44.85, 21.0, price=1e24) is False
++    assert outcome(109.34, 10.5) is True and outcome(109.33, 10.5) is False      # the hold set above: $83.91
+ 
+ 
+ def test_10b_guard_refuses_a_bad_balance_or_cap():

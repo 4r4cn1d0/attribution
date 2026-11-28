@@ -1,0 +1,597 @@
+{
+ "results": [
+  {
+   "case": "A 21 statuses x 21 prices: the pod is counted at 15 h x (its price, or $10 without one); EXITED and TERMINATED are not; the decision flips exactly there",
+   "kind": "expected",
+   "expect": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "case": "A2 a pod WITH a recorded cap, 7 counted statuses (RUNNING too) x 21 prices: 4 h x (its price, or $10)",
+   "kind": "expected",
+   "expect": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "case": "A3 an ERROR pod past its cap, no price: 15 h x $10",
+   "kind": "expected",
+   "expect": [
+    [
+     "n-late",
+     10.0,
+     15.0,
+     150.0
+    ]
+   ],
+   "got": [
+    [
+     "n-late",
+     10.0,
+     15.0,
+     150.0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "case": "B 250 pods, server page cap 1000: every page read; the PROVISIONING pod without a price at the very end is counted at $150",
+   "kind": "expected",
+   "expect": {
+    "running": [
+     [
+      "n-last",
+      150.0
+     ]
+    ],
+    "pages": 3,
+    "params_on_every_page": true,
+    "cursors_distinct": true,
+    "first_without_cursor": true
+   },
+   "got": {
+    "running": [
+     [
+      "n-last",
+      150.0
+     ]
+    ],
+    "pages": 3,
+    "params_on_every_page": true,
+    "cursors_distinct": true,
+    "first_without_cursor": true
+   },
+   "ok": true
+  },
+  {
+   "case": "B 100 pods, server page cap 1000: every page read; the PROVISIONING pod without a price at the very end is counted at $150",
+   "kind": "expected",
+   "expect": {
+    "running": [
+     [
+      "n-last",
+      150.0
+     ]
+    ],
+    "pages": 1,
+    "params_on_every_page": true,
+    "cursors_distinct": true,
+    "first_without_cursor": true
+   },
+   "got": {
+    "running": [
+     [
+      "n-last",
+      150.0
+     ]
+    ],
+    "pages": 1,
+    "params_on_every_page": true,
+    "cursors_distinct": true,
+    "first_without_cursor": true
+   },
+   "ok": true
+  },
+  {
+   "case": "B 101 pods, server page cap 1000: every page read; the PROVISIONING pod without a price at the very end is counted at $150",
+   "kind": "expected",
+   "expect": {
+    "running": [
+     [
+      "n-last",
+      150.0
+     ]
+    ],
+    "pages": 2,
+    "params_on_every_page": true,
+    "cursors_distinct": true,
+    "first_without_cursor": true
+   },
+   "got": {
+    "running": [
+     [
+      "n-last",
+      150.0
+     ]
+    ],
+    "pages": 2,
+    "params_on_every_page": true,
+    "cursors_distinct": true,
+    "first_without_cursor": true
+   },
+   "ok": true
+  },
+  {
+   "case": "B 1 pods, server page cap 1000: every page read; the PROVISIONING pod without a price at the very end is counted at $150",
+   "kind": "expected",
+   "expect": {
+    "running": [
+     [
+      "n-last",
+      150.0
+     ]
+    ],
+    "pages": 1,
+    "params_on_every_page": true,
+    "cursors_distinct": true,
+    "first_without_cursor": true
+   },
+   "got": {
+    "running": [
+     [
+      "n-last",
+      150.0
+     ]
+    ],
+    "pages": 1,
+    "params_on_every_page": true,
+    "cursors_distinct": true,
+    "first_without_cursor": true
+   },
+   "ok": true
+  },
+  {
+   "case": "B 0 pods, server page cap 1000: every page read; the PROVISIONING pod without a price at the very end is counted at $150",
+   "kind": "expected",
+   "expect": {
+    "running": [],
+    "pages": 1,
+    "params_on_every_page": true,
+    "cursors_distinct": true,
+    "first_without_cursor": true
+   },
+   "got": {
+    "running": [],
+    "pages": 1,
+    "params_on_every_page": true,
+    "cursors_distinct": true,
+    "first_without_cursor": true
+   },
+   "ok": true
+  },
+  {
+   "case": "B 4999 pods, server page cap 1000: every page read; the PROVISIONING pod without a price at the very end is counted at $150",
+   "kind": "expected",
+   "expect": {
+    "running": [
+     [
+      "n-last",
+      150.0
+     ]
+    ],
+    "pages": 50,
+    "params_on_every_page": true,
+    "cursors_distinct": true,
+    "first_without_cursor": true
+   },
+   "got": {
+    "running": [
+     [
+      "n-last",
+      150.0
+     ]
+    ],
+    "pages": 50,
+    "params_on_every_page": true,
+    "cursors_distinct": true,
+    "first_without_cursor": true
+   },
+   "ok": true
+  },
+  {
+   "case": "B 5000 pods, server page cap 1000: every page read; the PROVISIONING pod without a price at the very end is counted at $150",
+   "kind": "expected",
+   "expect": {
+    "running": [
+     [
+      "n-last",
+      150.0
+     ]
+    ],
+    "pages": 50,
+    "params_on_every_page": true,
+    "cursors_distinct": true,
+    "first_without_cursor": true
+   },
+   "got": {
+    "running": [
+     [
+      "n-last",
+      150.0
+     ]
+    ],
+    "pages": 50,
+    "params_on_every_page": true,
+    "cursors_distinct": true,
+    "first_without_cursor": true
+   },
+   "ok": true
+  },
+  {
+   "case": "B 37 pods, server page cap 1: every page read; the PROVISIONING pod without a price at the very end is counted at $150",
+   "kind": "expected",
+   "expect": {
+    "running": [
+     [
+      "n-last",
+      150.0
+     ]
+    ],
+    "pages": 37,
+    "params_on_every_page": true,
+    "cursors_distinct": true,
+    "first_without_cursor": true
+   },
+   "got": {
+    "running": [
+     [
+      "n-last",
+      150.0
+     ]
+    ],
+    "pages": 37,
+    "params_on_every_page": true,
+    "cursors_distinct": true,
+    "first_without_cursor": true
+   },
+   "ok": true
+  },
+  {
+   "case": "B 50 pods, server page cap 1: every page read; the PROVISIONING pod without a price at the very end is counted at $150",
+   "kind": "expected",
+   "expect": {
+    "running": [
+     [
+      "n-last",
+      150.0
+     ]
+    ],
+    "pages": 50,
+    "params_on_every_page": true,
+    "cursors_distinct": true,
+    "first_without_cursor": true
+   },
+   "got": {
+    "running": [
+     [
+      "n-last",
+      150.0
+     ]
+    ],
+    "pages": 50,
+    "params_on_every_page": true,
+    "cursors_distinct": true,
+    "first_without_cursor": true
+   },
+   "ok": true
+  },
+  {
+   "case": "B 300 pods, server page cap 7: every page read; the PROVISIONING pod without a price at the very end is counted at $150",
+   "kind": "expected",
+   "expect": {
+    "running": [
+     [
+      "n-last",
+      150.0
+     ]
+    ],
+    "pages": 43,
+    "params_on_every_page": true,
+    "cursors_distinct": true,
+    "first_without_cursor": true
+   },
+   "got": {
+    "running": [
+     [
+      "n-last",
+      150.0
+     ]
+    ],
+    "pages": 43,
+    "params_on_every_page": true,
+    "cursors_distinct": true,
+    "first_without_cursor": true
+   },
+   "ok": true
+  },
+  {
+   "case": "B 5001 pods, page cap 1000: more than 50 pages refuses (never a shorter list)",
+   "kind": "expected",
+   "expect": [
+    "refused:cannot list pods (200)",
+    50,
+    false
+   ],
+   "got": [
+    "refused:cannot list pods (200)",
+    50,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "case": "B 51 pods, page cap 1: more than 50 pages refuses (never a shorter list)",
+   "kind": "expected",
+   "expect": [
+    "refused:cannot list pods (200)",
+    50,
+    false
+   ],
+   "got": [
+    "refused:cannot list pods (200)",
+    50,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "case": "C listing fault second-page-429: refused, no budget-checks.jsonl line",
+   "kind": "expected",
+   "expect": [
+    "refused:cannot list pods (429)",
+    false
+   ],
+   "got": [
+    "refused:cannot list pods (429)",
+    false
+   ],
+   "ok": true
+  },
+  {
+   "case": "C listing fault last-page-500: refused, no budget-checks.jsonl line",
+   "kind": "expected",
+   "expect": [
+    "refused:cannot list pods (500)",
+    false
+   ],
+   "got": [
+    "refused:cannot list pods (500)",
+    false
+   ],
+   "ok": true
+  },
+  {
+   "case": "C listing fault second-page-cut: refused, no budget-checks.jsonl line",
+   "kind": "expected",
+   "expect": [
+    "refused:cannot list pods (0)",
+    false
+   ],
+   "got": [
+    "refused:cannot list pods (0)",
+    false
+   ],
+   "ok": true
+  },
+  {
+   "case": "C listing fault has-next-no-cursor: refused, no budget-checks.jsonl line",
+   "kind": "expected",
+   "expect": [
+    "refused:cannot list pods (200)",
+    false
+   ],
+   "got": [
+    "refused:cannot list pods (200)",
+    false
+   ],
+   "ok": true
+  },
+  {
+   "case": "C listing fault has-next-null: refused, no budget-checks.jsonl line",
+   "kind": "expected",
+   "expect": [
+    "refused:cannot list pods (200)",
+    false
+   ],
+   "got": [
+    "refused:cannot list pods (200)",
+    false
+   ],
+   "ok": true
+  },
+  {
+   "case": "C listing fault no-pagination: refused, no budget-checks.jsonl line",
+   "kind": "expected",
+   "expect": [
+    "refused:cannot list pods (200)",
+    false
+   ],
+   "got": [
+    "refused:cannot list pods (200)",
+    false
+   ],
+   "ok": true
+  },
+  {
+   "case": "C listing fault one-item-not-object: refused, no budget-checks.jsonl line",
+   "kind": "expected",
+   "expect": [
+    "refused:cannot list pods (200)",
+    false
+   ],
+   "got": [
+    "refused:cannot list pods (200)",
+    false
+   ],
+   "ok": true
+  },
+  {
+   "case": "C listing fault pods-is-object: refused, no budget-checks.jsonl line",
+   "kind": "expected",
+   "expect": [
+    "refused:cannot list pods (200)",
+    false
+   ],
+   "got": [
+    "refused:cannot list pods (200)",
+    false
+   ],
+   "ok": true
+  },
+  {
+   "case": "C listing fault data-wrapper: refused, no budget-checks.jsonl line",
+   "kind": "expected",
+   "expect": [
+    "refused:cannot list pods (200)",
+    false
+   ],
+   "got": [
+    "refused:cannot list pods (200)",
+    false
+   ],
+   "ok": true
+  },
+  {
+   "case": "C listing fault refuses-limit: refused, no budget-checks.jsonl line",
+   "kind": "expected",
+   "expect": [
+    "refused:cannot list pods (422)",
+    false
+   ],
+   "got": [
+    "refused:cannot list pods (422)",
+    false
+   ],
+   "ok": true
+  },
+  {
+   "case": "C listing fault 413-over-10: refused, no budget-checks.jsonl line",
+   "kind": "expected",
+   "expect": [
+    "refused:cannot list pods (413)",
+    false
+   ],
+   "got": [
+    "refused:cannot list pods (413)",
+    false
+   ],
+   "ok": true
+  },
+  {
+   "case": "D mixed pods: the log line's rows",
+   "kind": "expected",
+   "expect": [
+    [
+     "n-a",
+     10.0,
+     150.0
+    ],
+    [
+     "n-b",
+     10.0,
+     150.0
+    ],
+    [
+     "n-c",
+     1.79,
+     26.85
+    ],
+    [
+     "n-d",
+     10.0,
+     150.0
+    ]
+   ],
+   "got": [
+    [
+     "n-a",
+     10.0,
+     150.0
+    ],
+    [
+     "n-b",
+     10.0,
+     150.0
+    ],
+    [
+     "n-c",
+     1.79,
+     26.85
+    ],
+    [
+     "n-d",
+     10.0,
+     150.0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "case": "D mixed pods: committed 476.85, the row keys, no env text",
+   "kind": "expected",
+   "expect": [
+    476.85,
+    [
+     "committed_usd",
+     "costPerHr",
+     "hours_left_upper",
+     "name"
+    ],
+    false
+   ],
+   "got": [
+    476.85,
+    [
+     "committed_usd",
+     "costPerHr",
+     "hours_left_upper",
+     "name"
+    ],
+    false
+   ],
+   "ok": true
+  },
+  {
+   "case": "E a PROVISIONING pod with cost 1e-9 (a positive number that is no real price)",
+   "kind": "observe",
+   "expect": null,
+   "got": {
+    "row": [
+     [
+      1e-09,
+      0.0
+     ]
+    ],
+    "check_1h": 0
+   },
+   "ok": false
+  },
+  {
+   "case": "E a PROVISIONING pod with cost 1e308",
+   "kind": "observe",
+   "expect": null,
+   "got": {
+    "row": [
+     [
+      1e+308,
+      Infinity
+     ]
+    ],
+    "check_1h": 3
+   },
+   "ok": false
+  }
+ ],
+ "failures": []
+}

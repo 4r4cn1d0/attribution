@@ -1,0 +1,77 @@
+{
+ "BASELINE": {
+  "exit": 0,
+  "tail": "414 passed in 81.82s (0:01:21)"
+ },
+ "R93-m-vt10-a-stopped-pod-ends-the-count": {
+  "exit": 1,
+  "failed": [
+   "test_r91_the_budget_counts_every_pod_whose_status_is_not_exited_or_terminated[PROVISIONING-True]"
+  ],
+  "errors": 0,
+  "where": [
+   "runkit/stage1-78b/tests/test_gated_78b.py:1321: in test_r91_the_budget_counts_every_pod_whose_status_is_not_exited_or_terminated"
+  ],
+  "E": [
+   "E   AssertionError: assert [] == ['with-a-cap'...ithout-a-cap']",
+   "E",
+   "E     Right contains 2 more items, first extra item: 'with-a-cap'"
+  ]
+ },
+ "R93-m-vt8-account-shows-a-deleted-pod-as-running": {
+  "exit": 1,
+  "failed": [
+   "test_r91_f4_accounts_running_list_is_the_budgets_rule_for_every_status"
+  ],
+  "errors": 0,
+  "where": [
+   "runkit/stage1-78b/tests/test_gated_78b.py:2720: in test_r91_f4_accounts_running_list_is_the_budgets_rule_for_every_status"
+  ],
+  "E": [
+   "E   AssertionError: assert [['deleted-po...rting', 1.79]] == [['failed-pod...rting', 1.79]]",
+   "E",
+   "E     At index 0 diff: ['deleted-pod', 1.79] != ['failed-pod', 2.0]"
+  ]
+ },
+ "R91-m-budget-balance-not-graphql": {
+  "exit": 1,
+  "failed": [
+   "test_r91_the_budget_counts_every_pod_whose_status_is_not_exited_or_terminated[PROVISIONING-True]"
+  ],
+  "errors": 0,
+  "where": [
+   "runkit/stage1-78b/tests/test_gated_78b.py:1318: in test_r91_the_budget_counts_every_pod_whose_status_is_not_exited_or_terminated"
+  ],
+  "E": [
+   "E   AssertionError: assert [('POST', 'ht...dPerHr } }'})] == [('POST', 'ht...dPerHr } }'})]",
+   "E",
+   "E     At index 0 diff: ('POST', 'https://api.runpod.io/v2/account', {'query': 'query { myself { clientBalance currentSpendPerHr } }'}) != ('POST', 'https://api.runpod.io/graphql', {'query': 'query { m"
+  ]
+ },
+ "R91F3-m-rw5-a-price-not-above-zero-is-allowed": {
+  "exit": 1,
+  "failed": [
+   "test_create_refuses_a_missing_non_finite_or_over_ten_dollar_price_and_names_the_78b_pod[olmo2-7b-0-False]"
+  ],
+  "errors": 0,
+  "where": [
+   "runkit/stage1-78b/tests/test_gated_78b.py:777: in test_create_refuses_a_missing_non_finite_or_over_ten_dollar_price_and_names_the_78b_pod"
+  ],
+  "E": [
+   "E   Failed: DID NOT RAISE <class 'SystemExit'>"
+  ]
+ },
+ "R91F3-m-rw5-a-price-of-zero-is-allowed": {
+  "exit": 1,
+  "failed": [
+   "test_create_refuses_a_missing_non_finite_or_over_ten_dollar_price_and_names_the_78b_pod[olmo2-7b-0-False]"
+  ],
+  "errors": 0,
+  "where": [
+   "runkit/stage1-78b/tests/test_gated_78b.py:777: in test_create_refuses_a_missing_non_finite_or_over_ten_dollar_price_and_names_the_78b_pod"
+  ],
+  "E": [
+   "E   Failed: DID NOT RAISE <class 'SystemExit'>"
+  ]
+ }
+}

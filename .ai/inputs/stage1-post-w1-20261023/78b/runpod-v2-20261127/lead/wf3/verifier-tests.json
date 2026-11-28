@@ -1,0 +1,103 @@
+{
+ "verdict": "VERIFIED_WITH_MINOR",
+ "findings": [
+  {
+   "id": "VT-1",
+   "severity": "minor",
+   "where": "runkit/stage1-78b/host.py:233 (no test); runkit/stage1-78b/tests/test_gated_78b.py:1204",
+   "what": "pods_listing(): a 200 page that has a pagination block but NO list of pods (the key missing, or null) is not held as a refusal. LISTING_FAULTS has eleven forms and none of this kind. A change that reads such a page as a page without pods passes all 848 tests; the account is then read as empty: the budget counts no pod and the orphan check finds none. The kit's code refuses (right).",
+   "evidence": "M: my mutant VT3-m-b04 survived the gated runner's files (372) and the whole tests folder (848; baseline exit 0). Mutant text (host.py:233): find \"        pods = body.get(\\\"pods\\\") if isinstance(body, dict) and not isinstance(body, Failure) else None\\n\" -> replace \"        pods = (body.get(\\\"pods\\\") or []) if isinstance(body, dict) and not isinstance(body, Failure) else None\\n\". M (probe, 12 cases: six forms on page 1 and page 2): the kit gives (200, None) and 'cannot list pods (200)' for the listing, the orphan check and budget.py check; under the mutant (200, []).",
+   "fix": "Add to LISTING_FAULTS: \"no pods key\" {\"list\": [(200, {\"pagination\": {\"nextCursor\": None, \"hasNextPage\": False}})]}, \"pods is null\", and \"the second page has no pods key\" ([None, (200, {...})]); the two tests that take LISTING_FAULTS (:1225, :1624) then hold it for the listing, the budget and account.py. Or take test_vt3_b04_... from VS3/probe/test_vt3_probe.py. Add the mutant."
+  },
+  {
+   "id": "VT-2",
+   "severity": "minor",
+   "where": "runkit/stage1-78b/host.py:425 and runkit/stage1-78b/host.py:628 (no test of the value); runkit/stage1-78b/tests/test_gated_78b.py:1434, :489",
+   "what": "R-92's cap rules are held on the READER side only: every budget test writes pod.json and cap-override.json by hand. No test reads the cap that host.py create writes (:1434 holds the key set only), and the extend-cap test holds budget_guard only. So a create that records another time as cap_stop_utc, or an extend-cap that writes the new stop under another key than stop_at_utc, passes all 848 tests. Then the budget counts the kit's own pod for 15 h (under an a1_pass pod's 16.5 h cap), or counts an extended pod to its first cap only (RX-1's own case). The kit's code is right.",
+   "evidence": "M: VT3-m-a21 and VT3-m-a19 survived 372 and 848 (baselines exit 0). a21 (host.py:425): find \"\\\"created_utc\\\": now(), \\\"cap_stop_utc\\\": settings[\\\"cap_stop_utc\\\"]}\" -> \"\\\"created_utc\\\": now(), \\\"cap_stop_utc\\\": now()}\". a19 (host.py:628): find \"\\\"stop_at_utc\\\": line[\\\"stop_at_utc\\\"], \\\"added_hours\\\": round(added_h, 4),\" -> \"\\\"stop_utc\\\": line[\\\"stop_at_utc\\\"], \\\"added_hours\\\": round(added_h, 4),\". M (probe): after host.create and after host.extend_cap, budget.caps_by_pod_id() gives the written cap; each test fails under its mutant. M: rules_78b.e_cap_hours(f, 'a1_pass') is 16.5.",
+   "fix": "Add test_vt3_a21_a_created_pods_record_holds_the_stop_timers_cap_and_the_budget_counts_to_it and test_vt3_a19_an_extension_written_by_extend_cap_is_the_cap_the_budget_counts (VS3/probe/test_vt3_probe.py) to section 4d, with the two mutants (VS3/vt-gated2.json)."
+  },
+  {
+   "id": "VT-3",
+   "severity": "minor",
+   "where": "runkit/stage1-78b/host.py:420 (no test)",
+   "what": "After a create whose reply fails the kit looks for its pod three times, 20 s apart. In every test the pod is in the listing at the first look or never. A change that lists three times but takes a pod from the first look only passes all 848 tests; a pod that shows 40 or 60 s after the reply would then run untracked (exit 'pod creation failed', no pod.json, nothing stops it until the next reconcile). Whether v2 lists a new pod at once is not known. The kit's code is right.",
+   "evidence": "M: VT3-m-a09 survived 372 and 848. Mutant text: find \"            found = named_pods(host)\\n            if found:\\n\" -> \"            found = [p for p in named_pods(host) if _ == 0]\\n            if found:\\n\". M (probe, the pod hidden for the first 1 or 2 looks): the kit stops it ('it was stopped: stop confirmed for 1 of 1', sleeps [20] * look); under the mutant the exit is 'pod creation failed (500); see create-result.json'.",
+   "fix": "Add test_vt3_a09_a_pod_that_shows_only_at_a_later_look_is_stopped (2 cases; VS3/probe/test_vt3_probe.py) and the mutant (VS3/vt-gated.json)."
+  },
+  {
+   "id": "VT-4",
+   "severity": "minor",
+   "where": "runkit/stage1-78b/host.py:347 and runkit/stage1-78b/host.py:361 (no test)",
+   "what": "No test names archive_attempt or a '-failed-' file. host.py's own rule: an earlier attempt's intent is archived ONLY after the listing shows no pod of this host's name. If the archive runs before the listing and the listing fails, the intent leaves the committed spend while its pod may exist (BW-1's rule lost on the retry path). A reconcile that never renames anything passes too (the next create writes over the earlier records). The kit's code is right.",
+   "evidence": "M: VT3-m-a10 and VT3-m-a11 survived 372 and 848. a10 (host.py:361): find \"    found = named_pods(host)\\n    if found:                                    # review fixes 11 and 19\" -> \"    archive_attempt(root)\\n    found = named_pods(host)\\n    if found:                                    # review fixes 11 and 19\". a11 (host.py:350): find \"    for name in (\\\"create-intent.json\\\", \\\"create-result.json\\\", \\\"timer-settings.json\\\"):\\n\" -> \"    for name in ():\\n\". M (probe): a failed listing leaves the three files and the intent counted (2.0 h, 3.70 USD); an untracked pod is stopped and nothing renamed; a listing without the pod renames the three files with their bytes. a10 fails at the first step, a11 at the last. M: grep over tests/ finds no 'archive' and no '-failed-'.",
+   "fix": "Add test_vt3_a10_a11_an_earlier_attempts_records_are_renamed_only_after_a_listing_without_the_pod (VS3/probe/test_vt3_probe.py) and the two mutants."
+  },
+  {
+   "id": "VT-5",
+   "severity": "minor",
+   "where": "runkit/stage1-78b/host.py:359 (no test)",
+   "what": "'host.py create ... refuses a second' (host.py:9) has no test: no test holds that reconcile and create refuse a host that has pod.json (the tests remove pod.json by hand before a second create, :1135 and :1443). Without the refusal a second create or reconcile takes the host's own RUNNING pod for an untracked one and STOPS it, writes it to orphans.jsonl and moves the name suffix. Older than R-91, but R-91 rewrote the listing this path runs into. The kit's code is right.",
+   "evidence": "M: VT3-m-x01 survived 372 and 848. Mutant text: find \"    if (root / \\\"pod.json\\\").exists():\\n        raise SystemExit(\\\"a pod was already created for this host; reconcile before creating another\\\")\\n\" -> \"    if False:\\n        raise SystemExit(\\\"a pod was already created for this host; reconcile before creating another\\\")\\n\". M (probe): the kit refuses both calls, sends no call, leaves the pod RUNNING and pod.json as it was; under the mutant the exit is '...existed without pod.json: it was stopped: stop confirmed for 1 of 1'.",
+   "fix": "Add test_vt3_x01_a_host_that_has_a_pod_record_is_refused_before_any_call (VS3/probe/test_vt3_probe.py) and the mutant."
+  },
+  {
+   "id": "VT-6",
+   "severity": "nit",
+   "where": "runkit/stage1-78b/budget.py:104 (no test); runkit/stage1-78b/tests/test_gated_78b.py:1866",
+   "what": "RX-3's test holds 'a cap above 15 h counts in full' for a LISTED pod only. No test has a create INTENT whose cap is more than 15 h ahead (the tests' intents: 2, 3, 4, 5 and 9 h, none, passed). A change that counts such an intent for 15 h passes all 848 tests. With today's largest cap (16.5 h) the under-count is 1.5 h x $1.85 = $2.78 while that create is in flight (E).",
+   "evidence": "M: VT3-m-a12 survived 372 and 848. Mutant text: find \"            hours = hours if hours > 0 else 0.0\\n\" -> \"            hours = min(hours, CAP_FALLBACK_H) if hours > 0 else 0.0\\n\". M (probe): intents 20 h and 21 h ahead count 37.00 and 38.85 USD with the guard's exact decision; under the mutant 15 h each.",
+   "fix": "Add test_vt3_a12_a_create_intent_counts_until_its_cap_also_above_fifteen_hours, or two more intents in BW-1's test; add the mutant."
+  },
+  {
+   "id": "VT-7",
+   "severity": "nit",
+   "where": "runkit/stage1-78b/budget.py:173 (no test)",
+   "what": "Every 'budget.py check' in the tests passes the price 1.85 (7 call sites), which is PLANNING_PRICE. A check that ignores its PRICE argument passes all 848 tests. No effect today (launch.py:292 and host.py:616 pass the planning price); it matters as soon as a caller passes another price.",
+   "evidence": "M: VT3-m-a14 survived 372 and 848. Mutant text: find \"        need = hours * price\\n\" -> \"        need = hours * PLANNING_PRICE\\n\". M (probe, 6 cases at $3.70, $1.00, $10.00, each exactly at the reserve and one cent below): the kit counts hours x the given price; all 6 fail under the mutant.",
+   "fix": "Add test_vt3_a14_the_check_counts_the_new_pod_at_the_price_it_is_given and the mutant."
+  },
+  {
+   "id": "VT-8",
+   "severity": "nit",
+   "where": "runkit/stage1-78b/account.py:54; runkit/stage1-78b/tests/test_gated_78b.py:1369",
+   "what": "account.py's 'running' is the budget's rule (R-91 point 6), but the account tests list RUNNING, STARTING and EXITED pods only. A list that leaves out EXITED alone (a TERMINATED pod shown as running) passes all 848 tests. A display rule; no money.",
+   "evidence": "M: VT3-m-b14 survived 372 and 848. Mutant text: find \"running = [r for r in rows if budget.counts_as_running(r[\\\"status\\\"])] if listed else None\\n\" -> \"running = [r for r in rows if r[\\\"status\\\"] != \\\"EXITED\\\"] if listed else None\\n\". M (probe, six statuses): the kit prints ERROR, an unknown status, no status and PROVISIONING; under the mutant the deleted pod too.",
+   "fix": "Add test_vt3_b14_accounts_running_list_is_the_budgets_rule_for_every_status, or the TERMINATED, ERROR and unknown-status pods to the account test at :1369; add the mutant."
+  },
+  {
+   "id": "VT-9",
+   "severity": "nit",
+   "where": "runkit/stage1-78b/budget.py:71 (no test)",
+   "what": "kit_folders() is this kit's own folder AND the folders that match KITS_GLOB. Both tests that call it run in a folder named family-probe-s78-..., which the glob finds anyway. Run from a folder that matches no pattern (runkit/stage1-78b itself), a kit_folders() without HERE would skip this kit's own caps and intents. Working copies have matching names, so no effect in a planned run.",
+   "evidence": "M: VT3-m-b15 survived 372 and 848. Mutant text: find \"    folders = {HERE.resolve()}\\n\" -> \"    folders = set()\\n\". M (probe, budget.py loaded from a folder runkit/stage1-78b beside stage1-olmo): the kit reads both folders' caps and its own intent; under the mutant stage1-olmo only.",
+   "fix": "Add test_vt3_b15_a_kit_folder_whose_name_matches_no_pattern_still_reads_its_own_hosts and the mutant."
+  },
+  {
+   "id": "VT-10",
+   "severity": "nit",
+   "where": "runkit/stage1-78b/budget.py:155; runkit/stage1-78b/tests/test_gated_78b.py:2026",
+   "what": "'A counted pod listed AFTER a stopped pod is counted' is held by one assertion of 372 tests, and that line is about another rule: BW-1's intent test appends a PROVISIONING pod behind an EXITED one. In every other budget test the stopped pods come last. The account holds one EXITED pod today, so this is the live case.",
+   "evidence": "M: my mutant VT3-m-b01 (find \"        if not counts_as_running(p.get(\\\"desiredStatus\\\")):\\n            continue\\n\" -> \"...\\n            break\\n\") is killed; without -x exactly 1 test fails (test_gated_78b.py:2026), 371 pass (VS3/teeth/summary-b01.json).",
+   "fix": "In test_r91_the_budget_counts_every_pod_whose_status_is_not_exited_or_terminated (:1288-1290) list the EXITED pod first and put a TERMINATED pod between the two counted pods (the expected rows do not change). Add the mutant to the gated spec."
+  },
+  {
+   "id": "VT-11",
+   "severity": "nit",
+   "where": "runkit/stage1-78b/tests/mutation_spec_gated_78b.json (killed_by of 5 entries); runkit/stage1-78b/tests/test_gated_78b.py:765, :1866",
+   "what": "Five kills are recorded under a parametrized case that has nothing to do with the rule. The three R91F3-m-rw5-* mutants: killed_by is the case [olmo2-7b-1.79-True] (an ALLOWED price); the killer is the one-line check at :765, which runs in each of the 30 cases. R91F3-m-rx1-cap-override-ignored and R91F3-m-rx3-cap-above-...: killed_by is ...cap_has_passed...[at this very second]; the RX-3 block (:1866-1880) sits inside a test with 4 cases on a PASSED cap and runs 4 times. The failing assertions themselves are the right ones.",
+   "evidence": "M (one run per mutant without -x, VS3/item3/digest.txt): rw5 mutants fail :765 in 30 cases, plus :2295 and :2311 ('DID NOT RAISE', 5/3/2 cases); rx1-cap-override-ignored fails :1876 (20.0 != 40.0) in 4 cases and :2109; rx3 fails :1870 (15.0 != 15.5) in 4 cases and :2115. M: my mutant a02 (the guard at the create skips a price of 0 or below) is killed by the create case [olmo2-7b-0-False].",
+   "fix": "Cheap, or leave it and say so in the spec's note. Take :765 out of the parametrized body (the test at :2285-2298 holds the same values already) and move :1866-1880 into its own test; then set the five killed_by fields again from a run."
+  },
+  {
+   "id": "VT-12",
+   "severity": "nit",
+   "where": "runkit/stage1-78b/tests/test_gated_78b.py:2240",
+   "what": "R91F3-m-rx6-a-200-reply-that-is-not-json-is-a-traceback is killed because host.api(...) raises JSONDecodeError (or UnicodeDecodeError) THROUGH the test body, not because an assertion fails. It is a FAILED test with no ERROR line, so the runner's rule counts it, and a traceback is what the mutant is. But RV-8's and RW-3's tests take care that a test fails on an assert (_or_raised, :1699); RX-6's test calls host.api, host.stop and host.list_pods bare, and _or_raised catches http.client.HTTPException only.",
+   "evidence": "M: VS3/item3/R91F3-m-rx6-a-200-reply-that-is-not-json-is-a-traceback.txt: 4 failed cases, each 'E   json.decoder.JSONDecodeError' or UnicodeDecodeError raised at :2240; exit 1, 0 ERROR lines.",
+   "fix": "In RX-6's test call through a helper that returns {\"raised\": type(exc).__name__} for a ValueError, so the first failure is 'assert reply == (0, {\"error\": error})'."
+  }
+ ],
+ "checks": "Own mutants: 36 written (26 + 5 gated form, 5 rules form; none equal to any of the 972 mutants of the four kit specs): 22 killed, 14 survived, 0 invalid, 0 timeouts; all 14 survivors also survived the kit's whole tests folder (14 shards, each baseline exit 0 with 848 passed; gated baselines 5 x exit 0 with 372 passed; rules baseline exit 0 with 72 passed); 3 of the 14 are the same mutation as VH1, VH2 (VM-4) and VB02 (VR-9), already ruled in R-93, so no new id. Probe: 27 cases pass on the kit's code and each of the 11 other survivors fails its own test (no equivalent mutant). Item 3: 16 kit mutants (15 R91F3-m-*, 1 R92-m-*) each run once without -x: 16 exit 1 with FAILED lines and 0 ERROR lines, each changes what its describes says, each first failure equals the spec's killed_by. Price probe: rules_78b.price_allowed and host.price_allowed agree on 21 of 23 values (10**400 and -10**400 raise OverflowError: VM-1/VR-10). WS unchanged at the end (HEAD 5469c6a, 13 changed files and 1 new, one hash over both kit folders equal to my copy). Not run: the 22 killed mutants against the whole folder; the kit's other mutants; nothing against the live API.",
+ "report_path": "/private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-verify3-tests.md"
+}

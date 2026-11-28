@@ -1,0 +1,22 @@
+--- /private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-fix5-scratch/before/rules_78b.py	2026-11-28 17:05:23
++++ /private/tmp/claude-501/-Users-spiderishi-Coding-attribution--claude-worktrees-goofy-jennings-12ae35/2e006469-731b-4a21-8c98-93331af24388/scratchpad/b78/reports/rp-verify5-scratch/C/runkit/stage1-78b/rules_78b.py	2026-11-28 18:57:25
+@@ -966,9 +966,16 @@
+ def launch_allowed(free_after_commitments_usd: float, cap_h: float, price: float = PLANNING_PRICE_USD) -> bool:
+     """The guard (KCR §4, test 10 with KD4's zero hold): free balance after every running commitment, minus the new
+     pod at its cap x the planning price, must leave the reserve plus the hold. Decided in cents. A balance, cap or
+-    price that is not a finite number raises Refused (A-V4), never a decimal or type error."""
+-    free = Decimal(repr(cents(finite(free_after_commitments_usd))))
+-    need = Decimal(repr(cents(finite(cap_h) * finite(price))))
++    price that is not a finite number raises Refused (A-V4), never a decimal or type error. R-94 (VX-8): a finite
++    number too large for the cent arithmetic raises Refused too (a balance, or a cap x price, of 1e26 or more, or a
++    cap x price that is infinite as a float): Decimal's quantize raises InvalidOperation for it, which is caught
++    here. cents() is unchanged."""
++    from decimal import InvalidOperation     # R-94: imported here, so that the ruling changes this function only
++    try:
++        free = Decimal(repr(cents(finite(free_after_commitments_usd))))
++        need = Decimal(repr(cents(finite(cap_h) * finite(price))))
++    except InvalidOperation:                 # R-94 (VX-8): a finite number too large for the guard's cents
++        raise Refused("a balance, cap or price is too large for the guard's cent arithmetic") from None
+     floor = Decimal(repr(cents(RESERVE_USD + GATE_B_HOLD_USD)))
+     return free - need >= floor
+ 

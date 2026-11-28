@@ -358,6 +358,11 @@ ADAPTED_BY_K3 = {"launch.py", "host.py", "orchestrate.py", "setup/download_model
 # and the named exceptions, item 10; GXB O7); COPY-MANIFEST.json is not K2's file, so they are listed here.
 ADAPTED_BY_R2_K2 = {"judge_units_stage1.py", "seal.py"}
 
+# R-91 (the lead's ruling, 27 Nov 2026): RunPod REST v1's host name no longer resolves, so account.py and budget.py read
+# the pods over REST v2 (through host.py) and are no longer the stage-1 kit's bytes; budget.py's KITS_GLOB and LOCK_NAME
+# lines still are (below; tests/test_gated_78b.py). COPY-MANIFEST.json is not R-91's file, so they are listed here.
+ADAPTED_BY_R91 = {"account.py", "budget.py"}
+
 
 def test_the_kit_compiles_holds_no_secret_and_keeps_the_copied_files_byte_for_byte(tmp_path):
     manifest = json.loads((KIT / "COPY-MANIFEST.json").read_text())
@@ -367,6 +372,7 @@ def test_the_kit_compiles_holds_no_secret_and_keeps_the_copied_files_byte_for_by
     assert not (ADAPTED & ADAPTED_BY_K2) and not (ADAPTED_BY_K2 & ADAPTED_BY_K3) and not (ADAPTED & ADAPTED_BY_K3)
     adapted = ADAPTED | ADAPTED_BY_K2 | ADAPTED_BY_K3
     adapted |= ADAPTED_BY_R2_K2
+    adapted |= ADAPTED_BY_R91
     listed = {e["path"]: e["sha256"] for e in manifest["files"]}
     assert len(listed) == 36 and "budget.py" in listed and "setup/job_runner_stage1.py" in listed
     for rel, digest in listed.items():
@@ -375,7 +381,8 @@ def test_the_kit_compiles_holds_no_secret_and_keeps_the_copied_files_byte_for_by
             assert sha(KIT / rel) == digest, f"{rel} differs from the stage-1 kit's bytes"
             if (STAGE1 / rel).is_file():
                 assert (KIT / rel).read_bytes() == (STAGE1 / rel).read_bytes(), rel
-    assert sha(KIT / "budget.py") == listed["budget.py"]                   # KITS_GLOB unchanged (C7; KD7)
+    for line in ('\nKITS_GLOB = ("family-probe-*", "gate-b-olmo*", "stage1-olmo*")', '\nLOCK_NAME = "family-probe-budget.lock"\n'):
+        assert line in (KIT / "budget.py").read_text() and line in (STAGE1 / "budget.py").read_text()   # unchanged (C7; KD7)
     names = sorted(p.name for p in KIT.glob("*.py"))
     assert names == ["account.py", "backup_records_stage1.py", "budget.py", "compare_c1.py", "derive_78b_basis.py",
                      "finisher.py", "gateb_mac.py", "host.py", "judge_units_stage1.py", "launch.py", "orchestrate.py",

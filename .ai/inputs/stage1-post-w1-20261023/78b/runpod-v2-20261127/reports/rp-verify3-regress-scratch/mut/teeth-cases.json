@@ -1,0 +1,121 @@
+[
+ {
+  "id": "VT02-kits-glob-gains-a-pattern",
+  "file": "budget.py",
+  "describes": "budget.py's KITS_GLOB line differs from the stage-1 kit's",
+  "find": "KITS_GLOB = (\"family-probe-*\", \"gate-b-olmo*\", \"stage1-olmo*\")",
+  "replace": "KITS_GLOB = (\"family-probe-*\", \"gate-b-olmo*\", \"stage1-olmo*\", \"x*\")",
+  "nodes": [
+   "tests/test_stage1_runkit.py::test_the_kit_compiles_holds_no_secret_and_keeps_the_copied_files_byte_for_byte",
+   "tests/test_rules_78b.py::test_11_cross_kit_counting"
+  ]
+ },
+ {
+  "id": "VT03-lock-name-differs",
+  "file": "budget.py",
+  "describes": "budget.py's LOCK_NAME differs from the stage-1 kit's",
+  "find": "LOCK_NAME = \"family-probe-budget.lock\"\n",
+  "replace": "LOCK_NAME = \"family-probe-budget-78b.lock\"\n",
+  "nodes": [
+   "tests/test_stage1_runkit.py::test_the_kit_compiles_holds_no_secret_and_keeps_the_copied_files_byte_for_byte",
+   "tests/test_rules_78b.py::test_11_cross_kit_counting"
+  ]
+ },
+ {
+  "id": "VT01-a-copied-file-differs",
+  "file": "compare_c1.py",
+  "describes": "a copied file that no stage adapted differs from the stage-1 kit's bytes (one comment line added)",
+  "find": "    sys.exit(main())\n",
+  "replace": "    sys.exit(main())\n# verifier 3: one line added\n",
+  "nodes": [
+   "tests/test_stage1_runkit.py::test_the_kit_compiles_holds_no_secret_and_keeps_the_copied_files_byte_for_byte",
+   "tests/test_rules_78b.py::test_11_cross_kit_counting"
+  ]
+ },
+ {
+  "id": "VT04-secret-scan-differs",
+  "file": "secret_scan.py",
+  "describes": "secret_scan.py (a byte-identical copy) differs from the stage-1 kit's bytes",
+  "find": "    return {\"model_text_pattern_hits\": model, \"secret_hits\": other}\n",
+  "replace": "    return {\"model_text_pattern_hits\": model, \"secret_hits\": other}\n# verifier 3: one line added\n",
+  "nodes": [
+   "tests/test_stage1_runkit.py::test_the_kit_compiles_holds_no_secret_and_keeps_the_copied_files_byte_for_byte",
+   "tests/test_rules_78b.py::test_11_cross_kit_counting"
+  ]
+ },
+ {
+  "id": "R91F3-m-rx1-cap-override-ignored",
+  "part": "R-91 fix round 3, R-92 (budget.py: RX-1, the later of the cap and its override, over every kit; RX-2, the intents of every kit; RX-3, a cap above the fallback)",
+  "describes": "RX-1 (Z01): a pod's cap-override.json (an extended cap) is ignored: the pod counts until its first cap only",
+  "file": "budget.py",
+  "find": "            if override.exists():\n",
+  "replace": "            if False and override.exists():\n",
+  "killed_by": "tests/test_gated_78b.py::test_r91_f2_a_counted_pod_whose_recorded_cap_has_passed_counts_for_the_fallback_fifteen_hours[at this very second]",
+  "nodes": [
+   "tests/test_rules_78b.py::test_11_cross_kit_counting"
+  ]
+ },
+ {
+  "id": "R91F3-m-rx1-earlier-override-replaces-the-cap",
+  "part": "R-91 fix round 3, R-92 (budget.py: RX-1, the later of the cap and its override, over every kit; RX-2, the intents of every kit; RX-3, a cap above the fallback)",
+  "describes": "RX-1 (Z02): an override EARLIER than the recorded cap replaces it (the rule is the later of the two)",
+  "file": "budget.py",
+  "find": "                if later and dt.datetime.fromisoformat(later.replace(\"Z\", \"+00:00\")) > dt.datetime.fromisoformat(cap):\n",
+  "replace": "                if later and dt.datetime.fromisoformat(later.replace(\"Z\", \"+00:00\")) != dt.datetime.fromisoformat(cap):\n",
+  "killed_by": "tests/test_gated_78b.py::test_r91_f3_a_pods_cap_is_the_later_of_its_record_and_its_override_over_every_kit_beside_this_one",
+  "nodes": [
+   "tests/test_rules_78b.py::test_11_cross_kit_counting"
+  ]
+ },
+ {
+  "id": "R91F3-m-rx1-caps-of-this-kit-only",
+  "part": "R-91 fix round 3, R-92 (budget.py: RX-1, the later of the cap and its override, over every kit; RX-2, the intents of every kit; RX-3, a cap above the fallback)",
+  "describes": "RX-1 (Z03): the recorded caps are read from this kit's hosts folder only, not from every kit beside it",
+  "file": "budget.py",
+  "find": "    for kit in kit_folders():\n        for p in (kit / \"hosts\").glob(\"*/pod.json\"):\n",
+  "replace": "    for kit in [HERE.resolve()]:\n        for p in (kit / \"hosts\").glob(\"*/pod.json\"):\n",
+  "killed_by": "tests/test_gated_78b.py::test_r91_f3_a_pods_cap_is_the_later_of_its_record_and_its_override_over_every_kit_beside_this_one",
+  "nodes": [
+   "tests/test_rules_78b.py::test_11_cross_kit_counting"
+  ]
+ },
+ {
+  "id": "R91F3-m-rx2-intents-of-this-kit-only",
+  "part": "R-91 fix round 3, R-92 (budget.py: RX-1, the later of the cap and its override, over every kit; RX-2, the intents of every kit; RX-3, a cap above the fallback)",
+  "describes": "RX-2 (Z04): create intents are counted from this kit's hosts folder only, not from every kit beside it",
+  "file": "budget.py",
+  "find": "    for kit in kit_folders():\n        for intent in (kit / \"hosts\").glob(\"*/create-intent.json\"):\n",
+  "replace": "    for kit in [HERE.resolve()]:\n        for intent in (kit / \"hosts\").glob(\"*/create-intent.json\"):\n",
+  "killed_by": "tests/test_gated_78b.py::test_r91_f2_a_create_intent_without_a_pod_record_is_in_the_committed_spend_until_its_cap",
+  "nodes": [
+   "tests/test_rules_78b.py::test_11_cross_kit_counting"
+  ]
+ },
+ {
+  "id": "T11-kit-folders-this-kit-only",
+  "file": "budget.py",
+  "find": "    folders.update(p.resolve() for pattern in KITS_GLOB for p in HERE.parent.glob(pattern) if p.is_dir())\n",
+  "replace": "    pass\n",
+  "nodes": [
+   "tests/test_rules_78b.py::test_11_cross_kit_counting"
+  ]
+ },
+ {
+  "id": "PP-account-spawns-at-import",
+  "file": "account.py",
+  "find": "import datetime as dt, json, os, pathlib, sys, urllib.error, urllib.request\n",
+  "replace": "import datetime as dt, json, os, pathlib, sys, urllib.error, urllib.request\nimport subprocess; subprocess.run(['true'])\n",
+  "nodes": [
+   "tests/test_pp10_guard.py::test_the_kits_modules_spawn_nothing_at_import"
+  ]
+ },
+ {
+  "id": "PP-account-no-api-call-at-import",
+  "file": "account.py",
+  "find": "s2, pods = host.pods_listing()\n",
+  "replace": "s2, pods = 200, []\n",
+  "nodes": [
+   "tests/test_pp10_guard.py::test_the_kits_modules_spawn_nothing_at_import"
+  ]
+ }
+]

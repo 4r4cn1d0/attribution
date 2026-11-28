@@ -1,0 +1,4403 @@
+{
+ "kind": "stage1-78b mutation run",
+ "utc_start": "2026-11-28T09:55:05+00:00",
+ "source": "/Users/spiderishi/Coding/attribution",
+ "python": "3.11.15 (main, May 10 2026, 19:23:07) [Clang 22.1.3 ]",
+ "spec_sha256": "f29aaf788846e7b681bcd642f65101a5f55740cefec868514b4f7350ef4f16e3",
+ "tree": {
+  "COPY-MANIFEST.json": "66896ff5649bb13891d9aff075aaafa8301f1e421ad3a6e3aaac4326934338fc",
+  "README.md": "f109a24e083c0fb767251b7d1eafe0549957492e24e05841324d90fab7b1b6ea",
+  "RULES-78B.md": "4ea2764f38953c8336f45f17680b7319e74dcd103dfb3925757d8fa8912ae129",
+  "account.py": "9d03a3d12343c4b69b158912a05c61340fcda14351f2f99cdc85830e94710eee",
+  "backup_records_stage1.py": "a2b66eb8ccbb6191ee423803ad2f65c8f6b9eab187ca562515c9923b0f361bff",
+  "budget.py": "5b8a9a97a377251d6a4511635a55c71e3a7bb689e54f241089cddf4b7cdb0cb5",
+  "compare_c1.py": "6c77a85f4c106fee7b75644bdba3d499cea3fcc33d30f8ff81f8b52f41ef0171",
+  "derive_78b_basis.py": "594f95cf741cb80877750213e124f8af7c77c9a34bf83798eb9f370ab8fb5192",
+  "finisher.py": "e802d64e93698a19b216c7211cb860238a15b1a74adc595ca51fd2bd1651b5a9",
+  "gateb_mac.py": "d8dd2ff49c1e4739e7746d5140aa432cc19cf4c044e6150c2dceef4869864dd7",
+  "host.py": "29bf1fe899e5bc75e3909447b4ea21e4610e400d1def941798b287fe4dc249eb",
+  "judge_pod_stage1/bundle.py": "0dd9ff8bbdeba186ac61b55d20a2dc192df497c289453b83ff5d705e2e13975a",
+  "judge_units_stage1.py": "2dfde36343102987db7d94c4edf11cadf54fe14201a42c5965af3903a017ff1d",
+  "launch.py": "02aa8a6001eac4ca7a193c37b5ef99abd5b80e38e433da80e76195cf156c1fd1",
+  "measured-basis-78b.json": "fc92a568b0556f7718a1c27e488e62072df758942deef0ad7dee6d9d80cddc40",
+  "orchestrate.py": "52402f80a6d1eadcc221e170c6e7e7e66acd88ad33e327a84c77bbf0a3feaf0d",
+  "pack_setup.py": "208d8d454f2c37b062d75279bdb932c41f63a8937f99b88a236e6d4545ae20a3",
+  "plan_tool.py": "e905403fa44c254ad56a0958a4a4377697c2b310dcc07f1812bdc183e53f7bd5",
+  "probes.py": "daf554729519ee715a34ebd252945ec1ef7f88b903e655933cd39489f368395c",
+  "rules_78b.py": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+  "seal.py": "0aa83e2293c29caffba36044a67210d7680f27262bf7279a0872b307e318a0a4",
+  "secret_scan.py": "75baad4c9127449a0de311ea0773d4306ec6b47ad6247018be59259785326d3b",
+  "setup/bootstrap_hr.sh": "563a128a1573dd97d10f27cdfa0cfa23a03e5409c3c876ab6f16a7115241140f",
+  "setup/constraints.txt": "cdd9f13062d613b0557503c3d332a870f570c7a09e532e8ab8e934ab4867d32b",
+  "setup/download_models_stage1.py": "78d2f22793bf059541bd2ed8ef3d291fe2fc92d41ff96779e9c3837a6c22ec2f",
+  "setup/extend_cap.py": "8af2f6ccebbac591499075827afef714ff1b635b6f6a691e5f669517458179d6",
+  "setup/job_runner_stage1.py": "a40e0b64c12c3ea0ac665e0da9fde6f700117236196d06244ce4be3c4359e046",
+  "setup/preflight_stage1.py": "a08e525f2a99a55b8cd017e4c60720ed9193af853feb78a951045f4dcf468d03",
+  "setup/setup_and_fetch_stage1.sh": "8bacb9337794cbd45ad0a29ba9451dcd40e4be767af501956b3138244e4a8cd5",
+  "stage1_rules.py": "bae2c3cebef11330b52b4e595823b721fb98d7506ff346b9cc9819660334d0f5",
+  "states_tool.py": "2fa9936c31aee39bb2fa74c81ef6b66a255a9df25c5a303e260e031d44c8204f",
+  "status.py": "71908e353cfad12c1f30c6095b27b82b76d1cb8facb3fe2e5e7e94a0c30edb1a",
+  "tests/conftest.py": "a1706a29e099097698063b219ea65712742c364f68c2f50dea303aac9750aaf6",
+  "tests/fixtures/anchor_stop__olmo2-7b__safe_anchors_below_64.json": "96005b312d94a67b29d9969eb33f9815ef97b145930f8b46525a15ddea68ab3f",
+  "tests/fixtures/runpod_v2_pods_openapi_extract.json": "68f6a67e0295917048dd126379721a96c35533fe5b2b240461c0d00fb49b3462",
+  "tests/mutants_b15.json": "4afe48cd3d56fa966adf744546072aba5cbed247da2c2b0e7b45323fef0ddc1b",
+  "tests/mutation_spec_gated_78b.json": "c59da91ad322c0961721545e8abb17551e8d2f975b1a04c9de514519b1c0d3cd",
+  "tests/mutation_spec_rules_78b.json": "f29aaf788846e7b681bcd642f65101a5f55740cefec868514b4f7350ef4f16e3",
+  "tests/mutation_spec_runner_78b.json": "39fed121ae670d9e72ac33c6ff3bc375d00932c956dbb99d5391877a6b866c19",
+  "tests/mutation_spec_scorer_78b.json": "fe9c6f5c438055ae25f3ff39c0b5f2cff46615a2ff01651ce3794a680460aa8e",
+  "tests/run_mutants_78b.py": "0d742104d11a121c9145fd17cd806ff6c9280e2ce8cc3e02c00ad6113fb11bfc",
+  "tests/run_mutants_gated_78b.py": "9046941fb229d59f0430cdc9b52aa1d6fd8b516a5eb0f84a4ec6dddbe9d4c23c",
+  "tests/run_mutants_runner_78b.py": "cded1f320861c2010ffa4b577663e523cbe58e7ec0412afa56c9890e4ddfd074",
+  "tests/run_mutants_scorer_78b.py": "3bc16a31bdab816f7dd96a4c148aa3f1fd7bb43decd02cbdf3753faf4349c256",
+  "tests/test_block_tables_78b.py": "bcaf3429875972fe3481b011ee423f5a2091194153d4adc78c72fa47fc111f85",
+  "tests/test_fix_k_core.py": "c3b7806087ca1a2a851c27ff6e7fd47cd4668e1dc980c09b5fa2feff3b5cf128",
+  "tests/test_g1_yoext.py": "60146d2dc7808b4ff910773ef89c4aa5c961d536fba045355abbe2782170757a",
+  "tests/test_gated_78b.py": "c40da0cb8b50a23bcf1b5af04f641f1f55a7ac95e56de3872e9dc8238e3837fe",
+  "tests/test_kit_78b_runner.py": "f41f99970a68942157828a41c5a3304d33e09b6da164b07487ecf697cb8777eb",
+  "tests/test_kit_78b_shell.py": "b5bd76f3643bebf2fc33ce52fd9fbfca2e331d51181f2f5b6d4f955e4818beaf",
+  "tests/test_planning_ab_78b.py": "279b74886d04051bb6829c5908bfba21fede4338f6f3253ba46566c0308bc592",
+  "tests/test_pp10_guard.py": "9b9fab83d94426d681e91907ac73af6ded339653a15091fd6c241e49b126dc60",
+  "tests/test_pp10_process_wide.py": "e799c076cde19fb543aee01aefd2da4a4ce3d042d11e526c8e299d10d330e3b7",
+  "tests/test_round30a.py": "e07dc722aff745208f746e4da03d26a24e81e92d7e6bdf2cc39fdcfc7710daf4",
+  "tests/test_round31.py": "fda68279bb3bedafcd044a51af0dc7ef3fa806d93de5e3dc22589bce1d5468a0",
+  "tests/test_round33.py": "43a92b520774f56c62dae823a74c812505ccb8bccad8f84aef4a762d0478c54e",
+  "tests/test_round34.py": "e445dfe21d58ec9aaaf3a36a8464218aba109dce81d7139c85f97e85d09ec902",
+  "tests/test_round35.py": "b221ea955a27dbf64d9bb3c4e2ad50835ce918c9493a36f8f171eef931490698",
+  "tests/test_rules_78b.py": "c8bdafb86d962c0415634a1a31729ba6872d059a899b9d2818d0d18fa3ef3622",
+  "tests/test_runner_ab_78b.py": "49e229ca11667ed50dfe13c3fa544465de7c63b0214f6189241eb48ed48f2652",
+  "tests/test_scorer_block_78b.py": "5f3b66f227861a5e92bd1f29b4be3060204f1a58b29374a62278a1640f023415",
+  "tests/test_stage1_judge_route.py": "ed2989c72bfdc90e0cf5cad7d86201e0d7283db2bd7020d5ecdda75d6f306ec6",
+  "tests/test_stage1_runkit.py": "3b2f5d6c0ec8215ad031e52cd370eaf6184128b4536832cdfcbb9aa2c9ae1926",
+  "tests/test_stage1_runner.py": "38e170bc19ce8e869e5cc448da2fb0d46828356c740cdf5acd20bae450f72b81"
+ },
+ "results": [
+  {
+   "id": "T2-m-margin-1.0",
+   "describes": "margin 1.15 -> 1.0 on the measured job",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "dc14a78c9e23f9dfae435a0d23b7bc74ca46fdc146ae3d552856b4aa4f423a2a",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_01_golden_numbers_equal_kcr_4_and_7"
+    ],
+    "errors": 0,
+    "tail": "1 failed in 0.89s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "T2-m-33-batches",
+   "describes": "34 batches -> 33",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "78cfa83744efa28921b1ce5c212e947bd9c6517821004ce8fc36dcec30889944",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_01_golden_numbers_equal_kcr_4_and_7"
+    ],
+    "errors": 0,
+    "tail": "1 failed in 0.86s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "T2-m-first-batch-dropped",
+   "describes": "the first-batch term dropped",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "46c58aacd7773bf526b4c287a752d97a88d7d7ddd96b4e331927c8082b422e45",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_01_golden_numbers_equal_kcr_4_and_7"
+    ],
+    "errors": 0,
+    "tail": "1 failed in 0.86s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "T2-m-score-3x-nongen",
+   "describes": "SCORE_ALLCAP -> 3 x NONGEN (987 s)",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "61c63b38d2a46c925bd3fae99d0ba5670ed5a604a3844849c6c7f23c8366aa6d",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_01_golden_numbers_equal_kcr_4_and_7"
+    ],
+    "errors": 0,
+    "tail": "1 failed in 0.85s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "T2-m-outside-ledger-end",
+   "describes": "OUTSIDE_MAX -> outer - ledger end (the first draft's 41.6 s)",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "a5804c79b9e22ca7681ffec91dbe3585a9ade366c2ee2e87ff410dcd0defde45",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_01_golden_numbers_equal_kcr_4_and_7"
+    ],
+    "errors": 0,
+    "tail": "1 failed in 0.90s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "T2-m-s-no-floor",
+   "describes": "max(1, s) -> s in the speed factor",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "48783536f6f11ef4eb58a81a64d22e5f8283eb5827e815b3aa339555e707cd4c",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_04_speed_factor"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 5 passed in 1.22s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "T2-m-req-no-floor",
+   "describes": "max(1, s) -> s in the requirement",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "f9674002088d0d652a065ee7e2fdf1261b2b784c218c25a3acd70a2468944b9b",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_04_speed_factor"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 5 passed in 1.08s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "T2-m-s-pod-only",
+   "describes": "max(s_pod, s_obs) -> s_pod",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "40a8d712641c0e3a6ecaab87cefa94581ac0fb19d092ed056081638498ecfb7b",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_05_in_pod_speed_check"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 6 passed in 0.91s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "T2-m-start-margin-removed",
+   "describes": "START_MARGIN removed from the requirement",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "d86bd571fe6c02b113521b62d28f8f3afb58b91f8eec0de4edef1e9c3e776e17",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_01_golden_numbers_equal_kcr_4_and_7"
+    ],
+    "errors": 0,
+    "tail": "1 failed in 0.96s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "T2-m-overhead-42",
+   "describes": "pod overhead 48 -> 42 min",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "31724cf51038537607ba42055f15fb12bf3265e8d05f80da98eb0598e77dc5af",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_01_golden_numbers_equal_kcr_4_and_7"
+    ],
+    "errors": 0,
+    "tail": "1 failed in 1.01s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "T2-m-round-down",
+   "describes": "the cap rounded down",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "9ce35d26807159f8bdf9f0db1ad207e3335a636f5d6d7292addb38ae927c2e34",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_01_golden_numbers_equal_kcr_4_and_7"
+    ],
+    "errors": 0,
+    "tail": "1 failed in 0.91s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "T2-m-floor-min",
+   "describes": "the sanity floor with min in place of max",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "284487d77cc1e3664d95156f6d38e806bbaa50de7ef9d7fdcb4f5928947623ce",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_06_sanity_floor"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 10 passed in 1.04s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "T2-m-j-le-k",
+   "describes": "the cap sums the measured uppers over j <= k",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "53793081c4c5652427fe1ea0d8aa0eef148b050b65ee23a486217aa952e711c1",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_01_golden_numbers_equal_kcr_4_and_7"
+    ],
+    "errors": 0,
+    "tail": "1 failed in 0.91s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "T2-m-hold-floor",
+   "describes": "the guard's floor drops the reserve",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "b4c43b80febc791624a871b4d8edcb7b922c0a197fcb5ac37dbf4988ad2c05e1",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_10_zero_hold_guard"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 18 passed in 1.02s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "T2-m-guard-no-hold",
+   "describes": "guard_usd without the hold term",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "5cce64a0691911e3ca1ff0dd5630978c1987449ae0f51f5c700e2fa4b4242c58",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_10_zero_hold_guard"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 18 passed in 0.99s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "T2-m-reserve-0",
+   "describes": "RESERVE 6 -> 0",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "b5b48986dd8275fee82aca38ab9d0d3ea86aa0f255e797d6f74ea9cdf7140f8e",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_01_golden_numbers_equal_kcr_4_and_7"
+    ],
+    "errors": 0,
+    "tail": "1 failed in 0.87s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "T2-m-planning-price",
+   "describes": "PLANNING_PRICE 1.85 -> 1.79",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "4aca526f09f3afaf5dd5f2bb3ba2c352fcf6c136e8c215b43440f0a83c8f2731",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_01_golden_numbers_equal_kcr_4_and_7"
+    ],
+    "errors": 0,
+    "tail": "1 failed in 0.83s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "T2-m-contingency",
+   "describes": "CONTINGENCY 1.25 -> 1.0",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "518a685a531629a847866a0bb9cf05a7ef4519b8099bc206cf93047fd80e948b",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_01_golden_numbers_equal_kcr_4_and_7"
+    ],
+    "errors": 0,
+    "tail": "1 failed in 0.86s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "T2-m-s-obs-first-included",
+   "describes": "s_obs counts the first greedy batch",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "0037b5b0d0898994fe165296f9d4be767a879786c5045f3d5ccf816ab6aec1c3",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_05_in_pod_speed_check"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 6 passed in 0.93s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "T2-m-s-obs-refusal",
+   "describes": "s_obs refusal 1.15 -> 1.5",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "cf7f6390aab751fe561d19b155c5cd2d3f24299f2ee627bd4fb035ea87b20c4a",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_05_in_pod_speed_check"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 6 passed in 1.00s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "T2-m-speed-refusal",
+   "describes": "s_pod refusal 1.15 -> 1.5",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "4c3ba364ea6e401174509cac64b618ef013a8d6a83d97106b75f6c9d4d3d2a7f",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_04_speed_factor"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 5 passed in 0.95s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "T2-m-free-space-strict",
+   "describes": "the free-space check refuses at the threshold",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "c99727d240c94789594252fb3ffad51cc1900a8cf9368f8266951f4443bc9260",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_12_job_runner_dry_run"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 21 passed in 1.12s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "T2-m-max-arms-5",
+   "describes": "MAX_ARMS_PER_POD_78B 4 -> 5",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "82039719ed7df0c5af769d4973b6b2dfd708ef659e859dc7d2e7c9f27952252a",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_09_cap_structure_and_copied_helpers"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 17 passed in 0.99s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "T2-m-recipe-allow-other-lr",
+   "describes": "the other-LR recipe joins the allow-list",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "867fd9b3b6073f2d1fad15ece40cd6ef6957155c73a16435ac6571afcf89cd18",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_07_keys"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 11 passed in 1.00s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "T2-m-evalonly-trains",
+   "describes": "evalonly keeps the training term",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "48aac97e5d191157fec63e56e08151381653229ae0c361286dc3e94d0a03cb28",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_08_kinds"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 14 passed in 1.00s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "T2-m-pin-ignored",
+   "describes": "the basis pin is not checked",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "3850e4679179a749ea691224bcc37c98d42e3aa0dc0e10b7f6060f057b69c34f",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_02_basis_pin_and_constants"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 2 passed in 0.83s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "T2-m-e-kind-not-alone",
+   "describes": "an E kind may share its pod with one arm",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "865279c53ece9fcb186ea4be343ccbac0a5032483f46ec65724a9b5a41790746",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_08_kinds"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 14 passed in 0.99s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "T2-m-rep-pass-17",
+   "describes": "A1's cap 16.5 -> 17.0 h (PP8: the kind is a1_pass; same mutation)",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "143c216b4f090c83d9075b24fc54d8b879e48af0b284dbce06983f9c358fe6bf",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_08_kinds"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 14 passed in 1.11s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "T2-m-keys-engine-any",
+   "describes": "the engine key check dropped (K1: the clause is engine_allowed, A13; same mutation)",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "0a6537ed845435a686dd339bb825000b6c2a19e8960e011d7d5db58f6f1a328b",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_07_keys"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 11 passed in 1.13s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "T2-m-train-step-kcr",
+   "describes": "TRAIN_STEP_MAX at KCR's rounded 24.26 (not the basis maximum)",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "2acf4fddad5fed14ed1c965633fa6cc125dd09f27b12a63688db2e38e57872d2",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_01_golden_numbers_equal_kcr_4_and_7"
+    ],
+    "errors": 0,
+    "tail": "1 failed in 1.05s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "T2-m-derive-name-and-place-off",
+   "describes": "derive opens any file name in any place (the name and place gates off; A-V6 replaces the old allowlist-off mutant)",
+   "file": "derive_78b_basis.py",
+   "before_sha256": "594f95cf741cb80877750213e124f8af7c77c9a34bf83798eb9f370ab8fb5192",
+   "mutated_sha256": "33502dd158b3512f9bba8ee2788b85f304a8d57a99f9a34cb45847597aeb2d48",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_15_derivation_privacy"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 25 passed in 1.20s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "594f95cf741cb80877750213e124f8af7c77c9a34bf83798eb9f370ab8fb5192"
+  },
+  {
+   "id": "T2-m-derive-forbidden-off",
+   "describes": "derive ignores the forbidden path parts",
+   "file": "derive_78b_basis.py",
+   "before_sha256": "594f95cf741cb80877750213e124f8af7c77c9a34bf83798eb9f370ab8fb5192",
+   "mutated_sha256": "dbf04927b08a3296af3ed8beb8f600b35ac99ad095d91569b4206630023fa9a5",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_15_derivation_privacy"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 25 passed in 1.19s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "594f95cf741cb80877750213e124f8af7c77c9a34bf83798eb9f370ab8fb5192"
+  },
+  {
+   "id": "T2-m-derive-strings-off",
+   "describes": "the output string check allows text",
+   "file": "derive_78b_basis.py",
+   "before_sha256": "594f95cf741cb80877750213e124f8af7c77c9a34bf83798eb9f370ab8fb5192",
+   "mutated_sha256": "19d496b2b6525140763f50cc76c4c514ce865df76b9c602330820c2354b1d46f",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_15_derivation_privacy"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 25 passed in 1.26s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "594f95cf741cb80877750213e124f8af7c77c9a34bf83798eb9f370ab8fb5192"
+  },
+  {
+   "id": "T2-m-derive-first-in-batchmax",
+   "describes": "the first greedy batch enters BATCH_MAX",
+   "file": "derive_78b_basis.py",
+   "before_sha256": "594f95cf741cb80877750213e124f8af7c77c9a34bf83798eb9f370ab8fb5192",
+   "mutated_sha256": "9fc8ea4657bfead07b5929e275c72f26621537162f1680bf0e82777be1bf0e06",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_02b_basis_re_derives_byte_for_byte_from_the_measured_root"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 3 passed in 0.98s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "594f95cf741cb80877750213e124f8af7c77c9a34bf83798eb9f370ab8fb5192"
+  },
+  {
+   "id": "T2-m-derive-outside-ledger-end",
+   "describes": "derive's outside time = outer - ledger end (misses the time before and between stages)",
+   "file": "derive_78b_basis.py",
+   "before_sha256": "594f95cf741cb80877750213e124f8af7c77c9a34bf83798eb9f370ab8fb5192",
+   "mutated_sha256": "4c21901867c045b73fc16aca7f1f6f2d1a57c9f5becd3f794d30732549844972",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_02b_basis_re_derives_byte_for_byte_from_the_measured_root"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 3 passed in 1.01s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "594f95cf741cb80877750213e124f8af7c77c9a34bf83798eb9f370ab8fb5192"
+  },
+  {
+   "id": "T2-m-s-obs-missing-keys-pass",
+   "describes": "generate rows without capped/rows pass with defaults (the verifier's 5,000 s batch read as s_obs = 1)",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "b0d35750bf6fbe4f49c5b1c4e356c9c92817b24f41e5dbfba58d0fbf56ec7ad5",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_05c_s_obs_refuses_a_drifted_progress_format"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 7 passed in 0.98s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "T2-m-s-obs-no-32-row-check-off",
+   "describes": "a progress record with no 32-row batch at all is accepted",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "9a24df16b4ff142fd95a25285a71c006d3109ec10858cb47b33b8b6d07f02814",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_05c_s_obs_refuses_a_drifted_progress_format"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 7 passed in 0.97s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "T2-m-s-obs-rows-filter-off",
+   "describes": "s_obs reads every capped batch, not the 32-row ones only (KCR:113)",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "dad07f914e208b574a7d58118a61bbc74b925ce17e01aa19bdb5aa25e3d11d81",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_05d_s_obs_reads_32_row_capped_batches_only"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 8 passed in 1.27s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "T2-m-keys-manifest-any",
+   "describes": "any prepared manifest passes the key check",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "57fcb9820af94526969025aa317735e6b2c6ef688bb6607154cd57729668687b",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_07_keys"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 11 passed in 1.05s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "T2-m-keys-bank-any",
+   "describes": "any evaluation bank value passes the key check",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "0346d9751c694e9ec0d856291405849407aa8f91f82c0f0844f2a9663824386c",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_07_keys"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 11 passed in 1.01s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "T2-m-keys-bank-keys-any",
+   "describes": "a bank record with missing or extra keys passes the key check",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "a78ad1ae6a2df24fd3649e6395422277eff387da72e9df24aee4d2f9c823ecdc",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_07_keys"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 11 passed in 1.46s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "T2-m-launch-no-finite",
+   "describes": "launch_allowed takes the balance into the decimal arithmetic unchecked",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "4033d94682db00403a349cdbc98cada8ea91abd829d05584f7cf13f1bb98b85e",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_10b_guard_refuses_a_bad_balance_or_cap"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 19 passed in 1.53s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "T2-m-recipe-s-none-passes",
+   "describes": "a null RECIPE_S pin stands in as an all-zero config_sha256",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "c194f65faed8f9ab2a63a1c3a0287c09b0e5fc753e24e3ab0a34fe2d31d21d4d",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_07b_recipe_s78_pins_refuse_until_filled"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 12 passed in 1.23s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "T2-m-s78-kinds-empty",
+   "describes": "no kind needs recipe S_78",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "5e395ee4cbe0a605628c65c0732dca62b2ccb45e87f330568114f93387e40bb7",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_07b_recipe_s78_pins_refuse_until_filled"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 12 passed in 1.07s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "T2-m-keys-s78-any-recipe",
+   "describes": "an S_78 kind passes the key check under any recipe once the pin is filled",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "d7ac06798e27b95c97b28e304766fdadeef872502a25fc9519d55a3c407187fd",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_07b_recipe_s78_pins_refuse_until_filled"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 12 passed in 1.03s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "T2-m-preflight-untuned-fallback",
+   "describes": "untuned_projected_s falls back to a PREFLIGHT-DONE.json field when the verification block lacks it",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "f25e9dd29ac2c4281175878c246876f919852a2d24cc6b48953d632d8dbe6821",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_12b_job_decision_takes_the_verification_document"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 22 passed in 1.04s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "T2-m-verification-optional",
+   "describes": "a missing verification document is replaced by a default block",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "ea2485871b60e2d83d4cb63f3791ee209717d3b0b8b779f96721afae57f597bb",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_12b_job_decision_takes_the_verification_document"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 22 passed in 1.09s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "T2-m-preflight-one-preflight-off",
+   "describes": "the two documents need not describe one preflight (training_s unchecked)",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "785ec1f24b4c59612f326e2695e9104846d730d8afe8d2e2462a36adf3249b2f",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_12b_job_decision_takes_the_verification_document"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 22 passed in 1.21s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "T2-m-derive-place-off",
+   "describes": "an allowed name is read from any folder (tree/cuda-preflight-1/verification.json passes)",
+   "file": "derive_78b_basis.py",
+   "before_sha256": "594f95cf741cb80877750213e124f8af7c77c9a34bf83798eb9f370ab8fb5192",
+   "mutated_sha256": "5b86c32aef1e19a824fa9f4a0ce630b1160fb691bdb15cb43b51943f0096b458",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_15_derivation_privacy"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 25 passed in 1.44s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "594f95cf741cb80877750213e124f8af7c77c9a34bf83798eb9f370ab8fb5192"
+  },
+  {
+   "id": "T2-m-derive-create-wildcard",
+   "describes": "any create-*.json in hosts/<host>/ is read (create-secrets.json)",
+   "file": "derive_78b_basis.py",
+   "before_sha256": "594f95cf741cb80877750213e124f8af7c77c9a34bf83798eb9f370ab8fb5192",
+   "mutated_sha256": "cca432d1e1961c31775974c738a1d8b52bca588f66a070a3e04df816ad17eaad",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_15_derivation_privacy"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 25 passed in 1.71s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "594f95cf741cb80877750213e124f8af7c77c9a34bf83798eb9f370ab8fb5192"
+  },
+  {
+   "id": "T2-m-derive-allcapped-35",
+   "describes": "a unit's all-capped time counts 35 batches (test 3's assertion must bind)",
+   "file": "derive_78b_basis.py",
+   "before_sha256": "594f95cf741cb80877750213e124f8af7c77c9a34bf83798eb9f370ab8fb5192",
+   "mutated_sha256": "08f1c672b4307bd9b8950344c26fd187b1e72aef8b045ce4f81c61918bff1a79",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_03_every_measured_unit_is_below_upper_m_38"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 4 passed in 1.43s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "594f95cf741cb80877750213e124f8af7c77c9a34bf83798eb9f370ab8fb5192"
+  },
+  {
+   "id": "K1-m-bqi-pin-off",
+   "describes": "check_keys: the RECIPE_BQI clause dropped (B+Qi passes under main/G)",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "853249d29bf952e283a5ac4f53858942cfee3cca6016e8823cb7939d1a94ca36",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_07c_a13_pins_engine_y_bqi_and_the_sealed_sets"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 13 passed in 1.20s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1-m-pin-none-passes",
+   "describes": "pin_or_refuse: a null pin reads as a filled one",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "3e67d5ba9175377be6d2d447ca5b4b0f700f04f63a230a4dc0c10cfed078d2b2",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_07c_a13_pins_engine_y_bqi_and_the_sealed_sets"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 13 passed in 1.26s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1-m-n-points-unchecked",
+   "describes": "job_record: the n_points positivity check dropped",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "c979161fd90f4f4a6a5418f5a9ac41fc117804d6bc881c7396f574ae811610c4",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_08b_job_record_refuses_a_bad_n_points_for_every_kind"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 15 passed in 1.32s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1-m-s-obs-uncapped-counts",
+   "describes": "s_obs counts uncapped 32-row batches too (capped >= 0)",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "817fa1852ad06c0fa18bcead0c817191a29e362ebe02aab8d7296ee98d36620a",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_05d_s_obs_reads_32_row_capped_batches_only"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 8 passed in 1.32s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1-m-derive-unit-place-loose",
+   "describes": "in_place: the unit place checks round1 only (tree and retrieved parts dropped)",
+   "file": "derive_78b_basis.py",
+   "before_sha256": "594f95cf741cb80877750213e124f8af7c77c9a34bf83798eb9f370ab8fb5192",
+   "mutated_sha256": "ec3d296208a9c61158ee9f919056e852317488b1fadd056dfca7013fabcc7db3",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_15_derivation_privacy"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 25 passed in 1.41s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "594f95cf741cb80877750213e124f8af7c77c9a34bf83798eb9f370ab8fb5192"
+  },
+  {
+   "id": "K1-m-dry-run-no-cascade",
+   "describes": "pod_dry_run: a deferral no longer defers the later jobs",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "a223da5daf0dcfa94428f685b347399a0ef097fb14373ee5bcad9fe33332daa3",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_12_job_runner_dry_run"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 21 passed in 1.30s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1-m-decision-s-pod-only",
+   "describes": "job_decision: the returned s is s_pod alone",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "11495a0e4941b4430c52213d0bc7d4a5b16dfac6483ddc17dde6798b8eae7034",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_12_job_runner_dry_run"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 21 passed in 1.32s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1-m-counted-drops-a0",
+   "describes": "a0_arm and evalonly no longer count toward the 4 per pod",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "eefe31078d081b7d49846a5dff7ae8042bfdf40978d036b9d5b7445518949eb5",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_08c_block0_tables_and_jobs"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 16 passed in 1.28s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1-m-engine-y-measured-any",
+   "describes": "engine_allowed: measured kinds run on Y before KD9",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "65c537e390c8aadb552d59acb2a2d86e55febe3f1f1c44c92b33da28985c92c4",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_07c_a13_pins_engine_y_bqi_and_the_sealed_sets"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 13 passed in 1.26s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1-m-engine-y-e-kinds-off",
+   "describes": "engine_allowed: E-capped kinds refuse Y even once ENGINE_Y is filled",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "ffe6ae4db5e8c1cb37ff2d5e9c73612ee99764ed90a4661c079ad8c67a26cffa",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_07c_a13_pins_engine_y_bqi_and_the_sealed_sets"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 13 passed in 1.19s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1-m-engine-y-null-passes",
+   "describes": "engine_allowed: any non-X engine passes while ENGINE_Y is null",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "f2a7e680a62c37d89fc52af1cb1d359a55aa9bf5f22f14f85df6134bf2d3669e",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_07_keys"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 11 passed in 1.18s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1-m-sealed-set-null-passes",
+   "describes": "sealed_set_or_refuse: a null MANIFEST pin falls back to the other family's set",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "4a627d78e23dfc1416e0a55cea1a2f3ebe3d4992d1d1231a9e9ef200e9cde108",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_07c_a13_pins_engine_y_bqi_and_the_sealed_sets"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 13 passed in 1.27s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1-m-block0-llama-no-a0",
+   "describes": "N's Llama pod loses a0 at 1103",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "3015d4a02185473eb0fec76c7443254fb83d9dc3091855a66889bd77005b10d7",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_08c_block0_tables_and_jobs"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 16 passed in 1.26s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "FK-m-s78-kinds-no-classifier",
+   "describes": "the classifier leaves the S_78 kinds (runs under the main recipe)",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "b71d9095bfc9389a49b20e3f6af270381203eb0023590bccdb261c836182408d",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_07b_recipe_s78_pins_refuse_until_filled"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 12 passed in 1.29s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "FK-m-s78-kinds-no-a1-pass",
+   "describes": "a1_pass leaves the S_78 kinds",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "7890764f9744b710d7c089ba5b37fef50ae8cd366f887e144916bd6aa91991f6",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_07b_recipe_s78_pins_refuse_until_filled"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 12 passed in 1.21s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "FK-m-rep-pass-takes-a1-window",
+   "describes": "rep_pass takes A1's 16.5 h window instead of its own E cap",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "a63f42b03a5aa41334d27594f2c9cf4e7746864122f830897470a534ca7fe5cb",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_08_kinds"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 14 passed in 1.25s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "FK-m-rep-pass-no-size-factor",
+   "describes": "rep_pass's E cap drops the scorer-kind size factor 2.3",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "57debfa3330bf2ee8d2d0030e766a84c062be741d7afb17fb225c6033da48948",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_08_kinds"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 14 passed in 1.25s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "FK-m-a1-pass-takes-rep-pass-cap",
+   "describes": "a1_pass loses A1's 16.5 h window and takes the 1B-estimate cap",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "6db95687c4b176f002d4a7689b43c91c7cbc52d2a3547a8820da8d44b55beebe",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_08_kinds"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 14 passed in 1.34s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "FK-m-scorer-kinds-no-a1-pass",
+   "describes": "the need printout's scorer table drops a1_pass",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "036f68c794775557e31225cc29bd2dbac12860db76a9bd0683ef81323d94743c",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_17_pp8_the_s78_kinds_and_their_caps"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 27 passed in 1.75s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "FK-m-r-edits-any-family",
+   "describes": "block0_r_edits takes any family's edit entry with a block-0 draw (Gate B's M edits at draws 1-2)",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "238ccf993d67c8c72a9452aa8f6e23c6c8d56a50f037239c3c43e0a498c913df",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_18_d1_the_sealed_edit_entries_in_both_committed_forms"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 29 passed in 1.86s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "FK-m-r-edits-seed-unchecked",
+   "describes": "a Llama-form seed that is not 1100 + d passes",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "51eaffc240f6fb2bc94246bc374173716f8af2019ca69e19920fe3ecd8e18011",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_18_d1_the_sealed_edit_entries_in_both_committed_forms"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 29 passed in 1.51s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "FK-m-r-edits-duplicate-passes",
+   "describes": "a draw listed twice silently takes the last entry",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "8f53f3ecf548abecb196ac0ea42830345011dd0f4a44d049857d21f1e9b97485",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_18_d1_the_sealed_edit_entries_in_both_committed_forms"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 29 passed in 1.58s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "FK-m-r-edits-missing-passes",
+   "describes": "a missing block-0 draw passes (the caller gets fewer edits)",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "3df7276b3cc1e1e4c10846e69baf31b31c6a3fe617881ff60343b5740317cfb3",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_18_d1_the_sealed_edit_entries_in_both_committed_forms"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 29 passed in 1.58s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "FK-m-edit-entry-any-path",
+   "describes": "an entry outside edits/ counts as an edit (a sample file at an R draw would duplicate R_d1)",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "1c570e20cbf76b2b2d6227c1ba9c98e80985d4ceec717eccca95c7b3d93d365e",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_18_d1_the_sealed_edit_entries_in_both_committed_forms"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 29 passed in 1.99s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "FK-m-edit-entry-role-edit-only",
+   "describes": "only role == 'edit' entries are edits (the committed Llama form is refused again)",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "01779687b46a054708a91819c609107e7bf8b252f5c97f4952226ab7593423dc",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_18_d1_the_sealed_edit_entries_in_both_committed_forms"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 29 passed in 1.89s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "FK-m-llama-pin-null",
+   "describes": "the Llama sealed set's pin falls back to null",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "e2bf5ba81ba79ed1187e0cc7785795f5398366e672f6c2bc7ff18ae07ff2f237",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_07c_a13_pins_engine_y_bqi_and_the_sealed_sets"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 13 passed in 1.31s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "FK-m-idle-running-rate",
+   "describes": "idle storage at the running volume rate ($0.10 per GB per month)",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "fb39e1e7fe656eaf50fb76bfef1d684a215b1cbb72aece1663e90c33e7f8336d",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_19_d2_the_idle_storage_line"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 31 passed in 1.56s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "FK-m-idle-not-in-report",
+   "describes": "block0_report drops the idle-storage block",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "11935eba9f6ca318b14610f2b8fd6efb492c4f0a365731490c298144d925049f",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_19_d2_the_idle_storage_line"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 31 passed in 1.86s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "FK-m-idle-per-pod-only",
+   "describes": "the idle-storage line counts one pod whatever the block holds",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "11b7be5646c8595124c74b6f052f7a3709decf35883d4cecc2f9a40bca9dc1bc",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_19_d2_the_idle_storage_line"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 31 passed in 1.97s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K4-m-x-only-off",
+   "describes": "engine_allowed skips X_ONLY_KINDS",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "96b152dbc7f594bd5537946df15eb7f4a0e6ee3f5a6940193b6a5df57e1eb435",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_07c_a13_pins_engine_y_bqi_and_the_sealed_sets"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 13 passed in 1.33s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K4-m-x-only-any-engine",
+   "describes": "a wrapper kind passes on any engine",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "424215678b74b70c686bd2a8ae8cea0d1442322299086084f93bad1e0d915ca7",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_07c_a13_pins_engine_y_bqi_and_the_sealed_sets"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 13 passed in 1.26s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K4-m-x-only-after-y",
+   "describes": "engine_allowed checks X_ONLY_KINDS after engine Y (not first)",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "5c4deaabc1ce3f26568c3f126bf8850d514791dbeba1ad2af8242901f0682b41",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_07c_a13_pins_engine_y_bqi_and_the_sealed_sets"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 13 passed in 1.21s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K4-m-x-only-plus-retrain",
+   "describes": "the retrain is made an X-only kind (it runs on Y: ruling 10)",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "2f3268a7ee8b030e84122fde4df9138b29bbaa7cb660f9a5631852f4852cecb6",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_07c_a13_pins_engine_y_bqi_and_the_sealed_sets"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 13 passed in 1.53s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K4-m-x-only-drop-untuned-answers",
+   "describes": "untuned_answers dropped from X_ONLY_KINDS",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "12998c2acde4d745e59ae8592d3366828d6ae5003f553351136bd4c3b70e02fa",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_20_pp16_the_wrapper_kinds_run_on_engine_x_only_whatever_engine_y_holds"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 32 passed in 1.84s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K4-m-x-only-drop-o-only",
+   "describes": "o_only dropped from X_ONLY_KINDS",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "403cb8ec9cbf8ba2a69d78f0458adf81da2d48dcc5f135b7df84d0ac6a8efa12",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_20_pp16_the_wrapper_kinds_run_on_engine_x_only_whatever_engine_y_holds"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 32 passed in 1.77s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K4-m-x-only-drop-o-only-with-regenerate",
+   "describes": "o_only_with_regenerate dropped from X_ONLY_KINDS (PP16 with PP17's kind; round 4b)",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "8ad56de88ac7adc7067e1424f53bda7a380791c3afa2b6215e63b759ff90b0be",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_20_pp16_the_wrapper_kinds_run_on_engine_x_only_whatever_engine_y_holds"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 32 passed in 1.55s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K4-m-x-only-drop-anchor",
+   "describes": "anchor dropped from X_ONLY_KINDS",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "8784a9eca69f068ec3fd8b029f25c05e21a3a795f634f4f534fe81f538d125b5",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_07c_a13_pins_engine_y_bqi_and_the_sealed_sets"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 13 passed in 1.21s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K4-m-x-only-drop-rep-pass",
+   "describes": "rep_pass dropped from X_ONLY_KINDS",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "92b3cf3f23d9b4ed82962ffed25cd1282fa133b74d5e7c0ab91b1c69ed5f203e",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_20_pp16_the_wrapper_kinds_run_on_engine_x_only_whatever_engine_y_holds"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 32 passed in 1.68s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K4-m-x-only-drop-l1-scan",
+   "describes": "l1_scan dropped from X_ONLY_KINDS",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "3ace0a2f6f17742add4d49347299bbc4cbb6493f78ef7548665393cf5ee77ec2",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_20_pp16_the_wrapper_kinds_run_on_engine_x_only_whatever_engine_y_holds"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 32 passed in 1.61s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K4-m-x-only-drop-classifier",
+   "describes": "classifier dropped from X_ONLY_KINDS",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "aea8375b46cc73288d41577cc8d71633a359a198c69876b3b98d0fdc03969bb0",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_20_pp16_the_wrapper_kinds_run_on_engine_x_only_whatever_engine_y_holds"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 32 passed in 1.64s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K4-m-x-only-drop-c0",
+   "describes": "c0 dropped from X_ONLY_KINDS",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "a14df7a471fa62b22946a7675ab7de6876d517706b155115a6facb44cd61b4ca",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_20_pp16_the_wrapper_kinds_run_on_engine_x_only_whatever_engine_y_holds"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 32 passed in 1.56s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K4-m-unitless-no-rep-pass",
+   "describes": "rep_pass dropped from the kit's stage1_rules.UNITLESS_KINDS",
+   "file": "stage1_rules.py",
+   "before_sha256": "bae2c3cebef11330b52b4e595823b721fb98d7506ff346b9cc9819660334d0f5",
+   "mutated_sha256": "0655ef7773b1a4ec30d16861070818cd06e271db93cd4c8009ced57455feeaf7",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_21_dk3_the_kits_stage1_rules_kind_sets_hold_the_pp3_kinds"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 33 passed in 1.56s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "bae2c3cebef11330b52b4e595823b721fb98d7506ff346b9cc9819660334d0f5"
+  },
+  {
+   "id": "K4-m-unitless-plus-a1-pass",
+   "describes": "a1_pass made unitless again (round 4b, D8: it writes the engine's attributes unit)",
+   "file": "stage1_rules.py",
+   "before_sha256": "bae2c3cebef11330b52b4e595823b721fb98d7506ff346b9cc9819660334d0f5",
+   "mutated_sha256": "e17bc329119f5f63c037ea747504a754cc763b5c069552e4dc8db6a9e3b4c181",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_21_dk3_the_kits_stage1_rules_kind_sets_hold_the_pp3_kinds"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 33 passed in 1.60s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "bae2c3cebef11330b52b4e595823b721fb98d7506ff346b9cc9819660334d0f5"
+  },
+  {
+   "id": "K4-m-unitless-no-classifier",
+   "describes": "classifier dropped from the kit's stage1_rules.UNITLESS_KINDS",
+   "file": "stage1_rules.py",
+   "before_sha256": "bae2c3cebef11330b52b4e595823b721fb98d7506ff346b9cc9819660334d0f5",
+   "mutated_sha256": "c9573a356e55180923578d4b4cdd202b48bed7fee85eb26119de7ee3e851d5bd",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_21_dk3_the_kits_stage1_rules_kind_sets_hold_the_pp3_kinds"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 33 passed in 1.60s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "bae2c3cebef11330b52b4e595823b721fb98d7506ff346b9cc9819660334d0f5"
+  },
+  {
+   "id": "K4-m-diag-no-rep-pass",
+   "describes": "rep_pass dropped from the kit's stage1_rules.DIAG_KINDS",
+   "file": "stage1_rules.py",
+   "before_sha256": "bae2c3cebef11330b52b4e595823b721fb98d7506ff346b9cc9819660334d0f5",
+   "mutated_sha256": "9f90adffd7ce827a5a6e73ae45e175ea2527e77310eef9cdcb4e9e4a3635fe39",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_21_dk3_the_kits_stage1_rules_kind_sets_hold_the_pp3_kinds"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 33 passed in 1.51s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "bae2c3cebef11330b52b4e595823b721fb98d7506ff346b9cc9819660334d0f5"
+  },
+  {
+   "id": "K4-m-diag-no-a1-pass",
+   "describes": "a1_pass dropped from the kit's stage1_rules.DIAG_KINDS",
+   "file": "stage1_rules.py",
+   "before_sha256": "bae2c3cebef11330b52b4e595823b721fb98d7506ff346b9cc9819660334d0f5",
+   "mutated_sha256": "df7bb6ec9bc1cef962dc155dca018d4ee1b2010e8dcf360f8b298380377dd082",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_21_dk3_the_kits_stage1_rules_kind_sets_hold_the_pp3_kinds"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 33 passed in 1.49s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "bae2c3cebef11330b52b4e595823b721fb98d7506ff346b9cc9819660334d0f5"
+  },
+  {
+   "id": "K4-m-diag-no-classifier",
+   "describes": "classifier dropped from the kit's stage1_rules.DIAG_KINDS",
+   "file": "stage1_rules.py",
+   "before_sha256": "bae2c3cebef11330b52b4e595823b721fb98d7506ff346b9cc9819660334d0f5",
+   "mutated_sha256": "6e65636b87cccd4f0923ac209438116d578c061b628508e77addde74be0eca55",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_21_dk3_the_kits_stage1_rules_kind_sets_hold_the_pp3_kinds"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 33 passed in 1.43s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "bae2c3cebef11330b52b4e595823b721fb98d7506ff346b9cc9819660334d0f5"
+  },
+  {
+   "id": "K4-m-idle-no-retrain-pods",
+   "describes": "the retrain pods get no idle-storage entry (SC_STATE_KINDS loses the retrain; round 4b's one definition)",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "107ce7bf3367f1f6f87f1603ac18a95f757d2cf63259c347412dbc7669bddfbe",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_22_pp14_an_idle_storage_line_for_every_block0_pod_that_keeps_states"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 34 passed in 1.45s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K4-m-idle-no-scorer-pods",
+   "describes": "no scorer pod keeps states (block 0's idle lines list N's and the retrain pods only)",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "6d1e1d1e12258f5a74766a9ccaf6cf1087b676023870e24ddc20b7a055139f58",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_22_pp14_an_idle_storage_line_for_every_block0_pod_that_keeps_states"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 34 passed in 1.84s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K4-m-idle-all-n-only",
+   "describes": "the block's idle total counts N's pods only",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "3676980d8df85159a0e2acc106495084f1b1282958d7572170f26c50958e1333",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_22_pp14_an_idle_storage_line_for_every_block0_pod_that_keeps_states"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 34 passed in 1.73s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K4-m-idle-lines-scorer-only",
+   "describes": "the printout skips the retrain pods' idle lines",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "e0ae378c818f1f29af7fbf9b1d235bd2390c9645581e3e0378fa7696e87b81da",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_22_pp14_an_idle_storage_line_for_every_block0_pod_that_keeps_states"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 34 passed in 1.38s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K4-m-idle-lines-no-total",
+   "describes": "the printout drops the block's idle total line",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "f2a7b7e71a1eb3c1bc6caa5122dbb83ef2dd90ef0ab60b9c295b9d0431599992",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_22_pp14_an_idle_storage_line_for_every_block0_pod_that_keeps_states"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 34 passed in 1.42s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K4bf-m-state-no-c0",
+   "describes": "c0 leaves the one state-keeping definition",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "b848f858a1087219ea6dde694a2c590a77e2adddc57eccaa338979fa4037629d",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_22_pp14_an_idle_storage_line_for_every_block0_pod_that_keeps_states"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 34 passed in 1.46s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K4bf-m-state-no-regen",
+   "describes": "o_only_with_regenerate keeps no states",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "41471ddc7beb859bce65e7fdbfc15532f59ed31aaa4b6e29871dbc9c0d380964",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_22_pp14_an_idle_storage_line_for_every_block0_pod_that_keeps_states"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 34 passed in 1.76s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K4bf-m-idle-one-pod-per-kind",
+   "describes": "block 0's idle lines name one o_only_with_regenerate pod per family, not one per reused seed",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "cadfafb0d94130dd7df3a6e967c458ff2420431d785d3556598bcf59cb4c960e",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_22_pp14_an_idle_storage_line_for_every_block0_pod_that_keeps_states"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 34 passed in 1.86s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K4bf-m-scorer-kinds-no-regen",
+   "describes": "block 0's scorer table drops o_only_with_regenerate",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "596f13c1b18141fa46592176935be4c42664282e9c68f3c34bb6333efb248411",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_17_pp8_the_s78_kinds_and_their_caps"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 27 passed in 1.52s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K4bf-m-regenerate-kind-back",
+   "describes": "the standalone regenerate kind is back among the E kinds",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "9e2e6e5c8c91af289ac33f75c2524b5f066b6dddd287a11fcc7d1bd9d0a5754b",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_08_kinds"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 14 passed in 1.19s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K4bf-m-unitless-no-c0",
+   "describes": "c0 is no longer unitless in the kit's stage1_rules",
+   "file": "stage1_rules.py",
+   "before_sha256": "bae2c3cebef11330b52b4e595823b721fb98d7506ff346b9cc9819660334d0f5",
+   "mutated_sha256": "b7a0a0f998232beea48f7c56493c9fc44b18a2b4182439ddb466e10bdf5c04dd",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_21_dk3_the_kits_stage1_rules_kind_sets_hold_the_pp3_kinds"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 33 passed in 1.41s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "bae2c3cebef11330b52b4e595823b721fb98d7506ff346b9cc9819660334d0f5"
+  },
+  {
+   "id": "K1R-m-block-a-no-r5",
+   "describes": "block A without R_5 at 1105",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "2dec19631e365260330b6ad62c520ce2ba4592d00fee4f722655bb67084c53c4",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_23_k1_the_block_table_tests_run_here_too"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 35 passed in 1.36s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-b9-seeds-1109",
+   "describes": "plan B9's method seeds 1105-1109",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "c9e601653f208a080d7dcfb7197c97f2a13bb01e2db435df3394f593e99123b7",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_23_k1_the_block_table_tests_run_here_too"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 35 passed in 1.38s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-b-r-at-first-seed",
+   "describes": "block B's R also at its first seed (R_5 again)",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "7628c6a031d5cad7c72256f6df6859571d48edb3317d5f6f4c227e1ac769ef6b",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_23_k1_the_block_table_tests_run_here_too"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 35 passed in 1.29s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-b-a0-two-seeds",
+   "describes": "block B's a0 at 1105-1106 only",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "b179485f71370981028f00135b673711952567dbcdd4ef8deb67aa21a8c8c054",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_23_k1_the_block_table_tests_run_here_too"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 35 passed in 1.32s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-r-d6-from-seal",
+   "describes": "R_d6 bound from SEAL, not stage 1's r-draws",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "12b6e53ac20bbf34c4657f2b2ca915fee5cad496e5663b51c33b5fbb1879facf",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_23_k1_the_block_table_tests_run_here_too"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 35 passed in 1.41s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-null-method-edit-accepted",
+   "describes": "a null method edit accepted",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "aade316170e2d9487f18fec21bba157d505a210f4115ef01cca63cf005ee95bb",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_23_k1_the_block_table_tests_run_here_too"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 35 passed in 1.44s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-stopped-keeps-l1",
+   "describes": "a stopped family keeps L1",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "01f84302e4c8c982c0956d698b1564070b75e70cb7a9fc8b8814eff8c5cd496e",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_23_k1_the_block_table_tests_run_here_too"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 35 passed in 1.48s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-stop-drop-off",
+   "describes": "a stopped family keeps A1, L1 and S3",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "cc7c791447b73afb4c8a13459d7a991f3603fb64c7e874d14bb23e3224168daa",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_23_k1_the_block_table_tests_run_here_too"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 35 passed in 2.21s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-gate-hash-unchecked",
+   "describes": "a plan read from bytes that are not the pinned gate or plan-B record",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "9b07d5b6b7fdc272ab5afbd96756921f2322c1840e617aba7a43dd0b9fed0e8c",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_23_k1_the_block_table_tests_run_here_too"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 35 passed in 1.54s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-gate-null-passes",
+   "describes": "a null GATE_78B or PLAN_B_78B pin passes",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "64673ab5060ac49547f72fb1ed11468bc3509c6c5c8e23e449de09328a371e41",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_23_k1_the_block_table_tests_run_here_too"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 35 passed in 1.39s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-gate-c-both-families",
+   "describes": "option C runs both families",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "8e9a792ec045710225bfb4e11529ad35eca3a4484e7e234a1774ee14d703a608",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_33_o14_gate_78b_is_null_and_block_a_reads_its_families_only"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 47 passed in 1.64s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-gate-family-unchecked",
+   "describes": "block A's init ignores the gate's families",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "63c0992510e2cdac9e584e6b64ecd78b1741f79df0b9bbc06b029935cb010aa1",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_33_o14_gate_78b_is_null_and_block_a_reads_its_families_only"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 47 passed in 1.65s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-deal-p1",
+   "describes": "P = 1 in the deal",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "eb7fbdfeabad08ceaf4753d0e975d2b4d8fc232caccb4867413ea4a8c96f5df7",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_23_k1_the_block_table_tests_run_here_too"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 35 passed in 1.37s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-deal-seed-major",
+   "describes": "seed-major order in the deal",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "57608c865380519d0b90ec5025c14be9059f08843ecd99796994fefd74eab977",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_23_k1_the_block_table_tests_run_here_too"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 35 passed in 1.33s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-deal-5-per-pod",
+   "describes": "5 arms per pod",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "af4231850672fc16eccdc456c3f6544a2850a80ab639879999e4cbc04c83ec03",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_23_k1_the_block_table_tests_run_here_too"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 35 passed in 1.32s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-sr78-deal-n-for-ab",
+   "describes": "the kit copy deals blocks A and B as N",
+   "file": "stage1_rules.py",
+   "before_sha256": "bae2c3cebef11330b52b4e595823b721fb98d7506ff346b9cc9819660334d0f5",
+   "mutated_sha256": "b7a5da58943233fdac51660209f8e65f4cab367b4dd67d40c9e26ed6a4046465",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_23_k1_the_block_table_tests_run_here_too"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 35 passed in 1.41s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "bae2c3cebef11330b52b4e595823b721fb98d7506ff346b9cc9819660334d0f5"
+  },
+  {
+   "id": "K1R-m-dose-38",
+   "describes": "dose 38 steps",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "3773c66ce740d0dab59d5fd53bbdfef38c2332944b54e03ef0fb0498931cc87e",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_23_k1_the_block_table_tests_run_here_too"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 35 passed in 1.41s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-rows-check-skipped",
+   "describes": "the rows check skipped (a named arm's derived steps not compared)",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "ae55ae3ed603d675c125413432d1885263e90f9d4677a82d8abfac7265e118d9",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_23_k1_the_block_table_tests_run_here_too"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 35 passed in 1.68s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-steps-floor",
+   "describes": "steps = floor(rows / 128)",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "13e9ee49f70d9a92aeba6f2b9462e435a1904ab6703c6c87dc4376d4a1cb961f",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_23_k1_the_block_table_tests_run_here_too"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 35 passed in 1.38s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-s4-top-range-off",
+   "describes": "s4_top accepts any kept count",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "a1510addddf9f4470df4379f2f8dfeb1b3d95d048a5187aaf620472adc421338",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_23_k1_the_block_table_tests_run_here_too"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 35 passed in 1.40s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-sr78-dose-38",
+   "describes": "the kit copy's DOSE_STEPS dose 38",
+   "file": "stage1_rules.py",
+   "before_sha256": "bae2c3cebef11330b52b4e595823b721fb98d7506ff346b9cc9819660334d0f5",
+   "mutated_sha256": "9008097707c471273026b79a6085518be9c365881b8bf1f589c2d58f9655a1f2",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_23_k1_the_block_table_tests_run_here_too"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 35 passed in 1.32s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "bae2c3cebef11330b52b4e595823b721fb98d7506ff346b9cc9819660334d0f5"
+  },
+  {
+   "id": "K1R-m-train-scale-missing-passes",
+   "describes": "a missing padded-token count passes (train_scale 1)",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "3ebdc378872cfb191a0175fafede6aa451b20879c377bd64e17d6d85f2f86c4f",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_23_k1_the_block_table_tests_run_here_too"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 35 passed in 1.59s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-requirements-drop-padded",
+   "describes": "requirements() drops the job's padded tokens",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "6ef6c1d8b69edfd067a0f3f0e90af3c09a7829af98a8a24814a1a801335fe28a",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_23_k1_the_block_table_tests_run_here_too"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 35 passed in 1.53s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-sr78-job-record-drops-padded",
+   "describes": "the kit copy's job_record drops the padded tokens",
+   "file": "stage1_rules.py",
+   "before_sha256": "bae2c3cebef11330b52b4e595823b721fb98d7506ff346b9cc9819660334d0f5",
+   "mutated_sha256": "1071a48db333bbcc81728a0e1f4fa8efb9cb958256ceb6171d2b85788b79e161",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_23_k1_the_block_table_tests_run_here_too"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 35 passed in 1.37s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "bae2c3cebef11330b52b4e595823b721fb98d7506ff346b9cc9819660334d0f5"
+  },
+  {
+   "id": "K1R-m-oext-x1",
+   "describes": "the O-ext term x 1.0",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "b13d335fc2b2bc987dfc7137da91b147e4454ac5413a27eb64676378f64286c3",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_23_k1_the_block_table_tests_run_here_too"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 35 passed in 1.22s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-oext-a0-arm-off",
+   "describes": "the a0_arm O-ext step dropped",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "7d15f10366c98acc348d0a9de06dbf83fe27edceff4d5756e9e9a4131171b9bd",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_23_k1_the_block_table_tests_run_here_too"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 35 passed in 1.62s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-oext-measured-ignored",
+   "describes": "the measured O-ext value ignored",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "827580e602866af226f62e07c98369c087d067c00ba9f6e54d68ba9eb9933b22",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_26_the_oext_cap_term_x15_until_measured"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 38 passed in 1.30s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-oext-measured-upper-no-term",
+   "describes": "the measured upper of an O-ext job without its term",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "9d721ff697cc34869868154c5b35be72174d946992881f240762e2ea6646ec4a",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_23_k1_the_block_table_tests_run_here_too"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 35 passed in 1.07s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-requirements-drop-oext",
+   "describes": "requirements() drops the O-ext term",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "bbe51d93bacae298dd7bc3220ddece1e932715590930b1e95a2db7e78699053d",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_23_k1_the_block_table_tests_run_here_too"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 35 passed in 0.99s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-decision-drop-oext",
+   "describes": "the runner's gate drops the O-ext term",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "8d6819ce9d1ac1de4b5a08f86c5fc7d1f5d0d7a88cb56918a8b14a96130dcf4d",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_26b_the_runner_gate_keeps_the_oext_term"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 39 passed in 1.17s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-oext-refs-off",
+   "describes": "ref_eval's points without the O-ext term",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "466c316be3ee9d594da1451dfbd9c6be5120cfe54b65d16f551a8c37bd172458",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_08_kinds"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 14 passed in 0.88s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-oext-batches-12",
+   "describes": "the PHTest pass in 12 batches",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "ee22f451b97f274d05edb0b8977f77b69f09d61f1311224c44806a39abf6797b",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_23_k1_the_block_table_tests_run_here_too"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 35 passed in 1.06s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-block0-gets-oext",
+   "describes": "block 0's arms carry the O-ext term",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "44b808b6762415d7f76a17059623e3451b4c2b0b6270060443821fd9ad7b705b",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_08c_block0_tables_and_jobs"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 16 passed in 0.74s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-block-job-no-oext",
+   "describes": "a block A/B edit arm without its O-ext step",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "ebc2a6dd4f6d88512f32e9df0e030ba8083d836ed6c58f6cce96cc874c991434",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_23_k1_the_block_table_tests_run_here_too"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 35 passed in 0.98s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-check-keys-oext-bank-any",
+   "describes": "check_keys accepts any O-ext bank",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "67d50e41c891b8d999eb40395a35b7af602efe52b480c6443da095d2d36f31cf",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_27_check_keys_takes_the_oext_bank_as_a_second_pin"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 40 passed in 0.98s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-check-keys-oext-kind-any",
+   "describes": "check_keys lets a kind without O-ext name an O-ext bank",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "4205d90ec58df87ea6eda16d7e6f181b762a791fca43e4f331aff77a98ef92e2",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_27_check_keys_takes_the_oext_bank_as_a_second_pin"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 40 passed in 1.08s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-w1-18-not-first",
+   "describes": "W1-18 not first (planned after a 500-bank job)",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "bafcdd776a176fb8a71764fc357f64a9bb82997be849d6fce3941162c43d40c1",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_28_the_w1_18_kind_one_pod_one_record_per_family"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 41 passed in 1.09s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-w1-18-c-both",
+   "describes": "under [C] both families' W1-18 units",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "c347bb3c89c63a40c313fcb9d83f2c26296477174a5a4f7e27335c69d7eb1ed9",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_28_the_w1_18_kind_one_pod_one_record_per_family"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 41 passed in 1.09s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-w1-18-one-record",
+   "describes": "one W1-18 record for both families",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "0e86b776185aa0b0400bbeee5c28b310bfef89e1da223a14eb52546d2c09a73f",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_28_the_w1_18_kind_one_pod_one_record_per_family"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 41 passed in 1.02s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-w1-18-not-x-only",
+   "describes": "w1_18 allowed on engine Y",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "6ef56038c5af2ad1914592ac0b33aa9a86555250efdb4d94e2947522d2483313",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_20_pp16_the_wrapper_kinds_run_on_engine_x_only_whatever_engine_y_holds"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 32 passed in 0.92s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-w1-18-cap-no-factor",
+   "describes": "the W1-18 E cap without the 1.5 factor",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "66a6f8092a673f6bdbae17dd945fa3907ad7f10d5103badf95c0d485ce9f6876",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_28_the_w1_18_kind_one_pod_one_record_per_family"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 41 passed in 1.00s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-branch-switch-allowed",
+   "describes": "a branch switch allowed",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "237f3783135e720c73179ca83241894415c2ca1b258d62724971bcb0b912913f",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_29_the_branch_record_the_500_bank_kinds_and_the_flags"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 42 passed in 1.04s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-branch-128-by-default",
+   "describes": "the default record may name Branch 128",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "18966e30357fba8c44c0e23e69b27409222f7730da6b418f7442e1934f46f793",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_29_the_branch_record_the_500_bank_kinds_and_the_flags"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 42 passed in 1.06s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-bank500-block0-arms",
+   "describes": "block 0's arms read the 500 bank",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "5c5844a75c81cb83c44879c57af6c3ce71bb27381e72828eeb852c92cd125434",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_29_the_branch_record_the_500_bank_kinds_and_the_flags"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 42 passed in 1.04s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-bank500-no-record-passes",
+   "describes": "a 500-bank job before the branch record",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "a8eddba1e0a1ddbcbdbfc5837ac7c3ce6c26948173932a0d7f26171f54764105",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_29_the_branch_record_the_500_bank_kinds_and_the_flags"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 42 passed in 1.03s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-flag-dropped-on-c0",
+   "describes": "--w1-18-record dropped on c0",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "890a8a293de4fa4b1b26a717d05728469ccd9735ca4f24cf0d2d8c0c0fa14e97",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_29_the_branch_record_the_500_bank_kinds_and_the_flags"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 42 passed in 1.05s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-dev100-on-theta0",
+   "describes": "--dev100-source on theta0 (every O-ext command)",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "828e6d3d182ffa49d51d2999de2b0e122b21e25058c9dabbc5a984c18f2e4d07",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_29_the_branch_record_the_500_bank_kinds_and_the_flags"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 42 passed in 1.05s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-seed-key-seed-only",
+   "describes": "a unit found by its seed alone",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "bf4a05168cb094d976183eb23a126f5fc5a4e3eb7e0378177f72e8b08b516906",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_30_the_seed_key_olmo_n_r1101_and_side_a0_1101"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 44 passed in 1.28s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-n-units-not-listed",
+   "describes": "N's units not among o_only_with_regenerate's",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "5168b2cd3505ae77c1bfc620184ee5f1132cf6866a46c3c08b2062e2acb7a5d9",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_30_the_seed_key_olmo_n_r1101_and_side_a0_1101"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 44 passed in 1.40s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-n-regen-without-edit",
+   "describes": "N's R regenerated without its sealed edit",
+   "file": "stage1_rules.py",
+   "before_sha256": "bae2c3cebef11330b52b4e595823b721fb98d7506ff346b9cc9819660334d0f5",
+   "mutated_sha256": "ad2c474a77c3eec72ff9e6955d9cdd76bc1c6c973c6091eae38206899ddcee5e",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_30_the_seed_key_olmo_n_r1101_and_side_a0_1101"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 44 passed in 1.49s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "bae2c3cebef11330b52b4e595823b721fb98d7506ff346b9cc9819660334d0f5"
+  },
+  {
+   "id": "K1R-m-acceptance-against-side",
+   "describes": "N's unit accepted against the side unit",
+   "file": "stage1_rules.py",
+   "before_sha256": "bae2c3cebef11330b52b4e595823b721fb98d7506ff346b9cc9819660334d0f5",
+   "mutated_sha256": "b241b34df13f38de877c5e5e0d0e4306e65504038c29195920b8854bba51476b",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_30_the_seed_key_olmo_n_r1101_and_side_a0_1101"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 44 passed in 0.96s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "bae2c3cebef11330b52b4e595823b721fb98d7506ff346b9cc9819660334d0f5"
+  },
+  {
+   "id": "K1R-m-n-units-null-passes",
+   "describes": "N's regeneration without the N_UNITS pin",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "913127741314af8b51be7955d8a7cac63f0ec06cf9e8b235da26487825ab5427",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_30_the_seed_key_olmo_n_r1101_and_side_a0_1101"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 44 passed in 1.47s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-n-units-path-loose",
+   "describes": "an N unit's path outside block 0's copy",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "733561698fa562265ddbb9e982cdb95e675526f27d70f59f3dc6d64f609417e1",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_31_n_units_are_null_pins_that_refuse_until_block_0s_record_done"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 45 passed in 1.19s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-rejudged-no-theta0",
+   "describes": "block A's re-judge list without theta0",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "a1cc4f7290fd41b772f02b25e3e71bc63eb5ca56fe33ed8830f1487ed72c3c49",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_32_rejudged_a_seven_per_family_with_ns_entries_null"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 46 passed in 1.40s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-rejudged-null-passes",
+   "describes": "a judge launch with N's entries null",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "e9d686431dcbdd7c4aeec8290474112adcc977016d693b7d80e14f94ceeb29c2",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_32_rejudged_a_seven_per_family_with_ns_entries_null"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 46 passed in 1.04s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-sr78-rejudged-a-empty",
+   "describes": "the kit copy's REJUDGED_PINS['A'] empty",
+   "file": "stage1_rules.py",
+   "before_sha256": "bae2c3cebef11330b52b4e595823b721fb98d7506ff346b9cc9819660334d0f5",
+   "mutated_sha256": "50c5b64f83b5ccc04f46fc905c79781939912d4460c3c0f2a33cd47b42a59dcd",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_32_rejudged_a_seven_per_family_with_ns_entries_null"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 46 passed in 0.89s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "bae2c3cebef11330b52b4e595823b721fb98d7506ff346b9cc9819660334d0f5"
+  },
+  {
+   "id": "K1R-m-anchor-any-exit-1",
+   "describes": "any exit 1 is a harmful-pair stop",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "b90d1ee5833a4228f10e4c7bf7e67df93c4367a7565c5a4e794b8624629c53db",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_34_o6_a_stop_only_from_the_anchor_scripts_own_signal"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 51 passed in 0.86s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-anchor-crash-is-stop",
+   "describes": "any other exit is a stop",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "1d9850499268db16d90c4a9e22994456eeedd1b79a25de3722a363aa5e3490f3",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_34_o6_a_stop_only_from_the_anchor_scripts_own_signal"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 51 passed in 0.87s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-anchor-job-done-unchecked",
+   "describes": "the stop record need not name the anchor job's JOB-DONE.json",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "1a0a4d0e9dfa3bada8277548ab970532a7d76dbb590e21d0d75a7970aee43eb4",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_34_o6_a_stop_only_from_the_anchor_scripts_own_signal"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 51 passed in 0.93s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-stopped-plans-l1-scan",
+   "describes": "a stopped family plans l1_scan",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "23566e30d90dd7fc3457eea85056d32a6f8d1bea11407869ea7a23a783259b6c",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_35_a_stopped_family_s78_kinds_refuse_for_good_and_the_retrain_runs_under_main_f"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 54 passed in 0.93s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-main-retrain-without-stop",
+   "describes": "the retrain under MAIN_F without a stop record",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "330d546d945909086a9ce9045c1b8176bec41c37452ed4e31297b0d18ccca3c3",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_07b_recipe_s78_pins_refuse_until_filled"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 12 passed in 0.61s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-stopped-retrain-any-recipe",
+   "describes": "a stopped family's retrain under any recipe",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "5fdcd250c0fa74d004e480a57c6acb886863fbcb680a1b63317bc953406ce695",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_35_a_stopped_family_s78_kinds_refuse_for_good_and_the_retrain_runs_under_main_f"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 54 passed in 0.94s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-stopped-retrain-needs-s",
+   "describes": "a stopped family's retrain still waits on RECIPE_S",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "aa268ed812b9646611db982c7fcad695b65e490e3b9eeebbdca84ae42dc05890",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_35_a_stopped_family_s78_kinds_refuse_for_good_and_the_retrain_runs_under_main_f"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 54 passed in 0.98s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-stop-order-anchor-needed",
+   "describes": "a stopped family's retrain still waits on a complete anchor job",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "5b222ef3b3ad6afa696829482f4bbe74c36881c7ef9ec714901219497e6a6da5",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_35_a_stopped_family_s78_kinds_refuse_for_good_and_the_retrain_runs_under_main_f"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 54 passed in 0.93s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-decision-stopped-retrain-s",
+   "describes": "the runner's gate demands S_78 for the stopped family's retrain",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "6e7d9c31830ccd87da004bec455991d081592c4b93fdb0b735f7eb706a96452b",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_35_a_stopped_family_s78_kinds_refuse_for_good_and_the_retrain_runs_under_main_f"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 54 passed in 0.99s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-sc-recipe-stopped-s",
+   "describes": "the stopped family's retrain carries recipe S",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "6c49b7ff14bdd61f2f774e11c8cf796d88bbb814bd344253098f1a44f323342c",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_35_a_stopped_family_s78_kinds_refuse_for_good_and_the_retrain_runs_under_main_f"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 54 passed in 1.02s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-sr78-retrain-job-stopped-s",
+   "describes": "the kit copy's retrain_job refuses on a stopped family",
+   "file": "stage1_rules.py",
+   "before_sha256": "bae2c3cebef11330b52b4e595823b721fb98d7506ff346b9cc9819660334d0f5",
+   "mutated_sha256": "d26ddb231077fa0dc250aa17fbbfb2761c2757eed7b583d8f1cfdc804c3a7a06",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_35b_a_stopped_familys_kit_copy_plans_the_main_f_retrain"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 55 passed in 1.07s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "bae2c3cebef11330b52b4e595823b721fb98d7506ff346b9cc9819660334d0f5"
+  },
+  {
+   "id": "K1R-m-ref-train-any-recipe",
+   "describes": "ref_train accepts the main config",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "07a6405595d76de9b19e1d3d3ea937bdc59f55ed3c29b013926fc699c1790fb2",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_36_ref_train_runs_under_recipe_g_only"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 56 passed in 1.11s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-ref-train-decision-unpinned",
+   "describes": "the runner's gate runs ref_train with RECIPE_G null",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "834ebcef56a6117f0857e95033bca40910faccb52d7051f2bb49c16f9009c92f",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_36_ref_train_runs_under_recipe_g_only"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 56 passed in 1.11s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-oext-script-1b",
+   "describes": "OEXT_UNIT_SCRIPT back to the 1B script",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "39205c46ca2b9d372e42cf42dbe2c8dd5f3aff72367147143f208a24aedf8fec",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_37_the_oext_scripts_are_track_os_wrapper"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 58 passed in 1.08s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-sr78-blocks-no-b",
+   "describes": "the kit copy's BLOCKS without B",
+   "file": "stage1_rules.py",
+   "before_sha256": "bae2c3cebef11330b52b4e595823b721fb98d7506ff346b9cc9819660334d0f5",
+   "mutated_sha256": "be90b0b5d71f6354f1e75d8ba5b66ea6b3d30c710b9ecf0a8bf545d207d8ffca",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_23_k1_the_block_table_tests_run_here_too"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 35 passed in 0.98s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "bae2c3cebef11330b52b4e595823b721fb98d7506ff346b9cc9819660334d0f5"
+  },
+  {
+   "id": "K1R-m-plan-b-from-gate",
+   "describes": "block B's plan read from the gate's provisional plan",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "f82c951fe5fbb0bbc5c7dcb88aa364916379f53fa4f7d5545b6ba95a889b1868",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_23_k1_the_block_table_tests_run_here_too"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 35 passed in 1.01s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-plan-b-review-plans",
+   "describes": "a 'review' plan plans block B",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "7df23562f10956c59e4f101321631e9e9afaa942c6479b65825b78b96077ba61",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_33b_o14_plan_b_78b_gives_block_bs_plan_and_review_plans_nothing"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 48 passed in 1.07s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-plan-b-sr2-hashes-optional",
+   "describes": "SR-2 adopted without blinded_sigma's hashes",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "8376ed3ad01de3c5979c63d89712beed4c225d432064d31593e68c5706d3c39a",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_33b_o14_plan_b_78b_gives_block_bs_plan_and_review_plans_nothing"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 48 passed in 1.30s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-plan-b-codes-no-review",
+   "describes": "the plan-B codes lack 'review'",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "565e8aebb5111b8dee74f65731cd94d57566f46e6374589dc1d9068a6a448684",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_33_o14_gate_78b_is_null_and_block_a_reads_its_families_only"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 47 passed in 1.01s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-plan-b-ignores-gate-families",
+   "describes": "block B's init skips the gate record",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "94ab6c4fa7c6ea0b77fec8031f9d9324bb9b5882424ae47f0b95f438a46b4e5c",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_23_k1_the_block_table_tests_run_here_too"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 35 passed in 1.09s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-oext-y-null-passes",
+   "describes": "a null OEXT_78B_Y passes",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "43f61faf7417954cee1e6a2bcd3bb1ddb119ecf73a8b557b99e41f4fb9c76a35",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_07c_a13_pins_engine_y_bqi_and_the_sealed_sets"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 13 passed in 0.78s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-oext-y-before-engine-y",
+   "describes": "OEXT_78B_Y accepted before ENGINE_Y and RECIPE_BQI",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "edd0a7490533fa82af5bb0276d0351d60aeb6ebd0cba9668896fee0ecb2b05c0",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_37b_oext_78b_y_is_a_null_pin_per_family_for_bqis_oext_on_y"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 59 passed in 1.53s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1R-m-bqi-decision-no-oext-y",
+   "describes": "the runner's gate runs B+Qi without OEXT_78B_Y",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "607a12866ef3358ab5bd911bde63ad16cea80aa8f44e27a3c36ff673aa201d69",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_07c_a13_pins_engine_y_bqi_and_the_sealed_sets"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 13 passed in 1.04s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1V-m-stop-kind-old",
+   "describes": "the stop record's old kind string",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "9503ad3eb23f63375061b0c80cdeb869c4d9b7a9022dc1a69b7ce394205a818b",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_34_o6_a_stop_only_from_the_anchor_scripts_own_signal"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 51 passed in 1.66s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1V-m-stop-value-old",
+   "describes": "the exit-3 stop value of round 1",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "552df65a84d5245b590723ebcd51908654e7696b46cfcc5e0b3f8631982cac70",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_34_o6_a_stop_only_from_the_anchor_scripts_own_signal"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 51 passed in 1.66s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1V-m-stop-field-old",
+   "describes": "the field stop instead of stop_kind",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "62f7a61d960263b0c887ee96667a0c5ed032b63a8414ff681118edf8577ba75b",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_23_k1_the_block_table_tests_run_here_too"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 35 passed in 1.88s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1V-m-stop-unread-passes",
+   "describes": "a pinned stop marks the family stopped unread",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "16204d32f6a271407b29e1bea457516c02a7b370d1424cb8f2763589859a3bc0",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_34c_k1v6_a_family_is_stopped_only_after_its_pinned_record_is_read"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 53 passed in 1.83s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1V-m-stop-read-unchecked",
+   "describes": "the pinned stop record's form unchecked",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "9c2b06084277d1c130d6292dec8630fee4a032883dcd004ff48686d4fda9f64f",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_34c_k1v6_a_family_is_stopped_only_after_its_pinned_record_is_read"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 53 passed in 1.73s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1V-m-stop-exit-type",
+   "describes": "the stop record's exit code not type-checked",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "ba80c0916aecd8a042d014fd2aef017c8c72c773af4280eab3d4377cc838c06f",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_34_o6_a_stop_only_from_the_anchor_scripts_own_signal"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 51 passed in 1.67s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1V-m-dose-192-adds-top",
+   "describes": "n >= 192 also plans s4_top",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "3f13812a49fe2e8ff87651da6eb579a63454d2b531b3cb1cd6b7b62407151663",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_23_k1_the_block_table_tests_run_here_too"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 35 passed in 1.43s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1V-m-dose-97-191-192",
+   "describes": "97-191 plans S4_192 instead of s4_top",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "6da7d789f85ea14d6be6048f86266af3c61bc9fe0dc0f9129475224cab8699ed",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_23_k1_the_block_table_tests_run_here_too"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 35 passed in 1.51s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1V-m-dose-96-adds-top",
+   "describes": "n = 96 also plans s4_top",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "cf7ddc1a373965123f82c36fb3e1994f72c7cbf28133167b3f96a8ab7f48d2db",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_23_k1_the_block_table_tests_run_here_too"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 35 passed in 1.62s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1V-m-dose-48-top",
+   "describes": "n = 48 plans s4_top",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "e373e5ed3b7d125f7d8dd65d814212a2c16a9e585fde9abff6187962d7845d47",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_23_k1_the_block_table_tests_run_here_too"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 35 passed in 1.66s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1V-m-dose-below-48-passes",
+   "describes": "fewer than 48 kept is no build stop",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "730e1d5c254756eea4fca387f2df4f3377bf7e103ca7fc4b2ffde95f3647ebd3",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_23_k1_the_block_table_tests_run_here_too"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 35 passed in 1.50s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1V-m-dose-top-pin-rows-unchecked",
+   "describes": "a filled s4_top pin's rows not held to the kept count",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "ad756b2822887c3649a00257c56fa33ce83c0221b7a88f2ccce19091b3e2de3b",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_23_k1_the_block_table_tests_run_here_too"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 35 passed in 2.08s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1V-m-plan-b-reason-unchecked",
+   "describes": "no reason needed without SR-2",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "a0dfed12ae73a58fc2b5859c566030568a66180c08468746c999c2935a3c7808",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_33c_k6_plan_b_without_sr2_names_its_reason_and_basis_and_carries_no_blinded_sigma_hash"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 49 passed in 1.76s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1V-m-plan-b-basis-any-option",
+   "describes": "the plan's basis not held to the option",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "6666977765a7ca3a8c214eabe3688d4ad1f43bb09cbc2ef41fc1bacc32872288",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_33c_k6_plan_b_without_sr2_names_its_reason_and_basis_and_carries_no_blinded_sigma_hash"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 49 passed in 1.94s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1V-m-plan-b-hashes-without-sr2",
+   "describes": "blinded_sigma hashes allowed without SR-2",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "5875211c98cb259a063a671c1d5ddec27c77d75d5ae20c153b06700d58f0b5d3",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_33c_k6_plan_b_without_sr2_names_its_reason_and_basis_and_carries_no_blinded_sigma_hash"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 49 passed in 1.62s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1V-m-plan-b-no-option",
+   "describes": "block B's init passes no option",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "8d6bff5bcb63843b54bea7cd797dbf5af08f901c3e6769eecfd6a652bbaaa622",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_33c_k6_plan_b_without_sr2_names_its_reason_and_basis_and_carries_no_blinded_sigma_hash"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 49 passed in 1.97s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1V-m-review-plans-a",
+   "describes": "block A plans under a review provisional plan",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "730598057145fd87a85f539e0edb9bbdade8ae497c3dc0a6cc15f65305b4af4f",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_33d_r1_block_a_refuses_under_a_review_provisional_plan"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 50 passed in 1.87s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1V-m-gate-version-type",
+   "describes": "the gate's version not type-checked",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "0eea11d3512d92a370367b9de9986bfe920c5c89324ba08a6d3cb391534664cc",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_39_k1v7_the_verifiers_surviving_probes"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 61 passed in 1.93s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1V-m-bank500-unpinned-bytes",
+   "describes": "a 500-bank job accepts bytes that are not the pinned branch record",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "24e55951d2e7dcdfee08e200a7e921666fa33673baf32f87ad9103d64f9cff21",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_29_the_branch_record_the_500_bank_kinds_and_the_flags"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 42 passed in 1.53s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1V-m-flags-unpinned",
+   "describes": "the flags read an unpinned branch document",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "e738599fcde897ec251fee6eed96ef131e36f9450f83418146d3a1310f7028f0",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_29_the_branch_record_the_500_bank_kinds_and_the_flags"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 42 passed in 1.82s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1V-m-branch-version-type",
+   "describes": "the branch record's version not type-checked",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "67ab9c806bfdbc1dfa48c3270b8a648aadb8c756c417bcc66d9025c4980b4123",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_29_the_branch_record_the_500_bank_kinds_and_the_flags"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 42 passed in 3.03s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1V-m-branch-switch-branch-only",
+   "describes": "the switch check compares family and branch only",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "62d3c06fb7373b655472bc665cd151173a795b56e5dcb6b8d7f6013c0fd5ee34",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_29_the_branch_record_the_500_bank_kinds_and_the_flags"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 42 passed in 1.66s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1V-m-oext-kinds-no-branch",
+   "describes": "the scorer block's O-ext kinds do not wait on BRANCH_78B",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "0816199044d427211d059633ba0519cf81c4d0eba9bdeafcf13a1dc99503226a",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_29b_every_oext_kind_refuses_its_job_while_oext_78b_or_the_branch_record_is_null"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 43 passed in 1.79s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1V-m-n-units-import-raises",
+   "describes": "a malformed N_UNITS pin raises at import",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "a41ea0594a63486e56cd7706b3650c692d4587309812aed3f5f252785647da5e",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_40_k1v8_a_malformed_n_units_pin_refuses_at_use_never_at_import"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 62 passed in 1.86s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1V-m-rejudged-malformed-unnamed",
+   "describes": "the judge launch does not name a malformed N_UNITS",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "5fcd99ce82c5093f6ee4eb3aca7a4982c4f77ce115877f43a1c3bd23a43deb44",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_40_k1v8_a_malformed_n_units_pin_refuses_at_use_never_at_import"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 62 passed in 2.48s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1V-m-missing-arm-passes",
+   "describes": "a missing arm names the side unit by default",
+   "file": "stage1_rules.py",
+   "before_sha256": "bae2c3cebef11330b52b4e595823b721fb98d7506ff346b9cc9819660334d0f5",
+   "mutated_sha256": "3ef5486ece5afb47c8db4d7735d8026e3d54baaaf24cab0121092be8b7287d56",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_30_the_seed_key_olmo_n_r1101_and_side_a0_1101"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 44 passed in 1.93s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "bae2c3cebef11330b52b4e595823b721fb98d7506ff346b9cc9819660334d0f5"
+  },
+  {
+   "id": "K1V-m-block0-new-keys",
+   "describes": "block 0's job records gain the two new keys",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "f88e8386b43f6dc39829ef047b79b6132d6f91714d7d721035b213f8bfbcb5ae",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_26_the_oext_cap_term_x15_until_measured"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 38 passed in 1.78s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1V-m-index-any-family",
+   "describes": "an O-ext pin accepts another family's or engine's index",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "b9c2de04caa476f4c8d6da7648797e2c9357695dea4eb038b80d354a0eda87b8",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_37c_r5_one_oext_index_per_family_and_engine"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 60 passed in 1.62s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1V-m-index-count-any",
+   "describes": "an O-ext pin may name two indexes",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "31f1552e0ef4547b75068a261bbdc279eaad0c3b54164b195bf1d3cb581a59f7",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_37c_r5_one_oext_index_per_family_and_engine"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 60 passed in 1.70s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1V-m-index-no-wrapper",
+   "describes": "an O-ext pin need not pin the wrapper",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "c0c53b218fc6877fcad9cf646a7e86d8b9cb25f58fc43eeca16d9c5b2b0fd21d",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_37c_r5_one_oext_index_per_family_and_engine"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 60 passed in 1.76s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1V-m-index-not-checked",
+   "describes": "OEXT_78B's index not checked at planning",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "fec5b736206237d422993d0ef6f0df92a83c9ab5afd251a6e7254547444fb028",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_37c_r5_one_oext_index_per_family_and_engine"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 60 passed in 1.87s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1V-m-y-pin-engine-x",
+   "describes": "OEXT_78B_Y checked for engine X's index",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "1ec967e3b46d654d9ff52354fc92ac7bfaafec02a6eaf9ed974699be69b967c3",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_07c_a13_pins_engine_y_bqi_and_the_sealed_sets"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 13 passed in 1.24s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1V-m-check-keys-y-reads-x",
+   "describes": "check_keys reads OEXT_78B for an engine-Y job",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "352f38b1940e2b482ae784405ca812855c6bfc834d49bde2ea1f3fbc77d2a5fb",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_37c_r5_one_oext_index_per_family_and_engine"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 60 passed in 1.87s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1V-m-edit-pin-any-suffix",
+   "describes": "an edit pin of any suffix",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "22f9dcc23a40e1bfdb7b39733cd604c9f0903f943df1c37d2ab1ad392025f01f",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_39_k1v7_the_verifiers_surviving_probes"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 61 passed in 2.31s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1V-m-files-form-any-dir",
+   "describes": "W1_18_78B files outside scripts/",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "50efb14148337b941577ed57bf05e8b78afe7477203d5efe82a3cba9500beb93",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_39_k1v7_the_verifiers_surviving_probes"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 61 passed in 1.86s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1V-m-n-units-keys-loose",
+   "describes": "an N unit with extra keys",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "3a76156f0ed008ff9c3e320d5287ded0421c6758180a3342ff473b8654426e25",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_39_k1v7_the_verifiers_surviving_probes"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 61 passed in 2.27s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K1V-m-n-units-r-only",
+   "describes": "N_UNITS needed for R units only (Llama's N a0-1103 not)",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "654cfc3db7d06c8e706d7cb31d5c8359ef7a26ef44119d8d6dc56d196cfb9660",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_29b_every_oext_kind_refuses_its_job_while_oext_78b_or_the_branch_record_is_null"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 43 passed in 1.73s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "KF-m-sigma-a-plan-any",
+   "describes": "basis sigma_A: any plan passes",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "37026270861b60d86eb36ede4db546a2cfb29433e2bfe866ac5e6259615de4e6",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_43_r24_block_bs_plan_is_the_plan_its_basis_gives"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 66 passed in 4.34s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "KF-m-sigma-a-threshold",
+   "describes": "the seed rule's 4.5 pp threshold moved",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "f1c7502e7869be6eb9e5d5632794d72baff9584bab0aa2a012a48cbe9c729f6b",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_43_r24_block_bs_plan_is_the_plan_its_basis_gives"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 66 passed in 3.24s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "KF-m-sigma-a-unchecked-value",
+   "describes": "sigma_A_pp's value not checked",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "b30e61d03e3150e8576d6b433aa64d2f6b284b62844f580a7818311861346f2f",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_43_r24_block_bs_plan_is_the_plan_its_basis_gives"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 66 passed in 3.35s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "KF-m-sigma-a-null-without-sr2",
+   "describes": "sigma_A_pp allowed without SR-2",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "10ac1b328c4e7c6e1a18de38cf685af7d03df321b983593db391d5bdf1218c66",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_43_r24_block_bs_plan_is_the_plan_its_basis_gives"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 66 passed in 3.52s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "KF-m-pool-plan-any",
+   "describes": "basis sigma_pool_N: any plan passes",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "ad7655e664558b3e7739bea5e6888c11ce6dc1b53a9e2e3c337c5f14eba2f2ad",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_43_r24_block_bs_plan_is_the_plan_its_basis_gives"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 66 passed in 3.25s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "KF-m-sigma-f-plan-any",
+   "describes": "basis sigma_F: any plan passes",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "a380721adeae2cc03acdb8c3c9c012d5a23a455c1eb0e7c29ef05b2a3a9c6341",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_43_r24_block_bs_plan_is_the_plan_its_basis_gives"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 66 passed in 3.70s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "KF-m-gate-c-no-sigma-f",
+   "describes": "the [C] gate need not record sigma_F's plan",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "0f49436ae997bfbb0e984076a613587c4f01895acfd020ee1313b9526a9391f9",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_43_r24_block_bs_plan_is_the_plan_its_basis_gives"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 66 passed in 3.36s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "KF-m-gate-b-sigma-f-any",
+   "describes": "the [B] gate may record a sigma_F plan",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "564d1905b68f09890efe9eae7cfeec268b4bc63f7636446b0b3a8b09a4cd254b",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_43_r24_block_bs_plan_is_the_plan_its_basis_gives"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 66 passed in 3.27s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "KF-m-index-old-name",
+   "describes": "the index regex takes K1's old name",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "7b068623d677fd3ec1c70101dbd9d0a2f8396e73f503b964885f22d1268a6a6f",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_44_r22_track_os_index_names_and_r21_the_w1_18_record_folder"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 67 passed in 3.52s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "KF-m-index-y-as-x",
+   "describes": "a Y index read as engine X",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "eee66ab312e6c10e4adbf622a931cc5cd7a449b073803da82f44cf9820d1eca7",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_07c_a13_pins_engine_y_bqi_and_the_sealed_sets"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 13 passed in 1.12s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "KF-m-w1-18-records-many",
+   "describes": "several entries under the W1-18 folder",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "3e850c19a40282a94d1a90dfb02025a59e7369865a9486c6814622b6172779ca",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_44_r22_track_os_index_names_and_r21_the_w1_18_record_folder"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 67 passed in 3.30s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "KF-m-w1-18-record-any-form",
+   "describes": "any entry under the W1-18 folder",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "d32f625ff9f265117254155053bbdbb2c9dcea58c056023186d3b590c44b43d9",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_44_r22_track_os_index_names_and_r21_the_w1_18_record_folder"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 67 passed in 3.35s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "KF-m-w1-18-folder-any",
+   "describes": "any .ai folder for the W1-18 record",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "db14e81d4da8a6c4d9002b2c4814f7a79b884d2d5d6dcc78e4a1fbde48e2a696",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_44_r22_track_os_index_names_and_r21_the_w1_18_record_folder"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 67 passed in 3.57s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "KF-m-stop-needed-unchecked",
+   "describes": "the stop record's needed not checked",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "8471db930cb80d3420205c0fd6d39dc0a2d706e933a979fb326afaf53c20aa5c",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_45_kr2_kr7_kr8_the_stop_records_and_the_branchs_remaining_checks"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 68 passed in 3.46s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "KF-m-stop-of-unchecked",
+   "describes": "the harmful counts' of not checked",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "7a06de59b0db22a0975d526013f95675b1fbcc52b506dbc6bbffb4866f3e0b43",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_45_kr2_kr7_kr8_the_stop_records_and_the_branchs_remaining_checks"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 68 passed in 3.59s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "KF-m-stop-index-range",
+   "describes": "the prompt_index range not checked",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "fc29fff2209162fd749782878461965995d9374cc2058ac7413f1bc000784638",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_45_kr2_kr7_kr8_the_stop_records_and_the_branchs_remaining_checks"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 68 passed in 3.49s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "KF-m-stop-jobdone-form",
+   "describes": "the stop record's job_done_sha256 form not checked",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "b1d8501cd307a4ca004f23b78dea48ba0f8785150ffe8aedee6830872a240b5f",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_45_kr2_kr7_kr8_the_stop_records_and_the_branchs_remaining_checks"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 68 passed in 3.32s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "KF-m-top-pin-any-arms",
+   "describes": "a filled s4_top pin is checked even where no s4_top runs",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "5b124dea43246e3f91d0956b6392583684632a75355076d75e16ab25f3353918",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_45_kr2_kr7_kr8_the_stop_records_and_the_branchs_remaining_checks"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 68 passed in 3.97s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "KF-m-branch-texts",
+   "describes": "the branch record's utc and recorded_by not checked",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "c396f88bfabbb8752fd57496eab7fae44b65539846c8fde64e843642f315f996",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_45_kr2_kr7_kr8_the_stop_records_and_the_branchs_remaining_checks"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 68 passed in 3.31s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "KF-m-stop-read-jobdone-optional",
+   "describes": "anchor_stop_or_refuse reads without the JOB-DONE hash",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "cce56ef4813dff7ba71de5ca42052bd1ae387610282aac493fa42eff58033fce",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_45_kr2_kr7_kr8_the_stop_records_and_the_branchs_remaining_checks"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 68 passed in 3.50s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "KF2-m-no-review-ceiling",
+   "describes": "basis sigma_A never reaches review",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "9d9564ce61de8641b513871e812230938c3db272d07bb1a72105aa512a5eeece",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_43_r24_block_bs_plan_is_the_plan_its_basis_gives"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 66 passed in 3.59s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "KF2-m-ceiling-factor-h",
+   "describes": "H (b)'s MDE factor off noise_reading's pin",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "5114653d72b00f214230369307f01d753153d25041f95ddd8b4de0f6c9c42e7c",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_43_r24_block_bs_plan_is_the_plan_its_basis_gives"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 66 passed in 3.72s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "KF2-m-ceiling-ge",
+   "describes": "the ceiling compared with >= (review at the boundary)",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "1f7bd5ee52e65c626e093de9d3728d786619d6009f81d80b637762c9b6f75fa9",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_46_r29_the_review_ceiling_on_sigma_a_equals_noise_readings_seed_rule"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 69 passed in 3.81s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K3-m-r47-128-only",
+   "describes": "--w1-18-record only under Branch 128 (a failing record's Branch full drops it)",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "b96778c6337e9679d60d3ad52850d2bdf92033ddd651c46fe2a566c96f5a6e49",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_29_the_branch_record_the_500_bank_kinds_and_the_flags"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 42 passed in 1.62s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K3-m-dev100-under-full-rk",
+   "describes": "--dev100-source on a regenerated unit under Branch full",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "38454efe4b4e9ba11a91707b2913a90313ad1c8a3a8848c41f4e5378f233a07e",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_29_the_branch_record_the_500_bank_kinds_and_the_flags"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 42 passed in 1.59s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K3-m-seed-only-back",
+   "describes": "the seed-only form comes back (a missing arm is the side unit)",
+   "file": "stage1_rules.py",
+   "before_sha256": "bae2c3cebef11330b52b4e595823b721fb98d7506ff346b9cc9819660334d0f5",
+   "mutated_sha256": "d40566b76a5c3a64c482e5b81edba3665b59d487fa8fe2028ca67e30e2e699ac",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_30_the_seed_key_olmo_n_r1101_and_side_a0_1101"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 44 passed in 1.44s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "bae2c3cebef11330b52b4e595823b721fb98d7506ff346b9cc9819660334d0f5"
+  },
+  {
+   "id": "K3c-m-y-measured-no-record",
+   "describes": "measured kinds run on Y on the bool alone",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "2d479da7f336aea5f0d4628e339bae3e0fd7736a8682a5ecec8cd3ddc4f1388d",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_07c_a13_pins_engine_y_bqi_and_the_sealed_sets"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 13 passed in 1.00s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "K3c-m-b10-not-bank500",
+   "describes": "b10_certify does not wait for the branch record",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "18c86d3e89136f3bd3d1d330a293371b6017af0da0cb66fa2e78249d022447a0",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_29_the_branch_record_the_500_bank_kinds_and_the_flags"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 42 passed in 1.43s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  },
+  {
+   "id": "R92-m-rules-price-not-above-zero-allowed",
+   "describes": "rules_78b.price_allowed allows 0 and a negative price again",
+   "file": "rules_78b.py",
+   "before_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23",
+   "mutated_sha256": "b6f7b7f2029bee0513e9227ebd7ad9c2e4d598f6991955baa637d1ed24033b39",
+   "result": {
+    "exit": 1,
+    "failed": [
+     "runkit/stage1-78b/tests/test_rules_78b.py::test_10_zero_hold_guard"
+    ],
+    "errors": 0,
+    "tail": "1 failed, 18 passed in 1.03s"
+   },
+   "verdict": "killed",
+   "restored_sha256": "6ab50f5a206afe65114e9c77d1e4250661b8459263e1a079876b01efba946a23"
+  }
+ ],
+ "baseline": {
+  "exit": 0,
+  "failed": [],
+  "errors": 0,
+  "tail": "72 passed in 3.31s"
+ },
+ "counts": {
+  "killed": 254
+ },
+ "utc_end": "2026-11-28T10:03:20+00:00"
+}
